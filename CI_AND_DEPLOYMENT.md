@@ -40,10 +40,12 @@ npm ci
 npm run typecheck
 npm test
 npx wrangler deploy --dry-run --outdir .ci-bundle
-node scripts/ci-deploy-recommendations.mjs
+CI_BUNDLE_DIR=.ci-bundle node scripts/ci-deploy-recommendations.mjs
 ```
 
 Or: `npm run ci` (typecheck + test).
+
+On GitHub Actions the dry-run outdir is `$RUNNER_TEMP/ukci-bundle` so the artifact upload is not skipped by `.gitignore`.
 
 ## Block merges when checks fail (CEO action required)
 
