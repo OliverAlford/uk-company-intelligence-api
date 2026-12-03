@@ -1,0 +1,33 @@
+# P0 keyword list (SEO)
+
+**Department:** Research · **Date:** 3 December 2026 (Europe/London)  
+**Volumes:** Directional only (no paid tool this week)  
+**Use:** Marketing landers + guides; host-agnostic paths
+
+| # | Keyword | Cluster | Intent | Suggested path |
+|---|---|---|---|---|
+| 1 | uk company risk api | product | Transactional | `/` + `/guides/companies-house-risk-api` |
+| 2 | companies house api alternative | compare | Commercial | `/compare/companies-house-vs-ukci` |
+| 3 | uk counterparty risk api | product | Transactional | `/use-cases/supplier-vetting` |
+| 4 | uk company intelligence api | product | Transactional | `/` |
+| 5 | ai agent company check uk | agents | Commercial | `/use-cases/agent-tools` |
+| 6 | companies house risk scoring api | api | Commercial | `/guides/companies-house-risk-api` |
+| 7 | uk kyb api | compliance | Transactional | `/use-cases/aml-kyb-checks` |
+| 8 | supplier due diligence api uk | compliance | Commercial | `/use-cases/supplier-vetting` |
+| 9 | uk company liquidation check api | product | Transactional | `/guides/companies-house-liquidation-api` |
+| 10 | companies house strike off check | informational | Informational | `/guides/uk-company-strike-off-check` |
+| 11 | invoice risk check uk company | fintech | Commercial | `/use-cases/invoice-risk` |
+| 12 | monitor uk company filing changes api | product | Transactional | `/use-cases/portfolio-monitoring` |
+| 13 | endole api alternative | compare | Commercial | `/compare/endole-alternative` |
+| 14 | companystack alternative | compare | Commercial | (next lander) |
+| 15 | companies house mcp server | agents | Commercial | (after MCP ships) |
+| 16 | uk company overdue accounts api | product | Commercial | (next guide) |
+| 17 | gazette notice company api | product | Informational | strike-off guide |
+| 18 | uk psc check api | compliance | Commercial | ownership SKU later |
+| 19 | counterparty monitoring api uk | product | Transactional | portfolio-monitoring |
+| 20 | openapi companies house risk | agents | Informational | `/openapi.json` via guides |
+
+## Next Research actions
+1. Manual SERP spot-check top 10  
+2. Brief Marketing for `companystack alternative` + `overdue accounts` landers  
+3. Re-score when Search Console exists (Owner domain)

@@ -187,6 +187,19 @@ export const LANDERS: Record<string, string> = {
 <li>This is filing-compliance signal — not a full accounts analysis or credit score.</li>
 </ul>`,
   }),
+  "/guides/agent-uk-company-changes": page({
+    path: "/guides/agent-uk-company-changes",
+    title: "Poll UK company changes in an agent | UK Company Intelligence",
+    description:
+      "How AI agents should poll GET /v1/company/changes for material Companies House filing and register updates — no webhooks.",
+    h1: "Agent guide: poll /v1/company/changes",
+    body: `<ul>
+<li>Onboard with <code>/v1/company/risk</code>, then poll <code>/v1/company/changes?since=</code> on a schedule.</li>
+<li><code>since</code> is ISO <code>YYYY-MM-DD</code> (default ~90 days, max 730).</li>
+<li>Treat insolvency and strike-off severities first; empty lists are not perpetual safety.</li>
+<li>See also OpenAPI and <code>/llms.txt</code>. Free during beta; no payment protocol.</li>
+</ul>`,
+  }),
 };
 
 export const SITEMAP_XML = `<?xml version="1.0" encoding="UTF-8"?>

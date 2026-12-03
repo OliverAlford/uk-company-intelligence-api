@@ -15,7 +15,8 @@ This backlog classifies every known high-value item into one of:
 
 ## A. Execute immediately
 
-No further Owner input required. Departments should treat these as active work.
+No further Owner input required. Departments should treat these as active work.  
+**Canonical ROI list:** [`BACKLOG_100.md`](./BACKLOG_100.md) (maintain statuses there).
 
 | ID | Task | Dept | Why now |
 |---|---|---|---|

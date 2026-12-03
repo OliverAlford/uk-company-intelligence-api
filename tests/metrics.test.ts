@@ -28,4 +28,11 @@ describe("privacy-safe /metrics", () => {
     const head = await call(`/metrics`, { method: "HEAD" });
     expect(head.status).toBe(200);
   });
+
+  it("includes a privacy disclaimer and never stores client IPs", async () => {
+    const { body } = await getJson(`/metrics`);
+    expect(body.disclaimer).toMatch(/No query strings, company numbers, or client IPs/i);
+    expect(body.disclaimer).toMatch(/Not a billing meter/i);
+    expect(JSON.stringify(body)).not.toMatch(/client_ip|user.agent|cf-connecting/i);
+  });
 });

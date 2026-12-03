@@ -186,6 +186,7 @@ export const OPENAPI_SPEC = {
     "/compare/endole-alternative": { get: { tags: ["Meta"], operationId: "getCompareEndoleAlt", summary: "SEO compare: automation-first alternative", responses: { "200": ok("HTML", { type: "string" }, "text/html") } } },
     "/compare/companystack-alternative": { get: { tags: ["Meta"], operationId: "getCompareCompanystackAlt", summary: "SEO compare: CompanyStack alternative framing", responses: { "200": ok("HTML", { type: "string" }, "text/html") } } },
     "/guides/uk-company-overdue-accounts-api": { get: { tags: ["Meta"], operationId: "getGuideOverdueAccounts", summary: "SEO guide: overdue accounts signals", responses: { "200": ok("HTML", { type: "string" }, "text/html") } } },
+    "/guides/agent-uk-company-changes": { get: { tags: ["Meta"], operationId: "getGuideAgentChanges", summary: "SEO guide: agents polling changes", responses: { "200": ok("HTML", { type: "string" }, "text/html") } } },
   },
   components: {
     parameters: {

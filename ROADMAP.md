@@ -1,8 +1,9 @@
 # UK Company Intelligence — Roadmap
 
 **Document type:** Company operating system (sequencing)  
-**Updated:** 3 December 2026 (Europe/London)  
+**Updated:** 3 December 2026 (Europe/London) — autonomous execution pass  
 **Rule:** Every task has an owning department: Engineering, Marketing, Quality, or Research.  
+**Detail backlog:** [`BACKLOG_100.md`](./BACKLOG_100.md)  
 **CEO priority lock (while pricing/x402/domain deferred):** Quality → SEO → Docs → CI/CD → Acquisition prep.
 
 Status legend: `Done` · `In PR` · `Next` · `Blocked (Owner)` · `Later`
@@ -30,16 +31,19 @@ Ship without Owner pricing/x402/domain decisions.
 | W1-02 | GitHub Actions CI (typecheck + test + honesty + dry-run) | Engineering | In PR (#5/#7 / follow-up) |
 | W1-03 | Live probes + release checklist | Quality | In PR (#7) |
 | W1-04 | Flag coverage (charges, churn, strike-off) | Quality | In PR / expand |
-| W1-05 | Host-agnostic SEO landers (10) + sitemap | Engineering + Marketing | In PR (follow-up) |
+| W1-05 | Host-agnostic SEO landers (10+) + sitemap | Engineering + Marketing | In PR (#9/#11; expanding) |
 | W1-06 | Product README + CHANGES contract notes | Engineering | In PR |
-| W1-07 | Directory / MCP listing drafts | Marketing | In PR (#7) |
-| W1-08 | Company OS docs (vision, plan, roadmap, backlog) | CEO | In PR (#8 / follow-up) |
-| W1-09 | Weekly competitor delta (CompanyStack first) | Research + Marketing | Next |
-| W1-10 | Merge execution PR → Owner deploy → probes --strict | CEO / Owner / Quality | Next |
-| W1-11 | Usage analytics hooks (privacy-safe `/metrics`) | Engineering | In PR (follow-up) |
-| W1-12 | Honesty crawler / lint for payment/affiliation claims | Quality + Eng | In PR (follow-up) |
-| W1-13 | Positioning + ICP freeze (payment-honest) | Marketing | Next |
-| W1-14 | Facilitator landscape + GDPR note for network | Research | Next |
+| W1-07 | Directory / MCP listing drafts + UTM + tool snippets | Marketing | In PR (#7/#11) |
+| W1-08 | Company OS docs (vision, plan, roadmap, backlog-100) | CEO | In PR (#8) |
+| W1-09 | Weekly competitor delta (CompanyStack first) | Research + Marketing | Done week-0 (refresh weekly) |
+| W1-10 | Merge execution PR → deploy → probes --strict | CEO / Quality | Next (merge stack) |
+| W1-11 | Usage analytics hooks (privacy-safe `/metrics`) | Engineering | In PR (#9/#11 probes) |
+| W1-12 | Honesty crawler / lint for payment/affiliation claims | Quality + Eng | In PR (#9) |
+| W1-13 | Positioning + ICP freeze (payment-honest) | Marketing | Done (POSITIONING_ICP) |
+| W1-14 | Facilitator landscape + GDPR note for network | Research | Done drafts |
+| W1-15 | Agent tool snippets + changes agent guide | Marketing + Eng | In PR (#11) |
+| W1-16 | Domain fork A/B + MCP marketplace + CH quota digests | Research | In PR (#11) |
+| W1-17 | Deploy runbook + rate-limit design + nightly probe docs | Eng + QA | In PR (#11) |
 
 ---
 
