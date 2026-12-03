@@ -1,6 +1,6 @@
 {
   "name": "uk-company-intelligence-api",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "private": true,
   "type": "module",
   "description": "UK Company Intelligence: agent-ready UK company risk signals built on Companies House public data (Cloudflare Worker).",
@@ -8,6 +8,14 @@
     "test": "vitest run",
     "typecheck": "tsc --noEmit",
     "dev": "wrangler dev",
-    "deploy": "wrangler deploy"
+    "deploy": "wrangler deploy",
+    "demo": "esbuild scripts/demo-server.ts --bundle --platform=node --format=esm --outfile=.demo/server.mjs --log-level=warning && node .demo/server.mjs"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^5.20261201.1",
+    "esbuild": "^0.28.2",
+    "typescript": "^7.0.2",
+    "vitest": "^3.2.7",
+    "wrangler": "^4.170.0"
   }
 }
