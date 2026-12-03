@@ -9,11 +9,12 @@ import { normaliseCompanyNumber } from "./lib/numbers";
 import { OPENAPI_SPEC } from "./openapi";
 import { APP_JS } from "./pages/app-js";
 import { HOME_HTML } from "./pages/home";
+import { LANDERS, SITEMAP_XML } from "./pages/landers";
 import { LLMS_TXT } from "./pages/llms";
 import * as company from "./routes/company";
 import * as batch from "./routes/batch";
 import { search } from "./routes/search";
-import { companyRisk } from "./routes/v1";
+import { companyChanges, companyRisk } from "./routes/v1";
 import type { Handler } from "./routes/context";
 
 export interface Env {
@@ -23,6 +24,7 @@ export interface Env {
 /** Routes that take ?number= */
 export const COMPANY_ROUTES: Record<string, Handler> = {
   "/v1/company/risk": companyRisk,
+  "/v1/company/changes": companyChanges,
   "/summary": company.summary,
   "/filings": company.filings,
   "/health": company.health,
@@ -61,7 +63,11 @@ export const STATIC_ROUTES: Record<string, () => Response> = {
   "/openapi.json": () => text(JSON.stringify(OPENAPI_SPEC), "application/json; charset=utf-8"),
   "/openapi": () => text(JSON.stringify(OPENAPI_SPEC), "application/json; charset=utf-8"),
   "/llms.txt": () => text(LLMS_TXT, "text/plain; charset=utf-8"),
-  "/robots.txt": () => text("User-agent: *\nAllow: /\n", "text/plain; charset=utf-8"),
+  "/robots.txt": () => text("User-agent: *\nAllow: /\nSitemap: /sitemap.xml\n", "text/plain; charset=utf-8"),
+  "/sitemap.xml": () => text(SITEMAP_XML, "application/xml; charset=utf-8"),
+  ...Object.fromEntries(
+    Object.entries(LANDERS).map(([path, html]) => [path, () => text(html, "text/html; charset=utf-8", 600)])
+  ),
 };
 
 const COMPANY_PATH_RE = /^\/company\/([^/]+)$/;

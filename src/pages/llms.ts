@@ -7,7 +7,7 @@ OpenAPI 3.1: https://company-api.ukcompanyintel.workers.dev/openapi.json
 Cost: free today. No payment protocol (x402 or otherwise) is implemented; do not send payment headers.
 Auth: none.
 
-## Main endpoint
+## Main endpoints
 GET /v1/company/risk?number=00445790
 - verdict.concern: low | elevated | high | severe | not_trading | not_assessed
 - verdict.action: standard_checks | review | escalate
@@ -15,6 +15,12 @@ GET /v1/company/risk?number=00445790
 - compliance: score (0-100 or null), risk (Low/Medium/High/Not assessed), recommendation (Proceed/Review/Investigate/Not applicable)
 - coverage: what was checked, what was not, upstream calls used
 - sources: public Companies House URLs to verify each fact
+
+GET /v1/company/changes?number=00445790&since=2025-01-01
+- Ranked material changes since the since= query param (ISO date; defaults to last 90 days; max 730 days lookback)
+- changes[]: insolvency steps, Gazette/strike-off, director/address/name/control changes, new charges, overdue filing signals
+- summary.total and summary.by_severity
+- No webhooks; poll this endpoint for monitoring
 
 ## Rules you can rely on
 - A company that is not active (liquidation, administration, dissolved, etc.) is never Low risk or Proceed. Its score is null ("not assessed") and the verdict says why.
@@ -30,6 +36,7 @@ Credit scores, solvency, filed accounts figures, director/PSC networks across ot
 - GET /health, /decision, /redflags, /strengths, /alerts, /analysis, /report ?number=: assessment views
 - GET /summary, /filings, /officers (page, items_per_page), /directors, /psc, /timeline ?number=: evidence
 - GET /compare?numbers=a,b and /bulk?numbers=a,b,c: up to 20 companies per request; invalid numbers are reported in "invalid"
+- GET /use-cases/*, /guides/*, /sitemap.xml: human SEO pages (host-agnostic paths)
 - Errors are JSON: {"error": "...", "code": "..."}
 
 ## Data licence

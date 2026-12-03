@@ -91,6 +91,18 @@ export const PROFILES: Record<string, any> = {
     accounts: { overdue: false },
     confirmation_statement: { overdue: false },
   },
+  "22222222": {
+    company_name: "CHURN EXAMPLE LTD",
+    company_number: "22222222",
+    company_status: "active",
+    type: "ltd",
+    date_of_creation: "2016-06-01",
+    jurisdiction: "england-wales",
+    has_insolvency_history: false,
+    has_charges: false,
+    accounts: { overdue: false, next_due: "2027-06-01" },
+    confirmation_statement: { overdue: false, next_due: "2027-06-01" },
+  },
 };
 
 const FILINGS: Record<string, any[]> = {
@@ -110,6 +122,13 @@ const FILINGS: Record<string, any[]> = {
     { date: "2010-10-12", category: "gazette", description: "gazette-notice-voluntary" },
   ],
   "12345678": [{ date: daysAgo(20), category: "gazette", description: "gazette-notice-compulsory", transaction_id: "G1" }],
+  "22222222": [
+    { date: daysAgo(30), category: "officers", description: "termination-director-company-with-name-termination-date", transaction_id: "D1" },
+    { date: daysAgo(60), category: "officers", description: "termination-director-company-with-name-termination-date", transaction_id: "D2" },
+    { date: daysAgo(90), category: "officers", description: "termination-director-company-with-name-termination-date", transaction_id: "D3" },
+    { date: daysAgo(40), category: "address", description: "change-registered-office-address", transaction_id: "A1" },
+    { date: daysAgo(100), category: "address", description: "change-registered-office-address", transaction_id: "A2" },
+  ],
 };
 
 const INSOLVENCY: Record<string, any> = {
