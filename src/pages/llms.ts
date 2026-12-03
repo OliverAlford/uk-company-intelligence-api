@@ -1,0 +1,37 @@
+export const LLMS_TXT = `# UK Company Intelligence API
+
+> Counterparty risk signals for UK companies, derived from the Companies House public register. One call returns a verdict, evidence-linked flags and an explicit list of what was not checked.
+
+Base URL: https://company-api.ukcompanyintel.workers.dev
+OpenAPI 3.1: https://company-api.ukcompanyintel.workers.dev/openapi.json
+Cost: free today. No payment protocol (x402 or otherwise) is implemented; do not send payment headers.
+Auth: none.
+
+## Main endpoint
+GET /v1/company/risk?number=00445790
+- verdict.concern: low | elevated | high | severe | not_trading | not_assessed
+- verdict.action: standard_checks | review | escalate
+- flags[]: code, severity (critical/high/medium/info), title, detail, observed_on, evidence[] (Companies House field or filing it came from)
+- compliance: score (0-100 or null), risk (Low/Medium/High/Not assessed), recommendation (Proceed/Review/Investigate/Not applicable)
+- coverage: what was checked, what was not, upstream calls used
+- sources: public Companies House URLs to verify each fact
+
+## Rules you can rely on
+- A company that is not active (liquidation, administration, dissolved, etc.) is never Low risk or Proceed. Its score is null ("not assessed") and the verdict says why.
+- Missing data is never a pass. Checks are passed: true | false | null.
+- Upstream problems return an error status (429 with Retry-After, 502, 504), never empty data.
+- The same assessment is used by every endpoint (/health, /decision, /report, /compare, /bulk, /watchlist, /v1/company/risk).
+
+## Not covered
+Credit scores, solvency, filed accounts figures, director/PSC networks across other companies, CCJs, sanctions, adverse media. Not financial advice.
+
+## Other endpoints
+- GET /search?q=Tesco: find a company number by name
+- GET /health, /decision, /redflags, /strengths, /alerts, /analysis, /report ?number=: assessment views
+- GET /summary, /filings, /officers (page, items_per_page), /directors, /psc, /timeline ?number=: evidence
+- GET /compare?numbers=a,b and /bulk?numbers=a,b,c: up to 20 companies per request; invalid numbers are reported in "invalid"
+- Errors are JSON: {"error": "...", "code": "..."}
+
+## Data licence
+Contains public sector information from Companies House licensed under the Open Government Licence v3.0. Not affiliated with Companies House.
+`;

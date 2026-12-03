@@ -1,0 +1,100 @@
+# UK Company Intelligence: what changed and why
+
+Oliver, this is a local rebuild of the live `company-api` Worker. It started from the exact production source, recovered from live version c2013e45 (`src/index.ts`, SHA-256 `1009d9b2…`). **Nothing has been deployed.** The live site is unchanged until you deploy it yourself (see "How to deploy" below).
+
+## The short version
+
+- **It can no longer tell an agent to trust a company in liquidation.** Before this change, `/compare` rated GLOBAL AIRLINES LTD (13508008, in liquidation) "Low" or "Proceed" on some routes, because three different scoring rubrics disagreed. Now there is one assessment function behind every route. A company that is not active is never Low or Proceed anywhere. A dissolved company is "Not assessed" with a `null` score, rather than shown as a failed score.
+- **There is now a new product endpoint, `GET /v1/company/risk?number=…`.** It returns one verdict an agent can act on: `concern` (low / elevated / high / severe / not_trading), `action` (standard_checks / review / escalate), and flags. Each flag is linked to the Companies House field or filing it came from, with its date. It also states plainly what was *not* checked. This is the thing worth paying for: it is not on the free Companies House API, and an agent calls it again for every counterparty. It uses only 2 to 4 Companies House lookups.
+- **There is a new homepage with a live demo.** It explains what the API decides and what it doesn't. It shows curl and response examples, an agent tool definition, and how the verdict works. The demo calls `/v1/company/risk`. Everything rendered from data uses `textContent` and the CSP blocks inline script, so a hostile company name cannot inject code (this is tested).
+- **Quota and security fixes.**
+  - Company numbers must match `^[A-Z0-9]{8}$`. Short numbers such as `445790` are zero-padded. This closes the path-injection hole.
+  - Each route fetches only what it needs. For example, insolvency is skipped when the profile says there is no history, and `/summary` makes 1 call.
+  - Every Companies House call has a 10 second timeout and a per-request budget.
+  - A Companies House 429 is passed back as a 429 with `Retry-After` rather than turned into empty data. A 5xx becomes a 502.
+  - A Companies House 401/403 is shown to callers as `upstream_unavailable`, without "API key" wording.
+- **HTTP hygiene.**
+  - Unknown paths return a JSON 404 instead of the API index.
+  - OPTIONS returns 204 with CORS headers. HEAD is accepted only on static pages. POST, PUT and other methods return 405 and never trigger a Companies House lookup.
+  - Every response carries CORS and security headers.
+  - `/.well-known/x402` now honestly says payments are not available. It no longer looks like the API index.
+- **Docs.** `/openapi.json` is OpenAPI 3.1 and matches the real routes. `/llms.txt` gives agents a short description of the API.
+
+## Changes callers could notice (contract)
+
+Every existing URL still works and keeps its response shape. New fields were only added. The deliberate changes are:
+
+| Before | Now | Why |
+|---|---|---|
+| A missing or invalid `number` returned the 200 API index (or hit CH with junk) | 400 `invalid_company_number` | Fails loudly instead of returning wrong data or burning quota |
+| An unknown path returned the 200 API index | 404 JSON | Agents can tell a typo from success |
+| A batch (`/bulk`, `/watchlist`, `/compare`, CSVs) had no size cap | Max 20 unique numbers, de-duplicated, 4 at a time. More than 20 returns 400. Invalid numbers are listed in `invalid`. | One request could exhaust the shared 600-per-5-minutes CH quota |
+| Batch routes used a different scoring rubric (80/60) from `/health` | All routes use the same rubric: 90 or above is Low, 70 or above is Medium, below is High, and any critical flag forces High | One answer per company |
+| POST / HEAD on data routes ran a CH query | 405 | Quota protection |
+| `/report` had generic "insights" text | The insights now come from the actual assessment | No claims that aren't backed by data |
+
+## Caching: one honest limitation
+
+The code uses the Cloudflare Cache API, but **the Cache API does nothing on `*.workers.dev`**, per Cloudflare's documentation. So the Worker also keeps an in-memory cache (500 entries, a 1 hour TTL, and 10 minutes for search results and 404s). That cache helps when traffic is repeated, but it is not shared between Cloudflare data centres. To get the full benefit, put the Worker on a custom domain or route. That costs nothing extra on the free plan if you own a domain.
+
+## How to run the tests
+
+```bash
+cd ukci-product
+npm install
+npm test            # vitest: 42 tests, mock Companies House, no key needed
+npm run typecheck   # TypeScript strict check
+npm run demo        # local site with MOCK data at http://127.0.0.1:8788
+```
+
+The tests cover these cases:
+
+- 13508008 is never Low or Proceed on any route.
+- Tesco 00445790 and Google UK 03977902 get a real score.
+- Dissolved 06481087 is "not assessed".
+- Strike-off and Gazette notices are flagged.
+- Path-injection attempts return 400.
+- A CH 429 maps to a 429 and a CH 5xx to a 502, never to `{}`.
+- Timeouts are handled.
+- Batches are de-duplicated, capped, and report invalid numbers.
+- A 404 JSON is returned for unknown paths.
+- OPTIONS, POST and HEAD do not reach Companies House.
+- CORS and security headers are present.
+- No "API key" wording leaks on a CH 401.
+- The XSS-safe page passes and the OpenAPI matches the routes.
+
+## How to deploy (you do this; I have not)
+
+```bash
+npx wrangler login        # opens a browser, sign in to your Cloudflare account
+npm test                  # must be green first
+npx wrangler deploy       # deploys as worker "company-api"
+```
+
+- The existing `CH_API_KEY` secret on the `company-api` Worker is kept, and you don't need to set it again. If you ever need to, run `npx wrangler secret put CH_API_KEY` and paste the key at the prompt. Never put the key in a file.
+- To roll back, open Cloudflare dashboard → Workers → company-api → Deployments → roll back to version c2013e45.
+- Afterwards, spot-check:
+  - `/`
+  - `/v1/company/risk?number=13508008`, which should give concern `severe` and action `escalate`
+  - `/health?number=00445790`
+  - `/openapi.json`
+
+## Secrets
+
+The repo contains no secret. `wrangler.toml` names the `CH_API_KEY` binding only. The tests use the dummy string `test-key-not-real`. The recovered production source contained no hardcoded keys.
+
+## Not done yet (deliberately)
+
+- **x402 / payments are not implemented.** Nothing claims they work. `/.well-known/x402` says so. Building them needs your decisions on price, wallet and facilitator, plus a full verified payment test.
+- No per-client rate limiting beyond the per-request budget. Cloudflare's free rate-limiting rules on a custom domain are the cheap way to add it.
+- Not deployed, and not pushed to GitHub. Push it from this folder when you're happy with it.
+
+## Screenshots (mock data, not live Companies House)
+
+See `screenshots/`:
+
+- the homepage hero
+- the full page with a liquidation verdict
+- Tesco
+- a mock strike-off company
+- the company page
