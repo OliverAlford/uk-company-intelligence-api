@@ -5,7 +5,7 @@
 **Owner:** Oliver Alford  
 **CEO seat:** UKCI · CEO  
 **Detailed technical handover:** [`HANDOVER.md`](./HANDOVER.md) (preserved 3 Dec snapshot)  
-**Related:** [`BUSINESS_PLAN.md`](./BUSINESS_PLAN.md) · [`ROADMAP.md`](./ROADMAP.md) · [`BACKLOG.md`](./BACKLOG.md)
+**Related:** [`AUTONOMOUS_EXECUTION_POLICY.md`](./AUTONOMOUS_EXECUTION_POLICY.md) · [`BUSINESS_PLAN.md`](./BUSINESS_PLAN.md) · [`ROADMAP.md`](./ROADMAP.md) · [`BACKLOG.md`](./BACKLOG.md)
 
 ---
 
@@ -29,7 +29,7 @@ Path to that metric: differentiated intelligence agents will call repeatedly →
 3. **Honesty over polish.** Missing data is never a pass. Upstream failures are typed errors. Do not claim payments, credit scores, solvency, CCJs or affiliation with Companies House.
 4. **Agent-native.** OpenAPI, `llms.txt`, stable JSON contracts, poll-friendly monitoring (no webhook firehose tax).
 5. **Near-zero OpEx.** Prefer Cloudflare free/edge patterns; no paid data vendor without a clear revenue case.
-6. **Owner hard gates.** Never delete resources, change credentials/billing, run destructive data ops, or change DNS without Owner approval.
+6. **Narrow Owner hard gates; otherwise execute.** See [`AUTONOMOUS_EXECUTION_POLICY.md`](./AUTONOMOUS_EXECUTION_POLICY.md). Owner approval only for production credentials, billing, DNS/domain, database deletions, secret rotations, payment integrations, and irreversible production ops. Everything else proceeds automatically via PR + CI.
 
 ## 4. Decision framework (every feature)
 

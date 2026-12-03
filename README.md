@@ -14,6 +14,7 @@ Register and filing-compliance signals only. Not a credit score, not financial a
 | Document | Role |
 |---|---|
 | [`PROJECT_VISION.md`](./PROJECT_VISION.md) | Mission, principles, org (CEO / Engineering / Marketing / Quality / Research) |
+| [`AUTONOMOUS_EXECUTION_POLICY.md`](./AUTONOMOUS_EXECUTION_POLICY.md) | What runs automatically vs Owner-only gates |
 | [`BUSINESS_PLAN.md`](./BUSINESS_PLAN.md) | Commercial model; monetisation deferred notes |
 | [`ROADMAP.md`](./ROADMAP.md) | Sequenced waves |
 | [`BACKLOG.md`](./BACKLOG.md) | Living inventory — automate / approve / execute-now |

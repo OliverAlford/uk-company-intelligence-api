@@ -22,14 +22,22 @@ Prioritise tasks by expected business impact.
 
 Maintain a backlog of future improvements.
 
-Require approval before:
+## Autonomy
 
-- deleting resources
-- changing credentials
-- changing billing
-- destructive data operations
-- DNS changes
+Follow [`AUTONOMOUS_EXECUTION_POLICY.md`](./AUTONOMOUS_EXECUTION_POLICY.md).
 
-All other improvements should be investigated and proposed.
+**Default:** Engineering (and peer departments in remit) proceed automatically — branches, code, docs, PRs, tests, CI/CD, bugfixes, SEO pages — without waiting for Owner permission.
+
+**Owner approval required only for:**
+
+- production credential changes
+- billing changes
+- DNS / domain changes
+- database deletions
+- secret rotations
+- payment integrations
+- irreversible production operations
+
+Everything else should proceed automatically (still via PR + CI; Quality Go before production promote).
 
 You should think like the owner of the business.

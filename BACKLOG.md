@@ -57,35 +57,35 @@ Build once; run continuously without Owner. CEO/Quality may tune thresholds.
 
 ## C. Requires approval
 
+**Policy:** [`AUTONOMOUS_EXECUTION_POLICY.md`](./AUTONOMOUS_EXECUTION_POLICY.md). Default is execute (branch → PR → CI). Only the gates below block.
+
 ### C1 — Owner hard gates (never bypass)
 
 | ID | Item |
 |---|---|
-| AP-O1 | Deleting cloud/resources/Workers (except ephemeral preview cleanup policy) |
-| AP-O2 | Changing credentials / rotating `CH_API_KEY` |
+| AP-O1 | Irreversible production operations (delete Workers/resources, destroy envs; never touch `wild-glade-df70`) |
+| AP-O2 | Production credential changes |
 | AP-O3 | Billing changes (Cloudflare, facilitators, paid vendors) |
-| AP-O4 | Destructive data operations |
-| AP-O5 | DNS / domain purchase / registrar changes |
+| AP-O4 | Database deletions / irreversible bulk data wipes |
+| AP-O5 | DNS / domain purchase / registrar / custom-domain bind |
+| AP-O6 | Secret rotations (`CH_API_KEY` or any production secret) |
+| AP-O7 | Payment integrations (x402, wallets, facilitators, live metering, “payments work” claims) |
 
-### C2 — Owner product decisions (currently deferred)
+### C2 — Owner product decisions (currently deferred; prep OK)
 
 | ID | Item | Prep allowed |
 |---|---|---|
 | AP-D1 | List pricing / free-tier caps | Hypotheses in BUSINESS_PLAN only |
-| AP-D2 | x402 enablement (wallet, facilitator, network) | Research memo; no implementation claim |
+| AP-D2 | x402 enablement (wallet, facilitator, network) | Research memo; no live enablement |
 | AP-D3 | Domain finalisation / brand fork | Research recommendation; host-agnostic SEO OK |
-| AP-D4 | Public “payments work” claim | Quality E2E + CEO + Owner |
-| AP-D5 | Production promote of payment code | Same as AP-D4 |
 
-### C3 — CEO locks (departments escalate)
+### C3 — Process locks (not Owner; do not stall routine work)
 
 | ID | Item |
 |---|---|
-| AP-C1 | Changing priority lock / wave order |
-| AP-C2 | Starting network/financials/ownership builds |
-| AP-C3 | Waiving a Quality No-Go |
-| AP-C4 | External spend (ads, tools) |
-| AP-C5 | Touching Worker `wild-glade-df70` — **forbidden**, not approvable by CEO alone |
+| AP-C1 | CEO priority lock when choosing among large roadmap bets |
+| AP-C2 | Quality Go required before production promote |
+| AP-C3 | Waiving a Quality No-Go needs CEO (not silent) |
 
 ---
 
