@@ -42,7 +42,7 @@ The code uses the Cloudflare Cache API, but **the Cache API does nothing on `*.w
 ```bash
 cd ukci-product
 npm install
-npm test            # vitest: 41 tests, mock Companies House, no key needed
+npm test            # vitest: 42 tests, mock Companies House, no key needed
 npm run typecheck   # TypeScript strict check
 npm run demo        # local site with MOCK data at http://127.0.0.1:8788
 ```

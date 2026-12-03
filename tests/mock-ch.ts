@@ -12,6 +12,7 @@ export function installMockFetch() {
 export function reset(mode: Mode = "normal") {
   upstream.paths = [];
   upstream.mode = mode;
+  upstream.signals = 0;
   clearMemoryCache();
 }
 export const ENV = { CH_API_KEY: "test-key-not-real" };

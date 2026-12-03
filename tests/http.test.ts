@@ -93,6 +93,14 @@ describe("upstream failures are errors, not empty data", () => {
     expect(text.toLowerCase()).not.toContain("api key");
     expect(text).not.toContain("test-key-not-real");
   });
+  it("CH timeout is 504 and every CH fetch carries a timeout signal", async () => {
+    reset("timeout");
+    const { res, body } = await getJson(`/v1/company/risk?number=00445790`);
+    expect(res.status).toBe(504);
+    expect(body.code).toBe("upstream_timeout");
+    expect(upstream.signals).toBeGreaterThan(0);
+    expect(upstream.signals).toBe(upstream.paths.length);
+  });
   it("CH 429 on search returns 429", async () => {
     reset("rate_limited");
     expect((await call(`/search?q=tesco`)).status).toBe(429);

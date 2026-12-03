@@ -130,20 +130,24 @@ const OFFICERS: Record<string, any> = {
   },
 };
 
-export type Mode = "normal" | "rate_limited" | "server_error" | "filings_rate_limited" | "filings_error" | "auth_error";
+export type Mode = "normal" | "rate_limited" | "server_error" | "filings_rate_limited" | "filings_error" | "auth_error" | "timeout";
 
-export const upstream: { paths: string[]; mode: Mode } = { paths: [], mode: "normal" };
+export const upstream: { paths: string[]; mode: Mode; signals?: number } = { paths: [], mode: "normal" };
 
 function respond(status: number, body: unknown) {
   return new Response(JSON.stringify(body), { status, headers: { "Content-Type": "application/json" } });
 }
 
 
-export async function mockChFetch(input: any): Promise<Response> {
+export async function mockChFetch(input: any, init?: RequestInit): Promise<Response> {
     const url = new URL(typeof input === "string" ? input : input.url);
     if (url.origin !== "https://api.company-information.service.gov.uk") throw new Error("unexpected host " + url.origin);
     const path = url.pathname;
     upstream.paths.push(path + url.search);
+    if (upstream.mode === "timeout") {
+      upstream.signals = (upstream.signals || 0) + (init?.signal ? 1 : 0);
+      throw new DOMException("The operation timed out.", "TimeoutError");
+    }
     if (upstream.mode === "rate_limited") return respond(429, {});
     if (upstream.mode === "server_error") return respond(500, {});
     if (upstream.mode === "auth_error") return respond(401, { error: "Invalid Authorization" });
