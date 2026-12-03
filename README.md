@@ -21,6 +21,7 @@ Register and filing-compliance signals only. Not a credit score, not financial a
 | [`BUSINESS_PLAN.md`](./BUSINESS_PLAN.md) | Commercial model; monetisation deferred notes |
 | [`ROADMAP.md`](./ROADMAP.md) | Sequenced waves |
 | [`BACKLOG.md`](./BACKLOG.md) | Living inventory — automate / approve / execute-now |
+| [`BACKLOG_100.md`](./BACKLOG_100.md) | 100 ROI-ranked tasks (Product / Marketing / Research / QA) |
 | [`marketing/POSITIONING_ICP.md`](./marketing/POSITIONING_ICP.md) | Frozen ICP / positioning |
 | [`research/`](./research/) | Competitor deltas, facilitator memo, GDPR checklist |
 | [`HANDOVER.md`](./HANDOVER.md) | Detailed technical handover (3 Dec 2026) |
