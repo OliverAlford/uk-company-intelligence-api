@@ -4,6 +4,8 @@
 **Updated:** 3 December 2026 (Europe/London)  
 **Conversion rule:** Every page CTAs to live demo of `GET /v1/company/risk` (reuse `/app.js` behaviour).
 
+**Execution pack:** Next 50 pages (LP-021…070) + gaps/content/backlinks are machine-readable in `marketing/build/`. Follow `marketing/build/BUILD_QUEUE.md`.
+
 ## Now
 
 | Rank | ID | URL | Title | Primary keyword | Status | Spec | Blocker |
