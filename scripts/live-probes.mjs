@@ -109,6 +109,21 @@ async function main() {
   }
 
   {
+    const { res, body } = await get(`/metrics`);
+    if (!STRICT && res.status === 404) {
+      console.log("SKIP  /metrics not deployed yet");
+      skips.push("metrics");
+    } else {
+      check("metrics is 200", res.status === 200, `status=${res.status}`);
+      check("metrics has routes object", !!body?.routes && typeof body.routes === "object");
+      check(
+        "metrics disclaimer present",
+        typeof body?.disclaimer === "string" && /no query strings/i.test(body.disclaimer)
+      );
+    }
+  }
+
+  {
     const { res } = await get(`/pricing`);
     check("pricing still honest 404 (deferred)", res.status === 404);
   }

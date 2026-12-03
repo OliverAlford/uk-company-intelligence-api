@@ -162,6 +162,31 @@ export const LANDERS: Record<string, string> = {
 <li>Payments are not implemented yet; do not send payment headers.</li>
 </ul>`,
   }),
+  "/compare/companystack-alternative": page({
+    path: "/compare/companystack-alternative",
+    title: "CompanyStack alternative for UK agent risk checks | UK Company Intelligence",
+    description:
+      "Need a UK counterparty verdict for agents — concern, action, evidence and coverage honesty — with OpenAPI and llms.txt. Free during beta.",
+    h1: "Decision semantics for UK agent workflows",
+    body: `<ul>
+<li>We optimise for <code>concern</code> + <code>action</code> + evidence-linked flags, not plugin sprawl.</li>
+<li>Repeat monitoring via pollable <code>/v1/company/changes</code> (no webhook firehose).</li>
+<li>Honest gaps: no credit scores, CCJs, or filed-accounts figures in v1.</li>
+<li>Not affiliated with Companies House. Payments are not implemented yet.</li>
+</ul>`,
+  }),
+  "/guides/uk-company-overdue-accounts-api": page({
+    path: "/guides/uk-company-overdue-accounts-api",
+    title: "UK company overdue accounts API signals | UK Company Intelligence",
+    description:
+      "How overdue accounts and confirmation statements appear in UK Company Intelligence flags and the changes digest.",
+    h1: "Overdue filing signals for agents",
+    body: `<ul>
+<li><code>/v1/company/risk</code> surfaces overdue accounts / confirmation statement flags from the profile when present.</li>
+<li><code>/v1/company/changes</code> can include overdue signals in the monitoring window.</li>
+<li>This is filing-compliance signal — not a full accounts analysis or credit score.</li>
+</ul>`,
+  }),
 };
 
 export const SITEMAP_XML = `<?xml version="1.0" encoding="UTF-8"?>

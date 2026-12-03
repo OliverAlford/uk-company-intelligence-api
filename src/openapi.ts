@@ -184,6 +184,8 @@ export const OPENAPI_SPEC = {
     "/guides/companies-house-liquidation-api": { get: { tags: ["Meta"], operationId: "getGuideLiquidation", summary: "SEO guide: liquidation signals", responses: { "200": ok("HTML", { type: "string" }, "text/html") } } },
     "/compare/companies-house-vs-ukci": { get: { tags: ["Meta"], operationId: "getCompareCompaniesHouse", summary: "SEO compare: Companies House vs UKCI", responses: { "200": ok("HTML", { type: "string" }, "text/html") } } },
     "/compare/endole-alternative": { get: { tags: ["Meta"], operationId: "getCompareEndoleAlt", summary: "SEO compare: automation-first alternative", responses: { "200": ok("HTML", { type: "string" }, "text/html") } } },
+    "/compare/companystack-alternative": { get: { tags: ["Meta"], operationId: "getCompareCompanystackAlt", summary: "SEO compare: CompanyStack alternative framing", responses: { "200": ok("HTML", { type: "string" }, "text/html") } } },
+    "/guides/uk-company-overdue-accounts-api": { get: { tags: ["Meta"], operationId: "getGuideOverdueAccounts", summary: "SEO guide: overdue accounts signals", responses: { "200": ok("HTML", { type: "string" }, "text/html") } } },
   },
   components: {
     parameters: {
