@@ -6,7 +6,8 @@ Callers can notice:
 
 | Addition | Why |
 |---|---|
-| `GET /metrics` | Privacy-safe per-isolate route counters (pathnames only; no company numbers) |
+| `GET /metrics` | Privacy-safe per-isolate traffic snapshot (routes, popular_pages, referrers, allowlisted utms, conversions; no company numbers) |
+| Optional Cloudflare Web Analytics beacon | Cookieless visitors when Owner sets `CF_WEB_ANALYTICS_TOKEN` (see `ANALYTICS.md`) |
 | More SEO landers under `/use-cases/*`, `/guides/*`, `/compare/*` + sitemap entries | Host-agnostic discoverability while domain is deferred |
 | Homepage / `llms.txt` demote raw proxy-style routes | Product wedge is `/v1/company/risk` + `/v1/company/changes` |
 | CI honesty lint | Block forbidden payment / affiliation / credit-score overclaims |
