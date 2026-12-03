@@ -1,5 +1,20 @@
 # UK Company Intelligence: what changed and why
 
+## 1.2.0 (Wave 1 follow-up — documentation, reliability, SEO, metrics)
+
+Callers can notice:
+
+| Addition | Why |
+|---|---|
+| `GET /metrics` | Privacy-safe per-isolate route counters (pathnames only; no company numbers) |
+| More SEO landers under `/use-cases/*`, `/guides/*`, `/compare/*` + sitemap entries | Host-agnostic discoverability while domain is deferred |
+| Homepage / `llms.txt` demote raw proxy-style routes | Product wedge is `/v1/company/risk` + `/v1/company/changes` |
+| CI honesty lint | Block forbidden payment / affiliation / credit-score overclaims |
+
+Existing URLs keep their shapes. OpenAPI `info.version` is **1.2.0**.
+
+---
+
 Oliver, this is a local rebuild of the live `company-api` Worker. It started from the exact production source, recovered from live version c2013e45 (`src/index.ts`, SHA-256 `1009d9b2…`). **Nothing has been deployed.** The live site is unchanged until you deploy it yourself (see "How to deploy" below).
 
 ## The short version

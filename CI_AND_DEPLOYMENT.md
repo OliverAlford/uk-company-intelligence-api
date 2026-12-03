@@ -23,8 +23,9 @@ Jobs:
 
 1. **Typecheck** — `npm ci` → `npm run typecheck`
 2. **Test** — `npm ci` → `npm test` (Vitest + mock Companies House; dummy key only)
-3. **Bundle dry-run** — `npx wrangler deploy --dry-run --outdir .ci-bundle`, then `scripts/ci-deploy-recommendations.mjs` (GitHub Step Summary + artifact `worker-dry-run-bundle`)
-4. **CI** — aggregate gate; fails unless all three predecessors succeeded
+3. **Honesty lint** — `npm run honesty` (forbidden payment / affiliation / credit-score overclaims)
+4. **Bundle dry-run** — `npx wrangler deploy --dry-run` into `$RUNNER_TEMP`, then deploy recommendations + artifact
+5. **CI** — aggregate gate; fails unless all four predecessors succeeded
 
 Hard rules baked into CI:
 

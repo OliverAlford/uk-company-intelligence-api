@@ -1,0 +1,31 @@
+import { beforeAll, beforeEach, describe, expect, it } from "vitest";
+import { call, getJson, installMockFetch, reset } from "./mock-ch";
+import { resetMetricsForTests } from "../src/lib/metrics";
+
+beforeAll(() => {
+  installMockFetch();
+});
+
+beforeEach(() => {
+  reset();
+  resetMetricsForTests();
+});
+
+describe("privacy-safe /metrics", () => {
+  it("counts pathnames only and never stores query strings", async () => {
+    await call(`/v1/company/risk?number=00445790`);
+    await call(`/v1/company/risk?number=13508008`);
+    await call(`/use-cases/agent-tools`);
+    const { res, body } = await getJson(`/metrics`);
+    expect(res.status).toBe(200);
+    expect(body.scope).toBe("per_isolate_memory");
+    expect(body.routes["/v1/company/risk"]).toBe(2);
+    expect(body.routes["/use-cases/agent-tools"]).toBe(1);
+    expect(JSON.stringify(body)).not.toMatch(/00445790|13508008|number=/);
+  });
+
+  it("is documented and HEAD-safe as a static route", async () => {
+    const head = await call(`/metrics`, { method: "HEAD" });
+    expect(head.status).toBe(200);
+  });
+});

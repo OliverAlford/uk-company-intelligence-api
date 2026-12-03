@@ -1,13 +1,14 @@
 {
   "name": "uk-company-intelligence-api",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "private": true,
   "type": "module",
   "description": "UK Company Intelligence: agent-ready UK company risk signals built on Companies House public data (Cloudflare Worker).",
   "scripts": {
     "test": "vitest run",
     "typecheck": "tsc --noEmit",
-    "ci": "npm run typecheck && npm test",
+    "honesty": "node scripts/honesty-lint.mjs",
+    "ci": "npm run typecheck && npm test && npm run honesty",
     "probes": "node scripts/live-probes.mjs",
     "dev": "wrangler dev",
     "deploy": "wrangler deploy",
