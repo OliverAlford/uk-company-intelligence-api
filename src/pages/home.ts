@@ -1,0 +1,235 @@
+// Product page served at "/". All dynamic data is rendered by /app.js with
+// textContent only (no innerHTML of API data). CSP: script-src 'self'.
+
+const EXAMPLE_RESPONSE = `{
+  "api_version": "1",
+  "company": {
+    "company_number": "13508008",
+    "company_name": "GLOBAL AIRLINES LTD",
+    "company_status": "liquidation"
+  },
+  "verdict": {
+    "concern": "severe",
+    "action": "escalate",
+    "headline": "Not assessed: company is in liquidation",
+    "reasons": ["Company is in liquidation", "1 insolvency case(s) on record"]
+  },
+  "compliance": { "score": null, "risk": "Not assessed",
+                  "recommendation": "Not applicable", "confidence": "Low" },
+  "flags": [{
+    "code": "in_insolvency_process",
+    "severity": "critical",
+    "title": "Company is in liquidation",
+    "evidence": [{ "source": "company-profile",
+                   "field": "company_status", "value": "liquidation" }]
+  }],
+  "coverage": { "not_checked": [],
+    "not_covered": ["Filed accounts figures ...", "..."] },
+  "sources": { "register_page": "https://find-and-update.company-information.service.gov.uk/company/13508008" }
+}`;
+
+const TOOL_DEF = `{
+  "name": "uk_company_risk",
+  "description": "Counterparty risk verdict for a UK company from the Companies House register. Returns concern, action, evidence-linked flags and coverage.",
+  "parameters": {
+    "type": "object",
+    "properties": {
+      "number": { "type": "string", "description": "8-character Companies House number, e.g. 00445790" }
+    },
+    "required": ["number"]
+  }
+}
+// GET https://company-api.ukcompanyintel.workers.dev/v1/company/risk?number={number}`;
+
+function esc(s: string) {
+  return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+}
+
+export const HOME_HTML = `<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UK Company Intelligence: counterparty risk verdicts for AI agents</title>
+<meta name="description" content="One API call turns the Companies House register into a counterparty verdict with evidence-linked flags. Built for AI agents and automated workflows.">
+<link rel="alternate" type="text/plain" href="/llms.txt" title="llms.txt">
+<link rel="alternate" type="application/json" href="/openapi.json" title="OpenAPI">
+<style>
+:root{--ink:#0f1b2d;--muted:#55657a;--line:#dde4ee;--bg:#f6f8fb;--card:#fff;--brand:#1d4ed8;--brand2:#0b2a6b;
+--crit:#b91c1c;--critbg:#fef2f2;--high:#c2410c;--highbg:#fff7ed;--med:#a16207;--medbg:#fefce8;--ok:#15803d;--okbg:#f0fdf4;--grey:#475569;--greybg:#f1f5f9}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.55}
+a{color:var(--brand)}code,pre{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.wrap{max-width:1080px;margin:0 auto;padding:0 22px}
+header.nav{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+header.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:58px}
+.logo{font-weight:800;letter-spacing:-.02em;color:var(--ink);text-decoration:none}.logo span{color:var(--brand)}
+nav a{margin-left:18px;color:var(--muted);text-decoration:none;font-size:15px}nav a:hover{color:var(--ink)}
+.hero{background:linear-gradient(160deg,#0b2a6b 0%,#1d4ed8 70%,#3b82f6 100%);color:#fff;padding:64px 0 56px}
+.hero h1{font-size:44px;line-height:1.1;letter-spacing:-.03em;margin:0 0 16px;max-width:780px}
+.hero p.lead{font-size:19px;max-width:720px;opacity:.95;margin:0 0 26px}
+.btn{display:inline-block;padding:12px 18px;border-radius:10px;font-weight:600;text-decoration:none;margin-right:10px}
+.btn.primary{background:#fff;color:var(--brand2)}.btn.ghost{border:1px solid rgba(255,255,255,.6);color:#fff}
+.chips{margin-top:26px;display:flex;flex-wrap:wrap;gap:10px}.chip{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);padding:6px 12px;border-radius:999px;font-size:14px}
+section{padding:54px 0}section h2{font-size:28px;letter-spacing:-.02em;margin:0 0 8px}section p.sub{color:var(--muted);margin:0 0 26px;max-width:760px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}.grid2>*{min-width:0}.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+@media(max-width:820px){.grid2,.grid3{grid-template-columns:1fr}.hero h1{font-size:34px}}
+form.try{display:flex;gap:10px;flex-wrap:wrap}form.try input{flex:1;min-width:220px;padding:13px 14px;border:1px solid var(--line);border-radius:10px;font-size:16px}
+form.try button{padding:13px 20px;border:0;border-radius:10px;background:var(--brand);color:#fff;font-weight:600;font-size:16px;cursor:pointer}
+form.try button:disabled{opacity:.6;cursor:wait}
+.samples{margin:14px 0 0;display:flex;flex-wrap:wrap;gap:8px}.samples button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 12px;font-size:14px;cursor:pointer;color:var(--ink)}
+.samples button:hover{border-color:var(--brand)}
+#message{margin:14px 0 0;color:var(--muted);min-height:22px}#message.error{color:var(--crit)}
+#results{margin-top:14px}#results li{padding:8px 0;border-bottom:1px solid var(--line);list-style:none}#results ul{padding:0;margin:0}
+#results a{font-weight:600;cursor:pointer}
+.verdict{margin-top:22px;display:none}.verdict.show{display:block}
+.vhead{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:flex-start}
+.vhead h3{margin:0;font-size:24px}.meta{color:var(--muted);font-size:14px}
+.badge{display:inline-block;padding:6px 12px;border-radius:999px;font-weight:700;font-size:14px;text-transform:uppercase;letter-spacing:.03em}
+.c-low{background:var(--okbg);color:var(--ok)}.c-elevated{background:var(--medbg);color:var(--med)}.c-high{background:var(--highbg);color:var(--high)}
+.c-severe{background:var(--critbg);color:var(--crit)}.c-not_trading,.c-not_assessed{background:var(--greybg);color:var(--grey)}
+.headline{font-size:18px;font-weight:600;margin:14px 0 4px}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:16px 0}@media(max-width:820px){.kpis{grid-template-columns:repeat(2,1fr)}}
+.kpi{background:var(--bg);border-radius:10px;padding:12px}.kpi b{display:block;font-size:20px}.kpi span{font-size:13px;color:var(--muted)}
+.flag{border:1px solid var(--line);border-left-width:5px;border-radius:10px;padding:10px 14px;margin:8px 0;background:#fff}
+.flag .t{font-weight:600}.flag .d{color:var(--muted);font-size:14px}.flag .ev{font-size:12.5px;color:var(--muted);margin-top:4px}
+.s-critical{border-left-color:var(--crit)}.s-high{border-left-color:var(--high)}.s-medium{border-left-color:var(--med)}.s-info{border-left-color:#94a3b8}
+.pill{font-size:11px;font-weight:700;text-transform:uppercase;padding:2px 8px;border-radius:999px;margin-right:8px}
+.p-critical{background:var(--critbg);color:var(--crit)}.p-high{background:var(--highbg);color:var(--high)}.p-medium{background:var(--medbg);color:var(--med)}.p-info{background:var(--greybg);color:var(--grey)}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:18px}@media(max-width:820px){.cols{grid-template-columns:1fr}}
+ul.clean{padding-left:18px;margin:6px 0}ul.clean li{margin:3px 0}
+.links a{margin-right:14px;font-size:14px}
+pre{background:#0f172a;color:#e2e8f0;border-radius:12px;padding:16px;overflow:auto;font-size:13px;line-height:1.5;margin:0}
+.yes li::marker{content:"✓  ";color:var(--ok)}.no li::marker{content:"✕  ";color:var(--crit)}
+table{width:100%;border-collapse:collapse;font-size:15px}th,td{text-align:left;padding:10px;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--muted);font-weight:600;font-size:13px;text-transform:uppercase;letter-spacing:.04em}
+td code{background:var(--bg);padding:2px 6px;border-radius:6px;font-size:13.5px}
+footer{border-top:1px solid var(--line);background:#fff;padding:28px 0;color:var(--muted);font-size:14px}
+.note{background:#eff6ff;border:1px solid #bfdbfe;border-radius:10px;padding:12px 14px;font-size:14px;color:#1e3a8a}
+</style>
+</head>
+<body>
+<header class="nav"><div class="wrap">
+  <a class="logo" href="/">UK Company <span>Intelligence</span></a>
+  <nav><a href="#try">Try it</a><a href="#api">API</a><a href="#verdict">How it decides</a><a href="/openapi.json">OpenAPI</a><a href="/llms.txt">llms.txt</a></nav>
+</div></header>
+
+<div class="hero"><div class="wrap">
+  <h1>Check a UK counterparty in one API call before your agent commits.</h1>
+  <p class="lead">UK Company Intelligence turns the Companies House register into a decision-ready verdict: a concern level, a recommended action, flags linked to the exact filing or field they came from, and an honest list of what was not checked.</p>
+  <a class="btn primary" href="#try">Try a company</a><a class="btn ghost" href="#api">Read the API</a>
+  <div class="chips"><span class="chip">No API key</span><span class="chip">Free during beta</span><span class="chip">JSON + OpenAPI 3.1</span><span class="chip">Companies House data, OGL v3.0</span></div>
+</div></div>
+
+<section id="try"><div class="wrap">
+  <h2>Live demo</h2>
+  <p class="sub">Enter a company name or an 8-character company number. The demo calls the same <code>/v1/company/risk</code> endpoint your agent would.</p>
+  <div class="card">
+    <form class="try" id="try-form" autocomplete="off">
+      <input id="q" name="q" maxlength="160" placeholder="e.g. Tesco, or 00445790" aria-label="Company name or number">
+      <button id="go" type="submit">Check company</button>
+    </form>
+    <div class="samples" aria-label="Examples">
+      <button type="button" data-number="00445790">Tesco PLC</button>
+      <button type="button" data-number="03977902">Google UK Ltd</button>
+      <button type="button" data-number="13508008">Global Airlines (in liquidation)</button>
+      <button type="button" data-number="06481087">A dissolved company</button>
+    </div>
+    <p id="message" role="status"></p>
+    <div id="results" hidden><ul id="results-list"></ul></div>
+
+    <div class="verdict" id="verdict">
+      <div class="vhead">
+        <div><h3 id="v-name"></h3><div class="meta" id="v-meta"></div></div>
+        <span class="badge" id="v-badge"></span>
+      </div>
+      <div class="headline" id="v-headline"></div>
+      <div class="meta" id="v-action"></div>
+      <div class="kpis">
+        <div class="kpi"><b id="k-score"></b><span>Compliance score</span></div>
+        <div class="kpi"><b id="k-risk"></b><span>Risk</span></div>
+        <div class="kpi"><b id="k-rec"></b><span>Recommendation</span></div>
+        <div class="kpi"><b id="k-calls"></b><span>Companies House lookups</span></div>
+      </div>
+      <h4>Flags</h4>
+      <div id="v-flags"></div>
+      <div class="cols">
+        <div><h4>Checked</h4><ul class="clean" id="v-checked"></ul></div>
+        <div><h4>Not checked or not covered</h4><ul class="clean" id="v-notchecked"></ul></div>
+      </div>
+      <p class="links" id="v-links"></p>
+    </div>
+  </div>
+</div></section>
+
+<section style="background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)"><div class="wrap">
+  <h2>What it decides, and what it doesn't</h2>
+  <p class="sub">Agents act on what an API says, so the boundaries are explicit.</p>
+  <div class="grid2">
+    <div class="card"><h3>It tells your agent</h3><ul class="clean yes">
+      <li>Whether the company is trading, in an insolvency process (liquidation, administration...) or dissolved</li>
+      <li>Insolvency cases, strike-off proposals and Gazette strike-off notices</li>
+      <li>Overdue accounts and confirmation statements</li>
+      <li>Recent material changes: director churn, registered office moves, name changes, new charges</li>
+      <li>Which Companies House field or filing each finding came from</li>
+      <li>Exactly what could not be checked, so missing data is never treated as a pass</li>
+    </ul></div>
+    <div class="card"><h3>It does not claim</h3><ul class="clean no">
+      <li>A credit score, credit limit or solvency opinion</li>
+      <li>Analysis of filed accounts figures (turnover, net assets)</li>
+      <li>Director or ownership networks across other companies</li>
+      <li>County Court Judgments, sanctions or adverse media</li>
+      <li>Financial, legal or regulated advice</li>
+      <li>Any affiliation with Companies House</li>
+    </ul></div>
+  </div>
+</div></section>
+
+<section id="api"><div class="wrap">
+  <h2>Call it</h2>
+  <p class="sub">No sign-up and no key. One GET request, about 2 to 4 Companies House lookups behind it.</p>
+  <div class="grid2">
+    <div>
+      <pre>curl "https://company-api.ukcompanyintel.workers.dev/v1/company/risk?number=13508008"</pre>
+      <p class="sub" style="margin-top:16px">Response (trimmed):</p>
+      <pre>${esc(EXAMPLE_RESPONSE)}</pre>
+    </div>
+    <div>
+      <div class="card">
+        <h3 style="margin-top:0">Endpoints</h3>
+        <table>
+          <tr><th>Endpoint</th><th>Use it for</th></tr>
+          <tr><td><code>/v1/company/risk</code></td><td>The verdict: concern, action, evidence-linked flags, coverage</td></tr>
+          <tr><td><code>/bulk</code>, <code>/compare</code></td><td>Screen up to 20 companies; invalid numbers are reported</td></tr>
+          <tr><td><code>/health</code>, <code>/decision</code></td><td>Compliance score, recommendation, red flags, strengths</td></tr>
+          <tr><td><code>/report</code></td><td>Everything in one response, including directors and PSCs</td></tr>
+          <tr><td><code>/search</code></td><td>Find a company number by name</td></tr>
+        </table>
+        <p class="links" style="margin-top:14px"><a href="/openapi.json">OpenAPI 3.1</a><a href="/llms.txt">llms.txt</a><a href="/report?number=00445790">Example report</a></p>
+      </div>
+      <h3>Give it to your agent as a tool</h3>
+      <pre>${esc(TOOL_DEF)}</pre>
+    </div>
+  </div>
+</div></section>
+
+<section id="verdict" style="background:#fff;border-top:1px solid var(--line)"><div class="wrap">
+  <h2>How the verdict works</h2>
+  <p class="sub">Every endpoint uses one assessment function, so <code>/compare</code>, <code>/bulk</code>, <code>/health</code>, <code>/decision</code>, <code>/report</code> and <code>/v1/company/risk</code> never disagree.</p>
+  <table>
+    <tr><th>Concern</th><th>When</th><th>Action</th></tr>
+    <tr><td><span class="badge c-low">low</span></td><td>Active company, no medium-or-worse findings in the data examined</td><td><code>standard_checks</code></td></tr>
+    <tr><td><span class="badge c-elevated">elevated</span></td><td>Medium findings, e.g. confirmation statement overdue, director churn, recent name change</td><td><code>review</code></td></tr>
+    <tr><td><span class="badge c-high">high</span></td><td>High findings, e.g. accounts overdue, insolvency history, voluntary strike-off application</td><td><code>escalate</code></td></tr>
+    <tr><td><span class="badge c-severe">severe</span></td><td>In liquidation, administration or receivership, a strike-off proposal, or a compulsory strike-off notice</td><td><code>escalate</code></td></tr>
+    <tr><td><span class="badge c-not_trading">not_trading</span></td><td>Dissolved or closed: not scored, because filing rules no longer apply</td><td><code>escalate</code></td></tr>
+  </table>
+  <p class="note" style="margin-top:18px">A company that is not active on the register is never rated Low risk or Proceed. Its compliance score is <code>null</code> (not assessed) rather than a misleading number.</p>
+</div></section>
+
+<footer><div class="wrap">
+  <p>Contains public sector information from Companies House licensed under the <a href="https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/">Open Government Licence v3.0</a>. Not affiliated with Companies House. Register and filing-compliance signals only; not a credit assessment and not financial advice.</p>
+  <p>All endpoints are free during beta. No payment protocol is implemented yet.</p>
+</div></footer>
+<script src="/app.js" defer></script>
+</body>
+</html>`;
