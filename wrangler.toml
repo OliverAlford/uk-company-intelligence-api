@@ -1,0 +1,11 @@
+name = "company-api"
+main = "src/index.ts"
+compatibility_date = "2026-11-10"
+
+[observability]
+enabled = true
+
+# Secrets are NOT stored in this file.
+# CH_API_KEY (Companies House REST API key) is a Cloudflare secret binding that already
+# exists on the deployed Worker. To set it on a new account run:
+#   npx wrangler secret put CH_API_KEY

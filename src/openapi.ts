@@ -1,0 +1,299 @@
+// OpenAPI 3.1 description of every public route. tests/openapi.test.ts checks
+// that this list and the router stay in sync.
+
+const SERVER = "https://company-api.ukcompanyintel.workers.dev";
+
+const numberParam = { $ref: "#/components/parameters/CompanyNumber" };
+const numbersParam = { $ref: "#/components/parameters/CompanyNumbers" };
+const err = (d: string) => ({ description: d, content: { "application/json": { schema: { $ref: "#/components/schemas/Error" } } } });
+const companyErrors = {
+  "400": err("Missing or invalid company number"),
+  "404": err("Company not found"),
+  "429": err("Companies House rate limit reached; retry after the Retry-After header"),
+  "502": err("Companies House unavailable"),
+  "504": err("Companies House timed out"),
+};
+const batchErrors = {
+  "400": err("Missing, invalid or too many company numbers (max 20 unique)"),
+  "429": err("Companies House rate limit reached"),
+  "502": err("Companies House unavailable"),
+};
+const ok = (description: string, schema: any = { type: "object" }, type = "application/json") => ({
+  description,
+  content: { [type]: { schema } },
+});
+
+function companyOp(operationId: string, tag: string, summary: string, description: string, schema: any = { type: "object" }) {
+  return {
+    get: {
+      tags: [tag],
+      operationId,
+      summary,
+      description,
+      parameters: [numberParam],
+      responses: { "200": ok(summary, schema), ...companyErrors },
+    },
+  };
+}
+
+function batchOp(operationId: string, summary: string, description: string, schema: any = { type: "object" }, type = "application/json") {
+  return {
+    get: {
+      tags: ["Portfolio"],
+      operationId,
+      summary,
+      description,
+      parameters: [numbersParam],
+      responses: { "200": ok(summary, schema, type), ...batchErrors },
+    },
+  };
+}
+
+export const OPENAPI_SPEC = {
+  openapi: "3.1.0",
+  info: {
+    title: "UK Company Intelligence API",
+    version: "1.1.0",
+    description:
+      "Counterparty risk signals for UK companies, derived from the Companies House public register.\n\n" +
+      "## For agents\n\n" +
+      "Start with `GET /v1/company/risk?number=...`. It returns one verdict (`concern`, `action`), evidence-linked `flags` (each with the Companies House filing or field it came from), and an explicit `coverage` block listing what was and was not checked.\n\n" +
+      "**One scoring function.** Every endpoint that returns a score, risk, recommendation, decision or verdict uses the same assessment. A company that is not active on the register (liquidation, administration, dissolved...) is never rated Low or Proceed: its `score` is `null` (not assessed) and its verdict says why.\n\n" +
+      "**Missing data is never a pass.** Checks are `passed: true | false | null`; `null` means the data could not be retrieved. Upstream failures return an error status (429/502/504), never empty data.\n\n" +
+      "**What this is not.** Register and filing-compliance signals only. Not a credit score, not a solvency assessment, not financial advice. Filed accounts figures, director networks, CCJs and sanctions are not covered.\n\n" +
+      "Data from Companies House under the Open Government Licence v3.0. Not affiliated with Companies House. All endpoints are currently free; no payment protocol is implemented.",
+    license: {
+      name: "Data from Companies House, used under the Open Government Licence v3.0",
+      url: "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+    },
+    contact: { name: "UK Company Intelligence", url: `${SERVER}/` },
+  },
+  servers: [{ url: SERVER, description: "Production" }],
+  tags: [
+    { name: "Verdict", description: "Decision-ready counterparty risk verdicts." },
+    { name: "Assessment", description: "Filing-compliance assessment and its explanations." },
+    { name: "Company", description: "Company facts used as evidence." },
+    { name: "Portfolio", description: "Screen or compare several companies (max 20 per request)." },
+    { name: "Search", description: "Find a company number by name." },
+    { name: "Meta", description: "Documentation and discovery." },
+  ],
+  paths: {
+    "/v1/company/risk": companyOp(
+      "getCompanyRisk",
+      "Verdict",
+      "Counterparty risk verdict",
+      "One evidence-linked verdict for a UK company: register status, insolvency cases, strike-off and Gazette notices (from filing-history slugs), overdue filings, recent material changes (director churn, registered office and name changes), charges, plus explicit coverage of what was not checked. Uses 2-4 Companies House lookups.",
+      { $ref: "#/components/schemas/RiskVerdict" }
+    ),
+    "/health": companyOp("getCompanyHealth", "Assessment", "Filing compliance assessment", "Score (0-100, or null when the company is not active), risk, recommendation and per-check explanations.", { $ref: "#/components/schemas/Health" }),
+    "/analysis": companyOp("getCompanyAnalysis", "Assessment", "Assessment with written summary", "The /health assessment plus a plain-English summary."),
+    "/decision": companyOp("getCompanyDecision", "Assessment", "Decision with strengths and red flags", "The assessment recommendation as `decision`, with confidence (data coverage), strengths and red flags. Red flags include register status and insolvency."),
+    "/redflags": companyOp("getCompanyRedFlags", "Assessment", "Red flags", "Adverse findings from the register, insolvency records, filing history and officer list."),
+    "/strengths": companyOp("getCompanyStrengths", "Assessment", "Strengths", "Positive findings. Only produced for companies active on the register."),
+    "/alerts": companyOp("getCompanyAlerts", "Assessment", "Alerts", "Current alerts, including strike-off and insolvency filings from filing history."),
+    "/report": companyOp("getCompanyReport", "Assessment", "Combined report", "Verdict, assessment, flags, alerts, deadlines, recent filings, directors and PSCs in one request."),
+    "/company-page": companyOp("getCompanyPage", "Company", "HTML company page", "Human-readable company page (HTML). Also available as /company/{number}.", { type: "string" }),
+    "/company/{number}": {
+      get: {
+        tags: ["Company"],
+        operationId: "getCompanyPageByPath",
+        summary: "HTML company page",
+        parameters: [{ name: "number", in: "path", required: true, schema: { type: "string", pattern: "^[A-Za-z0-9]{1,8}$" } }],
+        responses: { "200": ok("HTML page", { type: "string" }, "text/html"), "400": err("Invalid number"), "404": { description: "Company not found (HTML)" } },
+      },
+    },
+    "/summary": companyOp("getCompanySummary", "Company", "Company summary", "Name, status, incorporation date, jurisdiction, SIC codes and previous names."),
+    "/filings": companyOp("getCompanyFilings", "Company", "Recent filings", "The 20 most recent filing-history items (date, category, description slug).", { type: "array", items: { type: "object" } }),
+    "/officers": {
+      get: {
+        tags: ["Company"],
+        operationId: "getCompanyOfficers",
+        summary: "Officers (paginated)",
+        parameters: [
+          numberParam,
+          { name: "page", in: "query", schema: { type: "integer", minimum: 1, default: 1 } },
+          { name: "items_per_page", in: "query", schema: { type: "integer", minimum: 1, maximum: 100, default: 20 } },
+        ],
+        responses: { "200": ok("Officers"), ...companyErrors },
+      },
+    },
+    "/directors": companyOp("getCompanyDirectors", "Company", "Current and resigned directors", "Directors from the first 100 officer records."),
+    "/psc": companyOp("getCompanyPsc", "Company", "Persons with significant control", "PSC list (first 100) with notified and ceased dates."),
+    "/timeline": companyOp("getCompanyTimeline", "Company", "Company timeline", "Incorporation, PSC notifications, director appointments and recent filings, newest first."),
+    "/compare": batchOp("compareCompanies", "Compare companies", "Side-by-side assessment for 2-20 companies.", { $ref: "#/components/schemas/Compare" }),
+    "/bulk": batchOp("bulkScreenCompanies", "Bulk screening", "Screens up to 20 companies. Not-active companies are listed first and not scored.", { $ref: "#/components/schemas/Bulk" }),
+    "/watchlist": batchOp("getWatchlist", "Screen a watchlist", "Same as /bulk with a watchlist name. Nothing is stored server-side.", { $ref: "#/components/schemas/Bulk" }),
+    "/bulk-csv": batchOp("bulkScreenCsv", "Bulk screening as CSV", "CSV version of /bulk.", { type: "string" }, "text/csv"),
+    "/watchlist-csv": batchOp("watchlistCsv", "Watchlist as CSV", "CSV version of /watchlist.", { type: "string" }, "text/csv"),
+    "/watchlist-report": batchOp("watchlistReport", "Watchlist links", "Validated numbers with links to the watchlist JSON and CSV. Makes no upstream lookups."),
+    "/search": {
+      get: {
+        tags: ["Search"],
+        operationId: "searchCompanies",
+        summary: "Search companies by name",
+        parameters: [{ name: "q", in: "query", required: true, schema: { type: "string", minLength: 2, maxLength: 160 }, example: "Tesco" }],
+        responses: { "200": ok("Matches"), "400": err("Invalid query"), "429": err("Rate limited"), "502": err("Upstream unavailable") },
+      },
+    },
+    "/": { get: { tags: ["Meta"], operationId: "getHomePage", summary: "Product page and live demo (HTML)", responses: { "200": ok("HTML", { type: "string" }, "text/html") } } },
+    "/openapi.json": { get: { tags: ["Meta"], operationId: "getOpenApi", summary: "This OpenAPI document (also /openapi)", responses: { "200": ok("OpenAPI 3.1") } } },
+    "/llms.txt": { get: { tags: ["Meta"], operationId: "getLlmsTxt", summary: "Plain-text guide for LLM agents", responses: { "200": ok("Text", { type: "string" }, "text/plain") } } },
+  },
+  components: {
+    parameters: {
+      CompanyNumber: {
+        name: "number",
+        in: "query",
+        required: true,
+        description: "Companies House company number: 8 characters, e.g. 00445790 or SC123456. Shorter all-digit numbers are zero-padded.",
+        schema: { type: "string", pattern: "^[A-Za-z0-9]{1,8}$" },
+        example: "00445790",
+      },
+      CompanyNumbers: {
+        name: "numbers",
+        in: "query",
+        required: true,
+        description: "Comma-separated company numbers. Duplicates are removed; invalid numbers are reported in `invalid`. Max 20 unique.",
+        schema: { type: "string" },
+        example: "00445790,03977902,13508008",
+      },
+    },
+    schemas: {
+      Error: {
+        type: "object",
+        required: ["error", "code"],
+        properties: {
+          error: { type: "string", description: "Human-readable message" },
+          code: {
+            type: "string",
+            enum: [
+              "not_found",
+              "missing_company_number",
+              "invalid_company_number",
+              "missing_numbers",
+              "too_many_numbers",
+              "invalid_query",
+              "upstream_rate_limited",
+              "upstream_unavailable",
+              "upstream_timeout",
+              "not_configured",
+              "request_too_large",
+              "method_not_allowed",
+              "internal_error",
+            ],
+          },
+          company_number: { type: "string" },
+        },
+      },
+      Check: {
+        type: "object",
+        properties: {
+          id: { type: "string", enum: ["status", "strike_off_proposal", "insolvency", "liquidation", "accounts", "confirmation_statement"] },
+          passed: { type: ["boolean", "null"], description: "null = could not be checked (never a pass)" },
+          detail: { type: "string" },
+        },
+      },
+      Flag: {
+        type: "object",
+        properties: {
+          code: { type: "string", examples: ["in_insolvency_process", "compulsory_strike_off_notice", "accounts_overdue", "director_churn"] },
+          severity: { type: "string", enum: ["critical", "high", "medium", "info"] },
+          title: { type: "string" },
+          detail: { type: "string" },
+          observed_on: { type: ["string", "null"], format: "date" },
+          evidence: {
+            type: "array",
+            items: {
+              type: "object",
+              properties: {
+                source: { type: "string" },
+                field: { type: "string" },
+                value: {},
+                date: { type: ["string", "null"] },
+                description: { type: "string" },
+                transaction_id: { type: "string" },
+              },
+            },
+          },
+        },
+      },
+      Health: {
+        type: "object",
+        properties: {
+          company: { type: "string" },
+          company_status: { type: "string" },
+          score: { type: ["integer", "null"], description: "null = not assessed (company not active)" },
+          score_available: { type: "boolean" },
+          risk: { type: "string", enum: ["Low", "Medium", "High", "Not assessed"] },
+          risk_level: { type: "string" },
+          recommendation: { type: "string", enum: ["Proceed", "Review", "Investigate", "Not applicable"] },
+          confidence: { type: "string", enum: ["High", "Medium", "Low"] },
+          register_category: { type: "string", enum: ["active", "insolvency_process", "closed", "other"] },
+          checks_checked: { type: "integer" },
+          checks_total: { type: "integer" },
+          checks_not_checked: { type: "integer" },
+          basis: { type: "string" },
+          checks: { type: "array", items: { $ref: "#/components/schemas/Check" } },
+          reasons: { type: "array", items: { type: "string" } },
+        },
+      },
+      RiskVerdict: {
+        type: "object",
+        properties: {
+          api_version: { type: "string", const: "1" },
+          generated_at: { type: "string", format: "date-time" },
+          company: { type: "object" },
+          verdict: {
+            type: "object",
+            properties: {
+              concern: { type: "string", enum: ["low", "elevated", "high", "severe", "not_trading", "not_assessed"] },
+              action: { type: "string", enum: ["standard_checks", "review", "escalate"] },
+              headline: { type: "string" },
+              reasons: { type: "array", items: { type: "string" } },
+            },
+          },
+          compliance: {
+            type: "object",
+            properties: {
+              score: { type: ["integer", "null"] },
+              risk: { type: "string" },
+              recommendation: { type: "string" },
+              confidence: { type: "string" },
+              checks: { type: "array", items: { $ref: "#/components/schemas/Check" } },
+            },
+          },
+          flags: { type: "array", items: { $ref: "#/components/schemas/Flag" } },
+          positives: { type: "array", items: { type: "string" } },
+          coverage: { type: "object" },
+          sources: { type: "object" },
+          disclaimer: { type: "string" },
+        },
+      },
+      Bulk: {
+        type: "object",
+        properties: {
+          total_companies: { type: "integer" },
+          low_risk: { type: "integer" },
+          medium_risk: { type: "integer" },
+          high_risk: { type: "integer" },
+          not_assessed: { type: "integer" },
+          portfolio_insights: { type: "array", items: { type: "string" } },
+          companies: { type: "array", items: { type: "object" } },
+          invalid: { type: "array", items: { type: "string" } },
+          not_found: { type: "array", items: { type: "string" } },
+          errors: { type: "array", items: { type: "object" } },
+          duplicates_removed: { type: "integer" },
+          limit: { type: "integer" },
+        },
+      },
+      Compare: {
+        type: "object",
+        properties: {
+          companies: { type: "array", items: { type: "object" } },
+          invalid: { type: "array", items: { type: "string" } },
+          not_found: { type: "array", items: { type: "string" } },
+        },
+      },
+    },
+  },
+} as const;
