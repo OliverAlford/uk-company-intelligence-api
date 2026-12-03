@@ -1,0 +1,853 @@
+{
+  "version": 1,
+  "ranking_method": "Directional estimated UK search interest (relative score 1-100). Not Ahrefs/GSC exact volume. Re-rank when Search Console has 28+ days of data.",
+  "updated": "2026-12-03",
+  "count": 10,
+  "pages": [
+    {
+      "rank": 1,
+      "traffic_score": 88,
+      "id": "C10-01",
+      "path": "/guides/how-to-search-companies-house",
+      "primary_keyword": "companies house search",
+      "title": "How to Search Companies House (and Then Risk-Check)",
+      "h1": "How to search Companies House",
+      "hero_sub": "Find a company on the register, then run a UKCI verdict before you commit.",
+      "traffic_reason": "Maps to #3 keyword cluster",
+      "status": "ready",
+      "type": "guide",
+      "sections": [
+        {
+          "heading": "Steps",
+          "bullets": [
+            "Search by name",
+            "Confirm company number",
+            "Call /v1/company/risk",
+            "Read action + flags"
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "q": "Is UKCI Companies House?",
+          "a": "No. Not affiliated. Data under OGL v3.0."
+        },
+        {
+          "q": "Can agents do this?",
+          "a": "Yes \u2014 /search then /v1/company/risk."
+        },
+        {
+          "q": "Is it free?",
+          "a": "Free during beta."
+        }
+      ],
+      "demo_samples": [
+        {
+          "label": "Tesco PLC",
+          "number": "00445790"
+        },
+        {
+          "label": "Global Airlines (liquidation)",
+          "number": "13508008"
+        },
+        {
+          "label": "Dissolved company",
+          "number": "06481087"
+        }
+      ],
+      "modules": [
+        "demo",
+        "faq",
+        "curl"
+      ],
+      "cta_endpoint": "/v1/company/risk",
+      "page_type": "guide",
+      "seo_title": "How to Search Companies House | UKCI",
+      "meta_description": "Search Companies House by name, then run a counterparty risk verdict with evidence-linked flags.",
+      "gets": [
+        "Search tips",
+        "Live risk demo",
+        "API next step"
+      ],
+      "does_not": [
+        "A credit score, credit limit, or solvency opinion",
+        "Parsed accounts figures \u2014 not live yet",
+        "Director/ownership networks across companies \u2014 not live yet",
+        "CCJs, sanctions, or adverse media",
+        "Financial, legal, or regulated advice",
+        "Any affiliation with Companies House"
+      ],
+      "coverage_claims": [
+        "Register search + risk signals"
+      ],
+      "related_paths": [
+        "/",
+        "/check-company-number",
+        "/uk-company-risk-api"
+      ],
+      "secondary_keywords": [
+        "companies house search by name"
+      ],
+      "chips": [
+        "Guide",
+        "Free beta"
+      ],
+      "priority": "P0",
+      "impl_notes": "High traffic informational bridge into product."
+    },
+    {
+      "rank": 2,
+      "traffic_score": 72,
+      "id": "C10-02",
+      "path": "/guides/still-trading",
+      "primary_keyword": "is a company still trading",
+      "title": "How to Tell If a UK Company Is Still Trading",
+      "h1": "How to tell if a UK company is still trading",
+      "hero_sub": "Register status decoded: active, dissolved, liquidation, administration.",
+      "status": "ready",
+      "type": "guide",
+      "page_type": "guide",
+      "seo_title": "Is a UK Company Still Trading? | UKCI",
+      "meta_description": "Learn how Companies House status maps to trading reality, then run a live check.",
+      "gets": [
+        "Status explainer",
+        "Live demo"
+      ],
+      "does_not": [
+        "A credit score, credit limit, or solvency opinion",
+        "Parsed accounts figures \u2014 not live yet",
+        "Director/ownership networks across companies \u2014 not live yet",
+        "CCJs, sanctions, or adverse media",
+        "Financial, legal, or regulated advice",
+        "Any affiliation with Companies House"
+      ],
+      "coverage_claims": [
+        "Register status"
+      ],
+      "sections": [
+        {
+          "heading": "Statuses that mean stop",
+          "bullets": [
+            "dissolved",
+            "liquidation",
+            "administration",
+            "receivership"
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "q": "Is active always safe?",
+          "a": "No \u2014 also check strike-off notices and overdue filings."
+        },
+        {
+          "q": "Can I automate this?",
+          "a": "Yes via /v1/company/risk."
+        },
+        {
+          "q": "Credit score included?",
+          "a": "No."
+        }
+      ],
+      "demo_samples": [
+        {
+          "label": "Tesco PLC",
+          "number": "00445790"
+        },
+        {
+          "label": "Global Airlines (liquidation)",
+          "number": "13508008"
+        },
+        {
+          "label": "Dissolved company",
+          "number": "06481087"
+        }
+      ],
+      "modules": [
+        "demo",
+        "faq"
+      ],
+      "cta_endpoint": "/v1/company/risk",
+      "related_paths": [
+        "/still-trading-check",
+        "/liquidation-check"
+      ],
+      "secondary_keywords": [
+        "is company active companies house"
+      ],
+      "chips": [
+        "Guide"
+      ],
+      "priority": "P0",
+      "impl_notes": "Pairs with T20-06."
+    },
+    {
+      "rank": 3,
+      "traffic_score": 70,
+      "id": "C10-03",
+      "path": "/guides/liquidation-meaning",
+      "primary_keyword": "company in liquidation",
+      "title": "What Company in Liquidation Means (UK)",
+      "h1": "What \u2018in liquidation\u2019 means for a UK company",
+      "hero_sub": "Why agents must escalate \u2014 and how UKCI encodes it.",
+      "status": "ready",
+      "type": "guide",
+      "page_type": "guide",
+      "seo_title": "Company in Liquidation Meaning (UK) | UKCI",
+      "meta_description": "Plain-English liquidation status plus a live API verdict that never returns Proceed.",
+      "gets": [
+        "Definitions",
+        "API behaviour"
+      ],
+      "does_not": [
+        "A credit score, credit limit, or solvency opinion",
+        "Parsed accounts figures \u2014 not live yet",
+        "Director/ownership networks across companies \u2014 not live yet",
+        "CCJs, sanctions, or adverse media",
+        "Financial, legal, or regulated advice",
+        "Any affiliation with Companies House"
+      ],
+      "coverage_claims": [
+        "Insolvency process signals"
+      ],
+      "sections": [
+        {
+          "heading": "UKCI rule",
+          "bullets": [
+            "Non-active => score null",
+            "Never Low/Proceed"
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "q": "Does UKCI score liquidating cos?",
+          "a": "Score is null; concern severe; action escalate."
+        },
+        {
+          "q": "Is this legal advice?",
+          "a": "No."
+        },
+        {
+          "q": "Try an example?",
+          "a": "Use 13508008 in the demo."
+        }
+      ],
+      "demo_samples": [
+        {
+          "label": "Tesco PLC",
+          "number": "00445790"
+        },
+        {
+          "label": "Global Airlines (liquidation)",
+          "number": "13508008"
+        },
+        {
+          "label": "Dissolved company",
+          "number": "06481087"
+        }
+      ],
+      "modules": [
+        "demo",
+        "faq",
+        "verdict_table"
+      ],
+      "cta_endpoint": "/v1/company/risk",
+      "related_paths": [
+        "/liquidation-check"
+      ],
+      "secondary_keywords": [
+        "liquidation companies house"
+      ],
+      "chips": [
+        "Guide"
+      ],
+      "priority": "P0",
+      "impl_notes": ""
+    },
+    {
+      "rank": 4,
+      "traffic_score": 68,
+      "id": "C10-04",
+      "path": "/guides/strike-off-explained",
+      "primary_keyword": "strike off companies house",
+      "title": "Companies House Strike Off Explained",
+      "h1": "Companies House strike off explained",
+      "hero_sub": "Compulsory vs voluntary strike-off and which flags fire.",
+      "status": "ready",
+      "type": "guide",
+      "page_type": "guide",
+      "seo_title": "Companies House Strike Off Explained | UKCI",
+      "meta_description": "Compulsory vs voluntary strike-off, Gazette notices, and how to check via API.",
+      "gets": [
+        "Definitions",
+        "Flag mapping"
+      ],
+      "does_not": [
+        "A credit score, credit limit, or solvency opinion",
+        "Parsed accounts figures \u2014 not live yet",
+        "Director/ownership networks across companies \u2014 not live yet",
+        "CCJs, sanctions, or adverse media",
+        "Financial, legal, or regulated advice",
+        "Any affiliation with Companies House"
+      ],
+      "coverage_claims": [
+        "Strike-off filing signals"
+      ],
+      "sections": [
+        {
+          "heading": "Flags",
+          "bullets": [
+            "proposal_to_strike_off",
+            "compulsory_strike_off_notice",
+            "voluntary_strike_off_application"
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "q": "Is strike-off the same as dissolved?",
+          "a": "No \u2014 strike-off is a path that can lead to dissolution."
+        },
+        {
+          "q": "Critical or high?",
+          "a": "Compulsory notices/proposals are critical; voluntary applications are high."
+        },
+        {
+          "q": "Automate?",
+          "a": "Yes \u2014 /v1/company/risk."
+        }
+      ],
+      "demo_samples": [
+        {
+          "label": "Tesco PLC",
+          "number": "00445790"
+        },
+        {
+          "label": "Global Airlines (liquidation)",
+          "number": "13508008"
+        },
+        {
+          "label": "Dissolved company",
+          "number": "06481087"
+        }
+      ],
+      "modules": [
+        "demo",
+        "faq"
+      ],
+      "cta_endpoint": "/v1/company/risk",
+      "related_paths": [
+        "/strike-off-check",
+        "/gazette-notice-check"
+      ],
+      "secondary_keywords": [
+        "compulsory strike off"
+      ],
+      "chips": [
+        "Guide"
+      ],
+      "priority": "P0",
+      "impl_notes": ""
+    },
+    {
+      "rank": 5,
+      "traffic_score": 64,
+      "id": "C10-05",
+      "path": "/guides/limited-company-vetting",
+      "primary_keyword": "how to check a limited company",
+      "title": "How to Vet a UK Limited Company (Step by Step)",
+      "h1": "How to vet a UK limited company",
+      "hero_sub": "Human checklist aligned to API fields.",
+      "status": "ready",
+      "type": "guide",
+      "page_type": "guide",
+      "seo_title": "How to Vet a UK Limited Company | UKCI",
+      "meta_description": "Step-by-step limited company vetting with an optional automated risk verdict.",
+      "gets": [
+        "Checklist",
+        "API mapping"
+      ],
+      "does_not": [
+        "A credit score, credit limit, or solvency opinion",
+        "Parsed accounts figures \u2014 not live yet",
+        "Director/ownership networks across companies \u2014 not live yet",
+        "CCJs, sanctions, or adverse media",
+        "Financial, legal, or regulated advice",
+        "Any affiliation with Companies House"
+      ],
+      "coverage_claims": [
+        "Register/filing layer"
+      ],
+      "sections": [
+        {
+          "heading": "Steps",
+          "bullets": [
+            "Identify number",
+            "Status",
+            "Filings",
+            "People changes",
+            "Verdict API"
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "q": "Enough for full DD?",
+          "a": "No \u2014 register layer only."
+        },
+        {
+          "q": "Bulk?",
+          "a": "/bulk up to 20."
+        },
+        {
+          "q": "Key needed?",
+          "a": "Not in beta."
+        }
+      ],
+      "demo_samples": [
+        {
+          "label": "Tesco PLC",
+          "number": "00445790"
+        },
+        {
+          "label": "Global Airlines (liquidation)",
+          "number": "13508008"
+        },
+        {
+          "label": "Dissolved company",
+          "number": "06481087"
+        }
+      ],
+      "modules": [
+        "demo",
+        "faq"
+      ],
+      "cta_endpoint": "/v1/company/risk",
+      "related_paths": [
+        "/how-to-vet-uk-company",
+        "/due-diligence-checklist"
+      ],
+      "secondary_keywords": [
+        "due diligence checklist uk company"
+      ],
+      "chips": [
+        "Guide"
+      ],
+      "priority": "P0",
+      "impl_notes": ""
+    },
+    {
+      "rank": 6,
+      "traffic_score": 58,
+      "id": "C10-06",
+      "path": "/guides/confirmation-statement-overdue",
+      "primary_keyword": "confirmation statement overdue",
+      "title": "Confirmation Statement Overdue \u2014 Meaning",
+      "h1": "Confirmation statement overdue: meaning",
+      "hero_sub": "What it means on the register and how UKCI flags it.",
+      "status": "ready",
+      "type": "guide",
+      "page_type": "guide",
+      "seo_title": "Confirmation Statement Overdue Meaning | UKCI",
+      "meta_description": "What an overdue confirmation statement means and how to detect it via API.",
+      "gets": [
+        "Meaning",
+        "Flag behaviour"
+      ],
+      "does_not": [
+        "A credit score, credit limit, or solvency opinion",
+        "Parsed accounts figures \u2014 not live yet",
+        "Director/ownership networks across companies \u2014 not live yet",
+        "CCJs, sanctions, or adverse media",
+        "Financial, legal, or regulated advice",
+        "Any affiliation with Companies House"
+      ],
+      "coverage_claims": [
+        "confirmation_statement_overdue"
+      ],
+      "sections": [
+        {
+          "heading": "Verdict impact",
+          "bullets": [
+            "Typically elevated concern",
+            "Action: review"
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "q": "Is it critical?",
+          "a": "Usually medium severity \u2014 review, not automatic severe."
+        },
+        {
+          "q": "Credit impact?",
+          "a": "UKCI does not provide credit scores."
+        },
+        {
+          "q": "Check a company?",
+          "a": "Use the demo."
+        }
+      ],
+      "demo_samples": [
+        {
+          "label": "Tesco PLC",
+          "number": "00445790"
+        },
+        {
+          "label": "Global Airlines (liquidation)",
+          "number": "13508008"
+        },
+        {
+          "label": "Dissolved company",
+          "number": "06481087"
+        }
+      ],
+      "modules": [
+        "demo",
+        "faq"
+      ],
+      "cta_endpoint": "/v1/company/risk",
+      "related_paths": [
+        "/confirmation-statement-overdue"
+      ],
+      "secondary_keywords": [],
+      "chips": [
+        "Guide"
+      ],
+      "priority": "P1",
+      "impl_notes": ""
+    },
+    {
+      "rank": 7,
+      "traffic_score": 56,
+      "id": "C10-07",
+      "path": "/guides/accounts-overdue",
+      "primary_keyword": "accounts overdue companies house",
+      "title": "Accounts Overdue on Companies House",
+      "h1": "Accounts overdue on Companies House",
+      "hero_sub": "Why overdue accounts matter and how the risk API surfaces them.",
+      "status": "ready",
+      "type": "guide",
+      "page_type": "guide",
+      "seo_title": "Accounts Overdue Companies House | UKCI",
+      "meta_description": "Explain accounts overdue status and check a company with evidence-linked flags.",
+      "gets": [
+        "Explainer",
+        "Live check"
+      ],
+      "does_not": [
+        "A credit score, credit limit, or solvency opinion",
+        "Parsed accounts figures \u2014 not live yet",
+        "Director/ownership networks across companies \u2014 not live yet",
+        "CCJs, sanctions, or adverse media",
+        "Financial, legal, or regulated advice",
+        "Any affiliation with Companies House"
+      ],
+      "coverage_claims": [
+        "accounts_overdue"
+      ],
+      "sections": [
+        {
+          "heading": "Severity",
+          "bullets": [
+            "High flag",
+            "Often pushes concern to high"
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "q": "Same as insolvency?",
+          "a": "No."
+        },
+        {
+          "q": "Includes figures?",
+          "a": "No \u2014 overdue boolean from profile, not parsed accounts."
+        },
+        {
+          "q": "Automate?",
+          "a": "Yes."
+        }
+      ],
+      "demo_samples": [
+        {
+          "label": "Tesco PLC",
+          "number": "00445790"
+        },
+        {
+          "label": "Global Airlines (liquidation)",
+          "number": "13508008"
+        },
+        {
+          "label": "Dissolved company",
+          "number": "06481087"
+        }
+      ],
+      "modules": [
+        "demo",
+        "faq"
+      ],
+      "cta_endpoint": "/v1/company/risk",
+      "related_paths": [
+        "/accounts-overdue-check"
+      ],
+      "secondary_keywords": [],
+      "chips": [
+        "Guide"
+      ],
+      "priority": "P1",
+      "impl_notes": ""
+    },
+    {
+      "rank": 8,
+      "traffic_score": 37,
+      "id": "C10-08",
+      "path": "/guides/companies-house-rate-limits",
+      "primary_keyword": "companies house rate limit",
+      "title": "Companies House API Rate Limits (Practical Guide)",
+      "h1": "Companies House API rate limits",
+      "hero_sub": "What the 600/5-min style limits mean for products \u2014 and how to design around them.",
+      "status": "ready",
+      "type": "guide",
+      "page_type": "guide",
+      "seo_title": "Companies House API Rate Limits | UKCI",
+      "meta_description": "Practical guide to Companies House API rate limits for builders and agents.",
+      "gets": [
+        "Budgeting tips",
+        "UKCI call counts"
+      ],
+      "does_not": [
+        "A credit score, credit limit, or solvency opinion",
+        "Parsed accounts figures \u2014 not live yet",
+        "Director/ownership networks across companies \u2014 not live yet",
+        "CCJs, sanctions, or adverse media",
+        "Financial, legal, or regulated advice",
+        "Any affiliation with Companies House"
+      ],
+      "coverage_claims": [
+        "Upstream budgeting"
+      ],
+      "sections": [
+        {
+          "heading": "Design tips",
+          "bullets": [
+            "Cache",
+            "Prefer /v1/company/risk (2\u20134 calls)",
+            "Cap batches at 20"
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "q": "Does UKCI remove CH limits?",
+          "a": "No \u2014 it budgets and surfaces 429s honestly."
+        },
+        {
+          "q": "Shared key risk?",
+          "a": "Protect with rate limits on a custom domain."
+        },
+        {
+          "q": "Docs?",
+          "a": "/openapi.json"
+        }
+      ],
+      "demo_samples": [
+        {
+          "label": "Tesco PLC",
+          "number": "00445790"
+        },
+        {
+          "label": "Global Airlines (liquidation)",
+          "number": "13508008"
+        },
+        {
+          "label": "Dissolved company",
+          "number": "06481087"
+        }
+      ],
+      "modules": [
+        "demo",
+        "faq"
+      ],
+      "cta_endpoint": "/v1/company/risk",
+      "related_paths": [
+        "/companies-house-api-alternative"
+      ],
+      "secondary_keywords": [
+        "companies house api 600 requests"
+      ],
+      "chips": [
+        "Guide"
+      ],
+      "priority": "P1",
+      "impl_notes": ""
+    },
+    {
+      "rank": 9,
+      "traffic_score": 34,
+      "id": "C10-09",
+      "path": "/guides/administration-vs-liquidation",
+      "primary_keyword": "administration vs liquidation",
+      "title": "Administration vs Liquidation (UK)",
+      "h1": "Administration vs liquidation",
+      "hero_sub": "Differences that matter for counterparties and agents.",
+      "status": "ready",
+      "type": "guide",
+      "page_type": "guide",
+      "seo_title": "Administration vs Liquidation UK | UKCI",
+      "meta_description": "Compare administration and liquidation for UK companies, with API escalate behaviour.",
+      "gets": [
+        "Comparison",
+        "API mapping"
+      ],
+      "does_not": [
+        "A credit score, credit limit, or solvency opinion",
+        "Parsed accounts figures \u2014 not live yet",
+        "Director/ownership networks across companies \u2014 not live yet",
+        "CCJs, sanctions, or adverse media",
+        "Financial, legal, or regulated advice",
+        "Any affiliation with Companies House"
+      ],
+      "coverage_claims": [
+        "Insolvency process signals"
+      ],
+      "sections": [
+        {
+          "heading": "For agents",
+          "bullets": [
+            "Both \u2192 escalate when in process",
+            "Show register status to users"
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "q": "Same UKCI action?",
+          "a": "Both map to escalate when in an insolvency process."
+        },
+        {
+          "q": "Legal advice?",
+          "a": "No."
+        },
+        {
+          "q": "Try API?",
+          "a": "Demo on page."
+        }
+      ],
+      "demo_samples": [
+        {
+          "label": "Tesco PLC",
+          "number": "00445790"
+        },
+        {
+          "label": "Global Airlines (liquidation)",
+          "number": "13508008"
+        },
+        {
+          "label": "Dissolved company",
+          "number": "06481087"
+        }
+      ],
+      "modules": [
+        "demo",
+        "faq"
+      ],
+      "cta_endpoint": "/v1/company/risk",
+      "related_paths": [
+        "/administration-check",
+        "/liquidation-check"
+      ],
+      "secondary_keywords": [],
+      "chips": [
+        "Guide"
+      ],
+      "priority": "P1",
+      "impl_notes": ""
+    },
+    {
+      "rank": 10,
+      "traffic_score": 24,
+      "id": "C10-10",
+      "path": "/guides/red-flags-uk-company",
+      "primary_keyword": "red flags uk limited company",
+      "title": "Red Flags When Dealing with a UK Company",
+      "h1": "Red flags when dealing with a UK limited company",
+      "hero_sub": "Register and filing red flags you can automate today.",
+      "status": "ready",
+      "type": "guide",
+      "page_type": "guide",
+      "seo_title": "Red Flags UK Limited Company | UKCI",
+      "meta_description": "Practical red flags for UK limited companies, mapped to API flag codes.",
+      "gets": [
+        "Red flag list",
+        "Flag code map"
+      ],
+      "does_not": [
+        "A credit score, credit limit, or solvency opinion",
+        "Parsed accounts figures \u2014 not live yet",
+        "Director/ownership networks across companies \u2014 not live yet",
+        "CCJs, sanctions, or adverse media",
+        "Financial, legal, or regulated advice",
+        "Any affiliation with Companies House"
+      ],
+      "coverage_claims": [
+        "Live flag set"
+      ],
+      "sections": [
+        {
+          "heading": "Automate these first",
+          "bullets": [
+            "not trading / insolvency",
+            "strike-off notices",
+            "accounts overdue",
+            "director/office churn"
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "q": "Full list of codes?",
+          "a": "See /flags encyclopedia asset."
+        },
+        {
+          "q": "Credit red flags?",
+          "a": "Not covered."
+        },
+        {
+          "q": "API?",
+          "a": "/v1/company/risk"
+        }
+      ],
+      "demo_samples": [
+        {
+          "label": "Tesco PLC",
+          "number": "00445790"
+        },
+        {
+          "label": "Global Airlines (liquidation)",
+          "number": "13508008"
+        },
+        {
+          "label": "Dissolved company",
+          "number": "06481087"
+        }
+      ],
+      "modules": [
+        "demo",
+        "faq"
+      ],
+      "cta_endpoint": "/v1/company/risk",
+      "related_paths": [
+        "/red-flags",
+        "/flags"
+      ],
+      "secondary_keywords": [],
+      "chips": [
+        "Guide"
+      ],
+      "priority": "P1",
+      "impl_notes": ""
+    }
+  ]
+}
