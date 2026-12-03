@@ -17,6 +17,7 @@ Register and filing-compliance signals only. Not a credit score, not financial a
 | [`AUTONOMOUS_EXECUTION_POLICY.md`](./AUTONOMOUS_EXECUTION_POLICY.md) | What runs automatically vs Owner-only gates |
 | [`CONTINUOUS_OPERATING_CYCLE.md`](./CONTINUOUS_OPERATING_CYCLE.md) | Dept recurring work, weekly objectives, KPIs, no-approval tasks |
 | [`KPI_DASHBOARD.md`](./KPI_DASHBOARD.md) | Weekly scorecard (traffic, growth, quality, revenue potential) |
+| [`TRAFFIC_MEASUREMENT_PLAN.md`](./TRAFFIC_MEASUREMENT_PLAN.md) | Analytics inventory + simplest visitor/source/page/conversion stack |
 | [`BUSINESS_PLAN.md`](./BUSINESS_PLAN.md) | Commercial model; monetisation deferred notes |
 | [`ROADMAP.md`](./ROADMAP.md) | Sequenced waves |
 | [`BACKLOG.md`](./BACKLOG.md) | Living inventory — automate / approve / execute-now |
