@@ -8,6 +8,7 @@
     "test": "vitest run",
     "typecheck": "tsc --noEmit",
     "ci": "npm run typecheck && npm test",
+    "probes": "node scripts/live-probes.mjs",
     "dev": "wrangler dev",
     "deploy": "wrangler deploy",
     "demo": "esbuild scripts/demo-server.ts --bundle --platform=node --format=esm --outfile=.demo/server.mjs --log-level=warning && node .demo/server.mjs"
