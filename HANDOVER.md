@@ -1,3 +1,5 @@
+> **Note (3 Dec 2026):** Strategy source of truth is now [`PROJECT_VISION.md`](./PROJECT_VISION.md) plus [`BUSINESS_PLAN.md`](./BUSINESS_PLAN.md), [`ROADMAP.md`](./ROADMAP.md), and [`BACKLOG.md`](./BACKLOG.md). This file remains the detailed technical handover and verification record.
+
 UK Company Intelligence: CEO Handover Document
 Owner: Oliver Alford Date: 3 December 2026 (all times Europe/London, GMT) Purpose: let a successor (Grok Build or another coding assistant) continue the project without losing context. Contains no secrets. The Companies House API key exists only as the Cloudflare secret binding CH_API_KEY. Never print, read, commit or paste it.
 
