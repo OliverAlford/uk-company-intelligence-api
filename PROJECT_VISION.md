@@ -5,7 +5,7 @@
 **Owner:** Oliver Alford  
 **CEO seat:** UKCI · CEO  
 **Detailed technical handover:** [`HANDOVER.md`](./HANDOVER.md) (preserved 3 Dec snapshot)  
-**Related:** [`AUTONOMOUS_EXECUTION_POLICY.md`](./AUTONOMOUS_EXECUTION_POLICY.md) · [`BUSINESS_PLAN.md`](./BUSINESS_PLAN.md) · [`ROADMAP.md`](./ROADMAP.md) · [`BACKLOG.md`](./BACKLOG.md)
+**Related:** [`AUTONOMOUS_EXECUTION_POLICY.md`](./AUTONOMOUS_EXECUTION_POLICY.md) · [`CONTINUOUS_OPERATING_CYCLE.md`](./CONTINUOUS_OPERATING_CYCLE.md) · [`KPI_DASHBOARD.md`](./KPI_DASHBOARD.md) · [`BUSINESS_PLAN.md`](./BUSINESS_PLAN.md) · [`ROADMAP.md`](./ROADMAP.md) · [`BACKLOG.md`](./BACKLOG.md)
 
 ---
 

@@ -15,9 +15,13 @@ Register and filing-compliance signals only. Not a credit score, not financial a
 |---|---|
 | [`PROJECT_VISION.md`](./PROJECT_VISION.md) | Mission, principles, org (CEO / Engineering / Marketing / Quality / Research) |
 | [`AUTONOMOUS_EXECUTION_POLICY.md`](./AUTONOMOUS_EXECUTION_POLICY.md) | What runs automatically vs Owner-only gates |
+| [`CONTINUOUS_OPERATING_CYCLE.md`](./CONTINUOUS_OPERATING_CYCLE.md) | Dept recurring work, weekly objectives, KPIs, no-approval tasks |
+| [`KPI_DASHBOARD.md`](./KPI_DASHBOARD.md) | Weekly scorecard (traffic, growth, quality, revenue potential) |
 | [`BUSINESS_PLAN.md`](./BUSINESS_PLAN.md) | Commercial model; monetisation deferred notes |
 | [`ROADMAP.md`](./ROADMAP.md) | Sequenced waves |
 | [`BACKLOG.md`](./BACKLOG.md) | Living inventory — automate / approve / execute-now |
+| [`marketing/POSITIONING_ICP.md`](./marketing/POSITIONING_ICP.md) | Frozen ICP / positioning |
+| [`research/`](./research/) | Competitor deltas, facilitator memo, GDPR checklist |
 | [`HANDOVER.md`](./HANDOVER.md) | Detailed technical handover (3 Dec 2026) |
 | [`CEO_INSTRUCTIONS.md`](./CEO_INSTRUCTIONS.md) | Owner mandate and hard gates |
 

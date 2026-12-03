@@ -23,14 +23,14 @@ No further Owner input required. Departments should treat these as active work.
 | EX-02 | After merge: Owner deploy `company-api` (existing `CH_API_KEY`) | Owner | Required for live changes/SEO; not a new secret |
 | EX-03 | Post-deploy `npm run probes -- --strict` | Quality | Confirms Wave 1 on production |
 | EX-04 | Publish company OS docs (this pack) to `main` | CEO | Departments need a single SoT |
-| EX-05 | Weekly CompanyStack competitor delta | Research | Informs positioning before paid launch |
-| EX-06 | Freeze payment-honest ICP + positioning copy | Marketing | Unblocks SEO/comparison pages |
+| EX-05 | Weekly CompanyStack competitor delta | Research | **Done** → `research/COMPETITOR_DELTA.md` (refresh weekly) |
+| EX-06 | Freeze payment-honest ICP + positioning copy | Marketing | **Done** → `marketing/POSITIONING_ICP.md` |
 | EX-07 | Draft next SEO pages (host-agnostic) from keyword P0 list | Marketing | Domain not required for path drafts |
 | EX-08 | Usage analytics hooks design + PR | Engineering | Measure repeat use before pricing |
 | EX-09 | Honesty crawler v0 (scan HTML/llms/openapi for forbidden claims) | Quality | Protect trust while marketing scales |
 | EX-10 | OpenAPI↔router sync already in tests — keep green on every PR | Quality / Eng | Prevent doc drift |
-| EX-11 | Facilitator options memo (free tier, testnet, ops burden) | Research | Ready for Owner when monetisation unlocks |
-| EX-12 | GDPR checklist draft for `/v1/company/network` | Research | Gate before Engineering designs network |
+| EX-11 | Facilitator options memo (free tier, testnet, ops burden) | Research | **Done** → `research/FACILITATOR_OPTIONS.md` |
+| EX-12 | GDPR checklist draft for `/v1/company/network` | Research | **Done** → `research/GDPR_NETWORK_CHECKLIST.md` |
 | EX-13 | Demote raw proxy routes in homepage/docs messaging | Marketing + Eng | Reinforce intelligence wedge |
 | EX-14 | Expand strike-off / Gazette live verification notes | Quality | Close “not verified live” gap from handover |
 
