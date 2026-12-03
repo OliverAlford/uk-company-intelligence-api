@@ -1,0 +1,50 @@
+# Continuous execution queue
+
+**Issued:** 3 December 2026 (Europe/London)  
+**Rule:** Execute everything with Auto=Yes under [`AUTONOMOUS_EXECUTION_POLICY.md`](./AUTONOMOUS_EXECUTION_POLICY.md). Do not wait for Owner unless §3 gated.  
+**Sources:** [`ROADMAP.md`](./ROADMAP.md) · [`BACKLOG_100.md`](./BACKLOG_100.md) · dept folders  
+
+## Hard stop (Owner / review)
+
+| Item | Why |
+|---|---|
+| Merge #7 → #9 → #11 → #8 (+ #13 traffic if desired) | Human/reviewer merge |
+| Production `wrangler deploy` | Promote after merge |
+| Pricing, x402, DNS, secrets, billing, WA token value | Owner §3 |
+| Live brand directory submit | Domain |
+
+## Active queue (Auto) — ordered by ROI then dept
+
+| Q# | ID | Dept | Assignee | Task | Status |
+|---|---|---|---|---|---|
+| 1 | T073 | Product | Engineering | `/status` uptime JSON endpoint | Done (this PR) |
+| 2 | T044 | Product | Engineering | Cache-Control: longer HTML landers, API stays short/no-store | Done (this PR) |
+| 3 | SEO | Product+Mkt | Engineering | Ship next SEO briefs as landers (confirmation statement, monitoring) | Done (this PR) |
+| 4 | T031 | Product | Engineering | Durable counters design (no PII) | Done (this PR) |
+| 5 | T041 | Marketing | Marketing | Show HN honest-beta narrative | Done (this PR) |
+| 6 | T043 | Marketing | Marketing | Programmatic `/company/{n}` SEO policy | Done (this PR) |
+| 7 | T056 | Marketing | Marketing | Product Hunt draft (hold publish) | Done (this PR) |
+| 8 | T068 | Marketing | Marketing | Competitor claim rebuttal snippets | Done (this PR) |
+| 9 | T038 | Research | Research | SERP spot-check P0 keywords | Done (this PR) |
+| 10 | T052 | Research | Research | Accounts filing coverage for financials SKU | Done (this PR) |
+| 11 | T065 | Research | Research | Competitor MCP feature matrix | Done (this PR) |
+| 12 | T066 | Research | Research | UK KYB buyer interview script | Done (this PR) |
+| 13 | T067 | Research | Research | x402 ecosystem maturity watch | Done (this PR) |
+| 14 | T063 | QA | QA | Payment E2E design (prep only) | Done (this PR) |
+| 15 | T064 | QA | QA | Probe flakiness budget / retries | Done (this PR) |
+| 16 | T076 | QA | QA | Preview vs prod probe matrix | Done (this PR) |
+| 17 | T074 | QA | QA | Expand honesty lint to marketing/ + research/ | Done (this PR) |
+| 18 | T045 | Product | Engineering | MCP server wrapper | Next (larger) |
+| 19 | T060 | Product | Engineering | Shrink demo JS | Next |
+| 20 | T058 | Product | Engineering | Batch risk contract tests | Next |
+
+## Loop
+
+1. Pick next `Todo`/`Doing` Auto row  
+2. Implement on branch → CI → push PR  
+3. Update `BACKLOG_100` + this queue  
+4. Stop only at Hard stop table  
+
+## Blocked for Owner (not in active queue)
+
+Live WA beacon token, domain bind, payment enablement, merge/deploy of Wave stack.

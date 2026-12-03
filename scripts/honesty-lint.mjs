@@ -23,6 +23,10 @@ const SCAN_GLOBS = [
   "src/openapi.ts",
   "README.md",
   "ACQUISITION_LISTINGS.md",
+  "marketing",
+  "research",
+  "qa",
+  "engineering",
 ];
 
 function listFiles(path) {

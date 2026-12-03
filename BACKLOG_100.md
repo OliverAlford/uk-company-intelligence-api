@@ -47,23 +47,23 @@
 | T025 | 3 | Marketing | Agent tool-definition snippet pack for READMEs | Marketing | Yes | Done | marketing/AGENT_TOOL_SNIPPETS.md  |
 | T026 | 3 | Marketing | Dev.to / Hashnode technical article draft | Marketing | Yes | Done | marketing/DEVTO_ARTICLE_DRAFT.md |
 | T027 | 3 | Marketing | Homepage message hierarchy audit vs ICP | Marketing | Yes | Done | marketing/HOMEPAGE_ICP_AUDIT.md  |
-| T028 | 3 | Product | CSP-safe Cloudflare Web Analytics beacon hook (token placeholder) | Engineering | Yes | Todo | Needs Owner token to enable |
+| T028 | 3 | Product | CSP-safe Cloudflare Web Analytics beacon hook (token placeholder) | Engineering | Yes | Blocked | Needs Owner token — see PR #13 prep |
 | T029 | 3 | Product | Feature-flag scaffold for future payments (off by default) | Engineering | Yes | Done | engineering/PAYMENTS_FLAG.md |
 | T030 | 3 | Product | Per-request upstream call budget dashboards via /metrics | Engineering | Yes | Todo |  |
-| T031 | 3 | Product | Usage analytics: durable counters design (no PII) | Engineering | Yes | Todo | Plan in TRAFFIC_MEASUREMENT_PLAN |
+| T031 | 3 | Product | Usage analytics: durable counters design (no PII) | Engineering | Yes | Done | engineering/DURABLE_COUNTERS_DESIGN.md |
 | T032 | 3 | QA | Changes endpoint contract tests maintain | QA | Yes | In PR | In PR #7 |
 | T033 | 3 | QA | Document known unverified live cases from handover | QA | Yes | Done | qa/UNVERIFIED_LIVE_CASES.md |
 | T034 | 3 | QA | Flag coverage: churn, charges, name change | QA | Yes | In PR | In PR #7 |
 | T035 | 3 | QA | Strike-off / Gazette live verification pack | QA | Yes | Done | qa/STRIKE_OFF_VERIFICATION.md |
 | T036 | 3 | Research | Domain fork A/B recommendation pack | Research | Yes | Done | research/DOMAIN_FORK_AB.md  |
 | T037 | 3 | Research | MCP marketplace landscape note | Research | Yes | Done | research/MCP_MARKETPLACE.md  |
-| T038 | 3 | Research | SERP spot-check P0 keywords (manual) | Research | Yes | Todo |  |
+| T038 | 3 | Research | SERP spot-check P0 keywords (manual) | Research | Yes | Done | research/SERP_SPOTCHECK.md  |
 | T039 | 3 | Research | Search Console setup checklist (post-domain) | Research | Yes | Blocked | Blocked domain |
 | T040 | 4 | Marketing | Guide: how agents should call changes endpoint | Marketing | Yes | Done | marketing/CHANGES_AGENT_GUIDE.md + lander  |
-| T041 | 4 | Marketing | Launch narrative for Show HN (honest beta) | Marketing | Yes | Todo |  |
+| T041 | 4 | Marketing | Launch narrative for Show HN (honest beta) | Marketing | Yes | Done | marketing/SHOW_HN_NARRATIVE.md  |
 | T042 | 4 | Marketing | Next 10 SEO briefs from P0 keywords | Marketing | Yes | Done | marketing/SEO_BRIEFS_NEXT10.md  |
-| T043 | 4 | Marketing | Programmatic /company/{n} SEO policy draft | Marketing | Yes | Todo |  |
-| T044 | 4 | Product | Cache-Control tuning for HTML landers vs API JSON | Engineering | Yes | Todo |  |
+| T043 | 4 | Marketing | Programmatic /company/{n} SEO policy draft | Marketing | Yes | Done | marketing/PROGRAMMATIC_COMPANY_SEO.md  |
+| T044 | 4 | Product | Cache-Control tuning for HTML landers vs API JSON | Engineering | Yes | Done | landers max-age 3600  |
 | T045 | 4 | Product | MCP server wrapper for risk + changes | Engineering | Yes | Todo |  |
 | T046 | 4 | Product | Rate-limit design doc + stub headers (implement after domain) | Engineering | Yes | Done | engineering/RATE_LIMIT_DESIGN.md  |
 | T047 | 4 | Product | Robots/sitemap keep host-agnostic as landers grow | Engineering | Yes | In PR | In PR #9 |
@@ -71,31 +71,31 @@
 | T049 | 4 | QA | OpenAPI↔router drift test keep failing closed | QA | Yes | Todo |  |
 | T050 | 4 | QA | Upstream 429/502/504 mapping tests | QA | Yes | Todo |  |
 | T051 | 4 | QA | XSS / CSV formula injection suites keep green | QA | Yes | Todo |  |
-| T052 | 4 | Research | Accounts filing coverage research for financials SKU | Research | Yes | Todo |  |
+| T052 | 4 | Research | Accounts filing coverage research for financials SKU | Research | Yes | Done | research/FINANCIALS_COVERAGE.md  |
 | T053 | 4 | Research | CH API quota / rate-limit public docs digest | Research | Yes | Done | research/CH_QUOTA_DIGEST.md  |
 | T054 | 4 | Research | Pricing hypothesis sensitivity table | Research | Yes | Done | research/PRICING_HYPOTHESES.md |
 | T055 | 5 | Marketing | Email waitlist copy — reject until domain/email stack | Marketing | Yes | Parked | Park |
-| T056 | 5 | Marketing | Product Hunt draft (hold publish) | Marketing | Yes | Todo |  |
+| T056 | 5 | Marketing | Product Hunt draft (hold publish) | Marketing | Yes | Done | marketing/PRODUCT_HUNT_DRAFT.md  |
 | T057 | 5 | Marketing | Screenshot/GIF demo storyboard | Marketing | Yes | Todo |  |
 | T058 | 5 | Product | Batch /v1 risk semantics contract tests | Engineering | Yes | Todo |  |
 | T059 | 5 | Product | Changelog discipline on every contract PR | Engineering | Yes | Todo |  |
 | T060 | 5 | Product | Homepage performance: shrink demo JS | Engineering | Yes | Todo |  |
 | T061 | 5 | Product | Improve error messages for invalid since= on changes | Engineering | Yes | Done | Done on Wave 1 |
 | T062 | 5 | QA | Nightly probe schedule docs | QA | Yes | Done | qa/NIGHTLY_PROBES.md  |
-| T063 | 5 | QA | Payment E2E design (execute when unlocked) | QA | Yes | Todo | Prep only |
-| T064 | 5 | QA | Probe flakiness budget / retries | QA | Yes | Todo |  |
-| T065 | 5 | Research | Competitor MCP feature matrix update | Research | Yes | Todo |  |
-| T066 | 5 | Research | UK KYB buyer interview script | Research | Yes | Todo |  |
-| T067 | 5 | Research | x402 ecosystem maturity watch | Research | Yes | Todo |  |
-| T068 | 6 | Marketing | Competitor claim rebuttal snippets | Marketing | Yes | Todo |  |
+| T063 | 5 | QA | Payment E2E design (execute when unlocked) | QA | Yes | Done | qa/PAYMENT_E2E_DESIGN.md |
+| T064 | 5 | QA | Probe flakiness budget / retries | QA | Yes | Done | qa/PROBE_FLAKINESS.md  |
+| T065 | 5 | Research | Competitor MCP feature matrix update | Research | Yes | Done | research/MCP_FEATURE_MATRIX.md  |
+| T066 | 5 | Research | UK KYB buyer interview script | Research | Yes | Done | research/KYB_INTERVIEW_SCRIPT.md  |
+| T067 | 5 | Research | x402 ecosystem maturity watch | Research | Yes | Done | research/X402_WATCH.md  |
+| T068 | 6 | Marketing | Competitor claim rebuttal snippets | Marketing | Yes | Done | marketing/CLAIM_REBUTTALS.md  |
 | T069 | 6 | Marketing | Partner embed one-pager | Marketing | Yes | Todo |  |
 | T070 | 6 | Marketing | llms.txt human-readable marketing pass | Marketing | Yes | Todo |  |
 | T071 | 6 | Product | KV shared cache spike (free tier) design | Engineering | Yes | Todo |  |
 | T072 | 6 | Product | Signed poll watchlist token prototype (no webhooks) | Engineering | Yes | Todo |  |
-| T073 | 6 | Product | Status JSON endpoint for uptime badges | Engineering | Yes | Todo |  |
-| T074 | 6 | QA | Honesty crawl of landers after each SEO PR | QA | Yes | Todo |  |
+| T073 | 6 | Product | Status JSON endpoint for uptime badges | Engineering | Yes | Done | GET /status  |
+| T074 | 6 | QA | Honesty crawl of landers after each SEO PR | QA | Yes | Done | honesty-lint scans marketing/research/qa  |
 | T075 | 6 | QA | Load/chaos under CH 429 simulation | QA | Yes | Todo |  |
-| T076 | 6 | QA | Preview vs prod probe matrix | QA | Yes | Todo |  |
+| T076 | 6 | QA | Preview vs prod probe matrix | QA | Yes | Done | qa/PREVIEW_PROD_MATRIX.md  |
 | T077 | 6 | Research | IE/FR expansion feasibility — after UK works | Research | Yes | Parked | Park |
 | T078 | 6 | Research | Legal disclaimer review vs OGL | Research | Yes | Todo |  |
 | T079 | 6 | Research | OpenCorporates overlap analysis | Research | Yes | Todo |  |
@@ -137,7 +137,7 @@
 | T029 | 3 | Feature-flag scaffold for future payments (off by default) | Engineering | Yes | Done |
 | T030 | 3 | Per-request upstream call budget dashboards via /metrics | Engineering | Yes | Todo |
 | T031 | 3 | Usage analytics: durable counters design (no PII) | Engineering | Yes | Todo |
-| T044 | 4 | Cache-Control tuning for HTML landers vs API JSON | Engineering | Yes | Todo |
+| T044 | 4 | Cache-Control tuning for HTML landers vs API JSON | Engineering | Yes | Done | landers max-age 3600
 | T045 | 4 | MCP server wrapper for risk + changes | Engineering | Yes | Todo |
 | T046 | 4 | Rate-limit design doc + stub headers (implement after domain) | Engineering | Yes | Done | engineering/RATE_LIMIT_DESIGN.md
 | T047 | 4 | Robots/sitemap keep host-agnostic as landers grow | Engineering | Yes | In PR |
@@ -147,7 +147,7 @@
 | T061 | 5 | Improve error messages for invalid since= on changes | Engineering | Yes | Done |
 | T071 | 6 | KV shared cache spike (free tier) design | Engineering | Yes | Todo |
 | T072 | 6 | Signed poll watchlist token prototype (no webhooks) | Engineering | Yes | Todo |
-| T073 | 6 | Status JSON endpoint for uptime badges | Engineering | Yes | Todo |
+| T073 | 6 | Status JSON endpoint for uptime badges | Engineering | Yes | Done | GET /status
 | T082 | 7 | /v1/company/financials accounts-distress spike plan | Engineering | Yes | Todo |
 | T083 | 7 | /v1/company/network design after GDPR pass | Engineering | Yes | Todo |
 | T084 | 7 | /v1/company/ownership PSC chain spike plan | Engineering | Yes | Todo |
@@ -173,13 +173,13 @@
 | T026 | 3 | Dev.to / Hashnode technical article draft | Marketing | Yes | Done |
 | T027 | 3 | Homepage message hierarchy audit vs ICP | Marketing | Yes | Done | marketing/HOMEPAGE_ICP_AUDIT.md
 | T040 | 4 | Guide: how agents should call changes endpoint | Marketing | Yes | Done | marketing/CHANGES_AGENT_GUIDE.md + lander
-| T041 | 4 | Launch narrative for Show HN (honest beta) | Marketing | Yes | Todo |
+| T041 | 4 | Launch narrative for Show HN (honest beta) | Marketing | Yes | Done | marketing/SHOW_HN_NARRATIVE.md
 | T042 | 4 | Next 10 SEO briefs from P0 keywords | Marketing | Yes | Done | marketing/SEO_BRIEFS_NEXT10.md
-| T043 | 4 | Programmatic /company/{n} SEO policy draft | Marketing | Yes | Todo |
+| T043 | 4 | Programmatic /company/{n} SEO policy draft | Marketing | Yes | Done | marketing/PROGRAMMATIC_COMPANY_SEO.md
 | T055 | 5 | Email waitlist copy — reject until domain/email stack | Marketing | Yes | Parked |
-| T056 | 5 | Product Hunt draft (hold publish) | Marketing | Yes | Todo |
+| T056 | 5 | Product Hunt draft (hold publish) | Marketing | Yes | Done | marketing/PRODUCT_HUNT_DRAFT.md
 | T057 | 5 | Screenshot/GIF demo storyboard | Marketing | Yes | Todo |
-| T068 | 6 | Competitor claim rebuttal snippets | Marketing | Yes | Todo |
+| T068 | 6 | Competitor claim rebuttal snippets | Marketing | Yes | Done | marketing/CLAIM_REBUTTALS.md
 | T069 | 6 | Partner embed one-pager | Marketing | Yes | Todo |
 | T070 | 6 | llms.txt human-readable marketing pass | Marketing | Yes | Todo |
 | T080 | 7 | Case-study template (synthetic) | Marketing | Yes | Todo |
@@ -198,14 +198,14 @@
 | T023 | 2 | P0 keyword list with clusters for SEO | Research | Yes | Done |
 | T036 | 3 | Domain fork A/B recommendation pack | Research | Yes | Done | research/DOMAIN_FORK_AB.md
 | T037 | 3 | MCP marketplace landscape note | Research | Yes | Done | research/MCP_MARKETPLACE.md
-| T038 | 3 | SERP spot-check P0 keywords (manual) | Research | Yes | Todo |
+| T038 | 3 | SERP spot-check P0 keywords (manual) | Research | Yes | Done | research/SERP_SPOTCHECK.md
 | T039 | 3 | Search Console setup checklist (post-domain) | Research | Yes | Blocked |
-| T052 | 4 | Accounts filing coverage research for financials SKU | Research | Yes | Todo |
+| T052 | 4 | Accounts filing coverage research for financials SKU | Research | Yes | Done | research/FINANCIALS_COVERAGE.md
 | T053 | 4 | CH API quota / rate-limit public docs digest | Research | Yes | Done | research/CH_QUOTA_DIGEST.md
 | T054 | 4 | Pricing hypothesis sensitivity table | Research | Yes | Done |
-| T065 | 5 | Competitor MCP feature matrix update | Research | Yes | Todo |
-| T066 | 5 | UK KYB buyer interview script | Research | Yes | Todo |
-| T067 | 5 | x402 ecosystem maturity watch | Research | Yes | Todo |
+| T065 | 5 | Competitor MCP feature matrix update | Research | Yes | Done | research/MCP_FEATURE_MATRIX.md
+| T066 | 5 | UK KYB buyer interview script | Research | Yes | Done | research/KYB_INTERVIEW_SCRIPT.md
+| T067 | 5 | x402 ecosystem maturity watch | Research | Yes | Done | research/X402_WATCH.md
 | T077 | 6 | IE/FR expansion feasibility — after UK works | Research | Yes | Parked |
 | T078 | 6 | Legal disclaimer review vs OGL | Research | Yes | Todo |
 | T079 | 6 | OpenCorporates overlap analysis | Research | Yes | Todo |
@@ -234,10 +234,10 @@
 | T051 | 4 | XSS / CSV formula injection suites keep green | QA | Yes | Todo |
 | T062 | 5 | Nightly probe schedule docs | QA | Yes | Done | qa/NIGHTLY_PROBES.md
 | T063 | 5 | Payment E2E design (execute when unlocked) | QA | Yes | Todo |
-| T064 | 5 | Probe flakiness budget / retries | QA | Yes | Todo |
-| T074 | 6 | Honesty crawl of landers after each SEO PR | QA | Yes | Todo |
+| T064 | 5 | Probe flakiness budget / retries | QA | Yes | Done | qa/PROBE_FLAKINESS.md
+| T074 | 6 | Honesty crawl of landers after each SEO PR | QA | Yes | Done | honesty-lint scans marketing/research/qa
 | T075 | 6 | Load/chaos under CH 429 simulation | QA | Yes | Todo |
-| T076 | 6 | Preview vs prod probe matrix | QA | Yes | Todo |
+| T076 | 6 | Preview vs prod probe matrix | QA | Yes | Done | qa/PREVIEW_PROD_MATRIX.md
 | T085 | 7 | Accessibility smoke on homepage | QA | Yes | Todo |
 | T086 | 7 | PR template requires Quality evidence | QA | Yes | In PR |
 | T094 | 8 | Visual regression screenshots refresh | QA | Yes | Todo |

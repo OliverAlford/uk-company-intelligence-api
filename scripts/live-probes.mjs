@@ -124,6 +124,18 @@ async function main() {
   }
 
   {
+    const { res, body } = await get(`/status`);
+    if (!STRICT && res.status === 404) {
+      console.log("SKIP  /status not deployed yet");
+      skips.push("status");
+    } else {
+      check("status is 200", res.status === 200, `status=${res.status}`);
+      check("status ok=true", body?.ok === true);
+      check("status payments_enabled=false", body?.payments_enabled === false);
+    }
+  }
+
+  {
     const { res } = await get(`/pricing`);
     check("pricing still honest 404 (deferred)", res.status === 404);
   }

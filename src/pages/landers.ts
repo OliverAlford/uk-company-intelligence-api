@@ -200,6 +200,30 @@ export const LANDERS: Record<string, string> = {
 <li>See also OpenAPI and <code>/llms.txt</code>. Free during beta; no payment protocol.</li>
 </ul>`,
   }),
+  "/guides/uk-confirmation-statement-overdue": page({
+    path: "/guides/uk-confirmation-statement-overdue",
+    title: "UK confirmation statement overdue API signals | UK Company Intelligence",
+    description:
+      "How overdue confirmation statements appear in risk flags and the changes digest for UK companies.",
+    h1: "Confirmation statement overdue signals",
+    body: `<ul>
+<li>Profile-driven overdue confirmation statements surface as medium-severity compliance signals.</li>
+<li>Monitoring agents can pick them up via <code>/v1/company/changes</code> in the poll window.</li>
+<li>Filing-compliance only — not a credit score or solvency opinion.</li>
+</ul>`,
+  }),
+  "/use-cases/uk-company-monitoring-api": page({
+    path: "/use-cases/uk-company-monitoring-api",
+    title: "UK company monitoring API for agents | UK Company Intelligence",
+    description:
+      "Poll material Companies House changes for UK counterparties — insolvency steps, strike-off, charges, director moves — without webhooks.",
+    h1: "Counterparty monitoring without webhooks",
+    body: `<ul>
+<li>Primary loop: <code>/v1/company/changes?number=…&amp;since=…</code></li>
+<li>Escalate with <code>/v1/company/risk</code> when severity is high or critical.</li>
+<li>OpenAPI + <code>/llms.txt</code> for tool wiring. Free during beta.</li>
+</ul>`,
+  }),
 };
 
 export const SITEMAP_XML = `<?xml version="1.0" encoding="UTF-8"?>

@@ -44,6 +44,7 @@ Ship without Owner pricing/x402/domain decisions.
 | W1-15 | Agent tool snippets + changes agent guide | Marketing + Eng | In PR (#11) |
 | W1-16 | Domain fork A/B + MCP marketplace + CH quota digests | Research | In PR (#11) |
 | W1-17 | Deploy runbook + rate-limit design + nightly probe docs | Eng + QA | In PR (#11) |
+| W1-18 | Continuous execution queue + /status + more SEO landers | CEO + Eng | In PR (#11) |
 
 ---
 

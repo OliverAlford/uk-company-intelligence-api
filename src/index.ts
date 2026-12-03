@@ -67,9 +67,22 @@ export const STATIC_ROUTES: Record<string, () => Response> = {
   "/robots.txt": () => text("User-agent: *\nAllow: /\nSitemap: /sitemap.xml\n", "text/plain; charset=utf-8"),
   "/sitemap.xml": () => text(SITEMAP_XML, "application/xml; charset=utf-8"),
   "/metrics": () => json(metricsSnapshot(), 200, { "Cache-Control": "no-store" }),
+  // Longer cache for SEO HTML; API JSON routes keep short/no-store TTLs elsewhere.
   ...Object.fromEntries(
-    Object.entries(LANDERS).map(([path, html]) => [path, () => text(html, "text/html; charset=utf-8", 600)])
+    Object.entries(LANDERS).map(([path, html]) => [path, () => text(html, "text/html; charset=utf-8", 3600)])
   ),
+  "/status": () =>
+    json(
+      {
+        ok: true,
+        service: "uk-company-intelligence-api",
+        api_version: "1",
+        payments_enabled: false,
+        generated_at: new Date().toISOString(),
+      },
+      200,
+      { "Cache-Control": "no-store" }
+    ),
 };
 
 const COMPANY_PATH_RE = /^\/company\/([^/]+)$/;

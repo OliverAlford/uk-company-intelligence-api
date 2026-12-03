@@ -36,6 +36,7 @@ Worker name: `company-api`. Companies House key is the Cloudflare secret binding
 - [`ROADMAP.md`](./ROADMAP.md) — wave sequencing
 - [`BACKLOG.md`](./BACKLOG.md) — execute / automate / approval inventory
 - [`BACKLOG_100.md`](./BACKLOG_100.md) — 100 ROI-ranked tasks (Product / Marketing / Research / QA)
+- [`CONTINUOUS_EXECUTION_QUEUE.md`](./CONTINUOUS_EXECUTION_QUEUE.md) — Auto task queue (no Owner wait)
 - [`EXECUTION_PLAN.md`](./EXECUTION_PLAN.md) — unblocked work while pricing/x402/domain are deferred
 - [`GOVERNANCE.md`](./GOVERNANCE.md) — official operating system (CEO, Marketing, Engineering, Quality)
 - [`KPI_DASHBOARD.md`](./KPI_DASHBOARD.md) — weekly KPI scorecard

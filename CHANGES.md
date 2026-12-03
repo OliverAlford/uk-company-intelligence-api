@@ -18,6 +18,8 @@ Existing URLs keep their shapes. OpenAPI `info.version` is **1.2.0**.
 Oliver, this is a local rebuild of the live `company-api` Worker. It started from the exact production source, recovered from live version c2013e45 (`src/index.ts`, SHA-256 `1009d9b2…`). **Nothing has been deployed.** The live site is unchanged until you deploy it yourself (see "How to deploy" below).
 
 ## The short version
+- **`GET /status`** liveness JSON (`ok`, `payments_enabled: false`). SEO lander HTML cache `max-age` raised to 3600s.
+
 
 - **It can no longer tell an agent to trust a company in liquidation.** Before this change, `/compare` rated GLOBAL AIRLINES LTD (13508008, in liquidation) "Low" or "Proceed" on some routes, because three different scoring rubrics disagreed. Now there is one assessment function behind every route. A company that is not active is never Low or Proceed anywhere. A dissolved company is "Not assessed" with a `null` score, rather than shown as a failed score.
 - **There is now a new product endpoint, `GET /v1/company/risk?number=…`.** It returns one verdict an agent can act on: `concern` (low / elevated / high / severe / not_trading), `action` (standard_checks / review / escalate), and flags. Each flag is linked to the Companies House field or filing it came from, with its date. It also states plainly what was *not* checked. This is the thing worth paying for: it is not on the free Companies House API, and an agent calls it again for every counterparty. It uses only 2 to 4 Companies House lookups.

@@ -36,3 +36,13 @@ describe("privacy-safe /metrics", () => {
     expect(JSON.stringify(body)).not.toMatch(/client_ip|user.agent|cf-connecting/i);
   });
 });
+
+describe("GET /status", () => {
+  it("returns liveness JSON with payments disabled", async () => {
+    const { res, body } = await getJson(`/status`);
+    expect(res.status).toBe(200);
+    expect(body.ok).toBe(true);
+    expect(body.payments_enabled).toBe(false);
+    expect(body.service).toBe("uk-company-intelligence-api");
+  });
+});
