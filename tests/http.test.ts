@@ -115,11 +115,16 @@ describe("HTTP hygiene", () => {
       expect(body.code).toBe("not_found");
     }
   });
-  it("/.well-known/x402 is an honest 404, not the API index", async () => {
-    const { res, body } = await getJson(`/.well-known/x402`);
-    expect(res.status).toBe(404);
-    expect(body.error).toMatch(/not implement x402/);
-    expect(body.endpoints).toBeUndefined();
+  it("/.well-known/x402 and /pricing are honest payments_not_available 404s", async () => {
+    for (const p of ["/.well-known/x402", "/pricing"]) {
+      const { res, body } = await getJson(p);
+      expect(res.status).toBe(404);
+      expect(body.code).toBe("payments_not_available");
+      expect(body.error).toMatch(/not implement x402|payment protocol/i);
+      expect(body.error).toMatch(/free during beta/i);
+      expect(body.endpoints).toBeUndefined();
+      expect(body.docs).toBe("/openapi.json");
+    }
   });
   it("OPTIONS is a CORS preflight and does not call upstream", async () => {
     const res = await call(`/health?number=00445790`, { method: "OPTIONS" });

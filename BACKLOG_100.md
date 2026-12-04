@@ -94,7 +94,7 @@
 | T072 | 6 | Product | Signed poll watchlist token prototype (no webhooks) | Engineering | Yes | Done | src/lib/watchlist-token.ts + tests |
 | T073 | 6 | Product | Status JSON endpoint for uptime badges | Engineering | Yes | Done | GET /status  |
 | T074 | 6 | QA | Honesty crawl of landers after each SEO PR | QA | Yes | Done | honesty-lint scans marketing/research/qa  |
-| T075 | 6 | QA | Load/chaos under CH 429 simulation | QA | Yes | Todo |  |
+| T075 | 6 | QA | Load/chaos under CH 429 simulation | QA | Yes | Done | tests/chaos-429.test.ts |
 | T076 | 6 | QA | Preview vs prod probe matrix | QA | Yes | Done | qa/PREVIEW_PROD_MATRIX.md  |
 | T077 | 6 | Research | IE/FR expansion feasibility — after UK works | Research | Yes | Parked | Park |
 | T078 | 6 | Research | Legal disclaimer review vs OGL | Research | Yes | Done | research/OGL_DISCLAIMER_REVIEW.md |
@@ -108,10 +108,10 @@
 | T086 | 7 | QA | PR template requires Quality evidence | QA | Yes | In PR | In PR #9 |
 | T087 | 7 | Research | Academic/open datasets for distress signals | Research | Yes | Done | research/DISTRESS_DATASETS.md |
 | T088 | 7 | Research | Browser vs agent traffic hypothesis note | Research | Yes | Done | research/BROWSER_VS_AGENT_TRAFFIC.md |
-| T089 | 8 | Marketing | 404/pricing honest microcopy review | Marketing | Yes | Todo |  |
+| T089 | 8 | Marketing | 404/pricing honest microcopy review | Marketing | Yes | Done | payments_not_available code |
 | T090 | 8 | Marketing | Brand voice guide (short) | Marketing | Yes | Done | marketing/BRAND_VOICE.md |
 | T091 | 8 | Product | TypeScript strictness / dead route audit | Engineering | Yes | Done | stricter tsconfig + TS_DEAD_ROUTE_AUDIT |
-| T092 | 8 | Product | Wrangler preview environment docs in CI | Engineering | Yes | Todo | Partial |
+| T092 | 8 | Product | Wrangler preview environment docs in CI | Engineering | Yes | Done | preview:dry + WRANGLER_PREVIEW.md |
 | T093 | 8 | Product | npm audit cleanup for devDependencies | Engineering | Yes | Done | vitest 5; npm audit 0 |
 | T094 | 8 | QA | Visual regression screenshots refresh | QA | Yes | Todo |  |
 | T095 | 8 | Research | Patent/trademark watch — low priority | Research | Yes | Parked | Park |
@@ -152,7 +152,7 @@
 | T083 | 7 | /v1/company/network design after GDPR pass | Engineering | Yes | Todo |
 | T084 | 7 | /v1/company/ownership PSC chain spike plan | Engineering | Yes | Done | engineering/OWNERSHIP_SPIKE_PLAN.md |
 | T091 | 8 | TypeScript strictness / dead route audit | Engineering | Yes | Done | stricter tsconfig + audit doc |
-| T092 | 8 | Wrangler preview environment docs in CI | Engineering | Yes | Todo |
+| T092 | 8 | Wrangler preview environment docs in CI | Engineering | Yes | Done | preview:dry + WRANGLER_PREVIEW.md |
 | T093 | 8 | npm audit cleanup for devDependencies | Engineering | Yes | Done | vitest 5; audit 0 |
 | T097 | 9 | Demo server parity with new routes | Engineering | Yes | Done | tests/demo-parity.test.ts |
 | T098 | 9 | ETag / conditional request support for static pages | Engineering | Yes | Done | weak ETag + 304 |
@@ -184,7 +184,7 @@
 | T070 | 6 | llms.txt human-readable marketing pass | Marketing | Yes | Done | Why/start-here sections |
 | T080 | 7 | Case-study template (synthetic) | Marketing | Yes | Done | marketing/CASE_STUDY_TEMPLATE.md |
 | T081 | 7 | Social thread drafts (X/LinkedIn) without payment claims | Marketing | Yes | Done | marketing/SOCIAL_THREAD_DRAFTS.md |
-| T089 | 8 | 404/pricing honest microcopy review | Marketing | Yes | Todo |
+| T089 | 8 | 404/pricing honest microcopy review | Marketing | Yes | Done | payments_not_available |
 | T090 | 8 | Brand voice guide (short) | Marketing | Yes | Done | marketing/BRAND_VOICE.md |
 | T096 | 9 | Paid ads tests | Marketing | No | Blocked |
 
@@ -236,7 +236,7 @@
 | T063 | 5 | Payment E2E design (execute when unlocked) | QA | Yes | Todo |
 | T064 | 5 | Probe flakiness budget / retries | QA | Yes | Done | qa/PROBE_FLAKINESS.md
 | T074 | 6 | Honesty crawl of landers after each SEO PR | QA | Yes | Done | honesty-lint scans marketing/research/qa
-| T075 | 6 | Load/chaos under CH 429 simulation | QA | Yes | Todo |
+| T075 | 6 | Load/chaos under CH 429 simulation | QA | Yes | Done | tests/chaos-429.test.ts |
 | T076 | 6 | Preview vs prod probe matrix | QA | Yes | Done | qa/PREVIEW_PROD_MATRIX.md
 | T085 | 7 | Accessibility smoke on homepage | QA | Yes | Done | tests/a11y-home.test.ts |
 | T086 | 7 | PR template requires Quality evidence | QA | Yes | In PR |

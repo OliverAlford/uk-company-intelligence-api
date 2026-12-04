@@ -13,6 +13,7 @@
     "probes": "node scripts/live-probes.mjs",
     "dev": "wrangler dev",
     "deploy": "wrangler deploy",
+    "preview:dry": "wrangler deploy --dry-run --outdir .ci-bundle && CI_BUNDLE_DIR=.ci-bundle node scripts/ci-deploy-recommendations.mjs",
     "demo": "esbuild scripts/demo-server.ts --bundle --platform=node --format=esm --outfile=.demo/server.mjs --log-level=warning && node .demo/server.mjs"
   },
   "devDependencies": {

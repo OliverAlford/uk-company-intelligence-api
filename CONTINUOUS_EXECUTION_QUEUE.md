@@ -58,9 +58,12 @@
 | 39 | T080 | Marketing | Marketing | Case-study template (synthetic) | Done (`marketing/CASE_STUDY_TEMPLATE.md`) |
 | 40 | T081 | Marketing | Marketing | Social thread drafts (no payment claims) | Done (`marketing/SOCIAL_THREAD_DRAFTS.md`) |
 | 41 | T087 | Research | Research | Academic/open datasets for distress signals | Done (`research/DISTRESS_DATASETS.md`) |
-| 42 | T089 | Marketing | Marketing | 404/pricing honest microcopy review | Next |
-| 43 | T075 | QA | QA | Load/chaos under CH 429 simulation | Next |
-| 44 | T092 | Product | Engineering | Wrangler preview environment docs in CI | Next |
+| 42 | T089 | Marketing | Marketing | 404/pricing honest microcopy review | Done (`payments_not_available` + doc) |
+| 43 | T075 | QA | QA | Load/chaos under CH 429 simulation | Done (`tests/chaos-429.test.ts`) |
+| 44 | T092 | Product | Engineering | Wrangler preview environment docs in CI | Done (`preview:dry` + WRANGLER_PREVIEW.md) |
+| 45 | T049 | QA | QA | OpenAPI↔router drift keep failing closed | Next (already tested; verify/doc) |
+| 46 | T050 | QA | QA | Upstream 429/502/504 mapping tests | Next (extend coverage doc) |
+| 47 | T079 | Research | Research | OpenCorporates overlap analysis | Next |
 
 ## Loop
 

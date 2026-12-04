@@ -115,12 +115,16 @@ const COMPANY_PATH_RE = /^\/company\/([^/]+)$/;
 
 function notFound(pathname: string): Response {
   if (pathname === "/.well-known/x402" || pathname === "/pricing") {
-    return errorJson(404, "not_found", "Payments are not available. This API does not implement x402 or any payment protocol yet; all endpoints are currently free.", {
-      docs: "/openapi.json",
-    });
+    return errorJson(
+      404,
+      "payments_not_available",
+      "Payments are not available. This API does not implement x402, wallets, or any payment protocol yet. All documented endpoints are free during beta — do not send payment headers.",
+      { docs: "/openapi.json", llms: "/llms.txt", status: "/status" }
+    );
   }
   return errorJson(404, "not_found", "No such endpoint. See /openapi.json or /llms.txt for the list of endpoints.", {
     docs: "/openapi.json",
+    llms: "/llms.txt",
   });
 }
 
