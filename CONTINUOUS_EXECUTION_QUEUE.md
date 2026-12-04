@@ -64,9 +64,11 @@
 | 45 | T049 | QA | QA | OpenAPI↔router drift keep failing closed | Done (`qa/OPENAPI_ROUTER_DRIFT.md`) |
 | 46 | T050 | QA | QA | Upstream 429/502/504 mapping tests | Done (mapping doc + changes 429 case) |
 | 47 | T079 | Research | Research | OpenCorporates overlap analysis | Done (`research/OPENCORPORATES_OVERLAP.md`) |
-| 48 | T051 | QA | QA | XSS / CSV formula injection suites keep green | Next (verify/doc) |
-| 49 | T094 | QA | QA | Visual regression screenshots refresh | Next |
-| 50 | T028 | Product | Engineering | WA beacon hook (token placeholder only) | Next |
+| 48 | T051 | QA | QA | XSS / CSV formula injection suites keep green | Done (`qa/XSS_CSV_GUARDRAILS.md` + expanded tests) |
+| 49 | T094 | QA | QA | Visual regression screenshots refresh | Done (inventory + refresh procedure; re-shoot post-deploy) |
+| 50 | T028 | Product | Engineering | WA beacon hook (token placeholder only) | Done (in traffic PR #18; needs Owner token) |
+| 51 | T095 | Research | Research | Weekly competitor delta refresh | Next |
+| 52 | T096 | Marketing | Marketing | Lander CTA polish toward risk/changes | Next |
 
 ## Loop
 
@@ -77,4 +79,4 @@
 
 ## Blocked for Owner (not in active queue)
 
-Live WA beacon token, domain bind, payment enablement, merge/deploy of Wave stack.
+Live WA beacon token, domain bind, payment enablement, production deploy of `main` / traffic tip.

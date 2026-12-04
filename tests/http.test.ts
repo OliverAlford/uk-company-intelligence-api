@@ -2,6 +2,7 @@ import { beforeAll, beforeEach, describe, expect, it } from "vitest";
 import { call, getJson, installMockFetch, reset, upstream } from "./mock-ch";
 import { OPENAPI_SPEC } from "../src/openapi";
 import { COMPANY_ROUTES, LIST_ROUTES, STATIC_ROUTES } from "../src/index";
+import { csvCell, escapeHtml } from "../src/lib/http";
 import { APP_JS } from "../src/pages/app-js";
 
 beforeAll(() => {
@@ -227,5 +228,22 @@ describe("HTML never executes company data", () => {
     const res = await call(`/bulk-csv?numbers=11111111`);
     const csv = await res.text();
     expect(csv.split("\n")[1].startsWith('"<img')).toBe(true);
+  });
+  it("escapeHtml and csvCell unit guardrails (T051)", () => {
+    expect(escapeHtml(`<img src=x onerror="alert(1)">`)).toBe(
+      "&lt;img src=x onerror=&quot;alert(1)&quot;&gt;"
+    );
+    expect(escapeHtml(`A & B`)).toBe("A &amp; B");
+    for (const evil of ["=1+1", "+cmd", "-2+3", "@SUM(A1)", "\t=1", "\r=1"]) {
+      // Prefixed with apostrophe; may also be CSV-quoted when the cell contains CR/LF.
+      expect(csvCell(evil).includes(`'${evil}`) || csvCell(evil).includes(`"'${evil}`)).toBe(true);
+      expect(csvCell(evil).startsWith("=") || csvCell(evil).startsWith("+")).toBe(false);
+    }
+    expect(csvCell(`hello, "world"`)).toBe(`"hello, ""world"""`);
+  });
+  it("SEO landers do not embed raw company numbers from query strings", async () => {
+    const html = await (await call(`/guides/companies-house-risk-api?number=<script>alert(1)</script>`)).text();
+    expect(html).not.toContain("<script>alert(1)</script>");
+    expect(html).toContain("Companies House");
   });
 });
