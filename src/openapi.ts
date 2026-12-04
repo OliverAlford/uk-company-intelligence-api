@@ -170,7 +170,8 @@ export const OPENAPI_SPEC = {
       get: {
         tags: ["Meta"],
         operationId: "getMetrics",
-        summary: "Privacy-safe per-isolate route counters (no query strings / company numbers)",
+        summary:
+          "Privacy-safe per-isolate traffic snapshot: routes, popular_pages, referrers, allowlisted utm_sources, conversions (no query strings / company numbers)",
         responses: { "200": ok("Metrics", { type: "object" }) },
       },
     },

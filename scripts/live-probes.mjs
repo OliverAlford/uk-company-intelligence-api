@@ -120,6 +120,21 @@ async function main() {
         "metrics disclaimer present",
         typeof body?.disclaimer === "string" && /no query strings/i.test(body.disclaimer)
       );
+      // Traffic visibility v2 (popular pages, sources, conversions) — required after traffic PR deploy.
+      if (!STRICT && body?.api_version !== "2") {
+        console.log("SKIP  /metrics traffic v2 fields not deployed yet");
+        skips.push("metrics-v2");
+      } else {
+        check("metrics api_version=2", body?.api_version === "2", `got ${body?.api_version}`);
+        check("metrics has popular_pages", !!body?.popular_pages && typeof body.popular_pages === "object");
+        check("metrics has referrers", !!body?.referrers && typeof body.referrers === "object");
+        check("metrics has utm_sources", !!body?.utm_sources && typeof body.utm_sources === "object");
+        check("metrics has conversions", !!body?.conversions && typeof body.conversions === "object");
+        check(
+          "metrics search_traffic_hint present",
+          typeof body?.search_traffic_hint === "string" && /search/i.test(body.search_traffic_hint)
+        );
+      }
     }
   }
 
