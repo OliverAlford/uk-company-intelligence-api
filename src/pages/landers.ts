@@ -443,6 +443,48 @@ export const LANDERS: Record<string, string> = {
 <li>Not a credit score. Not affiliated with Companies House. Free during beta.</li>
 </ul>`,
   }),
+  "/guides/uk-company-dissolved-check": page({
+    path: "/guides/uk-company-dissolved-check",
+    title: "UK company dissolved check API | UK Company Intelligence",
+    description:
+      "Check whether a UK company is dissolved or not trading before your agent onboards or pays — concern, action, and evidence from Companies House register status.",
+    h1: "Dissolved and not-trading checks for UK companies",
+    body: `<ul>
+<li><code>GET /v1/company/risk?number=…</code> surfaces dissolved / not-trading status as a verdict, not a raw status string.</li>
+<li>Evidence points at the Companies House profile field that drove the flag.</li>
+<li>After you accept a live counterparty, poll <code>/v1/company/changes</code> for later status drift.</li>
+<li>Related: strike-off guide <code>/guides/uk-company-strike-off-check</code> and liquidation <code>/guides/companies-house-liquidation-api</code>.</li>
+<li>Not a credit score. Register signals only. Free during beta.</li>
+</ul>`,
+  }),
+  "/guides/uk-company-director-changes-api": page({
+    path: "/guides/uk-company-director-changes-api",
+    title: "UK company director changes API | UK Company Intelligence",
+    description:
+      "Monitor UK company director and officer churn via pollable material-change detection — no webhooks required during beta.",
+    h1: "Director and officer change monitoring",
+    body: `<ul>
+<li>Gate first with <code>/v1/company/risk</code>; then poll <code>/v1/company/changes?since=…</code> for ranked material changes including officer churn.</li>
+<li>Changes are ranked for operators and agents — not a raw filing dump.</li>
+<li>No Companies House webhooks here: intentional poll contract (see webhook alternative compare page).</li>
+<li>Workflow framing: <code>/use-cases/portfolio-monitoring</code> and <code>/guides/uk-company-filing-changes-api</code>.</li>
+<li>Not affiliated with Companies House. Free during beta.</li>
+</ul>`,
+  }),
+  "/compare/companies-house-webhook-alternative": page({
+    path: "/compare/companies-house-webhook-alternative",
+    title: "Companies House webhook alternative (poll) | UK Company Intelligence",
+    description:
+      "Need UK company change alerts without waiting on Companies House webhooks? Poll ranked material changes with an honest coverage model — free during beta.",
+    h1: "Webhook alternative: poll material company changes",
+    body: `<ul>
+<li>Companies House does not offer a simple public webhook for every agent use-case; many teams poll instead.</li>
+<li>Use <code>GET /v1/company/changes?number=…&amp;since=…</code> for ranked material changes (status, officers, filings, charges, office moves).</li>
+<li>Pair with <code>/v1/company/risk</code> as the accept gate before you start polling.</li>
+<li>Honest limits: no push delivery, no credit scores, no adverse-media feed.</li>
+<li>Also see <code>/guides/uk-counterparty-monitoring-api</code> and <code>/use-cases/uk-company-monitoring-api</code>.</li>
+</ul>`,
+  }),
 };
 
 export const SITEMAP_XML = `<?xml version="1.0" encoding="UTF-8"?>

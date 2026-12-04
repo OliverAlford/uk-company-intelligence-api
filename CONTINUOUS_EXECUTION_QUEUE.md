@@ -105,7 +105,10 @@
 | 85 | SEO | Marketing+Eng | Engineering | Next organic lander / conversion after GSC | Done (related-nav + X draft + GSC checklist) |
 | 86 | Research | Research | Research | GSC apex-ready checklist | Done (this wake) |
 | 87 | Mkt | Marketing | Marketing | X launch post + UTM apex conventions | Done (this wake) |
-| 88 | SEO | Marketing+Eng | Engineering | Next conversion/organic after Owner GSC/publish | Next |
+| 88 | SEO | Marketing+Eng | Engineering | Next conversion/organic after Owner GSC/publish | Done (dissolved + director + webhook landers) |
+| 89 | Mkt | Marketing | Marketing | Wave-3 SEO briefs recorded | Done (this wake) |
+| 90 | Product | Eng+Mkt | Engineering | Homepage workflows → wave-3 landers | Done (this wake) |
+| 91 | SEO | Marketing+Eng | Engineering | Next organic/conversion while Owner on GSC/WA/publish | Next |
 
 ## Loop
 

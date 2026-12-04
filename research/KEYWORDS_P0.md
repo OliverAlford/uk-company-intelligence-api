@@ -26,8 +26,11 @@
 | 18 | uk psc check api | compliance | Commercial | `/guides/uk-psc-check-limits` |
 | 19 | counterparty monitoring api uk | product | Transactional | `/guides/uk-counterparty-monitoring-api` + portfolio-monitoring |
 | 20 | openapi companies house risk | agents | Informational | `/guides/openapi-uk-company-intelligence` |
+| 21 | uk company dissolved check api | product | Transactional | `/guides/uk-company-dissolved-check` |
+| 22 | uk company director changes api | product | Transactional | `/guides/uk-company-director-changes-api` |
+| 23 | companies house webhook alternative | product | Commercial | `/compare/companies-house-webhook-alternative` |
 
 ## Next Research actions
-1. Manual SERP spot-check top 10  
-2. Brief Marketing for `companystack alternative` + `overdue accounts` landers  
-3. Re-score when Search Console exists (Owner domain)
+1. Manual SERP spot-check wave-3 keywords after GSC impressions appear  
+2. Re-score when Search Console exists (Owner domain)  
+3. Prefer apex CTAs in all acquisition drafts (done for LinkedIn/X/Dev.to)

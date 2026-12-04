@@ -238,6 +238,9 @@ footer{border-top:1px solid var(--line);background:#fff;padding:28px 0;color:var
     <div class="card"><h3 style="margin-top:0"><a href="/guides/uk-company-intelligence-api">Product overview</a></h3><p class="sub" style="margin:0">Risk + monitoring in one agent-ready surface.</p></div>
     <div class="card"><h3 style="margin-top:0"><a href="/guides/uk-counterparty-monitoring-api">Counterparty monitoring</a></h3><p class="sub" style="margin:0">Poll filing and register drift after accept.</p></div>
     <div class="card"><h3 style="margin-top:0"><a href="/guides/ai-agent-uk-company-check">AI agent company check</a></h3><p class="sub" style="margin:0">OpenAPI + llms.txt wiring for agent gates.</p></div>
+    <div class="card"><h3 style="margin-top:0"><a href="/guides/uk-company-dissolved-check">Dissolved company check</a></h3><p class="sub" style="margin:0">Catch dissolved / not-trading before onboarding.</p></div>
+    <div class="card"><h3 style="margin-top:0"><a href="/guides/uk-company-director-changes-api">Director changes API</a></h3><p class="sub" style="margin:0">Poll officer churn after you accept a counterparty.</p></div>
+    <div class="card"><h3 style="margin-top:0"><a href="/compare/companies-house-webhook-alternative">Webhook alternative</a></h3><p class="sub" style="margin:0">Poll ranked changes when you cannot wait on webhooks.</p></div>
   </div>
   <p class="links" style="margin-top:18px"><a href="/sitemap.xml">All pages</a><a href="/guides/openapi-uk-company-intelligence">OpenAPI guide</a><a href="#try">Try the demo</a></p>
 </div></section>

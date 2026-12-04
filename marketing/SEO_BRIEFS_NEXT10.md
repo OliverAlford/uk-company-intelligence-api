@@ -31,3 +31,11 @@ Each page: one H1, one promise, CTA to risk/changes, honesty footer, host-agnost
 | 17 | Counterparty monitoring API | `/guides/uk-counterparty-monitoring-api` | counterparty monitoring api uk | Shipped (landers) |
 | 18 | Invoice risk check API | `/guides/uk-invoice-risk-check-api` | invoice risk check uk company | Shipped (landers) |
 | 19 | AI agent UK company check | `/guides/ai-agent-uk-company-check` | ai agent company check uk | Shipped (landers) |
+
+## Wave 3 (post-launch organic, 4 Dec 2026)
+
+| # | Working title | Path | Primary keyword | Status |
+|---|---|---|---|---|
+| 20 | Dissolved company check | `/guides/uk-company-dissolved-check` | uk company dissolved check api | Shipped (this PR) |
+| 21 | Director changes monitoring | `/guides/uk-company-director-changes-api` | uk company director changes api | Shipped (this PR) |
+| 22 | CH webhook alternative (poll) | `/compare/companies-house-webhook-alternative` | companies house webhook alternative | Shipped (this PR) |

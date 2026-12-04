@@ -212,6 +212,9 @@ export const OPENAPI_SPEC = {
     "/guides/uk-counterparty-monitoring-api": { get: { tags: ["Meta"], operationId: "getGuideCounterpartyMonitoring", summary: "SEO guide: UK counterparty monitoring API", responses: { "200": ok("HTML", { type: "string" }, "text/html") } } },
     "/guides/uk-invoice-risk-check-api": { get: { tags: ["Meta"], operationId: "getGuideInvoiceRiskCheck", summary: "SEO guide: UK invoice risk check API", responses: { "200": ok("HTML", { type: "string" }, "text/html") } } },
     "/guides/ai-agent-uk-company-check": { get: { tags: ["Meta"], operationId: "getGuideAiAgentUkCheck", summary: "SEO guide: AI agent UK company check", responses: { "200": ok("HTML", { type: "string" }, "text/html") } } },
+    "/guides/uk-company-dissolved-check": { get: { tags: ["Meta"], operationId: "getGuideDissolvedCheck", summary: "SEO guide: UK company dissolved check", responses: { "200": ok("HTML", { type: "string" }, "text/html") } } },
+    "/guides/uk-company-director-changes-api": { get: { tags: ["Meta"], operationId: "getGuideDirectorChangesApi", summary: "SEO guide: UK company director changes API", responses: { "200": ok("HTML", { type: "string" }, "text/html") } } },
+    "/compare/companies-house-webhook-alternative": { get: { tags: ["Meta"], operationId: "getCompareWebhookAlternative", summary: "SEO compare: Companies House webhook alternative (poll)", responses: { "200": ok("HTML", { type: "string" }, "text/html") } } },
   },
   components: {
     parameters: {
