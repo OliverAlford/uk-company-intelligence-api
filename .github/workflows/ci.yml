@@ -77,6 +77,30 @@ jobs:
       - name: Honesty lint
         run: npm run honesty
 
+  changelog:
+    name: Changelog discipline
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Changelog check vs PR base
+        env:
+          CHANGELOG_BASE: ${{ github.event_name == 'pull_request' && github.event.pull_request.base.sha || 'origin/main' }}
+        run: npm run changelog-check
+
   bundle:
     name: Bundle dry-run
     runs-on: ubuntu-latest
@@ -115,17 +139,19 @@ jobs:
   # Single aggregate job so branch protection can require one check: "CI"
   ci:
     name: CI
-    needs: [typecheck, test, honesty, bundle]
+    needs: [typecheck, test, honesty, changelog, bundle]
     if: always()
     runs-on: ubuntu-latest
     steps:
-      - name: Require typecheck, test, honesty, and bundle to pass
+      - name: Require typecheck, test, honesty, changelog, and bundle to pass
         run: |
           echo "typecheck=${{ needs.typecheck.result }}"
           echo "test=${{ needs.test.result }}"
           echo "honesty=${{ needs.honesty.result }}"
+          echo "changelog=${{ needs.changelog.result }}"
           echo "bundle=${{ needs.bundle.result }}"
           test "${{ needs.typecheck.result }}" = "success"
           test "${{ needs.test.result }}" = "success"
           test "${{ needs.honesty.result }}" = "success"
+          test "${{ needs.changelog.result }}" = "success"
           test "${{ needs.bundle.result }}" = "success"

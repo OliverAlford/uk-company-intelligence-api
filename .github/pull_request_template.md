@@ -8,7 +8,7 @@
 - [ ] GitHub Actions **CI** green on this branch
 - [ ] OpenAPI ↔ router sync still holds (`tests/http.test.ts`)
 - [ ] No secrets / API keys / wallets in the diff
-- [ ] `CHANGES.md` updated if callers could notice a contract change
+- [ ] `CHANGES.md` updated if callers could notice a contract change ([discipline](../engineering/CHANGELOG_DISCIPLINE.md); CI `changelog-check`)
 - [ ] No pricing / x402 / DNS changes unless Owner approved
 
 ## Deploy notes (if applicable)

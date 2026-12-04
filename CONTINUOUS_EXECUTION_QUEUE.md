@@ -37,9 +37,12 @@
 | 18 | T045 | Product | Engineering | MCP server wrapper | Done (scaffold `mcp/server.mjs` + test) |
 | 19 | T060 | Product | Engineering | Shrink demo JS | Done (~6.4KB → ~5.3KB source) |
 | 20 | T058 | Product | Engineering | Batch risk contract tests | Done (`tests/batch-risk-contract.test.ts`) |
-| 21 | T059 | Product | Engineering | Changelog discipline on contract PRs | Next |
-| 22 | T071 | Product | Engineering | KV shared cache spike (free tier) design | Next |
-| 23 | T072 | Product | Engineering | Signed poll watchlist token prototype | Next |
+| 21 | T059 | Product | Engineering | Changelog discipline on contract PRs | Done (`changelog-check` + CI job) |
+| 22 | T071 | Product | Engineering | KV shared cache spike (free tier) design | Done (`engineering/KV_SHARED_CACHE_DESIGN.md`) |
+| 23 | T072 | Product | Engineering | Signed poll watchlist token prototype | Done (lib + tests; no HTTP route) |
+| 24 | T046 | Product | Engineering | Rate-limit headers stub (design exists) | Next (review/implement stub) |
+| 25 | T082 | Product | Engineering | Financials accounts-distress spike plan | Next |
+| 26 | T084 | Product | Engineering | Ownership PSC chain spike plan | Next |
 
 ## Loop
 

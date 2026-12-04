@@ -78,7 +78,7 @@
 | T056 | 5 | Marketing | Product Hunt draft (hold publish) | Marketing | Yes | Done | marketing/PRODUCT_HUNT_DRAFT.md  |
 | T057 | 5 | Marketing | Screenshot/GIF demo storyboard | Marketing | Yes | Todo |  |
 | T058 | 5 | Product | Batch /v1 risk semantics contract tests | Engineering | Yes | Done | tests/batch-risk-contract.test.ts |
-| T059 | 5 | Product | Changelog discipline on every contract PR | Engineering | Yes | Todo |  |
+| T059 | 5 | Product | Changelog discipline on every contract PR | Engineering | Yes | Done | changelog-check + CI |
 | T060 | 5 | Product | Homepage performance: shrink demo JS | Engineering | Yes | Done | Compact APP_JS (textContent-only) |
 | T061 | 5 | Product | Improve error messages for invalid since= on changes | Engineering | Yes | Done | Done on Wave 1 |
 | T062 | 5 | QA | Nightly probe schedule docs | QA | Yes | Done | qa/NIGHTLY_PROBES.md  |
@@ -90,8 +90,8 @@
 | T068 | 6 | Marketing | Competitor claim rebuttal snippets | Marketing | Yes | Done | marketing/CLAIM_REBUTTALS.md  |
 | T069 | 6 | Marketing | Partner embed one-pager | Marketing | Yes | Todo |  |
 | T070 | 6 | Marketing | llms.txt human-readable marketing pass | Marketing | Yes | Todo |  |
-| T071 | 6 | Product | KV shared cache spike (free tier) design | Engineering | Yes | Todo |  |
-| T072 | 6 | Product | Signed poll watchlist token prototype (no webhooks) | Engineering | Yes | Todo |  |
+| T071 | 6 | Product | KV shared cache spike (free tier) design | Engineering | Yes | Done | engineering/KV_SHARED_CACHE_DESIGN.md |
+| T072 | 6 | Product | Signed poll watchlist token prototype (no webhooks) | Engineering | Yes | Done | src/lib/watchlist-token.ts + tests |
 | T073 | 6 | Product | Status JSON endpoint for uptime badges | Engineering | Yes | Done | GET /status  |
 | T074 | 6 | QA | Honesty crawl of landers after each SEO PR | QA | Yes | Done | honesty-lint scans marketing/research/qa  |
 | T075 | 6 | QA | Load/chaos under CH 429 simulation | QA | Yes | Todo |  |
@@ -142,11 +142,11 @@
 | T046 | 4 | Rate-limit design doc + stub headers (implement after domain) | Engineering | Yes | Done | engineering/RATE_LIMIT_DESIGN.md
 | T047 | 4 | Robots/sitemap keep host-agnostic as landers grow | Engineering | Yes | In PR |
 | T058 | 5 | Batch /v1 risk semantics contract tests | Engineering | Yes | Done | tests/batch-risk-contract.test.ts |
-| T059 | 5 | Changelog discipline on every contract PR | Engineering | Yes | Todo |
+| T059 | 5 | Changelog discipline on every contract PR | Engineering | Yes | Done | changelog-check + CI |
 | T060 | 5 | Homepage performance: shrink demo JS | Engineering | Yes | Done | Compact APP_JS |
 | T061 | 5 | Improve error messages for invalid since= on changes | Engineering | Yes | Done |
-| T071 | 6 | KV shared cache spike (free tier) design | Engineering | Yes | Todo |
-| T072 | 6 | Signed poll watchlist token prototype (no webhooks) | Engineering | Yes | Todo |
+| T071 | 6 | KV shared cache spike (free tier) design | Engineering | Yes | Done | engineering/KV_SHARED_CACHE_DESIGN.md |
+| T072 | 6 | Signed poll watchlist token prototype (no webhooks) | Engineering | Yes | Done | src/lib/watchlist-token.ts |
 | T073 | 6 | Status JSON endpoint for uptime badges | Engineering | Yes | Done | GET /status
 | T082 | 7 | /v1/company/financials accounts-distress spike plan | Engineering | Yes | Todo |
 | T083 | 7 | /v1/company/network design after GDPR pass | Engineering | Yes | Todo |
