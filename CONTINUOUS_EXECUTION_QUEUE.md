@@ -79,8 +79,10 @@
 | 58 | SEO | Marketing+Eng | Engineering | Bulk vs verdict compare lander | Done |
 | 59 | MKT | Marketing | Marketing | Flip live API base to api.ukcompanyintelligence.com | Done (this commit) |
 | 60 | CEO | CEO | Research | Post-bind exec plan + top-10 ROI briefing | Done (this commit) |
-| 61 | Eng | Engineering | Engineering | Measurement stack docs; probes against api. | Next after Owner deploy |
-| 62 | SEO | Marketing+Eng | Engineering | Next KEYWORDS_P0 lander gap | Next |
+| 61 | Eng | Engineering | Engineering | Measurement stack docs + api. probe guide | Done (this wake) |
+| 62 | SEO | Marketing+Eng | Engineering | PSC limits + OpenAPI SEO landers | Done (this wake) |
+| 63 | SEO | Marketing+Eng | Engineering | Next: new briefs beyond first-10 pack | Next |
+| 64 | QA | QA | QA | Strict probes on api. after Owner deploy | Blocked (deploy) |
 
 ## Loop
 

@@ -281,6 +281,32 @@ export const LANDERS: Record<string, string> = {
 <li>Free during beta. Not a credit score. Not affiliated with Companies House.</li>
 </ul>`,
   }),
+  "/guides/uk-psc-check-limits": page({
+    path: "/guides/uk-psc-check-limits",
+    title: "UK PSC check API — honest limits | UK Company Intelligence",
+    description:
+      "What UK Company Intelligence covers today for persons with significant control versus a full ownership-network product — honest scope for agents.",
+    h1: "PSC and control: what we check today",
+    body: `<ul>
+<li>Legacy <code>/psc</code> returns register PSC listings used as evidence context.</li>
+<li>Product verdicts live on <code>/v1/company/risk</code> — control-related churn also appears in <code>/v1/company/changes</code>.</li>
+<li>We do <strong>not</strong> yet ship a full ownership/PSC chain product (<code>/v1/company/ownership</code> is later).</li>
+<li>Not a UBO investigation suite. Not affiliated with Companies House. Free during beta.</li>
+</ul>`,
+  }),
+  "/guides/openapi-uk-company-intelligence": page({
+    path: "/guides/openapi-uk-company-intelligence",
+    title: "OpenAPI for UK Companies House intelligence | UK Company Intelligence",
+    description:
+      "Use OpenAPI 3.1 and llms.txt to wire UK company risk and monitoring tools — concern, action, evidence-linked flags, pollable changes.",
+    h1: "OpenAPI + llms.txt for UK company intelligence",
+    body: `<ul>
+<li>Machine contract: <code>GET /openapi.json</code> (OpenAPI 3.1).</li>
+<li>Agent plain-text guide: <code>GET /llms.txt</code>.</li>
+<li>Start tools: <code>/v1/company/risk</code> and <code>/v1/company/changes</code>.</li>
+<li>Live base: <code>https://api.ukcompanyintelligence.com</code>. Free during beta; no payment protocol.</li>
+</ul>`,
+  }),
 };
 
 export const SITEMAP_XML = `<?xml version="1.0" encoding="UTF-8"?>

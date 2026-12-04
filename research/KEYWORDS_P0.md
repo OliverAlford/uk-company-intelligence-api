@@ -23,9 +23,9 @@
 | 15 | companies house mcp server | agents | Commercial | (after MCP ships) |
 | 16 | uk company overdue accounts api | product | Commercial | `/guides/uk-company-overdue-accounts-api` |
 | 17 | gazette notice company api | product | Informational | `/guides/uk-gazette-notice-company-check` |
-| 18 | uk psc check api | compliance | Commercial | ownership SKU later |
+| 18 | uk psc check api | compliance | Commercial | `/guides/uk-psc-check-limits` |
 | 19 | counterparty monitoring api uk | product | Transactional | portfolio-monitoring |
-| 20 | openapi companies house risk | agents | Informational | `/openapi.json` via guides |
+| 20 | openapi companies house risk | agents | Informational | `/guides/openapi-uk-company-intelligence` |
 
 ## Next Research actions
 1. Manual SERP spot-check top 10  

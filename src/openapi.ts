@@ -201,6 +201,8 @@ export const OPENAPI_SPEC = {
     "/guides/agent-uk-company-onboarding": { get: { tags: ["Meta"], operationId: "getGuideAgentOnboarding", summary: "SEO guide: agent UK company onboarding checklist", responses: { "200": ok("HTML", { type: "string" }, "text/html") } } },
     "/guides/free-companies-house-risk-layer": { get: { tags: ["Meta"], operationId: "getGuideFreeRiskLayer", summary: "SEO guide: free Companies House risk layer", responses: { "200": ok("HTML", { type: "string" }, "text/html") } } },
     "/compare/bulk-screening-vs-verdict": { get: { tags: ["Meta"], operationId: "getCompareBulkVsVerdict", summary: "SEO compare: bulk screening vs risk verdict", responses: { "200": ok("HTML", { type: "string" }, "text/html") } } },
+    "/guides/uk-psc-check-limits": { get: { tags: ["Meta"], operationId: "getGuidePscLimits", summary: "SEO guide: PSC check honest limits", responses: { "200": ok("HTML", { type: "string" }, "text/html") } } },
+    "/guides/openapi-uk-company-intelligence": { get: { tags: ["Meta"], operationId: "getGuideOpenapiUkci", summary: "SEO guide: OpenAPI for UK company intelligence", responses: { "200": ok("HTML", { type: "string" }, "text/html") } } },
   },
   components: {
     parameters: {
