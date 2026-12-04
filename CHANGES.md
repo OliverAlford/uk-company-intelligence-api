@@ -8,7 +8,7 @@ Callers can notice:
 |---|---|
 | `GET /metrics` | Privacy-safe per-isolate route counters (pathnames only; no company numbers) |
 | More SEO landers under `/use-cases/*`, `/guides/*`, `/compare/*` + sitemap entries | Host-agnostic discoverability while domain is deferred |
-| `/guides/uk-gazette-notice-company-check` + `/guides/agent-uk-company-onboarding` + `/guides/free-companies-house-risk-layer` + `/compare/bulk-screening-vs-verdict` + `/guides/uk-psc-check-limits` + `/guides/openapi-uk-company-intelligence` | P0 keyword coverage |
+| `/guides/uk-gazette-notice-company-check` + `/guides/agent-uk-company-onboarding` + `/guides/free-companies-house-risk-layer` + `/compare/bulk-screening-vs-verdict` + `/guides/uk-psc-check-limits` + `/guides/openapi-uk-company-intelligence` + `/compare/uk-company-risk-api` | P0 keyword coverage |
 | Lander dual CTAs (risk + changes monitoring) | Clearer conversion path on SEO pages |
 | Host-aware OpenAPI / llms / sitemap / homepage curl | Request `Host` becomes the advertised base |
 | Documented production server | `https://api.ukcompanyintelligence.com` (custom domain live) |

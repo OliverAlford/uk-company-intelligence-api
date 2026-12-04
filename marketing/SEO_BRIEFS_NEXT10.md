@@ -17,3 +17,10 @@
 | 10 | OpenAPI for CH intelligence | `/guides/openapi-uk-company-intelligence` | openapi companies house risk | Shipped (landers) |
 
 Each page: one H1, one promise, CTA to risk/changes, honesty footer, host-agnostic canonical path.
+
+## Wave after first-10 (from SERP 4 Dec 2026)
+
+| # | Working title | Path | Primary keyword | Status |
+|---|---|---|---|---|
+| 11 | UK company risk API (free vs paid) | `/compare/uk-company-risk-api` | uk company risk api | Shipped (landers) |
+| 12 | Companies House MCP vs risk API | `/compare/companies-house-mcp-vs-risk-api` | companies house mcp server | Brief ready — next Eng lander |

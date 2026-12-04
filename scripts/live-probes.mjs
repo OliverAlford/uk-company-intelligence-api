@@ -1,14 +1,26 @@
 #!/usr/bin/env node
 /**
  * Live quality probes against a deployed Worker.
- * Usage: node scripts/live-probes.mjs [baseUrl] [--strict]
- * Default base: https://company-api.ukcompanyintel.workers.dev
+ * Usage:
+ *   node scripts/live-probes.mjs [baseUrl] [--strict]
+ *   node scripts/live-probes.mjs --base <baseUrl> [--strict]
+ *   npm run probes -- --base https://api.ukcompanyintelligence.com
+ * Default base: https://api.ukcompanyintelligence.com
  * Without --strict, endpoints not yet on production (404) are skipped with a warning.
  * With --strict (post-deploy), every probe must pass.
  */
-const args = process.argv.slice(2).filter((a) => a !== "--strict");
 const STRICT = process.argv.includes("--strict");
-const BASE = (args[0] || "https://company-api.ukcompanyintel.workers.dev").replace(/\/$/, "");
+const rawArgs = process.argv.slice(2).filter((a) => a !== "--strict");
+let BASE = "https://api.ukcompanyintelligence.com";
+for (let i = 0; i < rawArgs.length; i++) {
+  if (rawArgs[i] === "--base" && rawArgs[i + 1]) {
+    BASE = rawArgs[i + 1];
+    i++;
+  } else if (!rawArgs[i].startsWith("--")) {
+    BASE = rawArgs[i];
+  }
+}
+BASE = BASE.replace(/\/$/, "");
 
 const failures = [];
 const skips = [];

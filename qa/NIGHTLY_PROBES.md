@@ -23,6 +23,18 @@ npm run probes -- --base https://company-api.ukcompanyintel.workers.dev --strict
 
 Live api. still serves OpenAPI **1.1.0** until Owner deploys PR #25 — expect `/metrics`, landers, `/changes` to fail strict probes until then. Risk path should still pass.
 
+### Non-strict run (Europe/London, same day)
+
+```text
+PASS  liquidation risk / severe / escalate / never Low
+PASS  tesco risk 200 / not severe / has score
+SKIP  changes, openapi-changes, llms-changes, sitemap, metrics, status (6)
+PASS  pricing still honest 404
+→ Core probes passed
+```
+
+CLI accepts `--base <url>` or a positional base URL (default `https://api.ukcompanyintelligence.com`).
+
 ## Failures
 
 Any FAIL on liquidation safety is a release blocker. Do not weaken invariants to go green.

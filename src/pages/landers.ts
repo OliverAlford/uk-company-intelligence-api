@@ -307,6 +307,21 @@ export const LANDERS: Record<string, string> = {
 <li>Live base: <code>https://api.ukcompanyintelligence.com</code>. Free during beta; no payment protocol.</li>
 </ul>`,
   }),
+  "/compare/uk-company-risk-api": page({
+    path: "/compare/uk-company-risk-api",
+    title: "UK company risk API — free register verdict | UK Company Intelligence",
+    description:
+      "How a free, evidence-linked UK company risk API compares to paid risk-score products: concern, action, coverage honesty, and pollable changes — not a credit score.",
+    h1: "UK company risk API without a paid score theatre",
+    body: `<ul>
+<li>Paid UK risk APIs often sell numeric scores, credit narratives, or plan-gated MCP. We ship a free beta verdict on public register signals.</li>
+<li>Primary tool: <code>GET /v1/company/risk?number=…</code> — concern, action, evidence-linked flags, and explicit <code>coverage.not_covered</code>.</li>
+<li>Invariant: liquidation / insolvency steps are never Low or Proceed.</li>
+<li>Monitoring: poll <code>GET /v1/company/changes?since=…</code> (no webhooks yet).</li>
+<li>Machine discovery: <code>/openapi.json</code> + <code>/llms.txt</code> on <code>https://api.ukcompanyintelligence.com</code>.</li>
+<li>Not affiliated with Companies House. Not a credit score. Accounts figures, CCJs, sanctions and media are out of scope in v1.</li>
+</ul>`,
+  }),
 };
 
 export const SITEMAP_XML = `<?xml version="1.0" encoding="UTF-8"?>

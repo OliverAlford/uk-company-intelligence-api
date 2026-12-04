@@ -203,6 +203,7 @@ export const OPENAPI_SPEC = {
     "/compare/bulk-screening-vs-verdict": { get: { tags: ["Meta"], operationId: "getCompareBulkVsVerdict", summary: "SEO compare: bulk screening vs risk verdict", responses: { "200": ok("HTML", { type: "string" }, "text/html") } } },
     "/guides/uk-psc-check-limits": { get: { tags: ["Meta"], operationId: "getGuidePscLimits", summary: "SEO guide: PSC check honest limits", responses: { "200": ok("HTML", { type: "string" }, "text/html") } } },
     "/guides/openapi-uk-company-intelligence": { get: { tags: ["Meta"], operationId: "getGuideOpenapiUkci", summary: "SEO guide: OpenAPI for UK company intelligence", responses: { "200": ok("HTML", { type: "string" }, "text/html") } } },
+    "/compare/uk-company-risk-api": { get: { tags: ["Meta"], operationId: "getCompareUkCompanyRiskApi", summary: "SEO compare: UK company risk API positioning", responses: { "200": ok("HTML", { type: "string" }, "text/html") } } },
   },
   components: {
     parameters: {

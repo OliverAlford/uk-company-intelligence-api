@@ -16,18 +16,20 @@ The brand API host is live and trustworthy for demos. **Traffic measurement and 
 
 ## Next 10 highest-ROI actions
 
-| # | Action | Dept | Gate | Why ROI |
-|---|---|---|---|---|
-| **1** | **Merge PR #25 + `wrangler deploy`** | Eng / Owner | Owner merge+deploy | Unlocks `/metrics`, landers, `/changes`, WA beacon code, host-aware OpenAPI on api. |
-| **2** | **`npm run probes -- --base https://api.ukcompanyintelligence.com --strict`** | QA | After #1 | Confirms production tip; liquidation never Low |
-| **3** | **Attach apex (+ www) custom domains** | Eng / Owner | Owner §3 | Fixes 521; enables GSC domain property + human SEO host |
-| **4** | **Create CF Web Analytics site + `wrangler secret put CF_WEB_ANALYTICS_TOKEN` + redeploy** | Eng / Owner | Owner credential | Visitor measurement (beacon already in #25) |
-| **5** | **Search Console domain verify + submit sitemap** | Mkt / Owner | Owner Google | Organic query data for growth loop |
-| **6** | **Flip acquisition drafts to api. UTMs; hold live submit until #1–3** | Marketing | Auto now / Owner publish | Ready-to-ship listings the moment tip+apex are good |
-| **7** | **Continue SEO landers from KEYWORDS_P0 gaps** | Mkt+Eng | Auto | Compounding organic surface area |
-| **8** | **Weekly GSC + SERP spot-check → new briefs** | Research | After #5 | Closes the growth feedback loop |
-| **9** | **Enable GitHub Allow auto-merge (+ optional AUTOMERGE_TOKEN)** | CEO / Owner | Owner settings | Cuts merge latency; reduces manual intervention |
-| **10** | **Product: keep `/v1/company/changes` + honesty/CI green; defer x402** | Eng+QA | Auto / §3 payments | Monitoring wedge live after deploy; no payment work yet |
+| # | Action | Dept | Gate | Execute now? | Why ROI |
+|---|---|---|---|---|---|
+| **1** | **Merge PR #25 + `wrangler deploy`** | Eng / Owner | Owner merge+deploy | **Owner** | Unlocks `/metrics`, landers, `/changes`, WA beacon code, host-aware OpenAPI on api. |
+| **2** | **`npm run probes -- --base https://api.ukcompanyintelligence.com`** (`--strict` after #1) | QA | Auto non-strict / Owner after deploy | **Auto now** | Confirms live risk honesty; liquidation never Low |
+| **3** | **Attach apex (+ www) custom domains** | Eng / Owner | Owner §3 | **Owner** | Fixes 521; enables GSC domain property + human SEO host |
+| **4** | **Create CF Web Analytics site + `wrangler secret put CF_WEB_ANALYTICS_TOKEN` + redeploy** | Eng / Owner | Owner credential | **Owner** | Visitor measurement (beacon already in #25) |
+| **5** | **Search Console domain verify + submit sitemap** | Mkt / Owner | Owner Google | **Owner** | Organic query data for growth loop |
+| **6** | **Flip acquisition drafts to api. UTMs; hold live submit until #1–3** | Marketing | Auto now / Owner publish | **Auto now** | Ready-to-ship listings the moment tip+apex are good |
+| **7** | **Continue SEO landers from KEYWORDS_P0 gaps** | Mkt+Eng | Auto | **Auto now** | Compounding organic surface area |
+| **8** | **SERP spot-check → new briefs** (full GSC loop after #5) | Research | Auto landscape / Owner GSC | **Auto now** | Closes competitive feedback; GSC ranks wait on #5 |
+| **9** | **Enable GitHub Allow auto-merge (+ optional AUTOMERGE_TOKEN)** | CEO / Owner | Owner settings | **Owner** | Cuts merge latency; reduces manual intervention |
+| **10** | **Product: keep honesty/CI green; defer x402** | Eng+QA | Auto / §3 payments | **Auto now** | Monitoring wedge live after deploy; no payment work yet |
+
+**Immediate Auto set:** #2, #6, #7, #8, #10 · Detail: [`IMMEDIATE_VS_OWNER_TOP10.md`](./IMMEDIATE_VS_OWNER_TOP10.md)
 
 ---
 
