@@ -13,7 +13,7 @@ UK Company Intelligence is the agent-native counterparty verdict layer on Compan
 
 - A **decision**: `concern`, `action`, evidence-linked `flags`, honest `coverage`
 - Primary: `GET /v1/company/risk`
-- Repeat use: `GET /v1/company/changes` (poll; no webhooks)
+- Repeat use / **core monitoring:** `GET /v1/company/changes` (poll filings, director changes, insolvency/Gazette; no webhooks) — see `research/MONITORING_CORE_ASSESSMENT.md`
 
 ## What we do not sell / claim
 

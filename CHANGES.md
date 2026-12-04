@@ -1,5 +1,9 @@
 # UK Company Intelligence: what changed and why
 
+## Product sequencing (4 December 2026) — monitoring is core
+
+Company monitoring (filing / director / insolvency digests via `GET /v1/company/changes`) is elevated to a **core product pillar** alongside `/v1/company/risk`. Poll-only; no webhooks. Assessment: `research/MONITORING_CORE_ASSESSMENT.md`. Roadmap Wave 2 now prioritises monitoring depth (CTA polish, filters, portfolio poll) before network/financials/ownership.
+
 ## 1.2.0 (Wave 1 follow-up — documentation, reliability, SEO, metrics)
 
 Callers can notice:

@@ -64,9 +64,12 @@
 | 45 | T049 | QA | QA | OpenAPI↔router drift keep failing closed | Done (`qa/OPENAPI_ROUTER_DRIFT.md`) |
 | 46 | T050 | QA | QA | Upstream 429/502/504 mapping tests | Done (mapping doc + changes 429 case) |
 | 47 | T079 | Research | Research | OpenCorporates overlap analysis | Done (`research/OPENCORPORATES_OVERLAP.md`) |
-| 48 | T051 | QA | QA | XSS / CSV formula injection suites keep green | Next (verify/doc) |
-| 49 | T094 | QA | QA | Visual regression screenshots refresh | Next |
-| 50 | T028 | Product | Engineering | WA beacon hook (token placeholder only) | Next |
+| 48 | T051 | QA | QA | XSS / CSV formula injection suites keep green | In PR (#19) |
+| 49 | T094 | QA | QA | Visual regression screenshots refresh | In PR (#19) |
+| 50 | T028 | Product | Engineering | WA beacon hook (token placeholder only) | In PR (#18) |
+| 51 | T096 | Marketing | Marketing | Dual CTA: risk + **core monitoring** (changes) | Next |
+| 52 | T-MON | Product | Engineering | Optional severity/codes filters on `/v1/company/changes` | Next |
+| 53 | T072b | Product | Engineering | Wire watchlist → HTTP portfolio poll | Next (Owner HMAC secret) |
 
 ## Loop
 
@@ -77,4 +80,4 @@
 
 ## Blocked for Owner (not in active queue)
 
-Live WA beacon token, domain bind, payment enablement, merge/deploy of Wave stack.
+Production deploy (unlocks **core monitoring** live), WA token, domain bind, payment enablement, watchlist HMAC secret.
