@@ -1,8 +1,19 @@
 # Analytics — simplest traffic monitoring stack
 
-**Updated:** 3 December 2026 (Europe/London)  
+**Updated:** 4 December 2026 (Europe/London) — P1 traffic visibility  
 **Owner gate:** Cloudflare Web Analytics token + (later) custom domain for Search Console  
-**Rule:** No company numbers, query strings, or client IPs in any counter we store.
+**Rule:** No company numbers, query strings, or client IPs in any counter we store.  
+**Marketing ops:** [`marketing/TRAFFIC_VISIBILITY.md`](./marketing/TRAFFIC_VISIBILITY.md)
+
+## Requirement → Cloudflare-native answer
+
+| Requirement | Simplest CF-native answer |
+|---|---|
+| Visitor tracking | **Cloudflare Web Analytics** (cookieless beacon) |
+| Traffic source tracking | WA referrers + `/metrics.referrers` / `utm_sources` |
+| Most visited pages | WA top pages + `/metrics.popular_pages` |
+| Search traffic visibility | WA / `search:*` referrers now; **Search Console** after Owner domain |
+| Conversion tracking | `/metrics.conversions` for risk/changes 2xx |
 
 ---
 

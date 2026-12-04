@@ -1,10 +1,10 @@
 # UK Company Intelligence — Roadmap
 
 **Document type:** Company operating system (sequencing)  
-**Updated:** 3 December 2026 (Europe/London) — autonomous execution pass  
+**Updated:** 4 December 2026 (Europe/London) — P1 traffic visibility  
 **Rule:** Every task has an owning department: Engineering, Marketing, Quality, or Research.  
-**Detail backlog:** [`BACKLOG_100.md`](./BACKLOG_100.md)  
-**CEO priority lock (while pricing/x402/domain deferred):** Quality → SEO → Docs → CI/CD → Acquisition prep.
+**Detail backlog:** [`BACKLOG_100.md`](./BACKLOG_100.md) · Traffic: [`ANALYTICS.md`](./ANALYTICS.md)  
+**CEO priority lock (while pricing/x402/domain deferred):** **Traffic visibility** → Quality → SEO → Docs → CI/CD → Acquisition prep.
 
 Status legend: `Done` · `In PR` · `Next` · `Blocked (Owner)` · `Later`
 
@@ -44,7 +44,8 @@ Ship without Owner pricing/x402/domain decisions.
 | W1-15 | Agent tool snippets + changes agent guide | Marketing + Eng | In PR (#11) |
 | W1-16 | Domain fork A/B + MCP marketplace + CH quota digests | Research | In PR (#11) |
 | W1-17 | Deploy runbook + rate-limit design + nightly probe docs | Eng + QA | In PR (#11) |
-| W1-18 | Continuous execution queue + /status + more SEO landers | CEO + Eng | In PR (#11) |
+| W1-18 | Continuous execution queue + /status + more SEO landers | CEO + Eng | On main (#14) |
+| W1-19 | Traffic visibility: WA beacon + `/metrics` v2 + Mkt UTMs | Engineering + Marketing | In PR (this) |
 
 ---
 
@@ -95,6 +96,7 @@ Each item must re-pass the decision framework before build.
 
 ## Immediate CEO coordination focus
 
-1. Land Wave 1 on `main` and production.
-2. Keep Marketing/Research producing drafts and intel where public URL is unsettled.
-3. Do not start x402 implementation until Owner supplies price, wallet, and facilitator choice.
+1. **P1 Traffic:** merge + deploy traffic visibility PR; Owner set `CF_WEB_ANALYTICS_TOKEN`.
+2. Owner deploy Wave tip so `/metrics` + `/status` + `/changes` are live; Quality `probes --strict`.
+3. Marketing: ship UTM’d listing drafts; Monday KPI from WA + `/metrics` (`marketing/TRAFFIC_VISIBILITY.md`).
+4. Do not start x402 implementation until Owner supplies price, wallet, and facilitator choice.

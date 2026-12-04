@@ -66,7 +66,8 @@
 | 47 | T079 | Research | Research | OpenCorporates overlap analysis | Done (`research/OPENCORPORATES_OVERLAP.md`) |
 | 48 | T051 | QA | QA | XSS / CSV formula injection suites keep green | Next (verify/doc) |
 | 49 | T094 | QA | QA | Visual regression screenshots refresh | Next |
-| 50 | T028 | Product | Engineering | WA beacon hook (token placeholder only) | Next |
+| 50 | T028 | Product | Engineering | WA beacon hook (token placeholder only) | Done (analytics.ts; needs Owner token) |
+| 51 | T-TRAFFIC | Eng+Mkt | CEO | P1 traffic visibility: metrics v2 + UTMs + playbook | Done (this PR) |
 
 ## Loop
 

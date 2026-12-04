@@ -47,7 +47,7 @@
 | T025 | 3 | Marketing | Agent tool-definition snippet pack for READMEs | Marketing | Yes | Done | marketing/AGENT_TOOL_SNIPPETS.md  |
 | T026 | 3 | Marketing | Dev.to / Hashnode technical article draft | Marketing | Yes | Done | marketing/DEVTO_ARTICLE_DRAFT.md |
 | T027 | 3 | Marketing | Homepage message hierarchy audit vs ICP | Marketing | Yes | Done | marketing/HOMEPAGE_ICP_AUDIT.md  |
-| T028 | 3 | Product | CSP-safe Cloudflare Web Analytics beacon hook (token placeholder) | Engineering | Yes | In PR | Beacon+CSP ready in PR #13; Owner sets CF_WEB_ANALYTICS_TOKEN |
+| T028 | 3 | Product | CSP-safe Cloudflare Web Analytics beacon hook (token placeholder) | Engineering | Yes | Done | Beacon+CSP in code; Owner sets CF_WEB_ANALYTICS_TOKEN to activate |
 | T029 | 3 | Product | Feature-flag scaffold for future payments (off by default) | Engineering | Yes | Done | engineering/PAYMENTS_FLAG.md |
 | T030 | 3 | Product | Per-request upstream call budget dashboards via /metrics | Engineering | Yes | Done | /metrics upstream.* by pathname |
 | T031 | 3 | Product | Usage analytics: durable counters design (no PII) | Engineering | Yes | Done | engineering/DURABLE_COUNTERS_DESIGN.md |
@@ -133,7 +133,7 @@
 | T014 | 2 | Deploy runbook one-pager for Owner promote | Engineering | Yes | Done |
 | T015 | 2 | OpenAPI + llms.txt always match router | Engineering | Yes | Done | CI sync tests
 | T016 | 2 | Production /metrics path counters live + documented | Engineering | Yes | In PR |
-| T028 | 3 | CSP-safe Cloudflare Web Analytics beacon hook (token placeholder) | Engineering | Yes | In PR |
+| T028 | 3 | CSP-safe Cloudflare Web Analytics beacon hook (token placeholder) | Engineering | Yes | Done |
 | T029 | 3 | Feature-flag scaffold for future payments (off by default) | Engineering | Yes | Done |
 | T030 | 3 | Per-request upstream call budget dashboards via /metrics | Engineering | Yes | Done | /metrics upstream block |
 | T031 | 3 | Usage analytics: durable counters design (no PII) | Engineering | Yes | Todo |

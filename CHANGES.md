@@ -2,12 +2,13 @@
 
 ## 1.2.0 (Wave 1 follow-up — documentation, reliability, SEO, metrics)
 
-Callers can notice:
+Callers can notice (after Owner deploy of this tip):
 
 | Addition | Why |
 |---|---|
-| `GET /metrics` | Privacy-safe per-isolate traffic snapshot (routes, popular_pages, referrers, allowlisted utms, conversions; no company numbers) |
-| Optional Cloudflare Web Analytics beacon | Cookieless visitors when Owner sets `CF_WEB_ANALYTICS_TOKEN` (see `ANALYTICS.md`) |
+| `GET /metrics` **api_version 2** | Privacy-safe traffic snapshot: routes, **popular_pages**, **referrers**, allowlisted **utm_sources**, **conversions**, search hint |
+| Optional Cloudflare Web Analytics beacon | Cookieless **visitor** tracking when Owner sets `CF_WEB_ANALYTICS_TOKEN` (see `ANALYTICS.md`) |
+| Marketing traffic playbook + UTM listing templates | Eng×Mkt coordination for sources and campaign attribution |
 | More SEO landers under `/use-cases/*`, `/guides/*`, `/compare/*` + sitemap entries | Host-agnostic discoverability while domain is deferred |
 | Homepage / `llms.txt` demote raw proxy-style routes | Product wedge is `/v1/company/risk` + `/v1/company/changes` |
 | CI honesty lint | Block forbidden payment / affiliation / credit-score overclaims |

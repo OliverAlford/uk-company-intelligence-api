@@ -6,7 +6,8 @@ Agent-ready UK company counterparty risk signals from Companies House public dat
 **Primary endpoint:** `GET /v1/company/risk?number=00445790`  
 **Monitoring:** `GET /v1/company/changes?number=00445790&since=2025-01-01`  
 **OpenAPI:** https://company-api.ukcompanyintel.workers.dev/openapi.json  
-**Agents:** https://company-api.ukcompanyintel.workers.dev/llms.txt
+**Agents:** https://company-api.ukcompanyintel.workers.dev/llms.txt  
+**Traffic:** `GET /metrics` (privacy-safe) · [`ANALYTICS.md`](./ANALYTICS.md) · [`marketing/TRAFFIC_VISIBILITY.md`](./marketing/TRAFFIC_VISIBILITY.md)
 
 Register and filing-compliance signals only. Not a credit score, not financial advice, not affiliated with Companies House. All endpoints are free during beta; no payment protocol is implemented yet. Pricing, x402 and final domain are deferred Owner decisions.
 

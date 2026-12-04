@@ -41,6 +41,21 @@ curl -sS "https://company-api.ukcompanyintel.workers.dev/v1/company/risk?number=
 curl -sS "https://company-api.ukcompanyintel.workers.dev/v1/company/changes?number=13508008&since=2020-01-01" | jq .summary
 ```
 
+## UTM’d public links (draft — temporary workers.dev host)
+
+Use these in listing drafts so `/metrics.utm_sources` and WA can attribute campaigns. See [`marketing/UTM_CONVENTIONS.md`](./marketing/UTM_CONVENTIONS.md) and [`marketing/TRAFFIC_VISIBILITY.md`](./marketing/TRAFFIC_VISIBILITY.md).
+
+| Channel | Draft URL |
+|---|---|
+| RapidAPI | `https://company-api.ukcompanyintel.workers.dev/?utm_source=rapidapi&utm_medium=listing&utm_campaign=wave1_beta&utm_content=cta_try` |
+| Awesome / agent indexes | `https://company-api.ukcompanyintel.workers.dev/llms.txt?utm_source=awesome_agents&utm_medium=listing&utm_campaign=wave1_beta` |
+| MCP directory | `https://company-api.ukcompanyintel.workers.dev/use-cases/agent-tools?utm_source=mcp_dir&utm_medium=listing&utm_campaign=wave1_beta` |
+| Dev.to | `https://company-api.ukcompanyintel.workers.dev/guides/companies-house-risk-api?utm_source=devto&utm_medium=article&utm_campaign=wave1_beta&utm_content=cta_try` |
+| Show HN | `https://company-api.ukcompanyintel.workers.dev/?utm_source=hn&utm_medium=social&utm_campaign=wave1_beta&utm_content=cta_try` |
+| Product Hunt | `https://company-api.ukcompanyintel.workers.dev/?utm_source=ph&utm_medium=listing&utm_campaign=wave1_beta&utm_content=cta_try` |
+
+**Live submit still waits on Owner domain/brand.** Drafts may use workers.dev with UTMs marked temporary.
+
 ## Claims we will not make
 
 - Guaranteed solvency or creditworthiness
