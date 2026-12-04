@@ -1,0 +1,69 @@
+import { describe, expect, it } from "vitest";
+import {
+  absoluteSitemap,
+  BRAND_WWW,
+  FALLBACK_ORIGIN,
+  htmlCspWithOptionalWa,
+  publicOrigin,
+  rewriteOriginPlaceholders,
+  withOptionalWaBeacon,
+} from "../src/lib/site";
+import worker from "../src/index";
+
+describe("site helpers", () => {
+  it("rewrites fallback and preview origin placeholders", () => {
+    const out = rewriteOriginPlaceholders(
+      `curl "https://company-api.ukcompanyintel.workers.dev/v1/company/risk" and ${FALLBACK_ORIGIN}/x`,
+      "https://ukcompanyintelligence.com"
+    );
+    expect(out).toContain("https://ukcompanyintelligence.com/v1/company/risk");
+    expect(out).toContain("https://ukcompanyintelligence.com/x");
+    expect(out).not.toContain("workers.dev");
+  });
+
+  it("builds absolute sitemap locs", () => {
+    const xml = absoluteSitemap("https://ukcompanyintelligence.com", ["/guides/x"]);
+    expect(xml).toContain("<loc>https://ukcompanyintelligence.com/</loc>");
+    expect(xml).toContain("<loc>https://ukcompanyintelligence.com/guides/x</loc>");
+  });
+
+  it("injects WA beacon only for safe tokens", () => {
+    const html = "<html><body>hi</body></html>";
+    expect(withOptionalWaBeacon(html, undefined)).toBe(html);
+    expect(withOptionalWaBeacon(html, "")).toBe(html);
+    expect(withOptionalWaBeacon(html, "bad token!")).toBe(html);
+    const withTok = withOptionalWaBeacon(html, "abc_TOKEN-1");
+    expect(withTok).toContain("cloudflareinsights.com/beacon.min.js");
+    expect(withTok).toContain("abc_TOKEN-1");
+    expect(htmlCspWithOptionalWa("abc_TOKEN-1")).toContain("static.cloudflareinsights.com");
+  });
+});
+
+describe("host-aware static serving", () => {
+  it("OpenAPI servers and sitemap follow request host", async () => {
+    const origin = "https://api.ukcompanyintelligence.com";
+    const oa = await worker.fetch(new Request(`${origin}/openapi.json`), {}, {} as ExecutionContext);
+    const body = (await oa.json()) as { servers: { url: string }[] };
+    expect(body.servers[0].url).toBe(origin);
+
+    const sm = await worker.fetch(new Request(`${origin}/sitemap.xml`), {}, {} as ExecutionContext);
+    const xml = await sm.text();
+    expect(xml).toContain(`${origin}/guides/uk-gazette-notice-company-check`);
+  });
+
+  it("redirects www brand host to apex", async () => {
+    const res = await worker.fetch(
+      new Request(`https://${BRAND_WWW}/use-cases/agent-tools`),
+      {},
+      {} as ExecutionContext
+    );
+    expect(res.status).toBe(301);
+    expect(res.headers.get("Location")).toBe("https://ukcompanyintelligence.com/use-cases/agent-tools");
+  });
+
+  it("publicOrigin reads the request", () => {
+    expect(publicOrigin(new Request("https://api.ukcompanyintelligence.com/llms.txt"))).toBe(
+      "https://api.ukcompanyintelligence.com"
+    );
+  });
+});

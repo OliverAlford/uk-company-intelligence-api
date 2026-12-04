@@ -7,13 +7,22 @@
 |---|---|---|---|---|
 | 1 | CompanyStack alternative | `/compare/companystack-alternative` | companystack alternative | In PR #11 |
 | 2 | Overdue accounts signals | `/guides/uk-company-overdue-accounts-api` | uk company overdue accounts api | In PR #11 |
-| 3 | Confirmation statement overdue | `/guides/uk-confirmation-statement-overdue` | confirmation statement overdue api | Brief |
-| 4 | UK company monitoring API | `/use-cases/uk-company-monitoring-api` | counterparty monitoring api uk | Brief |
-| 5 | Gazette notice checks | `/guides/uk-gazette-notice-company-check` | gazette notice company api | Brief |
-| 6 | Agent onboarding checklist | `/guides/agent-uk-company-onboarding` | ai agent company check uk | Brief |
-| 7 | Free Companies House risk layer | `/guides/free-companies-house-risk-layer` | companies house risk scoring api | Brief |
-| 8 | PSC / control — honest limits | `/guides/uk-psc-check-limits` | uk psc check api | Brief (no ownership SKU yet) |
-| 9 | Bulk screening vs risk verdict | `/compare/bulk-screening-vs-verdict` | uk company risk api | Brief |
-| 10 | OpenAPI for CH intelligence | `/guides/openapi-uk-company-intelligence` | openapi companies house risk | Brief |
+| 3 | Confirmation statement overdue | `/guides/uk-confirmation-statement-overdue` | confirmation statement overdue api | Shipped (landers) |
+| 4 | UK company monitoring API | `/use-cases/uk-company-monitoring-api` | counterparty monitoring api uk | Shipped (landers) |
+| 5 | Gazette notice checks | `/guides/uk-gazette-notice-company-check` | gazette notice company api | Shipped (landers) |
+| 6 | Agent onboarding checklist | `/guides/agent-uk-company-onboarding` | ai agent company check uk | Shipped (landers) |
+| 7 | Free Companies House risk layer | `/guides/free-companies-house-risk-layer` | companies house risk scoring api | Shipped (landers) |
+| 8 | PSC / control — honest limits | `/guides/uk-psc-check-limits` | uk psc check api | Shipped (landers) |
+| 9 | Bulk screening vs risk verdict | `/compare/bulk-screening-vs-verdict` | uk company risk api | Shipped (landers) |
+| 10 | OpenAPI for CH intelligence | `/guides/openapi-uk-company-intelligence` | openapi companies house risk | Shipped (landers) |
 
 Each page: one H1, one promise, CTA to risk/changes, honesty footer, host-agnostic canonical path.
+
+## Wave after first-10 (from SERP 4 Dec 2026)
+
+| # | Working title | Path | Primary keyword | Status |
+|---|---|---|---|---|
+| 11 | UK company risk API (free vs paid) | `/compare/uk-company-risk-api` | uk company risk api | Shipped (landers) |
+| 12 | Companies House MCP vs risk API | `/compare/companies-house-mcp-vs-risk-api` | companies house mcp server | Shipped (landers) |
+| 13 | Filing changes monitoring API | `/guides/uk-company-filing-changes-api` | monitor uk company filing changes api | Shipped (landers) |
+| 14 | UK Company Intelligence API overview | `/guides/uk-company-intelligence-api` | uk company intelligence api | Shipped (landers) |

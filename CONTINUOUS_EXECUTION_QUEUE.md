@@ -8,10 +8,12 @@
 
 | Item | Why |
 |---|---|
-| Merge #7 → #9 → #11 → #8 (+ #13 traffic if desired) | Human/reviewer merge |
-| Production `wrangler deploy` | Promote after merge |
-| Pricing, x402, DNS, secrets, billing, WA token value | Owner §3 |
-| Live brand directory submit | Domain |
+| Merge PR #25 (+ other greens) + `wrangler deploy` | Unlocks `/metrics`, landers, `/changes` on api. |
+| Attach apex (+ www) Worker custom domains | Apex currently 521 |
+| WA token / GSC verify / secrets / billing | Owner §3 credentials |
+| Pricing, x402 | Owner §3 |
+| Live directory submit | After deploy (+ prefer apex) |
+| Allow auto-merge + AUTOMERGE_TOKEN | Owner settings |
 
 ## Active queue (Auto) — ordered by ROI then dept
 
@@ -64,9 +66,31 @@
 | 45 | T049 | QA | QA | OpenAPI↔router drift keep failing closed | Done (`qa/OPENAPI_ROUTER_DRIFT.md`) |
 | 46 | T050 | QA | QA | Upstream 429/502/504 mapping tests | Done (mapping doc + changes 429 case) |
 | 47 | T079 | Research | Research | OpenCorporates overlap analysis | Done (`research/OPENCORPORATES_OVERLAP.md`) |
-| 48 | T051 | QA | QA | XSS / CSV formula injection suites keep green | Next (verify/doc) |
-| 49 | T094 | QA | QA | Visual regression screenshots refresh | Next |
-| 50 | T028 | Product | Engineering | WA beacon hook (token placeholder only) | Next |
+| 48 | T051 | QA | QA | XSS / CSV formula injection suites keep green | Done (PR #19) |
+| 49 | T094 | QA | QA | Visual regression screenshots refresh | Done (PR #19; live shots after deploy) |
+| 50 | T028 | Product | Engineering | WA beacon via `CF_WEB_ANALYTICS_TOKEN` | Done code; Owner secret optional |
+| 51 | SEO | Marketing+Eng | Engineering | Gazette + agent-onboarding + free risk-layer landers + dual CTAs | Done (this PR) |
+| 52 | QA | QA | QA | Lander a11y smoke (CTA group) | Done (this PR) |
+| 53 | Research | Research | Research | Post-cutover SERP spot-check plan (`.com`) | Done (this PR) |
+| 54 | T095 | Product | Engineering | Absolute sitemap locs (host-aware) | Done (this PR) |
+| 55 | DOM | CEO | Research | Domain cutover ready (zone Active; host-aware Worker) | Done |
+| 56 | AUTO | Engineering | Engineering | www→apex redirect + automerge no-op | Done |
+| 57 | DOM | CEO | Research | Exact Active-zone implementation plan (bind/WA/GSC/refs) | Done (this commit) |
+| 58 | SEO | Marketing+Eng | Engineering | Bulk vs verdict compare lander | Done |
+| 59 | MKT | Marketing | Marketing | Flip live API base to api.ukcompanyintelligence.com | Done (this commit) |
+| 60 | CEO | CEO | Research | Post-bind exec plan + top-10 ROI briefing | Done (this commit) |
+| 61 | Eng | Engineering | Engineering | Measurement stack docs + api. probe guide | Done (this wake) |
+| 62 | SEO | Marketing+Eng | Engineering | PSC limits + OpenAPI SEO landers | Done (this wake) |
+| 63 | SEO | Marketing+Eng | Engineering | Beyond first-10: risk-API + MCP compare landers | Done |
+| 64 | QA | QA | QA | Strict probes on api. after Owner deploy | Blocked (deploy) |
+| 65 | Growth | CEO | Research | Growth exec briefing + funnel (WA collecting) | Done |
+| 66 | SEO | Marketing+Eng | Engineering | Filing-changes + product-overview landers + related nav | Done (this commit) |
+| 67 | Analytics | Engineering | Engineering | WA weekly read SOP | Done |
+| 68 | Product | Eng+Mkt | Engineering | Homepage workflows expand (8 entry points) | Done |
+| 69 | QA | QA | QA | Lander a11y invariants across all SEO pages | Done |
+| 70 | Mkt | Marketing | Marketing | Acquisition paste packs + Dev.to draft | Done (hold publish) |
+| 71 | SEO | Marketing+Eng | Engineering | Next SERP-gap lander (post WA weekly) | Next |
+| 72 | QA | QA | QA | Strict probes + beacon grep after Owner deploy | Blocked (deploy) |
 
 ## Loop
 
@@ -77,4 +101,5 @@
 
 ## Blocked for Owner (not in active queue)
 
-Live WA beacon token, domain bind, payment enablement, merge/deploy of Wave stack.
+Merge/deploy PR #25 · Worker `CF_WEB_ANALYTICS_TOKEN` · apex bind · GSC verify · live listing/HN/PH submit · payment enablement · automerge settings.  
+Zone WA collecting does **not** unblock tip landers/`/metrics` — still need deploy.

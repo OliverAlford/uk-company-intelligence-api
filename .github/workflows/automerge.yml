@@ -1,0 +1,48 @@
+# Low-risk automerge for PRs labelled "automerge".
+# No-op unless Owner has set repo secret AUTOMERGE_TOKEN and Allow auto-merge.
+# Never deploys. Never reads CH_API_KEY. See engineering/AUTOMERGE_POLICY.md.
+
+name: Automerge
+
+on:
+  pull_request:
+    types: [labeled, unlabeled, synchronize, reopened, opened]
+  check_suite:
+    types: [completed]
+  workflow_run:
+    workflows: ["CI"]
+    types: [completed]
+
+permissions:
+  contents: read
+  pull-requests: read
+
+jobs:
+  automerge:
+    name: Automerge labelled PR
+    runs-on: ubuntu-latest
+    # Only act on pull_request events that carry the label, or CI completion for open PRs.
+    if: >
+      github.event_name == 'pull_request' &&
+      contains(github.event.pull_request.labels.*.name, 'automerge')
+    steps:
+      - name: Skip when AUTOMERGE_TOKEN is not configured
+        id: gate
+        env:
+          AUTOMERGE_TOKEN: ${{ secrets.AUTOMERGE_TOKEN }}
+        run: |
+          if [ -z "$AUTOMERGE_TOKEN" ]; then
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+            echo "AUTOMERGE_TOKEN unset — Owner §3 credential gate. No merge attempted."
+          else
+            echo "skip=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Enable auto-merge (squash) when token present
+        if: steps.gate.outputs.skip == 'false'
+        env:
+          GH_TOKEN: ${{ secrets.AUTOMERGE_TOKEN }}
+          PR_URL: ${{ github.event.pull_request.html_url }}
+        run: |
+          # Arms GitHub auto-merge; actual merge waits for required checks (CI).
+          gh pr merge "$PR_URL" --auto --squash

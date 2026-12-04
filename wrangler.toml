@@ -9,3 +9,5 @@ enabled = true
 # CH_API_KEY (Companies House REST API key) is a Cloudflare secret binding that already
 # exists on the deployed Worker. To set it on a new account run:
 #   npx wrangler secret put CH_API_KEY
+# Optional visitor analytics (Owner creates WA site first):
+#   npx wrangler secret put CF_WEB_ANALYTICS_TOKEN

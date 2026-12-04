@@ -1,8 +1,11 @@
 # Acquisition listing drafts
 
-Marketing drafts for directories and marketplaces. **Do not submit live** until Owner confirms the public brand URL (domain decision deferred). Use the current workers.dev host only if a listing explicitly allows a temporary URL.
+Marketing drafts for directories and marketplaces. **Hold live submit** until current tip is deployed (landers + `/metrics`) and preferably apex is attached. API demos may use the live custom domain now.
 
-**Live base (temporary):** `https://company-api.ukcompanyintel.workers.dev`
+**Live API:** `https://api.ukcompanyintelligence.com`  
+**Preview fallback:** `https://company-api.ukcompanyintel.workers.dev`  
+**Apex (attach pending):** `https://ukcompanyintelligence.com`  
+**Templates:** [`marketing/BRAND_URLS.md`](./marketing/BRAND_URLS.md) · plan [`research/POST_BIND_EXECUTION_PLAN.md`](./research/POST_BIND_EXECUTION_PLAN.md)
 
 ## Positioning (one line)
 
@@ -37,8 +40,9 @@ Not a credit bureau. Not financial advice. Filed accounts figures, CCJs, sanctio
 ## Curl examples for listings
 
 ```bash
-curl -sS "https://company-api.ukcompanyintel.workers.dev/v1/company/risk?number=13508008" | jq .verdict
-curl -sS "https://company-api.ukcompanyintel.workers.dev/v1/company/changes?number=13508008&since=2020-01-01" | jq .summary
+curl -sS "https://api.ukcompanyintelligence.com/v1/company/risk?number=13508008" | jq .verdict
+# After deploy of current tip:
+# curl -sS "https://api.ukcompanyintelligence.com/v1/company/changes?number=13508008&since=2020-01-01" | jq .summary
 ```
 
 ## Claims we will not make
@@ -46,10 +50,12 @@ curl -sS "https://company-api.ukcompanyintel.workers.dev/v1/company/changes?numb
 - Guaranteed solvency or creditworthiness
 - Affiliation with Companies House
 - That x402 or paid metering is live (deferred)
-- That Cache API / custom-domain rate limits are active on workers.dev
+- That `/metrics`, SEO landers, or `/v1/company/changes` are live before the current tip is deployed  
+- That apex `ukcompanyintelligence.com` is serving the Worker while it returns 521
 
 ## Next Marketing actions (unblocked)
 
-1. Turn this doc into platform-specific paste packs (one file per directory) once URL is final.
-2. Draft the Dev.to technical post from `/guides/companies-house-risk-api` copy.
+1. Paste packs: [`marketing/ACQUISITION_PASTE_PACKS.md`](./marketing/ACQUISITION_PASTE_PACKS.md) (ready).
+2. Dev.to draft: [`marketing/DEVTO_ARTICLE_DRAFT.md`](./marketing/DEVTO_ARTICLE_DRAFT.md) — publish after tip deploy.
 3. Collect screenshot/GIF of homepage demo after next production deploy that includes landers.
+4. Growth funnel + WA loop: [`marketing/GROWTH_FUNNEL.md`](./marketing/GROWTH_FUNNEL.md).

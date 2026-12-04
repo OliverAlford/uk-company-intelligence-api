@@ -1,0 +1,38 @@
+// Lander accessibility + conversion invariants (all SEO pages).
+import { describe, expect, it } from "vitest";
+import { LANDERS } from "../src/pages/landers";
+
+describe("lander accessibility smoke", () => {
+  const paths = Object.keys(LANDERS);
+
+  it("ships a non-empty lander set", () => {
+    expect(paths.length).toBeGreaterThanOrEqual(20);
+  });
+
+  it("every lander has lang, viewport, nav, dual CTAs, related links, honesty", () => {
+    for (const path of paths) {
+      const html = LANDERS[path];
+      expect(html, path).toMatch(/<html lang="en">/);
+      expect(html, path).toMatch(/name="viewport"/);
+      expect(html, path).toMatch(/<nav aria-label="Primary">/);
+      expect(html, path).toMatch(/role="group"/);
+      expect(html, path).toMatch(/aria-label="Primary actions"/);
+      expect(html, path).toContain("Try a risk check");
+      expect(html, path).toContain('href="/#try"');
+      expect(html, path).toContain("Monitor with changes");
+      expect(html, path).toContain('href="/use-cases/uk-company-monitoring-api"');
+      expect(html, path).toContain('href="/openapi.json"');
+      expect(html, path).toMatch(/aria-label="Related pages"/);
+      expect(html, path).toContain("Not affiliated with Companies House");
+      expect(html, path).toContain("not a credit score");
+    }
+  });
+
+  it("growth landers exist for filing changes, product overview, MCP compare", () => {
+    expect(LANDERS["/guides/uk-company-filing-changes-api"]).toBeTruthy();
+    expect(LANDERS["/guides/uk-company-intelligence-api"]).toBeTruthy();
+    expect(LANDERS["/compare/companies-house-mcp-vs-risk-api"]).toBeTruthy();
+    expect(LANDERS["/guides/uk-company-filing-changes-api"]).toContain("filing changes");
+    expect(LANDERS["/guides/uk-company-intelligence-api"]).toContain("/v1/company/risk");
+  });
+});

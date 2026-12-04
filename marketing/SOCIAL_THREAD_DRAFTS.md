@@ -19,7 +19,7 @@ No payment / x402 / “buy” / credit score / “official Companies House” / 
 Monitoring: poll `GET /v1/company/changes` (no webhooks).
 
 4/ Free during beta. OGL v3.0 data. Not a credit score. Not affiliated with Companies House.  
-Demo + OpenAPI: company-api.ukcompanyintel.workers.dev
+Demo + OpenAPI: https://api.ukcompanyintelligence.com
 
 ---
 
@@ -37,7 +37,7 @@ Free beta · OpenAPI · llms.txt · poll-based monitoring · no payment protocol
 
 ## Thread C — single post (Show HN echo)
 
-“Show HN-style: UK counterparty risk API for agents — evidence-linked flags, honest coverage, liquidation never Low. Free beta, no payments. https://company-api.ukcompanyintel.workers.dev”
+“Show HN-style: UK counterparty risk API for agents — evidence-linked flags, honest coverage, liquidation never Low. Free beta, no payments. https://api.ukcompanyintelligence.com”
 
 ## UTM
 

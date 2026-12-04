@@ -13,7 +13,7 @@ A free, agent-native UK counterparty check they can link or call from onboarding
 | `/llms.txt` + `/openapi.json` | Agent discovery |
 | Homepage live demo | Human QA of the same endpoint |
 
-**Base URL (beta):** `https://company-api.ukcompanyintel.workers.dev`
+**Base URL (live API):** `https://api.ukcompanyintelligence.com`
 
 ## Embed patterns (honest)
 

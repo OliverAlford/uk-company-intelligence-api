@@ -2,20 +2,26 @@
 
 Agent-ready UK company counterparty risk signals from Companies House public data.
 
-**Live:** https://company-api.ukcompanyintel.workers.dev  
+**Live API:** https://api.ukcompanyintelligence.com  
+**Preview fallback:** https://company-api.ukcompanyintel.workers.dev  
+**Brand apex (Worker attach pending — currently 521):** `ukcompanyintelligence.com`  
 **Primary endpoint:** `GET /v1/company/risk?number=00445790`  
-**Monitoring:** `GET /v1/company/changes?number=00445790&since=2025-01-01`  
-**OpenAPI:** https://company-api.ukcompanyintel.workers.dev/openapi.json  
-**Agents:** https://company-api.ukcompanyintel.workers.dev/llms.txt
+**Monitoring (after deploy of current tip):** `GET /v1/company/changes?number=00445790&since=2025-01-01`  
+**OpenAPI:** https://api.ukcompanyintelligence.com/openapi.json  
+**Agents:** https://api.ukcompanyintelligence.com/llms.txt  
 
-Register and filing-compliance signals only. Not a credit score, not financial advice, not affiliated with Companies House. All endpoints are free during beta; no payment protocol is implemented yet. Pricing, x402 and final domain are deferred Owner decisions.
+Post-bind plan: [`research/POST_BIND_EXECUTION_PLAN.md`](./research/POST_BIND_EXECUTION_PLAN.md)
+
+Register and filing-compliance signals only. Not a credit score, not financial advice, not affiliated with Companies House. All endpoints are free during beta; no payment protocol is implemented yet. Pricing and x402 remain Owner-gated.
 
 ## Agent quickstart
 
 ```bash
-curl -sS "https://company-api.ukcompanyintel.workers.dev/v1/company/risk?number=13508008"
-curl -sS "https://company-api.ukcompanyintel.workers.dev/v1/company/changes?number=13508008&since=2025-01-01"
-curl -sS "https://company-api.ukcompanyintel.workers.dev/llms.txt"
+curl -sS "https://api.ukcompanyintelligence.com/v1/company/risk?number=13508008"
+curl -sS "https://api.ukcompanyintelligence.com/llms.txt"
+# After deploy of current tip:
+# curl -sS "https://api.ukcompanyintelligence.com/v1/company/changes?number=13508008&since=2025-01-01"
+# curl -sS "https://api.ukcompanyintelligence.com/metrics"
 ```
 
 Tool-definition JSON: [`marketing/AGENT_TOOL_SNIPPETS.md`](./marketing/AGENT_TOOL_SNIPPETS.md)  
@@ -27,10 +33,10 @@ MCP stdio scaffold: [`mcp/README.md`](./mcp/README.md) (`node mcp/server.mjs`)
 npm install
 npm run ci       # typecheck + tests
 npm run demo     # mock data at http://127.0.0.1:8788
-npm run probes   # live probes against workers.dev (or pass a base URL)
+npm run probes -- --base https://api.ukcompanyintelligence.com
 ```
 
-Worker name: `company-api`. Companies House key is the Cloudflare secret binding `CH_API_KEY` (never commit it).
+Worker name: `company-api`. Companies House key is the Cloudflare secret binding `CH_API_KEY` (never commit it). Optional: `CF_WEB_ANALYTICS_TOKEN` for Web Analytics.
 
 ## Company governance
 
@@ -49,6 +55,8 @@ Worker name: `company-api`. Companies House key is the Cloudflare secret binding
 - [`CEO_INSTRUCTIONS.md`](./CEO_INSTRUCTIONS.md) — Owner mandate and hard approval gates
 - [`PROJECT_VISION.md`](./PROJECT_VISION.md) — product handover and architecture
 - [`CHANGES.md`](./CHANGES.md) — contract and behaviour changes
+- [`research/POST_BIND_EXECUTION_PLAN.md`](./research/POST_BIND_EXECUTION_PLAN.md) — measurement → growth → SEO
+- [`research/EXEC_BRIEFING_POST_API_BIND.md`](./research/EXEC_BRIEFING_POST_API_BIND.md) — next 10 ROI actions
 
 ## CI locally
 

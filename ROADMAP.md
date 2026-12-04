@@ -1,10 +1,10 @@
 # UK Company Intelligence — Roadmap
 
 **Document type:** Company operating system (sequencing)  
-**Updated:** 3 December 2026 (Europe/London) — autonomous execution pass  
+**Updated:** 4 December 2026 (Europe/London) — growth objective (WA collecting)  
 **Rule:** Every task has an owning department: Engineering, Marketing, Quality, or Research.  
-**Detail backlog:** [`BACKLOG_100.md`](./BACKLOG_100.md)  
-**CEO priority lock (while pricing/x402/domain deferred):** Quality → SEO → Docs → CI/CD → Acquisition prep.
+**Detail backlog:** [`BACKLOG_100.md`](./BACKLOG_100.md) · queue [`CONTINUOUS_EXECUTION_QUEUE.md`](./CONTINUOUS_EXECUTION_QUEUE.md)  
+**CEO priority lock:** **Growth** — traffic → analytics → SEO/landers → acquisition → conversion → product quality. (Pricing/x402 still deferred; apex/GSC/merge remain Owner.)
 
 Status legend: `Done` · `In PR` · `Next` · `Blocked (Owner)` · `Later`
 
@@ -31,7 +31,7 @@ Ship without Owner pricing/x402/domain decisions.
 | W1-02 | GitHub Actions CI (typecheck + test + honesty + dry-run) | Engineering | In PR (#5/#7 / follow-up) |
 | W1-03 | Live probes + release checklist | Quality | In PR (#7) |
 | W1-04 | Flag coverage (charges, churn, strike-off) | Quality | In PR / expand |
-| W1-05 | Host-agnostic SEO landers (10+) + sitemap | Engineering + Marketing | In PR (#9/#11; expanding) |
+| W1-05 | Host-agnostic SEO landers (20+) + sitemap + related links | Engineering + Marketing | In PR (#25; expanding) |
 | W1-06 | Product README + CHANGES contract notes | Engineering | In PR |
 | W1-07 | Directory / MCP listing drafts + UTM + tool snippets | Marketing | In PR (#7/#11) |
 | W1-08 | Company OS docs (vision, plan, roadmap, backlog-100) | CEO | In PR (#8) |
@@ -52,13 +52,13 @@ Ship without Owner pricing/x402/domain decisions.
 
 | ID | Task | Owner | Status |
 |---|---|---|---|
-| W2-01 | Custom-domain Worker route + Cache API | Engineering | Blocked (Owner DNS) |
+| W2-01 | Apex (+ www) on Worker (end 521) | Engineering | Blocked (Owner DNS) — `api.` already live |
 | W2-02 | Per-client rate limiting | Engineering | Later → after domain/auth |
 | W2-03 | x402 preview on risk + changes | Engineering | Blocked (price/wallet/facilitator) |
 | W2-04 | Full payment E2E pack (success/fail/replay) | Quality | Blocked (payments) |
-| W2-05 | Publish approved directory / MCP listings | Marketing | Blocked (domain/brand) |
-| W2-06 | First 10 SEO pages → CTA to risk/changes | Marketing | Landers shipped host-agnostic; copy polish Next |
-| W2-07 | Comparison pages (CH / Endole / CompanyStack) | Marketing + Research | CH + Endole landers In PR; CompanyStack Next |
+| W2-05 | Publish approved directory / MCP listings | Marketing | Paste packs ready; live submit after tip deploy |
+| W2-06 | SEO landers → CTA to risk/changes + related nav | Marketing | In PR #25 (20+ pages) |
+| W2-07 | Comparison pages (CH / Endole / CompanyStack / risk / MCP) | Marketing + Research | In PR #25 |
 | W2-08 | MCP server wrapping risk (+ changes) | Engineering | Later |
 | W2-09 | Demote raw CH-proxy routes in homepage/docs | Engineering + Marketing | In PR (follow-up) |
 | W2-10 | OpenAPI↔router drift check in CI | Quality | Done in test suite / keep green |
@@ -93,8 +93,23 @@ Each item must re-pass the decision framework before build.
 4. Research briefs before Engineering builds network/financials.
 5. CEO may re-lock priorities; Owner hard gates never move to departments.
 
+## Growth wave (active)
+
+| ID | Task | Owner | Status |
+|---|---|---|---|
+| G-01 | Merge PR #25 + deploy tip to api. | Owner / Eng | Blocked (Owner merge+deploy) |
+| G-02 | WA Worker beacon secret + redeploy | Owner / Eng | Blocked (credential) — zone WA collecting |
+| G-03 | Apex attach + GSC verify | Owner | Blocked (§3 / Google) |
+| G-04 | Weekly WA read → one growth fix | Mkt+Eng+Research | Auto — [`engineering/WA_WEEKLY_READ.md`](./engineering/WA_WEEKLY_READ.md) |
+| G-05 | Expand SEO landers from SERP gaps | Mkt+Eng | Auto / In PR #25 |
+| G-06 | Acquisition paste packs + Dev.to draft | Marketing | Done (hold live submit) |
+| G-07 | Homepage workflows + conversion CTAs | Eng+Mkt | In PR #25 |
+| G-08 | `/metrics` + strict probes post-deploy | Eng+QA | Blocked (deploy) |
+
+Brief: [`research/GROWTH_EXEC_BRIEFING.md`](./research/GROWTH_EXEC_BRIEFING.md)
+
 ## Immediate CEO coordination focus
 
-1. Land Wave 1 on `main` and production.
-2. Keep Marketing/Research producing drafts and intel where public URL is unsettled.
-3. Do not start x402 implementation until Owner supplies price, wallet, and facilitator choice.
+1. Merge+deploy PR #25 (unlocks landers, `/metrics`, changes, host-aware tip).
+2. Optional: WA token on Worker; apex + GSC for brand SEO.
+3. Keep Auto compounding SEO/acquisition/conversion; no x402 until Owner price/wallet/facilitator.
