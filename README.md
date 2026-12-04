@@ -10,6 +10,17 @@ Agent-ready UK company counterparty risk signals from Companies House public dat
 
 Register and filing-compliance signals only. Not a credit score, not financial advice, not affiliated with Companies House. All endpoints are free during beta; no payment protocol is implemented yet. Pricing, x402 and final domain are deferred Owner decisions.
 
+## Agent quickstart
+
+```bash
+curl -sS "https://company-api.ukcompanyintel.workers.dev/v1/company/risk?number=13508008"
+curl -sS "https://company-api.ukcompanyintel.workers.dev/v1/company/changes?number=13508008&since=2025-01-01"
+curl -sS "https://company-api.ukcompanyintel.workers.dev/llms.txt"
+```
+
+Tool-definition JSON: [`marketing/AGENT_TOOL_SNIPPETS.md`](./marketing/AGENT_TOOL_SNIPPETS.md)  
+MCP stdio scaffold: [`mcp/README.md`](./mcp/README.md) (`node mcp/server.mjs`)
+
 ## Local development
 
 ```bash
@@ -25,11 +36,15 @@ Worker name: `company-api`. Companies House key is the Cloudflare secret binding
 
 - [`ROADMAP.md`](./ROADMAP.md) — wave sequencing
 - [`BACKLOG.md`](./BACKLOG.md) — execute / automate / approval inventory
+- [`BACKLOG_100.md`](./BACKLOG_100.md) — 100 ROI-ranked tasks (Product / Marketing / Research / QA)
+- [`CONTINUOUS_EXECUTION_QUEUE.md`](./CONTINUOUS_EXECUTION_QUEUE.md) — Auto task queue (no Owner wait)
+- [`AUTONOMOUS_CONTINUITY.md`](./AUTONOMOUS_CONTINUITY.md) — why the queue stops offline + timer-based continuity design
+- [`AUTONOMOUS_EXECUTION_POLICY.md`](./AUTONOMOUS_EXECUTION_POLICY.md) — Auto vs Owner §3 gates
 - [`EXECUTION_PLAN.md`](./EXECUTION_PLAN.md) — unblocked work while pricing/x402/domain are deferred
 - [`GOVERNANCE.md`](./GOVERNANCE.md) — official operating system (CEO, Marketing, Engineering, Quality)
 - [`KPI_DASHBOARD.md`](./KPI_DASHBOARD.md) — weekly KPI scorecard
 - [`RELEASE_CHECKLIST.md`](./RELEASE_CHECKLIST.md) — Quality pre-merge / pre-deploy gate
-- [`CI_AND_DEPLOYMENT.md`](./CI_AND_DEPLOYMENT.md) — CI and deploy notes
+- [`CI_AND_DEPLOYMENT.md`](./CI_AND_DEPLOYMENT.md) · [`engineering/DEPLOY_RUNBOOK.md`](./engineering/DEPLOY_RUNBOOK.md)
 - [`ACQUISITION_LISTINGS.md`](./ACQUISITION_LISTINGS.md) — Marketing directory drafts (hold live submit)
 - [`CEO_INSTRUCTIONS.md`](./CEO_INSTRUCTIONS.md) — Owner mandate and hard approval gates
 - [`PROJECT_VISION.md`](./PROJECT_VISION.md) — product handover and architecture

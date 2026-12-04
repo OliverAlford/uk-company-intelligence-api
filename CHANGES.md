@@ -18,6 +18,19 @@ Existing URLs keep their shapes. OpenAPI `info.version` is **1.2.0**.
 Oliver, this is a local rebuild of the live `company-api` Worker. It started from the exact production source, recovered from live version c2013e45 (`src/index.ts`, SHA-256 `1009d9b2…`). **Nothing has been deployed.** The live site is unchanged until you deploy it yourself (see "How to deploy" below).
 
 ## The short version
+- **`GET /status`** liveness JSON (`ok`, `payments_enabled: false`). SEO lander HTML cache `max-age` raised to 3600s.
+- **Homepage demo JS shrunk** (same textContent-only behaviour; smaller `/app.js` payload).
+- **Batch ↔ `/v1/company/risk` contract tests** lock concern/risk agreement (and document that batch omits filing-history-only flags).
+- **MCP stdio scaffold** (`mcp/server.mjs`): tools `uk_company_risk` + `uk_company_changes` only; no payment tools.
+- **Changelog discipline** on contract PRs: `npm run changelog-check` + CI job (see `engineering/CHANGELOG_DISCIPLINE.md`).
+- **Watchlist token prototype** (library only): HMAC-signed poll tokens; no public mint/poll routes until a Worker secret exists.
+- **Rate-limit stub header:** every response includes `X-UKCI-Client-RateLimit: not_enforced` (per-client limits still deferred; upstream CH 429 still uses `Retry-After`).
+- **`/metrics` upstream budget:** pathname-only `upstream.total_calls` / `calls_by_route` (and cache hits) for CH subrequest observability — still no company numbers.
+- **Static ETag / 304:** cacheable static pages (`/`, landers, `/llms.txt`, OpenAPI, `/app.js`, …) send weak `ETag` and honour `If-None-Match`.
+- **`/llms.txt` marketing pass:** clearer “why / start here” for agents; still no payment claims.
+- **Homepage a11y smoke:** skip link, `<main>`, labelled form control, live regions; lander footers link OGL URL.
+- **Honest payment 404s:** `/.well-known/x402` and `/pricing` return code `payments_not_available` (still 404; no payment challenge).
+
 
 - **It can no longer tell an agent to trust a company in liquidation.** Before this change, `/compare` rated GLOBAL AIRLINES LTD (13508008, in liquidation) "Low" or "Proceed" on some routes, because three different scoring rubrics disagreed. Now there is one assessment function behind every route. A company that is not active is never Low or Proceed anywhere. A dissolved company is "Not assessed" with a `null` score, rather than shown as a failed score.
 - **There is now a new product endpoint, `GET /v1/company/risk?number=…`.** It returns one verdict an agent can act on: `concern` (low / elevated / high / severe / not_trading), `action` (standard_checks / review / escalate), and flags. Each flag is linked to the Companies House field or filing it came from, with its date. It also states plainly what was *not* checked. This is the thing worth paying for: it is not on the free Companies House API, and an agent calls it again for every counterparty. It uses only 2 to 4 Companies House lookups.

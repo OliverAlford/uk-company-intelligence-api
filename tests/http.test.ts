@@ -115,11 +115,16 @@ describe("HTTP hygiene", () => {
       expect(body.code).toBe("not_found");
     }
   });
-  it("/.well-known/x402 is an honest 404, not the API index", async () => {
-    const { res, body } = await getJson(`/.well-known/x402`);
-    expect(res.status).toBe(404);
-    expect(body.error).toMatch(/not implement x402/);
-    expect(body.endpoints).toBeUndefined();
+  it("/.well-known/x402 and /pricing are honest payments_not_available 404s", async () => {
+    for (const p of ["/.well-known/x402", "/pricing"]) {
+      const { res, body } = await getJson(p);
+      expect(res.status).toBe(404);
+      expect(body.code).toBe("payments_not_available");
+      expect(body.error).toMatch(/not implement x402|payment protocol/i);
+      expect(body.error).toMatch(/free during beta/i);
+      expect(body.endpoints).toBeUndefined();
+      expect(body.docs).toBe("/openapi.json");
+    }
   });
   it("OPTIONS is a CORS preflight and does not call upstream", async () => {
     const res = await call(`/health?number=00445790`, { method: "OPTIONS" });
@@ -144,9 +149,11 @@ describe("HTTP hygiene", () => {
     expect(res.headers.get("Access-Control-Allow-Origin")).toBe("*");
     expect(res.headers.get("X-Content-Type-Options")).toBe("nosniff");
     expect(res.headers.get("Content-Security-Policy")).toContain("default-src 'none'");
+    expect(res.headers.get("X-UKCI-Client-RateLimit")).toBe("not_enforced");
     const html = await call(`/`);
     expect(html.headers.get("Content-Security-Policy")).toContain("script-src 'self'");
     expect(html.headers.get("X-Frame-Options")).toBe("DENY");
+    expect(html.headers.get("X-UKCI-Client-RateLimit")).toBe("not_enforced");
   });
   it("/llms.txt is a real text document", async () => {
     const res = await call(`/llms.txt`);
@@ -154,6 +161,14 @@ describe("HTTP hygiene", () => {
     const t = await res.text();
     expect(t).toContain("/v1/company/risk");
     expect(t).toMatch(/No payment protocol/);
+  });
+  it("static pages support ETag / If-None-Match 304", async () => {
+    const first = await call(`/llms.txt`);
+    const etag = first.headers.get("ETag");
+    expect(etag).toMatch(/^W\/"/);
+    const again = await call(`/llms.txt`, { headers: { "If-None-Match": etag! } });
+    expect(again.status).toBe(304);
+    expect(await again.text()).toBe("");
   });
 });
 

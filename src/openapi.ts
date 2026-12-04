@@ -174,6 +174,14 @@ export const OPENAPI_SPEC = {
         responses: { "200": ok("Metrics", { type: "object" }) },
       },
     },
+    "/status": {
+      get: {
+        tags: ["Meta"],
+        operationId: "getStatus",
+        summary: "Liveness JSON for uptime badges (no upstream calls)",
+        responses: { "200": ok("Status", { type: "object" }) },
+      },
+    },
     "/use-cases/supplier-vetting": { get: { tags: ["Meta"], operationId: "getUseCaseSupplierVetting", summary: "SEO landing: supplier vetting", responses: { "200": ok("HTML", { type: "string" }, "text/html") } } },
     "/use-cases/invoice-risk": { get: { tags: ["Meta"], operationId: "getUseCaseInvoiceRisk", summary: "SEO landing: invoice risk", responses: { "200": ok("HTML", { type: "string" }, "text/html") } } },
     "/use-cases/agent-tools": { get: { tags: ["Meta"], operationId: "getUseCaseAgentTools", summary: "SEO landing: agent tools", responses: { "200": ok("HTML", { type: "string" }, "text/html") } } },
@@ -184,6 +192,11 @@ export const OPENAPI_SPEC = {
     "/guides/companies-house-liquidation-api": { get: { tags: ["Meta"], operationId: "getGuideLiquidation", summary: "SEO guide: liquidation signals", responses: { "200": ok("HTML", { type: "string" }, "text/html") } } },
     "/compare/companies-house-vs-ukci": { get: { tags: ["Meta"], operationId: "getCompareCompaniesHouse", summary: "SEO compare: Companies House vs UKCI", responses: { "200": ok("HTML", { type: "string" }, "text/html") } } },
     "/compare/endole-alternative": { get: { tags: ["Meta"], operationId: "getCompareEndoleAlt", summary: "SEO compare: automation-first alternative", responses: { "200": ok("HTML", { type: "string" }, "text/html") } } },
+    "/compare/companystack-alternative": { get: { tags: ["Meta"], operationId: "getCompareCompanystackAlt", summary: "SEO compare: CompanyStack alternative framing", responses: { "200": ok("HTML", { type: "string" }, "text/html") } } },
+    "/guides/uk-company-overdue-accounts-api": { get: { tags: ["Meta"], operationId: "getGuideOverdueAccounts", summary: "SEO guide: overdue accounts signals", responses: { "200": ok("HTML", { type: "string" }, "text/html") } } },
+    "/guides/agent-uk-company-changes": { get: { tags: ["Meta"], operationId: "getGuideAgentChanges", summary: "SEO guide: agents polling changes", responses: { "200": ok("HTML", { type: "string" }, "text/html") } } },
+    "/guides/uk-confirmation-statement-overdue": { get: { tags: ["Meta"], operationId: "getGuideConfirmationOverdue", summary: "SEO guide: confirmation statement overdue", responses: { "200": ok("HTML", { type: "string" }, "text/html") } } },
+    "/use-cases/uk-company-monitoring-api": { get: { tags: ["Meta"], operationId: "getUseCaseMonitoringApi", summary: "SEO landing: UK company monitoring API", responses: { "200": ok("HTML", { type: "string" }, "text/html") } } },
   },
   components: {
     parameters: {

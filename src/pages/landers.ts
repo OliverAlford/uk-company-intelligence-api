@@ -35,7 +35,7 @@ ${body}
 <a class="cta" href="/#try">Try a live company check</a>
 <a class="cta" href="/openapi.json" style="background:#0b2a6b">OpenAPI</a>
 </p>
-<footer>Contains public sector information from Companies House licensed under the Open Government Licence v3.0. Not affiliated with Companies House. Register and filing-compliance signals only; not a credit score and not financial advice. Free during beta — no payment protocol is implemented yet.</footer>
+<footer>Contains public sector information from Companies House licensed under the <a href="https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/">Open Government Licence v3.0</a>. Not affiliated with Companies House. Register and filing-compliance signals only; not a credit score and not financial advice. Free during beta — no payment protocol is implemented yet.</footer>
 </div>
 </body>
 </html>`;
@@ -160,6 +160,68 @@ export const LANDERS: Record<string, string> = {
 <li>Primary surfaces are JSON endpoints and a thin demo — not a human BI suite.</li>
 <li>Monitoring is poll-based via <code>/v1/company/changes</code>.</li>
 <li>Payments are not implemented yet; do not send payment headers.</li>
+</ul>`,
+  }),
+  "/compare/companystack-alternative": page({
+    path: "/compare/companystack-alternative",
+    title: "CompanyStack alternative for UK agent risk checks | UK Company Intelligence",
+    description:
+      "Need a UK counterparty verdict for agents — concern, action, evidence and coverage honesty — with OpenAPI and llms.txt. Free during beta.",
+    h1: "Decision semantics for UK agent workflows",
+    body: `<ul>
+<li>We optimise for <code>concern</code> + <code>action</code> + evidence-linked flags, not plugin sprawl.</li>
+<li>Repeat monitoring via pollable <code>/v1/company/changes</code> (no webhook firehose).</li>
+<li>Honest gaps: no credit scores, CCJs, or filed-accounts figures in v1.</li>
+<li>Not affiliated with Companies House. Payments are not implemented yet.</li>
+</ul>`,
+  }),
+  "/guides/uk-company-overdue-accounts-api": page({
+    path: "/guides/uk-company-overdue-accounts-api",
+    title: "UK company overdue accounts API signals | UK Company Intelligence",
+    description:
+      "How overdue accounts and confirmation statements appear in UK Company Intelligence flags and the changes digest.",
+    h1: "Overdue filing signals for agents",
+    body: `<ul>
+<li><code>/v1/company/risk</code> surfaces overdue accounts / confirmation statement flags from the profile when present.</li>
+<li><code>/v1/company/changes</code> can include overdue signals in the monitoring window.</li>
+<li>This is filing-compliance signal — not a full accounts analysis or credit score.</li>
+</ul>`,
+  }),
+  "/guides/agent-uk-company-changes": page({
+    path: "/guides/agent-uk-company-changes",
+    title: "Poll UK company changes in an agent | UK Company Intelligence",
+    description:
+      "How AI agents should poll GET /v1/company/changes for material Companies House filing and register updates — no webhooks.",
+    h1: "Agent guide: poll /v1/company/changes",
+    body: `<ul>
+<li>Onboard with <code>/v1/company/risk</code>, then poll <code>/v1/company/changes?since=</code> on a schedule.</li>
+<li><code>since</code> is ISO <code>YYYY-MM-DD</code> (default ~90 days, max 730).</li>
+<li>Treat insolvency and strike-off severities first; empty lists are not perpetual safety.</li>
+<li>See also OpenAPI and <code>/llms.txt</code>. Free during beta; no payment protocol.</li>
+</ul>`,
+  }),
+  "/guides/uk-confirmation-statement-overdue": page({
+    path: "/guides/uk-confirmation-statement-overdue",
+    title: "UK confirmation statement overdue API signals | UK Company Intelligence",
+    description:
+      "How overdue confirmation statements appear in risk flags and the changes digest for UK companies.",
+    h1: "Confirmation statement overdue signals",
+    body: `<ul>
+<li>Profile-driven overdue confirmation statements surface as medium-severity compliance signals.</li>
+<li>Monitoring agents can pick them up via <code>/v1/company/changes</code> in the poll window.</li>
+<li>Filing-compliance only — not a credit score or solvency opinion.</li>
+</ul>`,
+  }),
+  "/use-cases/uk-company-monitoring-api": page({
+    path: "/use-cases/uk-company-monitoring-api",
+    title: "UK company monitoring API for agents | UK Company Intelligence",
+    description:
+      "Poll material Companies House changes for UK counterparties — insolvency steps, strike-off, charges, director moves — without webhooks.",
+    h1: "Counterparty monitoring without webhooks",
+    body: `<ul>
+<li>Primary loop: <code>/v1/company/changes?number=…&amp;since=…</code></li>
+<li>Escalate with <code>/v1/company/risk</code> when severity is high or critical.</li>
+<li>OpenAPI + <code>/llms.txt</code> for tool wiring. Free during beta.</li>
 </ul>`,
   }),
 };

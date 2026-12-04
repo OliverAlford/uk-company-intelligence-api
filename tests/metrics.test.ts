@@ -28,4 +28,30 @@ describe("privacy-safe /metrics", () => {
     const head = await call(`/metrics`, { method: "HEAD" });
     expect(head.status).toBe(200);
   });
+
+  it("includes a privacy disclaimer and never stores client IPs", async () => {
+    const { body } = await getJson(`/metrics`);
+    expect(body.disclaimer).toMatch(/No query strings, company numbers, or client IPs/i);
+    expect(body.disclaimer).toMatch(/Not a billing meter/i);
+    expect(JSON.stringify(body)).not.toMatch(/client_ip|user.agent|cf-connecting/i);
+  });
+
+  it("aggregates pathname-only upstream call budget", async () => {
+    await call(`/v1/company/risk?number=00445790`);
+    const { body } = await getJson(`/metrics`);
+    expect(body.upstream.subrequest_budget_per_request).toBe(45);
+    expect(body.upstream.total_calls).toBeGreaterThan(0);
+    expect(body.upstream.calls_by_route["/v1/company/risk"]).toBeGreaterThan(0);
+    expect(JSON.stringify(body.upstream)).not.toMatch(/00445790|number=/);
+  });
+});
+
+describe("GET /status", () => {
+  it("returns liveness JSON with payments disabled", async () => {
+    const { res, body } = await getJson(`/status`);
+    expect(res.status).toBe(200);
+    expect(body.ok).toBe(true);
+    expect(body.payments_enabled).toBe(false);
+    expect(body.service).toBe("uk-company-intelligence-api");
+  });
 });

@@ -1,0 +1,45 @@
+# UKCI MCP server (scaffold)
+
+**Backlog:** T045 · Auto · Engineering  
+**Scope:** Tools `uk_company_risk` and `uk_company_changes` only. No payment tools.
+
+## What it does
+
+A zero-dependency stdio MCP server that proxies to the live (or local) UK Company Intelligence HTTP API:
+
+| Tool | Upstream |
+|---|---|
+| `uk_company_risk` | `GET /v1/company/risk?number=…` |
+| `uk_company_changes` | `GET /v1/company/changes?number=…&since=…` |
+
+## Run
+
+```bash
+# Default base URL is the current Workers host
+UKCI_BASE_URL=https://company-api.ukcompanyintel.workers.dev node mcp/server.mjs
+
+# Against local demo
+UKCI_BASE_URL=http://127.0.0.1:8787 node mcp/server.mjs
+```
+
+## Cursor / Claude Desktop config sketch
+
+```json
+{
+  "mcpServers": {
+    "uk-company-intelligence": {
+      "command": "node",
+      "args": ["/absolute/path/to/uk-company-intelligence-api/mcp/server.mjs"],
+      "env": {
+        "UKCI_BASE_URL": "https://company-api.ukcompanyintel.workers.dev"
+      }
+    }
+  }
+}
+```
+
+## Honesty
+
+- Does not claim payments, x402, or affiliation with Companies House.
+- Changes endpoint may 404 on production until Wave 1 is merged and deployed (Owner merge/deploy).
+- Directory listing under a brand domain remains Owner-gated.
