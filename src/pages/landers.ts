@@ -1,6 +1,8 @@
 // Host-agnostic SEO landing pages. Paths only — no final domain assumed.
 // Target: first 10 Marketing-ready landers; CTAs to /v1/company/risk (+ changes).
 
+import { absoluteSitemapXml, type PublicOriginEnv } from "../lib/public-origin";
+
 function page(opts: { path: string; title: string; description: string; h1: string; body: string }): string {
   const { path, title, description, h1, body } = opts;
   return `<!DOCTYPE html>
@@ -226,14 +228,13 @@ export const LANDERS: Record<string, string> = {
   }),
 };
 
-export const SITEMAP_XML = `<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>/</loc></url>
-  <url><loc>/llms.txt</loc></url>
-  <url><loc>/openapi.json</loc></url>
-${Object.keys(LANDERS)
-  .sort()
-  .map((p) => `  <url><loc>${p}</loc></url>`)
-  .join("\n")}
-</urlset>
-`;
+/** Paths included in /sitemap.xml (home + docs + landers). */
+export const SITEMAP_PATHS: string[] = ["/", "/llms.txt", "/openapi.json", ...Object.keys(LANDERS).sort()];
+
+/** Host-agnostic sitemap when PUBLIC_SITE_ORIGIN is unset. */
+export const SITEMAP_XML = absoluteSitemapXml(SITEMAP_PATHS);
+
+/** Absolute sitemap when PUBLIC_SITE_ORIGIN is set (domain cutover). */
+export function sitemapXml(env: PublicOriginEnv = {}): string {
+  return absoluteSitemapXml(SITEMAP_PATHS, env);
+}

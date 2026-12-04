@@ -93,4 +93,31 @@ describe("SEO static landers", () => {
     const robots = await (await call(`/robots.txt`)).text();
     expect(robots).toContain("Sitemap: /sitemap.xml");
   });
+
+  it("absolutises sitemap/OpenAPI when PUBLIC_* origins are set", async () => {
+    const worker = (await import("../src/index")).default;
+    const ctx = { waitUntil: (_: Promise<unknown>) => {}, passThroughOnException: () => {} } as any;
+    const env = {
+      CH_API_KEY: "test-key-not-real",
+      PUBLIC_SITE_ORIGIN: "https://ukcompanyintelligence.com",
+      PUBLIC_API_ORIGIN: "https://api.ukcompanyintelligence.com",
+    };
+    const sm = await (
+      await worker.fetch(new Request("https://example.test/sitemap.xml"), env, ctx)
+    ).text();
+    expect(sm).toContain("<loc>https://ukcompanyintelligence.com/use-cases/supplier-vetting</loc>");
+    const robots = await (
+      await worker.fetch(new Request("https://example.test/robots.txt"), env, ctx)
+    ).text();
+    expect(robots).toContain("Sitemap: https://ukcompanyintelligence.com/sitemap.xml");
+    const openapi = await (
+      await worker.fetch(new Request("https://example.test/openapi.json"), env, ctx)
+    ).json() as any;
+    expect(openapi.servers[0].url).toBe("https://api.ukcompanyintelligence.com");
+    expect(openapi.servers[1].url).toContain("workers.dev");
+    const llms = await (
+      await worker.fetch(new Request("https://example.test/llms.txt"), env, ctx)
+    ).text();
+    expect(llms).toContain("Base URL: https://api.ukcompanyintelligence.com");
+  });
 });
