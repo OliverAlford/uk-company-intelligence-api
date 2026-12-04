@@ -267,6 +267,20 @@ export const LANDERS: Record<string, string> = {
 <li>Free during beta. Not affiliated with Companies House. Not a credit score.</li>
 </ul>`,
   }),
+  "/compare/bulk-screening-vs-verdict": page({
+    path: "/compare/bulk-screening-vs-verdict",
+    title: "Bulk UK company screening vs risk verdict API | UK Company Intelligence",
+    description:
+      "When to use one-shot bulk screening versus the agent-ready /v1/company/risk verdict and pollable /v1/company/changes monitoring digest.",
+    h1: "Bulk screening vs a decision-ready verdict",
+    body: `<ul>
+<li><code>/bulk</code> and <code>/compare</code> screen up to 20 numbers in one shot — useful for list triage.</li>
+<li><code>/v1/company/risk</code> is the primary agent tool: concern, action, evidence-linked flags, coverage.</li>
+<li><code>/v1/company/changes</code> is the repeat-use monitoring loop (poll; no webhooks).</li>
+<li>Prefer risk + changes for ongoing counterparty workflows; keep bulk for one-off lists.</li>
+<li>Free during beta. Not a credit score. Not affiliated with Companies House.</li>
+</ul>`,
+  }),
 };
 
 export const SITEMAP_XML = `<?xml version="1.0" encoding="UTF-8"?>

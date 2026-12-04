@@ -9,8 +9,9 @@
 
 ## Preconditions
 
-- [ ] DNS delegated to Cloudflare; apex + `api` serve Worker over HTTPS
-- [ ] `/sitemap.xml` and `/robots.txt` reachable on canonical host
+- [x] CF zone **Active** for `ukcompanyintelligence.com`
+- [ ] Apex + `api` serve Worker over HTTPS (custom domains attached)
+- [ ] `/sitemap.xml` and `/robots.txt` reachable on canonical host (host-aware in PR #25)
 - [ ] Prefer **domain property** (covers apex, www, api)
 
 ## Owner

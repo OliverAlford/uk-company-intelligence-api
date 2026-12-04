@@ -71,9 +71,10 @@
 | 52 | QA | QA | QA | Lander a11y smoke (CTA group) | Done (this PR) |
 | 53 | Research | Research | Research | Post-cutover SERP spot-check plan (`.com`) | Done (this PR) |
 | 54 | T095 | Product | Engineering | Absolute sitemap locs (host-aware) | Done (this PR) |
-| 55 | DOM | CEO | Research | Domain cutover ready (NS propagating; host-aware Worker) | Done (this PR) |
-| 56 | AUTO | Engineering | Engineering | www→apex redirect + automerge no-op | Done (this PR) |
-| 58 | SEO | Marketing+Eng | Engineering | Next: bulk vs verdict compare lander | Next |
+| 55 | DOM | CEO | Research | Domain cutover ready (zone Active; host-aware Worker) | Done |
+| 56 | AUTO | Engineering | Engineering | www→apex redirect + automerge no-op | Done |
+| 57 | DOM | CEO | Research | Exact Active-zone implementation plan (bind/WA/GSC/refs) | Done (this commit) |
+| 58 | SEO | Marketing+Eng | Engineering | Bulk vs verdict compare lander | Done (this commit) |
 | 59 | MKT | Marketing | Marketing | Listing drafts — hold live submit until bind HTTPS | Next |
 
 ## Loop

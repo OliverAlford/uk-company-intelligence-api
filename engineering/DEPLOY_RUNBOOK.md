@@ -17,8 +17,8 @@
 
 ## Brand domain (Owner §3 — after bind)
 
-Owned primary: `ukcompanyintelligence.com` (purchased; CF NS propagating) · API: `api.ukcompanyintelligence.com`  
-Remaining: attach Worker custom domains + deploy. Runbooks: [`../research/DOMAIN_CUTOVER.md`](../research/DOMAIN_CUTOVER.md)
+Owned primary: `ukcompanyintelligence.com` (**CF zone Active**) · API: `api.ukcompanyintelligence.com`  
+Remaining: attach Worker custom domains + deploy. Exact steps: [`../research/DOMAIN_ACTIVE_IMPLEMENTATION.md`](../research/DOMAIN_ACTIVE_IMPLEMENTATION.md)
 
 After custom domains are attached:
 

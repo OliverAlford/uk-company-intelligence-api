@@ -21,10 +21,10 @@ Optional: `utm_content` for A/B creatives (`cta_try`, `cta_openapi`, `cta_change
 
 `https://company-api.ukcompanyintel.workers.dev`
 
-**Owned primary (after Owner DNS bind) — do not use in live submits yet:**
+**Owned primary (CF zone Active; use in drafts only until Worker bind HTTPS):**
 
 `https://ukcompanyintelligence.com` (landers) · `https://api.ukcompanyintelligence.com` (API / llms / OpenAPI)  
-Domain purchased; bind still Owner §3.
+Exact bind steps: [`../research/DOMAIN_ACTIVE_IMPLEMENTATION.md`](../research/DOMAIN_ACTIVE_IMPLEMENTATION.md).
 
 See [`BRAND_URLS.md`](./BRAND_URLS.md) for full templates.
 

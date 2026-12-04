@@ -3,8 +3,8 @@
 Marketing drafts for directories and marketplaces. **Do not submit live** until Owner completes DNS bind for the owned primary. Use the current workers.dev host only if a listing explicitly allows a temporary URL.
 
 **Live base (temporary):** `https://company-api.ukcompanyintel.workers.dev`  
-**Owned brand (purchased, not bound):** `https://ukcompanyintelligence.com` · API `https://api.ukcompanyintelligence.com`  
-**Templates:** [`marketing/BRAND_URLS.md`](./marketing/BRAND_URLS.md) · cutover [`research/DOMAIN_CUTOVER.md`](./research/DOMAIN_CUTOVER.md)
+**Owned brand (CF zone Active; Worker bind pending):** `https://ukcompanyintelligence.com` · API `https://api.ukcompanyintelligence.com`  
+**Templates:** [`marketing/BRAND_URLS.md`](./marketing/BRAND_URLS.md) · plan [`research/DOMAIN_ACTIVE_IMPLEMENTATION.md`](./research/DOMAIN_ACTIVE_IMPLEMENTATION.md)
 
 ## Positioning (one line)
 

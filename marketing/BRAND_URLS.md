@@ -1,8 +1,8 @@
 # Brand URL templates
 
 **Dept:** Marketing · **Date:** 4 December 2026 (Europe/London)  
-**Status:** Primary **purchased**; CF **NS updating** — do **not** submit live brand URLs until Worker custom domains respond on HTTPS  
-**Policy:** [`../research/DOMAIN_CUTOVER.md`](../research/DOMAIN_CUTOVER.md)
+**Status:** Primary **CF zone Active** — do **not** submit live brand URLs until `api.` / apex Worker custom domains respond on HTTPS  
+**Policy:** [`../research/DOMAIN_ACTIVE_IMPLEMENTATION.md`](../research/DOMAIN_ACTIVE_IMPLEMENTATION.md) · [`../research/DOMAIN_CUTOVER.md`](../research/DOMAIN_CUTOVER.md)
 
 ## Live base (today)
 
@@ -12,7 +12,7 @@ https://company-api.ukcompanyintel.workers.dev
 
 Use for demos, probes, and any temporary listing that allows workers.dev. Mark as temporary in copy.
 
-## Owned primary (after Owner DNS / CF bind)
+## Owned primary (after Owner attaches Worker custom domains)
 
 | Role | URL |
 |---|---|

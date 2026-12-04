@@ -9,15 +9,17 @@
 ## Pre-flight
 
 - [x] `ukcompanyintelligence.com` purchased
-- [x] Cloudflare nameservers set at registrar (propagation underway as of 4 Dec 2026)
+- [x] Cloudflare nameservers set
+- [x] Zone **Active** in Cloudflare
 - [ ] Cloudflare account is the same one that owns Worker `company-api`
 - [ ] Production Worker on latest `main` deployed (or deploy immediately after bind)
 
 ## Zone + DNS (Owner)
 
 - [x] Nameservers pointed at Cloudflare
-- [ ] Wait until CF shows zone **Active** (propagation)
+- [x] Zone **Active**
 - [ ] (Optional) Enable DNSSEC after records stable
+- [ ] **Add custom domains on Worker `company-api`:** `api.ukcompanyintelligence.com`, apex, (+ www) — see [`DOMAIN_ACTIVE_IMPLEMENTATION.md`](./DOMAIN_ACTIVE_IMPLEMENTATION.md)
 
 ## Custom domains on Worker (Owner)
 

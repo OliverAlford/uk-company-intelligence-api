@@ -2,13 +2,16 @@
 
 Agent-ready UK company counterparty risk signals from Companies House public data.
 
-**Live:** https://company-api.ukcompanyintel.workers.dev  
+**Live (today):** https://company-api.ukcompanyintel.workers.dev  
+**Brand primary (CF zone Active; Worker bind pending):** `ukcompanyintelligence.com` · API `api.ukcompanyintelligence.com`  
 **Primary endpoint:** `GET /v1/company/risk?number=00445790`  
 **Monitoring:** `GET /v1/company/changes?number=00445790&since=2025-01-01`  
 **OpenAPI:** https://company-api.ukcompanyintel.workers.dev/openapi.json  
-**Agents:** https://company-api.ukcompanyintel.workers.dev/llms.txt
+**Agents:** https://company-api.ukcompanyintel.workers.dev/llms.txt  
 
-Register and filing-compliance signals only. Not a credit score, not financial advice, not affiliated with Companies House. All endpoints are free during beta; no payment protocol is implemented yet. Pricing, x402 and final domain are deferred Owner decisions.
+Cutover plan: [`research/DOMAIN_ACTIVE_IMPLEMENTATION.md`](./research/DOMAIN_ACTIVE_IMPLEMENTATION.md)
+
+Register and filing-compliance signals only. Not a credit score, not financial advice, not affiliated with Companies House. All endpoints are free during beta; no payment protocol is implemented yet. Pricing and x402 remain Owner-gated.
 
 ## Agent quickstart
 

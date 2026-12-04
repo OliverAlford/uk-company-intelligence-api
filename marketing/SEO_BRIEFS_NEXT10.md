@@ -13,7 +13,7 @@
 | 6 | Agent onboarding checklist | `/guides/agent-uk-company-onboarding` | ai agent company check uk | Shipped (landers) |
 | 7 | Free Companies House risk layer | `/guides/free-companies-house-risk-layer` | companies house risk scoring api | Shipped (landers) |
 | 8 | PSC / control — honest limits | `/guides/uk-psc-check-limits` | uk psc check api | Brief (no ownership SKU yet) |
-| 9 | Bulk screening vs risk verdict | `/compare/bulk-screening-vs-verdict` | uk company risk api | Brief |
+| 9 | Bulk screening vs risk verdict | `/compare/bulk-screening-vs-verdict` | uk company risk api | Shipped (landers) |
 | 10 | OpenAPI for CH intelligence | `/guides/openapi-uk-company-intelligence` | openapi companies house risk | Brief |
 
 Each page: one H1, one promise, CTA to risk/changes, honesty footer, host-agnostic canonical path.

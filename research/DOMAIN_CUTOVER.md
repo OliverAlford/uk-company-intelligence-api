@@ -1,9 +1,10 @@
 # Domain cutover pack — `ukcompanyintelligence.com`
 
 **Date:** 4 December 2026 (Europe/London)  
-**Status:** Primary **purchased** · **Cloudflare NS updated** (propagation underway) · Worker bind still outstanding  
+**Status:** Zone **Active** in Cloudflare · Worker custom-domain bind still outstanding  
 **Primary:** `ukcompanyintelligence.com`  
-**Live today:** `https://company-api.ukcompanyintel.workers.dev` (until Worker custom domains attached + deploy)
+**Live today:** `https://company-api.ukcompanyintel.workers.dev` (until Worker custom domains + deploy)  
+**Exact next steps:** [`DOMAIN_ACTIVE_IMPLEMENTATION.md`](./DOMAIN_ACTIVE_IMPLEMENTATION.md)
 
 ---
 
@@ -11,49 +12,39 @@
 
 | Host | Role | Status |
 |---|---|---|
-| `ukcompanyintelligence.com` | Canonical human + SEO | Zone NS → CF (propagating) |
-| `www.ukcompanyintelligence.com` | 301 → apex (Worker or CF rule) | Pending attach |
+| `ukcompanyintelligence.com` | Canonical human + SEO | **CF zone Active** |
+| `www.ukcompanyintelligence.com` | 301 → apex | Pending attach / redirect |
 | `api.ukcompanyintelligence.com` | API + landers | Pending Worker custom domain |
 | `*.workers.dev` | Fallback / preview | Live |
 
 ---
 
-## What is already done (Owner)
+## Done (Owner)
 
 - [x] Purchase `ukcompanyintelligence.com`
-- [x] Point nameservers at Cloudflare (propagation underway)
+- [x] Cloudflare nameservers
+- [x] Zone **Active**
 
-## Remaining Owner clicks (minimised)
+## Remaining Owner (only when necessary)
 
-| # | Action | Why still Owner |
-|---|---|---|
-| 1 | Merge green PRs + `wrangler deploy` | Agents cannot merge/deploy |
-| 2 | Workers → `company-api` → Add custom domains: `api.` + apex (+ optionally `www`) | Dashboard bind |
-| 3 | (Optional) Create Web Analytics site → `wrangler secret put CF_WEB_ANALYTICS_TOKEN` | Credential |
-| 4 | (Optional) Search Console domain verify (DNS TXT already possible on CF zone) | Google account |
-| 5 | (Optional) Allow auto-merge + `AUTOMERGE_TOKEN` | Autonomy |
+| # | Action |
+|---|---|
+| 1 | Merge PR #25 + `wrangler deploy` |
+| 2 | Add Worker custom domains: `api.` + apex (+ www) |
+| 3 | Optional: WA site + `CF_WEB_ANALYTICS_TOKEN` |
+| 4 | Optional: Search Console verify |
+| 5 | Optional: automerge settings |
 
-**Agents have prepared:** host-aware absolute URLs, www→apex redirect in Worker, WA beacon that activates when the secret exists, cutover checklists, SEO landers, automerge no-op workflow.
+## Proceed immediately (Auto)
 
-## Agent-side cutover (no further Owner unless listed above)
-
-Once (1)+(2) complete, brand host self-describes:
-
-- `/openapi.json` `servers[0].url` = request origin  
-- `/llms.txt` + homepage curl examples rewrite to request origin  
-- `/sitemap.xml` + `/robots.txt` use absolute brand URLs  
-- HTML CSP widens only if `CF_WEB_ANALYTICS_TOKEN` is set  
+Host-aware Worker, SEO landers, marketing templates, checklists, automerge no-op — see implementation plan § Immediate vs Owner.
 
 ## Checklists
 
-| Deliverable | File |
+| Item | File |
 |---|---|
+| Exact plan (bind / WA / GSC / refs) | [`DOMAIN_ACTIVE_IMPLEMENTATION.md`](./DOMAIN_ACTIVE_IMPLEMENTATION.md) |
 | Cloudflare | [`DOMAIN_CLOUDFLARE_CHECKLIST.md`](./DOMAIN_CLOUDFLARE_CHECKLIST.md) |
 | Analytics | [`DOMAIN_ANALYTICS_CHECKLIST.md`](./DOMAIN_ANALYTICS_CHECKLIST.md) |
 | Search Console | [`DOMAIN_SEARCH_CONSOLE_CHECKLIST.md`](./DOMAIN_SEARCH_CONSOLE_CHECKLIST.md) |
 | Priority | [`DOMAIN_IMPLEMENTATION_PRIORITY.md`](./DOMAIN_IMPLEMENTATION_PRIORITY.md) |
-| Migration detail | [`DOMAIN_MIGRATION_PLAN.md`](./DOMAIN_MIGRATION_PLAN.md) |
-
-## Explicit non-actions for agents
-
-- No registrar/NS changes, no CF custom-domain attach from agent seat, no secret put, no live directory submit until bind confirmed.
