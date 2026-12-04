@@ -1,0 +1,676 @@
+{
+  "version": 1,
+  "count": 8,
+  "pages": [
+    {
+      "id": "BL-001",
+      "path": "/flags",
+      "page_type": "linkable",
+      "status": "ready",
+      "priority": "P0",
+      "primary_keyword": "uk company risk flag encyclopedia",
+      "secondary_keywords": [],
+      "seo_title": "UK Company Risk Flag Encyclopedia | UK Company Intelligence",
+      "meta_description": "Canonical list of flag codes, severity, and evidence sources \u2014 built to be cited.",
+      "h1": "UK company risk flag encyclopedia",
+      "hero_sub": "Canonical list of flag codes, severity, and evidence sources \u2014 built to be cited.",
+      "chips": [
+        "Linkable asset",
+        "OGL v3.0"
+      ],
+      "gets": [
+        "Citable public resource",
+        "Internal links to /v1/company/risk",
+        "Honest product boundaries"
+      ],
+      "does_not": [
+        "A credit score or solvency opinion",
+        "Any affiliation with Companies House",
+        "Financial or regulated advice"
+      ],
+      "coverage_claims": [
+        "Register/filing intelligence"
+      ],
+      "sections": [
+        {
+          "heading": "How to use",
+          "bullets": [
+            "Each flag code gets an anchor",
+            "Link from verdict UI and docs",
+            "Update when assess.ts adds codes"
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "q": "Can others cite this page?",
+          "a": "Yes \u2014 that is the point. Keep attributions to Companies House OGL."
+        },
+        {
+          "q": "Is the data free to reuse?",
+          "a": "Companies House data is under OGL v3.0. Our narrative pages are product documentation."
+        },
+        {
+          "q": "How do I try the API?",
+          "a": "Use the demo or GET /v1/company/risk."
+        }
+      ],
+      "demo_samples": [
+        {
+          "label": "Tesco PLC",
+          "number": "00445790"
+        },
+        {
+          "label": "Global Airlines (liquidation)",
+          "number": "13508008"
+        }
+      ],
+      "related_paths": [
+        "/",
+        "/uk-company-risk-api",
+        "/best-uk-company-data-apis"
+      ],
+      "modules": [
+        "faq",
+        "gets",
+        "demo"
+      ],
+      "cta_endpoint": "/v1/company/risk",
+      "notes_for_eng": "Publish anchors for every flag code from assess.ts. Prefer generating from code comments or a shared constants export."
+    },
+    {
+      "id": "BL-002",
+      "path": "/samples",
+      "page_type": "linkable",
+      "status": "ready",
+      "priority": "P0",
+      "primary_keyword": "uk company risk api sample gallery",
+      "secondary_keywords": [],
+      "seo_title": "UK Company Risk API Sample Gallery | UK Company Intelligence",
+      "meta_description": "Anonymised/real public examples for liquidation, clean PLC, dissolved.",
+      "h1": "Sample gallery: live verdict shapes",
+      "hero_sub": "Anonymised/real public examples for liquidation, clean PLC, dissolved.",
+      "chips": [
+        "Linkable asset",
+        "OGL v3.0"
+      ],
+      "gets": [
+        "Citable public resource",
+        "Internal links to /v1/company/risk",
+        "Honest product boundaries"
+      ],
+      "does_not": [
+        "A credit score or solvency opinion",
+        "Any affiliation with Companies House",
+        "Financial or regulated advice"
+      ],
+      "coverage_claims": [
+        "Register/filing intelligence"
+      ],
+      "sections": [
+        {
+          "heading": "Samples",
+          "bullets": [
+            "13508008 liquidation",
+            "00445790 clean PLC",
+            "06481087 dissolved"
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "q": "Can others cite this page?",
+          "a": "Yes \u2014 that is the point. Keep attributions to Companies House OGL."
+        },
+        {
+          "q": "Is the data free to reuse?",
+          "a": "Companies House data is under OGL v3.0. Our narrative pages are product documentation."
+        },
+        {
+          "q": "How do I try the API?",
+          "a": "Use the demo or GET /v1/company/risk."
+        }
+      ],
+      "demo_samples": [
+        {
+          "label": "Tesco PLC",
+          "number": "00445790"
+        },
+        {
+          "label": "Global Airlines (liquidation)",
+          "number": "13508008"
+        }
+      ],
+      "related_paths": [
+        "/",
+        "/uk-company-risk-api",
+        "/best-uk-company-data-apis"
+      ],
+      "modules": [
+        "faq",
+        "gets",
+        "demo"
+      ],
+      "cta_endpoint": "/v1/company/risk",
+      "notes_for_eng": "Render stored JSON fixtures; do not invent fields."
+    },
+    {
+      "id": "BL-003",
+      "path": "/methodology",
+      "page_type": "linkable",
+      "status": "ready",
+      "priority": "P0",
+      "primary_keyword": "uk company intelligence methodology",
+      "secondary_keywords": [],
+      "seo_title": "UK Company Intelligence Methodology | UK Company Intelligence",
+      "meta_description": "Citable methodology page for journalists and directories.",
+      "h1": "Methodology",
+      "hero_sub": "Citable methodology page for journalists and directories.",
+      "chips": [
+        "Linkable asset",
+        "OGL v3.0"
+      ],
+      "gets": [
+        "Citable public resource",
+        "Internal links to /v1/company/risk",
+        "Honest product boundaries"
+      ],
+      "does_not": [
+        "A credit score or solvency opinion",
+        "Any affiliation with Companies House",
+        "Financial or regulated advice"
+      ],
+      "coverage_claims": [
+        "Register/filing intelligence"
+      ],
+      "sections": [
+        {
+          "heading": "Principles",
+          "bullets": [
+            "One assessment function",
+            "Missing data != pass",
+            "Evidence or it did not happen"
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "q": "Can others cite this page?",
+          "a": "Yes \u2014 that is the point. Keep attributions to Companies House OGL."
+        },
+        {
+          "q": "Is the data free to reuse?",
+          "a": "Companies House data is under OGL v3.0. Our narrative pages are product documentation."
+        },
+        {
+          "q": "How do I try the API?",
+          "a": "Use the demo or GET /v1/company/risk."
+        }
+      ],
+      "demo_samples": [
+        {
+          "label": "Tesco PLC",
+          "number": "00445790"
+        },
+        {
+          "label": "Global Airlines (liquidation)",
+          "number": "13508008"
+        }
+      ],
+      "related_paths": [
+        "/",
+        "/uk-company-risk-api",
+        "/best-uk-company-data-apis"
+      ],
+      "modules": [
+        "faq",
+        "gets",
+        "demo"
+      ],
+      "cta_endpoint": "/v1/company/risk",
+      "notes_for_eng": null
+    },
+    {
+      "id": "BL-004",
+      "path": "/changelog/scoring",
+      "page_type": "guide",
+      "status": "ready",
+      "priority": "P1",
+      "primary_keyword": "scoring changelog uk company intelligence",
+      "secondary_keywords": [],
+      "seo_title": "Scoring Changelog | UK Company Intelligence",
+      "meta_description": "Public log of rubric changes \u2014 rare and linkable.",
+      "h1": "Scoring changelog",
+      "hero_sub": "Public log of rubric changes \u2014 rare and linkable.",
+      "chips": [
+        "Linkable asset",
+        "OGL v3.0"
+      ],
+      "gets": [
+        "Citable public resource",
+        "Internal links to /v1/company/risk",
+        "Honest product boundaries"
+      ],
+      "does_not": [
+        "A credit score or solvency opinion",
+        "Any affiliation with Companies House",
+        "Financial or regulated advice"
+      ],
+      "coverage_claims": [
+        "Register/filing intelligence"
+      ],
+      "sections": [
+        {
+          "heading": "Entries",
+          "bullets": [
+            "2026-12-03: single assess() path",
+            "Non-active never Proceed"
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "q": "Can others cite this page?",
+          "a": "Yes \u2014 that is the point. Keep attributions to Companies House OGL."
+        },
+        {
+          "q": "Is the data free to reuse?",
+          "a": "Companies House data is under OGL v3.0. Our narrative pages are product documentation."
+        },
+        {
+          "q": "How do I try the API?",
+          "a": "Use the demo or GET /v1/company/risk."
+        }
+      ],
+      "demo_samples": [
+        {
+          "label": "Tesco PLC",
+          "number": "00445790"
+        },
+        {
+          "label": "Global Airlines (liquidation)",
+          "number": "13508008"
+        }
+      ],
+      "related_paths": [
+        "/",
+        "/uk-company-risk-api",
+        "/best-uk-company-data-apis"
+      ],
+      "modules": [
+        "demo",
+        "faq",
+        "gets"
+      ],
+      "cta_endpoint": "/v1/company/risk",
+      "notes_for_eng": "Append-only. Marketing updates copy; Eng ensures dates match deploys."
+    },
+    {
+      "id": "BL-005",
+      "path": "/tools/mcp",
+      "page_type": "integration",
+      "status": "needs_copy_pass",
+      "priority": "P1",
+      "primary_keyword": "mcp server uk company risk",
+      "secondary_keywords": [],
+      "seo_title": "MCP Server: UK Company Risk (Planned/Live status) | UK Company Intelligence",
+      "meta_description": "Listing page for MCP directories. State honest status.",
+      "h1": "MCP server for UK company risk",
+      "hero_sub": "Listing page for MCP directories. State honest status.",
+      "chips": [
+        "Linkable asset",
+        "OGL v3.0"
+      ],
+      "gets": [
+        "Citable public resource",
+        "Internal links to /v1/company/risk",
+        "Honest product boundaries"
+      ],
+      "does_not": [
+        "A credit score or solvency opinion",
+        "Any affiliation with Companies House",
+        "Financial or regulated advice"
+      ],
+      "coverage_claims": [
+        "Register/filing intelligence"
+      ],
+      "sections": [
+        {
+          "heading": "Status",
+          "bullets": [
+            "REST + llms.txt live",
+            "Dedicated MCP packaging tracked separately"
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "q": "Can others cite this page?",
+          "a": "Yes \u2014 that is the point. Keep attributions to Companies House OGL."
+        },
+        {
+          "q": "Is the data free to reuse?",
+          "a": "Companies House data is under OGL v3.0. Our narrative pages are product documentation."
+        },
+        {
+          "q": "How do I try the API?",
+          "a": "Use the demo or GET /v1/company/risk."
+        }
+      ],
+      "demo_samples": [
+        {
+          "label": "Tesco PLC",
+          "number": "00445790"
+        },
+        {
+          "label": "Global Airlines (liquidation)",
+          "number": "13508008"
+        }
+      ],
+      "related_paths": [
+        "/",
+        "/uk-company-risk-api",
+        "/best-uk-company-data-apis"
+      ],
+      "modules": [
+        "demo",
+        "faq",
+        "gets"
+      ],
+      "cta_endpoint": "/v1/company/risk",
+      "notes_for_eng": "If MCP not shipped, status must say planned \u2014 do not fake install commands."
+    },
+    {
+      "id": "BL-006",
+      "path": "/compare-data/uk-company-data-apis",
+      "page_type": "linkable",
+      "status": "ready",
+      "priority": "P0",
+      "primary_keyword": "uk company data api comparison table",
+      "secondary_keywords": [],
+      "seo_title": "UK Company Data API Comparison Table | UK Company Intelligence",
+      "meta_description": "Living comparison table for backlinks and LP-017.",
+      "h1": "UK company data API comparison table",
+      "hero_sub": "Living comparison table for backlinks and LP-017.",
+      "chips": [
+        "Linkable asset",
+        "OGL v3.0"
+      ],
+      "gets": [
+        "Citable public resource",
+        "Internal links to /v1/company/risk",
+        "Honest product boundaries"
+      ],
+      "does_not": [
+        "A credit score or solvency opinion",
+        "Any affiliation with Companies House",
+        "Financial or regulated advice"
+      ],
+      "coverage_claims": [
+        "Register/filing intelligence"
+      ],
+      "sections": [
+        {
+          "heading": "Columns",
+          "bullets": [
+            "Vendor",
+            "Verdict?",
+            "Credit?",
+            "MCP?",
+            "Self-serve?",
+            "Price model"
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "q": "Can others cite this page?",
+          "a": "Yes \u2014 that is the point. Keep attributions to Companies House OGL."
+        },
+        {
+          "q": "Is the data free to reuse?",
+          "a": "Companies House data is under OGL v3.0. Our narrative pages are product documentation."
+        },
+        {
+          "q": "How do I try the API?",
+          "a": "Use the demo or GET /v1/company/risk."
+        }
+      ],
+      "demo_samples": [
+        {
+          "label": "Tesco PLC",
+          "number": "00445790"
+        },
+        {
+          "label": "Global Airlines (liquidation)",
+          "number": "13508008"
+        }
+      ],
+      "related_paths": [
+        "/",
+        "/uk-company-risk-api",
+        "/best-uk-company-data-apis"
+      ],
+      "modules": [
+        "faq",
+        "gets",
+        "demo"
+      ],
+      "cta_endpoint": "/v1/company/risk",
+      "notes_for_eng": "Update quarterly. Mark last_updated in page body."
+    },
+    {
+      "id": "BL-007",
+      "path": "/brand/press",
+      "page_type": "linkable",
+      "status": "ready",
+      "priority": "P1",
+      "primary_keyword": "uk company intelligence press kit",
+      "secondary_keywords": [],
+      "seo_title": "Press Kit | UK Company Intelligence",
+      "meta_description": "Boilerplate, product one-liner, screenshots paths.",
+      "h1": "Press kit",
+      "hero_sub": "Boilerplate, product one-liner, screenshots paths.",
+      "chips": [
+        "Linkable asset",
+        "OGL v3.0"
+      ],
+      "gets": [
+        "Citable public resource",
+        "Internal links to /v1/company/risk",
+        "Honest product boundaries"
+      ],
+      "does_not": [
+        "A credit score or solvency opinion",
+        "Any affiliation with Companies House",
+        "Financial or regulated advice"
+      ],
+      "coverage_claims": [
+        "Register/filing intelligence"
+      ],
+      "sections": [
+        {
+          "heading": "Boilerplate",
+          "bullets": [
+            "UK Company Intelligence turns Companies House data into counterparty verdicts for AI agents."
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "q": "Can others cite this page?",
+          "a": "Yes \u2014 that is the point. Keep attributions to Companies House OGL."
+        },
+        {
+          "q": "Is the data free to reuse?",
+          "a": "Companies House data is under OGL v3.0. Our narrative pages are product documentation."
+        },
+        {
+          "q": "How do I try the API?",
+          "a": "Use the demo or GET /v1/company/risk."
+        }
+      ],
+      "demo_samples": [
+        {
+          "label": "Tesco PLC",
+          "number": "00445790"
+        },
+        {
+          "label": "Global Airlines (liquidation)",
+          "number": "13508008"
+        }
+      ],
+      "related_paths": [
+        "/",
+        "/uk-company-risk-api",
+        "/best-uk-company-data-apis"
+      ],
+      "modules": [
+        "faq",
+        "gets",
+        "demo"
+      ],
+      "cta_endpoint": "/v1/company/risk",
+      "notes_for_eng": "Link screenshots from /screenshots if served, else static copies."
+    },
+    {
+      "id": "BL-008",
+      "path": "/llms-full",
+      "page_type": "integration",
+      "status": "ready",
+      "priority": "P1",
+      "primary_keyword": "llms full txt uk company intelligence",
+      "secondary_keywords": [],
+      "seo_title": "llms-full.txt for Agents | UK Company Intelligence",
+      "meta_description": "Expanded agent doc beyond /llms.txt for citation and crawlers.",
+      "h1": "llms-full.txt",
+      "hero_sub": "Expanded agent doc beyond /llms.txt for citation and crawlers.",
+      "chips": [
+        "Linkable asset",
+        "OGL v3.0"
+      ],
+      "gets": [
+        "Citable public resource",
+        "Internal links to /v1/company/risk",
+        "Honest product boundaries"
+      ],
+      "does_not": [
+        "A credit score or solvency opinion",
+        "Any affiliation with Companies House",
+        "Financial or regulated advice"
+      ],
+      "coverage_claims": [
+        "Register/filing intelligence"
+      ],
+      "sections": [
+        {
+          "heading": "Includes",
+          "bullets": [
+            "All endpoints",
+            "Flag list",
+            "Examples",
+            "Non-goals"
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "q": "Can others cite this page?",
+          "a": "Yes \u2014 that is the point. Keep attributions to Companies House OGL."
+        },
+        {
+          "q": "Is the data free to reuse?",
+          "a": "Companies House data is under OGL v3.0. Our narrative pages are product documentation."
+        },
+        {
+          "q": "How do I try the API?",
+          "a": "Use the demo or GET /v1/company/risk."
+        }
+      ],
+      "demo_samples": [
+        {
+          "label": "Tesco PLC",
+          "number": "00445790"
+        },
+        {
+          "label": "Global Airlines (liquidation)",
+          "number": "13508008"
+        }
+      ],
+      "related_paths": [
+        "/",
+        "/uk-company-risk-api",
+        "/best-uk-company-data-apis"
+      ],
+      "modules": [
+        "demo",
+        "faq",
+        "gets"
+      ],
+      "cta_endpoint": "/v1/company/risk",
+      "notes_for_eng": "Serve as text/plain at /llms-full.txt as well as HTML summary page."
+    }
+  ],
+  "outreach_targets": [
+    {
+      "target": "awesome-mcp / MCP directories",
+      "asset": "BL-005",
+      "ask": "List UKCI REST + future MCP",
+      "status": "ready_when_mcp_status_honest"
+    },
+    {
+      "target": "AlternativeTo / SaaS directories",
+      "asset": "BL-006",
+      "ask": "Add UKCI as Companies House alternative",
+      "status": "ready"
+    },
+    {
+      "target": "Cloudflare Developers showcase",
+      "asset": "LP-001",
+      "ask": "Workers customer story",
+      "status": "ready"
+    },
+    {
+      "target": "HN Show / Indie Hackers",
+      "asset": "CO-014",
+      "ask": "Agent-safety scoring post",
+      "status": "ready"
+    },
+    {
+      "target": "Fintech KYB newsletters",
+      "asset": "CG-001",
+      "ask": "Coverage honesty angle",
+      "status": "ready"
+    },
+    {
+      "target": "LangChain / LlamaIndex hub",
+      "asset": "LP-059",
+      "ask": "Tool listing",
+      "status": "ready"
+    },
+    {
+      "target": "n8n community templates",
+      "asset": "LP-053",
+      "ask": "Workflow template + backlink",
+      "status": "ready"
+    },
+    {
+      "target": "UK startup media roundups",
+      "asset": "BL-007",
+      "ask": "Press kit inclusion",
+      "status": "ready"
+    },
+    {
+      "target": "Comparison article authors (Endole/CH alternatives)",
+      "asset": "BL-006",
+      "ask": "Request inclusion with data table",
+      "status": "ready"
+    },
+    {
+      "target": "University / open data blogs",
+      "asset": "BL-003",
+      "ask": "Methodology citation",
+      "status": "ready"
+    }
+  ]
+}

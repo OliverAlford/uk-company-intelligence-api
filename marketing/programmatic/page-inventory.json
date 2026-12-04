@@ -1,0 +1,4469 @@
+{
+  "version": 1,
+  "updated": "2026-12-04",
+  "ranking_method": "opportunity_score = traffic_score (1-100 directional UK interest) \u00d7 commercial_weight (1-5). Re-rank with GSC/Ahrefs when available.",
+  "count": 95,
+  "by_page_type": {
+    "comparison": 10,
+    "guide": 22,
+    "industry": 21,
+    "landing": 34,
+    "product": 1,
+    "status_signal": 7
+  },
+  "build_first_20": [
+    "/company-check",
+    "/check-company-number",
+    "/companies-house-api-alternative",
+    "/guides/liquidation-meaning",
+    "/liquidation-check",
+    "/directors/check",
+    "/strike-off-check",
+    "/vs/endole",
+    "/guides/limited-company-vetting",
+    "/how-to-vet-uk-company",
+    "/due-diligence-checklist",
+    "/directors/search",
+    "/uk-company-risk-api",
+    "/due-diligence/uk-company",
+    "/guides/still-trading",
+    "/still-trading-check",
+    "/guides/strike-off-explained",
+    "/kyb-api",
+    "/guides/how-to-search-companies-house",
+    "/guides/who-owns-uk-company"
+  ],
+  "pages": [
+    {
+      "id": "PSEO-001",
+      "template": "TPL-SIGNAL",
+      "page_type": "landing",
+      "primary_keyword": "company check",
+      "theme": "company_checks",
+      "traffic_score": 92,
+      "commercial_weight": 5,
+      "priority_score": 460,
+      "status": "ready",
+      "h1": "Company check",
+      "source_term_rank": 1,
+      "path": "/company-check",
+      "build_rank": 1,
+      "demo_samples": [
+        {
+          "label": "Tesco PLC",
+          "number": "00445790"
+        },
+        {
+          "label": "Global Airlines (liquidation)",
+          "number": "13508008"
+        },
+        {
+          "label": "Dissolved company",
+          "number": "06481087"
+        }
+      ],
+      "modules": [
+        "demo",
+        "faq",
+        "curl"
+      ],
+      "does_not": [
+        "A credit score or solvency opinion",
+        "Sector licences (FCA/CQC/etc.) unless explicitly stated",
+        "Any affiliation with Companies House",
+        "Financial or regulated advice"
+      ],
+      "cta_endpoint": "/v1/company/risk",
+      "hero_sub": "UK Company Intelligence: check Companies House signals via /v1/company/risk for \u201ccompany check\u201d."
+    },
+    {
+      "id": "PSEO-002",
+      "template": "TPL-SIGNAL",
+      "page_type": "landing",
+      "primary_keyword": "check company number",
+      "theme": "company_checks",
+      "traffic_score": 85,
+      "commercial_weight": 5,
+      "priority_score": 425,
+      "status": "ready",
+      "h1": "Check company number",
+      "source_term_rank": 2,
+      "path": "/check-company-number",
+      "build_rank": 2,
+      "demo_samples": [
+        {
+          "label": "Tesco PLC",
+          "number": "00445790"
+        },
+        {
+          "label": "Global Airlines (liquidation)",
+          "number": "13508008"
+        },
+        {
+          "label": "Dissolved company",
+          "number": "06481087"
+        }
+      ],
+      "modules": [
+        "demo",
+        "faq",
+        "curl"
+      ],
+      "does_not": [
+        "A credit score or solvency opinion",
+        "Sector licences (FCA/CQC/etc.) unless explicitly stated",
+        "Any affiliation with Companies House",
+        "Financial or regulated advice"
+      ],
+      "cta_endpoint": "/v1/company/risk",
+      "hero_sub": "UK Company Intelligence: check Companies House signals via /v1/company/risk for \u201ccheck company number\u201d."
+    },
+    {
+      "id": "PSEO-003",
+      "template": "TPL-COMPARE",
+      "page_type": "comparison",
+      "primary_keyword": "companies house api",
+      "theme": "companies_house",
+      "traffic_score": 75,
+      "commercial_weight": 5,
+      "priority_score": 375,
+      "status": "ready",
+      "h1": "Companies house api",
+      "source_term_rank": 3,
+      "path": "/companies-house-api-alternative",
+      "build_rank": 3,
+      "demo_samples": [
+        {
+          "label": "Tesco PLC",
+          "number": "00445790"
+        },
+        {
+          "label": "Global Airlines (liquidation)",
+          "number": "13508008"
+        },
+        {
+          "label": "Dissolved company",
+          "number": "06481087"
+        }
+      ],
+      "modules": [
+        "demo",
+        "faq",
+        "curl"
+      ],
+      "does_not": [
+        "A credit score or solvency opinion",
+        "Sector licences (FCA/CQC/etc.) unless explicitly stated",
+        "Any affiliation with Companies House",
+        "Financial or regulated advice"
+      ],
+      "cta_endpoint": "/v1/company/risk",
+      "hero_sub": "UK Company Intelligence: check Companies House signals via /v1/company/risk for \u201ccompanies house api\u201d."
+    },
+    {
+      "id": "EDU-liquidation-meaning",
+      "template": "TPL-EDU",
+      "page_type": "guide",
+      "primary_keyword": "company in liquidation check",
+      "theme": "companies_house",
+      "traffic_score": 70,
+      "commercial_weight": 5,
+      "priority_score": 350,
+      "status": "ready",
+      "h1": "Company in liquidation meaning",
+      "hero_sub": "Educational guide with a live UK company risk demo.",
+      "modules": [
+        "demo",
+        "faq",
+        "curl"
+      ],
+      "demo_samples": [
+        {
+          "label": "Tesco PLC",
+          "number": "00445790"
+        },
+        {
+          "label": "Global Airlines (liquidation)",
+          "number": "13508008"
+        },
+        {
+          "label": "Dissolved company",
+          "number": "06481087"
+        }
+      ],
+      "path": "/guides/liquidation-meaning",
+      "build_rank": 4,
+      "does_not": [
+        "A credit score or solvency opinion",
+        "Sector licences (FCA/CQC/etc.) unless explicitly stated",
+        "Any affiliation with Companies House",
+        "Financial or regulated advice"
+      ],
+      "cta_endpoint": "/v1/company/risk",
+      "seo_title": "Company in liquidation meaning | UK Company Intelligence",
+      "meta_description": "Educational guide with a live UK company risk demo."
+    },
+    {
+      "id": "PSEO-004",
+      "template": "TPL-SIGNAL",
+      "page_type": "landing",
+      "primary_keyword": "company in liquidation check",
+      "theme": "company_checks",
+      "traffic_score": 70,
+      "commercial_weight": 5,
+      "priority_score": 350,
+      "status": "ready",
+      "h1": "Company in liquidation check",
+      "source_term_rank": 4,
+      "path": "/liquidation-check",
+      "build_rank": 5,
+      "demo_samples": [
+        {
+          "label": "Tesco PLC",
+          "number": "00445790"
+        },
+        {
+          "label": "Global Airlines (liquidation)",
+          "number": "13508008"
+        },
+        {
+          "label": "Dissolved company",
+          "number": "06481087"
+        }
+      ],
+      "modules": [
+        "demo",
+        "faq",
+        "curl"
+      ],
+      "does_not": [
+        "A credit score or solvency opinion",
+        "Sector licences (FCA/CQC/etc.) unless explicitly stated",
+        "Any affiliation with Companies House",
+        "Financial or regulated advice"
+      ],
+      "cta_endpoint": "/v1/company/risk",
+      "hero_sub": "UK Company Intelligence: check Companies House signals via /v1/company/risk for \u201ccompany in liquidation check\u201d."
+    },
+    {
+      "id": "PSEO-006",
+      "template": "TPL-BI",
+      "page_type": "landing",
+      "primary_keyword": "check company directors",
+      "theme": "company_directors",
+      "traffic_score": 68,
+      "commercial_weight": 5,
+      "priority_score": 340,
+      "status": "ready",
+      "h1": "Check company directors",
+      "source_term_rank": 6,
+      "path": "/directors/check",
+      "build_rank": 6,
+      "demo_samples": [
+        {
+          "label": "Tesco PLC",
+          "number": "00445790"
+        },
+        {
+          "label": "Global Airlines (liquidation)",
+          "number": "13508008"
+        },
+        {
+          "label": "Dissolved company",
+          "number": "06481087"
+        }
+      ],
+      "modules": [
+        "demo",
+        "faq",
+        "curl"
+      ],
+      "does_not": [
+        "A credit score or solvency opinion",
+        "Sector licences (FCA/CQC/etc.) unless explicitly stated",
+        "Any affiliation with Companies House",
+        "Financial or regulated advice"
+      ],
+      "cta_endpoint": "/v1/company/risk",
+      "hero_sub": "UK Company Intelligence: check Companies House signals via /v1/company/risk for \u201ccheck company directors\u201d."
+    },
+    {
+      "id": "PSEO-007",
+      "template": "TPL-SIGNAL",
+      "page_type": "landing",
+      "primary_keyword": "strike off check",
+      "theme": "company_checks",
+      "traffic_score": 68,
+      "commercial_weight": 5,
+      "priority_score": 340,
+      "status": "ready",
+      "h1": "Strike off check",
+      "source_term_rank": 7,
+      "path": "/strike-off-check",
+      "build_rank": 7,
+      "demo_samples": [
+        {
+          "label": "Tesco PLC",
+          "number": "00445790"
+        },
+        {
+          "label": "Global Airlines (liquidation)",
+          "number": "13508008"
+        },
+        {
+          "label": "Dissolved company",
+          "number": "06481087"
+        }
+      ],
+      "modules": [
+        "demo",
+        "faq",
+        "curl"
+      ],
+      "does_not": [
+        "A credit score or solvency opinion",
+        "Sector licences (FCA/CQC/etc.) unless explicitly stated",
+        "Any affiliation with Companies House",
+        "Financial or regulated advice"
+      ],
+      "cta_endpoint": "/v1/company/risk",
+      "hero_sub": "UK Company Intelligence: check Companies House signals via /v1/company/risk for \u201cstrike off check\u201d."
+    },
+    {
+      "id": "PSEO-010",
+      "template": "TPL-COMPARE",
+      "page_type": "comparison",
+      "primary_keyword": "endole",
+      "theme": "business_intelligence",
+      "traffic_score": 80,
+      "commercial_weight": 4,
+      "priority_score": 320,
+      "status": "ready",
+      "h1": "Endole",
+      "source_term_rank": 10,
+      "path": "/vs/endole",
+      "build_rank": 8,
+      "demo_samples": [
+        {
+          "label": "Tesco PLC",
+          "number": "00445790"
+        },
+        {
+          "label": "Global Airlines (liquidation)",
+          "number": "13508008"
+        },
+        {
+          "label": "Dissolved company",
+          "number": "06481087"
+        }
+      ],
+      "modules": [
+        "demo",
+        "faq",
+        "curl"
+      ],
+      "does_not": [
+        "A credit score or solvency opinion",
+        "Sector licences (FCA/CQC/etc.) unless explicitly stated",
+        "Any affiliation with Companies House",
+        "Financial or regulated advice"
+      ],
+      "cta_endpoint": "/v1/company/risk",
+      "hero_sub": "UK Company Intelligence: check Companies House signals via /v1/company/risk for \u201cendole\u201d."
+    },
+    {
+      "id": "EDU-limited-company-vetting",
+      "template": "TPL-EDU",
+      "page_type": "guide",
+      "primary_keyword": "how to vet a uk limited company",
+      "theme": "companies_house",
+      "traffic_score": 64,
+      "commercial_weight": 5,
+      "priority_score": 320,
+      "status": "ready",
+      "h1": "How to vet a UK limited company",
+      "hero_sub": "Educational guide with a live UK company risk demo.",
+      "modules": [
+        "demo",
+        "faq",
+        "curl"
+      ],
+      "demo_samples": [
+        {
+          "label": "Tesco PLC",
+          "number": "00445790"
+        },
+        {
+          "label": "Global Airlines (liquidation)",
+          "number": "13508008"
+        },
+        {
+          "label": "Dissolved company",
+          "number": "06481087"
+        }
+      ],
+      "path": "/guides/limited-company-vetting",
+      "build_rank": 9,
+      "does_not": [
+        "A credit score or solvency opinion",
+        "Sector licences (FCA/CQC/etc.) unless explicitly stated",
+        "Any affiliation with Companies House",
+        "Financial or regulated advice"
+      ],
+      "cta_endpoint": "/v1/company/risk",
+      "seo_title": "How to vet a UK limited company | UK Company Intelligence",
+      "meta_description": "Educational guide with a live UK company risk demo."
+    },
+    {
+      "id": "PSEO-011",
+      "template": "TPL-EDU",
+      "page_type": "guide",
+      "primary_keyword": "how to vet a uk limited company",
+      "theme": "due_diligence",
+      "traffic_score": 64,
+      "commercial_weight": 5,
+      "priority_score": 320,
+      "status": "ready",
+      "h1": "How to vet a uk limited company",
+      "source_term_rank": 11,
+      "path": "/how-to-vet-uk-company",
+      "build_rank": 10,
+      "demo_samples": [
+        {
+          "label": "Tesco PLC",
+          "number": "00445790"
+        },
+        {
+          "label": "Global Airlines (liquidation)",
+          "number": "13508008"
+        },
+        {
+          "label": "Dissolved company",
+          "number": "06481087"
+        }
+      ],
+      "modules": [
+        "demo",
+        "faq",
+        "curl"
+      ],
+      "does_not": [
+        "A credit score or solvency opinion",
+        "Sector licences (FCA/CQC/etc.) unless explicitly stated",
+        "Any affiliation with Companies House",
+        "Financial or regulated advice"
+      ],
+      "cta_endpoint": "/v1/company/risk",
+      "hero_sub": "UK Company Intelligence: check Companies House signals via /v1/company/risk for \u201chow to vet a uk limited company\u201d."
+    },
+    {
+      "id": "PSEO-012",
+      "template": "TPL-EDU",
+      "page_type": "guide",
+      "primary_keyword": "due diligence checklist uk company",
+      "theme": "due_diligence",
+      "traffic_score": 62,
+      "commercial_weight": 5,
+      "priority_score": 310,
+      "status": "ready",
+      "h1": "Due diligence checklist uk company",
+      "source_term_rank": 12,
+      "path": "/due-diligence-checklist",
+      "build_rank": 11,
+      "demo_samples": [
+        {
+          "label": "Tesco PLC",
+          "number": "00445790"
+        },
+        {
+          "label": "Global Airlines (liquidation)",
+          "number": "13508008"
+        },
+        {
+          "label": "Dissolved company",
+          "number": "06481087"
+        }
+      ],
+      "modules": [
+        "demo",
+        "faq",
+        "curl"
+      ],
+      "does_not": [
+        "A credit score or solvency opinion",
+        "Sector licences (FCA/CQC/etc.) unless explicitly stated",
+        "Any affiliation with Companies House",
+        "Financial or regulated advice"
+      ],
+      "cta_endpoint": "/v1/company/risk",
+      "hero_sub": "UK Company Intelligence: check Companies House signals via /v1/company/risk for \u201cdue diligence checklist uk company\u201d."
+    },
+    {
+      "id": "PSEO-013",
+      "template": "TPL-BI",
+      "page_type": "landing",
+      "primary_keyword": "company directors search uk",
+      "theme": "company_directors",
+      "traffic_score": 75,
+      "commercial_weight": 4,
+      "priority_score": 300,
+      "status": "ready",
+      "h1": "Company directors search uk",
+      "source_term_rank": 13,
+      "path": "/directors/search",
+      "build_rank": 12,
+      "demo_samples": [
+        {
+          "label": "Tesco PLC",
+          "number": "00445790"
+        },
+        {
+          "label": "Global Airlines (liquidation)",
+          "number": "13508008"
+        },
+        {
+          "label": "Dissolved company",
+          "number": "06481087"
+        }
+      ],
+      "modules": [
+        "demo",
+        "faq",
+        "curl"
+      ],
+      "does_not": [
+        "A credit score or solvency opinion",
+        "Sector licences (FCA/CQC/etc.) unless explicitly stated",
+        "Any affiliation with Companies House",
+        "Financial or regulated advice"
+      ],
+      "cta_endpoint": "/v1/company/risk",
+      "hero_sub": "UK Company Intelligence: check Companies House signals via /v1/company/risk for \u201ccompany directors search uk\u201d."
+    },
+    {
+      "id": "CORE-uk-company-risk-api",
+      "template": "TPL-BI",
+      "page_type": "product",
+      "primary_keyword": "uk company risk api",
+      "theme": "company_checks",
+      "traffic_score": 60,
+      "commercial_weight": 5,
+      "priority_score": 300,
+      "status": "ready",
+      "h1": "UK Company Risk API",
+      "hero_sub": "Decision-ready UK company intelligence from Companies House public data.",
+      "modules": [
+        "demo",
+        "gets",
+        "verdict_table",
+        "curl",
+        "tool",
+        "faq"
+      ],
+      "demo_samples": [
+        {
+          "label": "Tesco PLC",
+          "number": "00445790"
+        },
+        {
+          "label": "Global Airlines (liquidation)",
+          "number": "13508008"
+        },
+        {
+          "label": "Dissolved company",
+          "number": "06481087"
+        }
+      ],
+      "path": "/uk-company-risk-api",
+      "build_rank": 13,
+      "does_not": [
+        "A credit score or solvency opinion",
+        "Sector licences (FCA/CQC/etc.) unless explicitly stated",
+        "Any affiliation with Companies House",
+        "Financial or regulated advice"
+      ],
+      "cta_endpoint": "/v1/company/risk",
+      "seo_title": "UK Company Risk API | UK Company Intelligence",
+      "meta_description": "Decision-ready UK company intelligence from Companies House public data."
+    },
+    {
+      "id": "PSEO-014",
+      "template": "TPL-BI",
+      "page_type": "landing",
+      "primary_keyword": "company due diligence uk",
+      "theme": "due_diligence",
+      "traffic_score": 58,
+      "commercial_weight": 5,
+      "priority_score": 290,
+      "status": "ready",
+      "h1": "Company due diligence uk",
+      "source_term_rank": 14,
+      "path": "/due-diligence/uk-company",
+      "build_rank": 14,
+      "demo_samples": [
+        {
+          "label": "Tesco PLC",
+          "number": "00445790"
+        },
+        {
+          "label": "Global Airlines (liquidation)",
+          "number": "13508008"
+        },
+        {
+          "label": "Dissolved company",
+          "number": "06481087"
+        }
+      ],
+      "modules": [
+        "demo",
+        "faq",
+        "curl"
+      ],
+      "does_not": [
+        "A credit score or solvency opinion",
+        "Sector licences (FCA/CQC/etc.) unless explicitly stated",
+        "Any affiliation with Companies House",
+        "Financial or regulated advice"
+      ],
+      "cta_endpoint": "/v1/company/risk",
+      "hero_sub": "UK Company Intelligence: check Companies House signals via /v1/company/risk for \u201ccompany due diligence uk\u201d."
+    },
+    {
+      "id": "EDU-still-trading",
+      "template": "TPL-EDU",
+      "page_type": "guide",
+      "primary_keyword": "is a company still trading",
+      "theme": "companies_house",
+      "traffic_score": 72,
+      "commercial_weight": 4,
+      "priority_score": 288,
+      "status": "ready",
+      "h1": "Is a UK company still trading?",
+      "hero_sub": "Educational guide with a live UK company risk demo.",
+      "modules": [
+        "demo",
+        "faq",
+        "curl"
+      ],
+      "demo_samples": [
+        {
+          "label": "Tesco PLC",
+          "number": "00445790"
+        },
+        {
+          "label": "Global Airlines (liquidation)",
+          "number": "13508008"
+        },
+        {
+          "label": "Dissolved company",
+          "number": "06481087"
+        }
+      ],
+      "path": "/guides/still-trading",
+      "build_rank": 15,
+      "does_not": [
+        "A credit score or solvency opinion",
+        "Sector licences (FCA/CQC/etc.) unless explicitly stated",
+        "Any affiliation with Companies House",
+        "Financial or regulated advice"
+      ],
+      "cta_endpoint": "/v1/company/risk",
+      "seo_title": "Is a UK company still trading? | UK Company Intelligence",
+      "meta_description": "Educational guide with a live UK company risk demo."
+    },
+    {
+      "id": "PSEO-015",
+      "template": "TPL-SIGNAL",
+      "page_type": "landing",
+      "primary_keyword": "is a company still trading",
+      "theme": "company_checks",
+      "traffic_score": 72,
+      "commercial_weight": 4,
+      "priority_score": 288,
+      "status": "ready",
+      "h1": "Is a company still trading",
+      "source_term_rank": 15,
+      "path": "/still-trading-check",
+      "build_rank": 16,
+      "demo_samples": [
+        {
+          "label": "Tesco PLC",
+          "number": "00445790"
+        },
+        {
+          "label": "Global Airlines (liquidation)",
+          "number": "13508008"
+        },
+        {
+          "label": "Dissolved company",
+          "number": "06481087"
+        }
+      ],
+      "modules": [
+        "demo",
+        "faq",
+        "curl"
+      ],
+      "does_not": [
+        "A credit score or solvency opinion",
+        "Sector licences (FCA/CQC/etc.) unless explicitly stated",
+        "Any affiliation with Companies House",
+        "Financial or regulated advice"
+      ],
+      "cta_endpoint": "/v1/company/risk",
+      "hero_sub": "UK Company Intelligence: check Companies House signals via /v1/company/risk for \u201cis a company still trading\u201d."
+    },
+    {
+      "id": "PSEO-017",
+      "template": "TPL-EDU",
+      "page_type": "guide",
+      "primary_keyword": "companies house strike off",
+      "theme": "company_checks",
+      "traffic_score": 68,
+      "commercial_weight": 4,
+      "priority_score": 272,
+      "status": "ready",
+      "h1": "Companies house strike off",
+      "source_term_rank": 17,
+      "path": "/guides/strike-off-explained",
+      "build_rank": 17,
+      "demo_samples": [
+        {
+          "label": "Tesco PLC",
+          "number": "00445790"
+        },
+        {
+          "label": "Global Airlines (liquidation)",
+          "number": "13508008"
+        },
+        {
+          "label": "Dissolved company",
+          "number": "06481087"
+        }
+      ],
+      "modules": [
+        "demo",
+        "faq",
+        "curl"
+      ],
+      "does_not": [
+        "A credit score or solvency opinion",
+        "Sector licences (FCA/CQC/etc.) unless explicitly stated",
+        "Any affiliation with Companies House",
+        "Financial or regulated advice"
+      ],
+      "cta_endpoint": "/v1/company/risk",
+      "hero_sub": "UK Company Intelligence: check Companies House signals via /v1/company/risk for \u201ccompanies house strike off\u201d."
+    },
+    {
+      "id": "PSEO-018",
+      "template": "TPL-BI",
+      "page_type": "landing",
+      "primary_keyword": "kyb api",
+      "theme": "due_diligence",
+      "traffic_score": 54,
+      "commercial_weight": 5,
+      "priority_score": 270,
+      "status": "ready",
+      "h1": "Kyb api",
+      "source_term_rank": 18,
+      "path": "/kyb-api",
+      "build_rank": 18,
+      "demo_samples": [
+        {
+          "label": "Tesco PLC",
+          "number": "00445790"
+        },
+        {
+          "label": "Global Airlines (liquidation)",
+          "number": "13508008"
+        },
+        {
+          "label": "Dissolved company",
+          "number": "06481087"
+        }
+      ],
+      "modules": [
+        "demo",
+        "faq",
+        "curl"
+      ],
+      "does_not": [
+        "A credit score or solvency opinion",
+        "Sector licences (FCA/CQC/etc.) unless explicitly stated",
+        "Any affiliation with Companies House",
+        "Financial or regulated advice"
+      ],
+      "cta_endpoint": "/v1/company/risk",
+      "hero_sub": "UK Company Intelligence: check Companies House signals via /v1/company/risk for \u201ckyb api\u201d."
+    },
+    {
+      "id": "PSEO-019",
+      "template": "TPL-EDU",
+      "page_type": "guide",
+      "primary_keyword": "companies house search",
+      "theme": "companies_house",
+      "traffic_score": 88,
+      "commercial_weight": 3,
+      "priority_score": 264,
+      "status": "ready",
+      "h1": "Companies house search",
+      "source_term_rank": 19,
+      "path": "/guides/how-to-search-companies-house",
+      "build_rank": 19,
+      "demo_samples": [
+        {
+          "label": "Tesco PLC",
+          "number": "00445790"
+        },
+        {
+          "label": "Global Airlines (liquidation)",
+          "number": "13508008"
+        },
+        {
+          "label": "Dissolved company",
+          "number": "06481087"
+        }
+      ],
+      "modules": [
+        "demo",
+        "faq",
+        "curl"
+      ],
+      "does_not": [
+        "A credit score or solvency opinion",
+        "Sector licences (FCA/CQC/etc.) unless explicitly stated",
+        "Any affiliation with Companies House",
+        "Financial or regulated advice"
+      ],
+      "cta_endpoint": "/v1/company/risk",
+      "hero_sub": "UK Company Intelligence: check Companies House signals via /v1/company/risk for \u201ccompanies house search\u201d."
+    },
+    {
+      "id": "PSEO-020",
+      "template": "TPL-EDU",
+      "page_type": "guide",
+      "primary_keyword": "who owns a uk company",
+      "theme": "company_directors",
+      "traffic_score": 66,
+      "commercial_weight": 4,
+      "priority_score": 264,
+      "status": "ready",
+      "h1": "Who owns a uk company",
+      "source_term_rank": 20,
+      "path": "/guides/who-owns-uk-company",
+      "build_rank": 20,
+      "demo_samples": [
+        {
+          "label": "Tesco PLC",
+          "number": "00445790"
+        },
+        {
+          "label": "Global Airlines (liquidation)",
+          "number": "13508008"
+        },
+        {
+          "label": "Dissolved company",
+          "number": "06481087"
+        }
+      ],
+      "modules": [
+        "demo",
+        "faq",
+        "curl"
+      ],
+      "does_not": [
+        "A credit score or solvency opinion",
+        "Sector licences (FCA/CQC/etc.) unless explicitly stated",
+        "Any affiliation with Companies House",
+        "Financial or regulated advice"
+      ],
+      "cta_endpoint": "/v1/company/risk",
+      "hero_sub": "UK Company Intelligence: check Companies House signals via /v1/company/risk for \u201cwho owns a uk company\u201d."
+    },
+    {
+      "id": "PSEO-022",
+      "template": "TPL-COMPARE",
+      "page_type": "comparison",
+      "primary_keyword": "company data api uk",
+      "theme": "business_intelligence",
+      "traffic_score": 50,
+      "commercial_weight": 5,
+      "priority_score": 250,
+      "status": "ready",
+      "h1": "Company data api uk",
+      "source_term_rank": 22,
+      "path": "/best-uk-company-data-apis",
+      "build_rank": 21,
+      "demo_samples": [
+        {
+          "label": "Tesco PLC",
+          "number": "00445790"
+        },
+        {
+          "label": "Global Airlines (liquidation)",
+          "number": "13508008"
+        },
+        {
+          "label": "Dissolved company",
+          "number": "06481087"
+        }
+      ],
+      "modules": [
+        "demo",
+        "faq",
+        "curl"
+      ],
+      "does_not": [
+        "A credit score or solvency opinion",
+        "Sector licences (FCA/CQC/etc.) unless explicitly stated",
+        "Any affiliation with Companies House",
+        "Financial or regulated advice"
+      ],
+      "cta_endpoint": "/v1/company/risk",
+      "hero_sub": "UK Company Intelligence: check Companies House signals via /v1/company/risk for \u201ccompany data api uk\u201d."
+    },
+    {
+      "id": "PSEO-023",
+      "template": "TPL-BI",
+      "page_type": "landing",
+      "primary_keyword": "supplier due diligence uk",
+      "theme": "due_diligence",
+      "traffic_score": 50,
+      "commercial_weight": 5,
+      "priority_score": 250,
+      "status": "ready",
+      "h1": "Supplier due diligence uk",
+      "source_term_rank": 23,
+      "path": "/supplier-due-diligence",
+      "build_rank": 22,
+      "demo_samples": [
+        {
+          "label": "Tesco PLC",
+          "number": "00445790"
+        },
+        {
+          "label": "Global Airlines (liquidation)",
+          "number": "13508008"
+        },
+        {
+          "label": "Dissolved company",
+          "number": "06481087"
+        }
+      ],
+      "modules": [
+        "demo",
+        "faq",
+        "curl"
+      ],
+      "does_not": [
+        "A credit score or solvency opinion",
+        "Sector licences (FCA/CQC/etc.) unless explicitly stated",
+        "Any affiliation with Companies House",
+        "Financial or regulated advice"
+      ],
+      "cta_endpoint": "/v1/company/risk",
+      "hero_sub": "UK Company Intelligence: check Companies House signals via /v1/company/risk for \u201csupplier due diligence uk\u201d."
+    },
+    {
+      "id": "PSEO-024",
+      "template": "TPL-BI",
+      "page_type": "landing",
+      "primary_keyword": "free company check uk",
+      "theme": "company_checks",
+      "traffic_score": 62,
+      "commercial_weight": 4,
+      "priority_score": 248,
+      "status": "ready",
+      "h1": "Free company check uk",
+      "source_term_rank": 24,
+      "path": "/free-beta-company-risk-api",
+      "build_rank": 23,
+      "demo_samples": [
+        {
+          "label": "Tesco PLC",
+          "number": "00445790"
+        },
+        {
+          "label": "Global Airlines (liquidation)",
+          "number": "13508008"
+        },
+        {
+          "label": "Dissolved company",
+          "number": "06481087"
+        }
+      ],
+      "modules": [
+        "demo",
+        "faq",
+        "curl"
+      ],
+      "does_not": [
+        "A credit score or solvency opinion",
+        "Sector licences (FCA/CQC/etc.) unless explicitly stated",
+        "Any affiliation with Companies House",
+        "Financial or regulated advice"
+      ],
+      "cta_endpoint": "/v1/company/risk",
+      "hero_sub": "UK Company Intelligence: check Companies House signals via /v1/company/risk for \u201cfree company check uk\u201d."
+    },
+    {
+      "id": "PSEO-025",
+      "template": "TPL-EDU",
+      "page_type": "guide",
+      "primary_keyword": "companies house directors",
+      "theme": "company_directors",
+      "traffic_score": 80,
+      "commercial_weight": 3,
+      "priority_score": 240,
+      "status": "ready",
+      "h1": "Companies house directors",
+      "source_term_rank": 25,
+      "path": "/guides/companies-house-directors",
+      "build_rank": 24,
+      "demo_samples": [
+        {
+          "label": "Tesco PLC",
+          "number": "00445790"
+        },
+        {
+          "label": "Global Airlines (liquidation)",
+          "number": "13508008"
+        },
+        {
+          "label": "Dissolved company",
+          "number": "06481087"
+        }
+      ],
+      "modules": [
+        "demo",
+        "faq",
+        "curl"
+      ],
+      "does_not": [
+        "A credit score or solvency opinion",
+        "Sector licences (FCA/CQC/etc.) unless explicitly stated",
+        "Any affiliation with Companies House",
+        "Financial or regulated advice"
+      ],
+      "cta_endpoint": "/v1/company/risk",
+      "hero_sub": "UK Company Intelligence: check Companies House signals via /v1/company/risk for \u201ccompanies house directors\u201d."
+    },
+    {
+      "id": "IND-construction",
+      "template": "TPL-INDUSTRY",
+      "page_type": "industry",
+      "primary_keyword": "construction company due diligence uk",
+      "theme": "due_diligence",
+      "traffic_score": 48,
+      "commercial_weight": 5,
+      "priority_score": 240,
+      "status": "ready",
+      "sector": "construction",
+      "sector_label": "Construction",
+      "h1": "Construction company due diligence (UK)",
+      "hero_sub": "Screen construction counterparties using Companies House register and filing signals \u2014 then escalate automatically.",
+      "does_not_extra": [
+        "Sector-specific licences and professional registers"
+      ],
+      "modules": [
+        "demo",
+        "gets",
+        "faq",
+        "curl"
+      ],
+      "demo_samples": [
+        {
+          "label": "Tesco PLC",
+          "number": "00445790"
+        },
+        {
+          "label": "Global Airlines (liquidation)",
+          "number": "13508008"
+        },
+        {
+          "label": "Dissolved company",
+          "number": "06481087"
+        }
+      ],
+      "sections": [
+        {
+          "heading": "Workflow",
+          "bullets": [
+            "Capture company number at onboarding",
+            "Call /v1/company/risk",
+            "Escalate on severe/not_trading",
+            "Store evidence URLs in the vendor/client file"
+          ]
+        }
+      ],
+      "path": "/industry/construction",
+      "build_rank": 25,
+      "does_not": [
+        "A credit score or solvency opinion",
+        "Sector licences (FCA/CQC/etc.) unless explicitly stated",
+        "Any affiliation with Companies House",
+        "Financial or regulated advice"
+      ],
+      "cta_endpoint": "/v1/company/risk",
+      "seo_title": "Construction company due diligence (UK) | UK Company Intelligence",
+      "meta_description": "Screen construction counterparties using Companies House register and filing signals \u2014 then escalate automatically."
+    },
+    {
+      "id": "PSEO-028",
+      "template": "TPL-COMPARE",
+      "page_type": "comparison",
+      "primary_keyword": "creditsafe",
+      "theme": "business_intelligence",
+      "traffic_score": 78,
+      "commercial_weight": 3,
+      "priority_score": 234,
+      "status": "ready",
+      "h1": "Creditsafe",
+      "source_term_rank": 28,
+      "path": "/vs/creditsafe",
+      "build_rank": 26,
+      "demo_samples": [
+        {
+          "label": "Tesco PLC",
+          "number": "00445790"
+        },
+        {
+          "label": "Global Airlines (liquidation)",
+          "number": "13508008"
+        },
+        {
+          "label": "Dissolved company",
+          "number": "06481087"
+        }
+      ],
+      "modules": [
+        "demo",
+        "faq",
+        "curl"
+      ],
+      "does_not": [
+        "A credit score or solvency opinion",
+        "Sector licences (FCA/CQC/etc.) unless explicitly stated",
+        "Any affiliation with Companies House",
+        "Financial or regulated advice"
+      ],
+      "cta_endpoint": "/v1/company/risk",
+      "hero_sub": "UK Company Intelligence: check Companies House signals via /v1/company/risk for \u201ccreditsafe\u201d."
+    },
+    {
+      "id": "PSEO-031",
+      "template": "TPL-BI",
+      "page_type": "landing",
+      "primary_keyword": "customer due diligence company uk",
+      "theme": "due_diligence",
+      "traffic_score": 46,
+      "commercial_weight": 5,
+      "priority_score": 230,
+      "status": "ready",
+      "h1": "Customer due diligence company uk",
+      "source_term_rank": 31,
+      "path": "/due-diligence/customer",
+      "build_rank": 27,
+      "demo_samples": [
+        {
+          "label": "Tesco PLC",
+          "number": "00445790"
+        },
+        {
+          "label": "Global Airlines (liquidation)",
+          "number": "13508008"
+        },
+        {
+          "label": "Dissolved company",
+          "number": "06481087"
+        }
+      ],
+      "modules": [
+        "demo",
+        "faq",
+        "curl"
+      ],
+      "does_not": [
+        "A credit score or solvency opinion",
+        "Sector licences (FCA/CQC/etc.) unless explicitly stated",
+        "Any affiliation with Companies House",
+        "Financial or regulated advice"
+      ],
+      "cta_endpoint": "/v1/company/risk",
+      "hero_sub": "UK Company Intelligence: check Companies House signals via /v1/company/risk for \u201ccustomer due diligence company uk\u201d."
+    },
+    {
+      "id": "SIG-administration",
+      "template": "TPL-SIGNAL",
+      "page_type": "status_signal",
+      "primary_keyword": "uk company administration check",
+      "theme": "company_checks",
+      "traffic_score": 45,
+      "commercial_weight": 5,
+      "priority_score": 225,
+      "status": "ready",
+      "flag_codes": [
+        "in_insolvency_process"
+      ],
+      "signal": "administration",
+      "h1": "UK administration check",
+      "hero_sub": "Run a live Companies House\u2013based check for administration signals and get a counterparty verdict.",
+      "demo_samples": [
+        {
+          "label": "Tesco PLC",
+          "number": "00445790"
+        },
+        {
+          "label": "Global Airlines (liquidation)",
+          "number": "13508008"
+        },
+        {
+          "label": "Dissolved company",
+          "number": "06481087"
+        }
+      ],
+      "modules": [
+        "demo",
+        "gets",
+        "verdict_table",
+        "curl",
+        "faq"
+      ],
+      "coverage_note": "Register/filing signals only",
+      "path": "/administration-check",
+      "build_rank": 28,
+      "does_not": [
+        "A credit score or solvency opinion",
+        "Sector licences (FCA/CQC/etc.) unless explicitly stated",
+        "Any affiliation with Companies House",
+        "Financial or regulated advice"
+      ],
+      "cta_endpoint": "/v1/company/risk",
+      "seo_title": "UK administration check | UK Company Intelligence",
+      "meta_description": "Run a live Companies House\u2013based check for administration signals and get a counterparty verdict."
+    },
+    {
+      "id": "IND-finance",
+      "template": "TPL-INDUSTRY",
+      "page_type": "industry",
+      "primary_keyword": "finance company kyb check uk",
+      "theme": "due_diligence",
+      "traffic_score": 45,
+      "commercial_weight": 5,
+      "priority_score": 225,
+      "status": "ready",
+      "sector": "finance",
+      "sector_label": "Financial services",
+      "h1": "Financial services company due diligence (UK)",
+      "hero_sub": "Screen financial services counterparties using Companies House register and filing signals \u2014 then escalate automatically.",
+      "does_not_extra": [
+        "Sector-specific licences and professional registers"
+      ],
+      "modules": [
+        "demo",
+        "gets",
+        "faq",
+        "curl"
+      ],
+      "demo_samples": [
+        {
+          "label": "Tesco PLC",
+          "number": "00445790"
+        },
+        {
+          "label": "Global Airlines (liquidation)",
+          "number": "13508008"
+        },
+        {
+          "label": "Dissolved company",
+          "number": "06481087"
+        }
+      ],
+      "sections": [
+        {
+          "heading": "Workflow",
+          "bullets": [
+            "Capture company number at onboarding",
+            "Call /v1/company/risk",
+            "Escalate on severe/not_trading",
+            "Store evidence URLs in the vendor/client file"
+          ]
+        }
+      ],
+      "path": "/industry/finance",
+      "build_rank": 29,
+      "does_not": [
+        "A credit score or solvency opinion",
+        "Sector licences (FCA/CQC/etc.) unless explicitly stated",
+        "Any affiliation with Companies House",
+        "Financial or regulated advice"
+      ],
+      "cta_endpoint": "/v1/company/risk",
+      "seo_title": "Financial services company due diligence (UK) | UK Company Intelligence",
+      "meta_description": "Screen financial services counterparties using Companies House register and filing signals \u2014 then escalate automatically."
+    },
+    {
+      "id": "PSEO-033",
+      "template": "TPL-SIGNAL",
+      "page_type": "landing",
+      "primary_keyword": "accounts overdue check",
+      "theme": "company_checks",
+      "traffic_score": 56,
+      "commercial_weight": 4,
+      "priority_score": 224,
+      "status": "ready",
+      "h1": "Accounts overdue check",
+      "source_term_rank": 33,
+      "path": "/accounts-overdue-check",
+      "build_rank": 30,
+      "demo_samples": [
+        {
+          "label": "Tesco PLC",
+          "number": "00445790"
+        },
+        {
+          "label": "Global Airlines (liquidation)",
+          "number": "13508008"
+        },
+        {
+          "label": "Dissolved company",
+          "number": "06481087"
+        }
+      ],
+      "modules": [
+        "demo",
+        "faq",
+        "curl"
+      ],
+      "does_not": [
+        "A credit score or solvency opinion",
+        "Sector licences (FCA/CQC/etc.) unless explicitly stated",
+        "Any affiliation with Companies House",
+        "Financial or regulated advice"
+      ],
+      "cta_endpoint": "/v1/company/risk",
+      "hero_sub": "UK Company Intelligence: check Companies House signals via /v1/company/risk for \u201caccounts overdue check\u201d."
+    },
+    {
+      "id": "PSEO-035",
+      "template": "TPL-BI",
+      "page_type": "landing",
+      "primary_keyword": "vendor due diligence checklist",
+      "theme": "due_diligence",
+      "traffic_score": 44,
+      "commercial_weight": 5,
+      "priority_score": 220,
+      "status": "ready",
+      "h1": "Vendor due diligence checklist",
+      "source_term_rank": 35,
+      "path": "/due-diligence/vendor",
+      "build_rank": 31,
+      "demo_samples": [
+        {
+          "label": "Tesco PLC",
+          "number": "00445790"
+        },
+        {
+          "label": "Global Airlines (liquidation)",
+          "number": "13508008"
+        },
+        {
+          "label": "Dissolved company",
+          "number": "06481087"
+        }
+      ],
+      "modules": [
+        "demo",
+        "faq",
+        "curl"
+      ],
+      "does_not": [
+        "A credit score or solvency opinion",
+        "Sector licences (FCA/CQC/etc.) unless explicitly stated",
+        "Any affiliation with Companies House",
+        "Financial or regulated advice"
+      ],
+      "cta_endpoint": "/v1/company/risk",
+      "hero_sub": "UK Company Intelligence: check Companies House signals via /v1/company/risk for \u201cvendor due diligence checklist\u201d."
+    },
+    {
+      "id": "PSEO-037",
+      "template": "TPL-EDU",
+      "page_type": "guide",
+      "primary_keyword": "companies house accounts",
+      "theme": "companies_house",
+      "traffic_score": 70,
+      "commercial_weight": 3,
+      "priority_score": 210,
+      "status": "ready",
+      "h1": "Companies house accounts",
+      "source_term_rank": 37,
+      "path": "/guides/accounts-figures",
+      "build_rank": 32,
+      "demo_samples": [
+        {
+          "label": "Tesco PLC",
+          "number": "00445790"
+        },
+        {
+          "label": "Global Airlines (liquidation)",
+          "number": "13508008"
+        },
+        {
+          "label": "Dissolved company",
+          "number": "06481087"
+        }
+      ],
+      "modules": [
+        "demo",
+        "faq",
+        "curl"
+      ],
+      "does_not": [
+        "A credit score or solvency opinion",
+        "Sector licences (FCA/CQC/etc.) unless explicitly stated",
+        "Any affiliation with Companies House",
+        "Financial or regulated advice"
+      ],
+      "cta_endpoint": "/v1/company/risk",
+      "hero_sub": "UK Company Intelligence: check Companies House signals via /v1/company/risk for \u201ccompanies house accounts\u201d."
+    },
+    {
+      "id": "PSEO-040",
+      "template": "TPL-BI",
+      "page_type": "landing",
+      "primary_keyword": "director risk check uk",
+      "theme": "company_directors",
+      "traffic_score": 42,
+      "commercial_weight": 5,
+      "priority_score": 210,
+      "status": "ready",
+      "h1": "Director risk check uk",
+      "source_term_rank": 40,
+      "path": "/directors/risk-signals",
+      "build_rank": 33,
+      "demo_samples": [
+        {
+          "label": "Tesco PLC",
+          "number": "00445790"
+        },
+        {
+          "label": "Global Airlines (liquidation)",
+          "number": "13508008"
+        },
+        {
+          "label": "Dissolved company",
+          "number": "06481087"
+        }
+      ],
+      "modules": [
+        "demo",
+        "faq",
+        "curl"
+      ],
+      "does_not": [
+        "A credit score or solvency opinion",
+        "Sector licences (FCA/CQC/etc.) unless explicitly stated",
+        "Any affiliation with Companies House",
+        "Financial or regulated advice"
+      ],
+      "cta_endpoint": "/v1/company/risk",
+      "hero_sub": "UK Company Intelligence: check Companies House signals via /v1/company/risk for \u201cdirector risk check uk\u201d."
+    },
+    {
+      "id": "PSEO-043",
+      "template": "TPL-SIGNAL",
+      "page_type": "landing",
+      "primary_keyword": "dissolved company check",
+      "theme": "company_checks",
+      "traffic_score": 50,
+      "commercial_weight": 4,
+      "priority_score": 200,
+      "status": "ready",
+      "h1": "Dissolved company check",
+      "source_term_rank": 43,
+      "path": "/dissolved-company-check",
+      "build_rank": 34,
+      "demo_samples": [
+        {
+          "label": "Tesco PLC",
+          "number": "00445790"
+        },
+        {
+          "label": "Global Airlines (liquidation)",
+          "number": "13508008"
+        },
+        {
+          "label": "Dissolved company",
+          "number": "06481087"
+        }
+      ],
+      "modules": [
+        "demo",
+        "faq",
+        "curl"
+      ],
+      "does_not": [
+        "A credit score or solvency opinion",
+        "Sector licences (FCA/CQC/etc.) unless explicitly stated",
+        "Any affiliation with Companies House",
+        "Financial or regulated advice"
+      ],
+      "cta_endpoint": "/v1/company/risk",
+      "hero_sub": "UK Company Intelligence: check Companies House signals via /v1/company/risk for \u201cdissolved company check\u201d."
+    },
+    {
+      "id": "PSEO-044",
+      "template": "TPL-EDU",
+      "page_type": "guide",
+      "primary_keyword": "psc persons with significant control",
+      "theme": "company_directors",
+      "traffic_score": 50,
+      "commercial_weight": 4,
+      "priority_score": 200,
+      "status": "ready",
+      "h1": "Psc persons with significant control",
+      "source_term_rank": 44,
+      "path": "/guides/psc-control-chains",
+      "build_rank": 35,
+      "demo_samples": [
+        {
+          "label": "Tesco PLC",
+          "number": "00445790"
+        },
+        {
+          "label": "Global Airlines (liquidation)",
+          "number": "13508008"
+        },
+        {
+          "label": "Dissolved company",
+          "number": "06481087"
+        }
+      ],
+      "modules": [
+        "demo",
+        "faq",
+        "curl"
+      ],
+      "does_not": [
+        "A credit score or solvency opinion",
+        "Sector licences (FCA/CQC/etc.) unless explicitly stated",
+        "Any affiliation with Companies House",
+        "Financial or regulated advice"
+      ],
+      "cta_endpoint": "/v1/company/risk",
+      "hero_sub": "UK Company Intelligence: check Companies House signals via /v1/company/risk for \u201cpsc persons with significant control\u201d."
+    },
+    {
+      "id": "PSEO-046",
+      "template": "TPL-BI",
+      "page_type": "landing",
+      "primary_keyword": "onboarding company verification uk",
+      "theme": "due_diligence",
+      "traffic_score": 40,
+      "commercial_weight": 5,
+      "priority_score": 200,
+      "status": "ready",
+      "h1": "Onboarding company verification uk",
+      "source_term_rank": 46,
+      "path": "/b2b-onboarding-api",
+      "build_rank": 36,
+      "demo_samples": [
+        {
+          "label": "Tesco PLC",
+          "number": "00445790"
+        },
+        {
+          "label": "Global Airlines (liquidation)",
+          "number": "13508008"
+        },
+        {
+          "label": "Dissolved company",
+          "number": "06481087"
+        }
+      ],
+      "modules": [
+        "demo",
+        "faq",
+        "curl"
+      ],
+      "does_not": [
+        "A credit score or solvency opinion",
+        "Sector licences (FCA/CQC/etc.) unless explicitly stated",
+        "Any affiliation with Companies House",
+        "Financial or regulated advice"
+      ],
+      "cta_endpoint": "/v1/company/risk",
+      "hero_sub": "UK Company Intelligence: check Companies House signals via /v1/company/risk for \u201conboarding company verification uk\u201d."
+    },
+    {
+      "id": "IND-it-contractors",
+      "template": "TPL-INDUSTRY",
+      "page_type": "industry",
+      "primary_keyword": "it contractor limited company check",
+      "theme": "due_diligence",
+      "traffic_score": 40,
+      "commercial_weight": 5,
+      "priority_score": 200,
+      "status": "ready",
+      "sector": "it-contractors",
+      "sector_label": "IT contractors",
+      "h1": "IT contractors company due diligence (UK)",
+      "hero_sub": "Screen it contractors counterparties using Companies House register and filing signals \u2014 then escalate automatically.",
+      "does_not_extra": [
+        "Sector-specific licences and professional registers"
+      ],
+      "modules": [
+        "demo",
+        "gets",
+        "faq",
+        "curl"
+      ],
+      "demo_samples": [
+        {
+          "label": "Tesco PLC",
+          "number": "00445790"
+        },
+        {
+          "label": "Global Airlines (liquidation)",
+          "number": "13508008"
+        },
+        {
+          "label": "Dissolved company",
+          "number": "06481087"
+        }
+      ],
+      "sections": [
+        {
+          "heading": "Workflow",
+          "bullets": [
+            "Capture company number at onboarding",
+            "Call /v1/company/risk",
+            "Escalate on severe/not_trading",
+            "Store evidence URLs in the vendor/client file"
+          ]
+        }
+      ],
+      "path": "/industry/it-contractors",
+      "build_rank": 37,
+      "does_not": [
+        "A credit score or solvency opinion",
+        "Sector licences (FCA/CQC/etc.) unless explicitly stated",
+        "Any affiliation with Companies House",
+        "Financial or regulated advice"
+      ],
+      "cta_endpoint": "/v1/company/risk",
+      "seo_title": "IT contractors company due diligence (UK) | UK Company Intelligence",
+      "meta_description": "Screen it contractors counterparties using Companies House register and filing signals \u2014 then escalate automatically."
+    },
+    {
+      "id": "PSEO-047",
+      "template": "TPL-BI",
+      "page_type": "landing",
+      "primary_keyword": "aml company checks uk",
+      "theme": "due_diligence",
+      "traffic_score": 48,
+      "commercial_weight": 4,
+      "priority_score": 192,
+      "status": "ready",
+      "h1": "Aml company checks uk",
+      "source_term_rank": 47,
+      "path": "/due-diligence/aml-screening",
+      "build_rank": 38,
+      "demo_samples": [
+        {
+          "label": "Tesco PLC",
+          "number": "00445790"
+        },
+        {
+          "label": "Global Airlines (liquidation)",
+          "number": "13508008"
+        },
+        {
+          "label": "Dissolved company",
+          "number": "06481087"
+        }
+      ],
+      "modules": [
+        "demo",
+        "faq",
+        "curl"
+      ],
+      "does_not": [
+        "A credit score or solvency opinion",
+        "Sector licences (FCA/CQC/etc.) unless explicitly stated",
+        "Any affiliation with Companies House",
+        "Financial or regulated advice"
+      ],
+      "cta_endpoint": "/v1/company/risk",
+      "hero_sub": "UK Company Intelligence: check Companies House signals via /v1/company/risk for \u201caml company checks uk\u201d."
+    },
+    {
+      "id": "PSEO-048",
+      "template": "TPL-SIGNAL",
+      "page_type": "landing",
+      "primary_keyword": "companies house insolvency",
+      "theme": "companies_house",
+      "traffic_score": 48,
+      "commercial_weight": 4,
+      "priority_score": 192,
+      "status": "ready",
+      "h1": "Companies house insolvency",
+      "source_term_rank": 48,
+      "path": "/insolvency-history-check",
+      "build_rank": 39,
+      "demo_samples": [
+        {
+          "label": "Tesco PLC",
+          "number": "00445790"
+        },
+        {
+          "label": "Global Airlines (liquidation)",
+          "number": "13508008"
+        },
+        {
+          "label": "Dissolved company",
+          "number": "06481087"
+        }
+      ],
+      "modules": [
+        "demo",
+        "faq",
+        "curl"
+      ],
+      "does_not": [
+        "A credit score or solvency opinion",
+        "Sector licences (FCA/CQC/etc.) unless explicitly stated",
+        "Any affiliation with Companies House",
+        "Financial or regulated advice"
+      ],
+      "cta_endpoint": "/v1/company/risk",
+      "hero_sub": "UK Company Intelligence: check Companies House signals via /v1/company/risk for \u201ccompanies house insolvency\u201d."
+    },
+    {
+      "id": "PSEO-049",
+      "template": "TPL-BI",
+      "page_type": "landing",
+      "primary_keyword": "bulk company screening api",
+      "theme": "business_intelligence",
+      "traffic_score": 38,
+      "commercial_weight": 5,
+      "priority_score": 190,
+      "status": "ready",
+      "h1": "Bulk company screening api",
+      "source_term_rank": 49,
+      "path": "/bulk-screening",
+      "build_rank": 40,
+      "demo_samples": [
+        {
+          "label": "Tesco PLC",
+          "number": "00445790"
+        },
+        {
+          "label": "Global Airlines (liquidation)",
+          "number": "13508008"
+        },
+        {
+          "label": "Dissolved company",
+          "number": "06481087"
+        }
+      ],
+      "modules": [
+        "demo",
+        "faq",
+        "curl"
+      ],
+      "does_not": [
+        "A credit score or solvency opinion",
+        "Sector licences (FCA/CQC/etc.) unless explicitly stated",
+        "Any affiliation with Companies House",
+        "Financial or regulated advice"
+      ],
+      "cta_endpoint": "/v1/company/risk",
+      "hero_sub": "UK Company Intelligence: check Companies House signals via /v1/company/risk for \u201cbulk company screening api\u201d."
+    },
+    {
+      "id": "PSEO-051",
+      "template": "TPL-BI",
+      "page_type": "landing",
+      "primary_keyword": "third party risk assessment uk company",
+      "theme": "due_diligence",
+      "traffic_score": 38,
+      "commercial_weight": 5,
+      "priority_score": 190,
+      "status": "ready",
+      "h1": "Third party risk assessment uk company",
+      "source_term_rank": 51,
+      "path": "/due-diligence/third-party-risk",
+      "build_rank": 41,
+      "demo_samples": [
+        {
+          "label": "Tesco PLC",
+          "number": "00445790"
+        },
+        {
+          "label": "Global Airlines (liquidation)",
+          "number": "13508008"
+        },
+        {
+          "label": "Dissolved company",
+          "number": "06481087"
+        }
+      ],
+      "modules": [
+        "demo",
+        "faq",
+        "curl"
+      ],
+      "does_not": [
+        "A credit score or solvency opinion",
+        "Sector licences (FCA/CQC/etc.) unless explicitly stated",
+        "Any affiliation with Companies House",
+        "Financial or regulated advice"
+      ],
+      "cta_endpoint": "/v1/company/risk",
+      "hero_sub": "UK Company Intelligence: check Companies House signals via /v1/company/risk for \u201cthird party risk assessment uk company\u201d."
+    },
+    {
+      "id": "PSEO-053",
+      "template": "TPL-EDU",
+      "page_type": "guide",
+      "primary_keyword": "disqualified directors uk",
+      "theme": "company_directors",
+      "traffic_score": 60,
+      "commercial_weight": 3,
+      "priority_score": 180,
+      "status": "ready",
+      "h1": "Disqualified directors uk",
+      "source_term_rank": 53,
+      "path": "/guides/director-disqualification",
+      "build_rank": 42,
+      "demo_samples": [
+        {
+          "label": "Tesco PLC",
+          "number": "00445790"
+        },
+        {
+          "label": "Global Airlines (liquidation)",
+          "number": "13508008"
+        },
+        {
+          "label": "Dissolved company",
+          "number": "06481087"
+        }
+      ],
+      "modules": [
+        "demo",
+        "faq",
+        "curl"
+      ],
+      "does_not": [
+        "A credit score or solvency opinion",
+        "Sector licences (FCA/CQC/etc.) unless explicitly stated",
+        "Any affiliation with Companies House",
+        "Financial or regulated advice"
+      ],
+      "cta_endpoint": "/v1/company/risk",
+      "hero_sub": "UK Company Intelligence: check Companies House signals via /v1/company/risk for \u201cdisqualified directors uk\u201d."
+    },
+    {
+      "id": "PSEO-055",
+      "template": "TPL-BI",
+      "page_type": "landing",
+      "primary_keyword": "ai company research uk",
+      "theme": "business_intelligence",
+      "traffic_score": 36,
+      "commercial_weight": 5,
+      "priority_score": 180,
+      "status": "ready",
+      "h1": "Ai company research uk",
+      "source_term_rank": 55,
+      "path": "/ai-agents",
+      "build_rank": 43,
+      "demo_samples": [
+        {
+          "label": "Tesco PLC",
+          "number": "00445790"
+        },
+        {
+          "label": "Global Airlines (liquidation)",
+          "number": "13508008"
+        },
+        {
+          "label": "Dissolved company",
+          "number": "06481087"
+        }
+      ],
+      "modules": [
+        "demo",
+        "faq",
+        "curl"
+      ],
+      "does_not": [
+        "A credit score or solvency opinion",
+        "Sector licences (FCA/CQC/etc.) unless explicitly stated",
+        "Any affiliation with Companies House",
+        "Financial or regulated advice"
+      ],
+      "cta_endpoint": "/v1/company/risk",
+      "hero_sub": "UK Company Intelligence: check Companies House signals via /v1/company/risk for \u201cai company research uk\u201d."
+    },
+    {
+      "id": "PSEO-056",
+      "template": "TPL-BI",
+      "page_type": "landing",
+      "primary_keyword": "invoice fraud company check",
+      "theme": "due_diligence",
+      "traffic_score": 36,
+      "commercial_weight": 5,
+      "priority_score": 180,
+      "status": "ready",
+      "h1": "Invoice fraud company check",
+      "source_term_rank": 56,
+      "path": "/invoice-risk",
+      "build_rank": 44,
+      "demo_samples": [
+        {
+          "label": "Tesco PLC",
+          "number": "00445790"
+        },
+        {
+          "label": "Global Airlines (liquidation)",
+          "number": "13508008"
+        },
+        {
+          "label": "Dissolved company",
+          "number": "06481087"
+        }
+      ],
+      "modules": [
+        "demo",
+        "faq",
+        "curl"
+      ],
+      "does_not": [
+        "A credit score or solvency opinion",
+        "Sector licences (FCA/CQC/etc.) unless explicitly stated",
+        "Any affiliation with Companies House",
+        "Financial or regulated advice"
+      ],
+      "cta_endpoint": "/v1/company/risk",
+      "hero_sub": "UK Company Intelligence: check Companies House signals via /v1/company/risk for \u201cinvoice fraud company check\u201d."
+    },
+    {
+      "id": "PSEO-057",
+      "template": "TPL-SIGNAL",
+      "page_type": "landing",
+      "primary_keyword": "gazette notice company",
+      "theme": "company_checks",
+      "traffic_score": 44,
+      "commercial_weight": 4,
+      "priority_score": 176,
+      "status": "ready",
+      "h1": "Gazette notice company",
+      "source_term_rank": 57,
+      "path": "/gazette-notice-check",
+      "build_rank": 45,
+      "demo_samples": [
+        {
+          "label": "Tesco PLC",
+          "number": "00445790"
+        },
+        {
+          "label": "Global Airlines (liquidation)",
+          "number": "13508008"
+        },
+        {
+          "label": "Dissolved company",
+          "number": "06481087"
+        }
+      ],
+      "modules": [
+        "demo",
+        "faq",
+        "curl"
+      ],
+      "does_not": [
+        "A credit score or solvency opinion",
+        "Sector licences (FCA/CQC/etc.) unless explicitly stated",
+        "Any affiliation with Companies House",
+        "Financial or regulated advice"
+      ],
+      "cta_endpoint": "/v1/company/risk",
+      "hero_sub": "UK Company Intelligence: check Companies House signals via /v1/company/risk for \u201cgazette notice company\u201d."
+    },
+    {
+      "id": "PSEO-059",
+      "template": "TPL-BI",
+      "page_type": "landing",
+      "primary_keyword": "director network uk company",
+      "theme": "company_directors",
+      "traffic_score": 35,
+      "commercial_weight": 5,
+      "priority_score": 175,
+      "status": "ready",
+      "h1": "Director network uk company",
+      "source_term_rank": 59,
+      "path": "/directors/network",
+      "build_rank": 46,
+      "demo_samples": [
+        {
+          "label": "Tesco PLC",
+          "number": "00445790"
+        },
+        {
+          "label": "Global Airlines (liquidation)",
+          "number": "13508008"
+        },
+        {
+          "label": "Dissolved company",
+          "number": "06481087"
+        }
+      ],
+      "modules": [
+        "demo",
+        "faq",
+        "curl"
+      ],
+      "does_not": [
+        "A credit score or solvency opinion",
+        "Sector licences (FCA/CQC/etc.) unless explicitly stated",
+        "Any affiliation with Companies House",
+        "Financial or regulated advice"
+      ],
+      "cta_endpoint": "/v1/company/risk",
+      "hero_sub": "UK Company Intelligence: check Companies House signals via /v1/company/risk for \u201cdirector network uk company\u201d."
+    },
+    {
+      "id": "PSEO-058",
+      "template": "TPL-BI",
+      "page_type": "landing",
+      "primary_keyword": "company monitoring api uk",
+      "theme": "business_intelligence",
+      "traffic_score": 35,
+      "commercial_weight": 5,
+      "priority_score": 175,
+      "status": "ready",
+      "h1": "Company monitoring api uk",
+      "source_term_rank": 58,
+      "path": "/guides/monitoring-without-webhooks",
+      "build_rank": 47,
+      "demo_samples": [
+        {
+          "label": "Tesco PLC",
+          "number": "00445790"
+        },
+        {
+          "label": "Global Airlines (liquidation)",
+          "number": "13508008"
+        },
+        {
+          "label": "Dissolved company",
+          "number": "06481087"
+        }
+      ],
+      "modules": [
+        "demo",
+        "faq",
+        "curl"
+      ],
+      "does_not": [
+        "A credit score or solvency opinion",
+        "Sector licences (FCA/CQC/etc.) unless explicitly stated",
+        "Any affiliation with Companies House",
+        "Financial or regulated advice"
+      ],
+      "cta_endpoint": "/v1/company/risk",
+      "hero_sub": "UK Company Intelligence: check Companies House signals via /v1/company/risk for \u201ccompany monitoring api uk\u201d."
+    },
+    {
+      "id": "PSEO-061",
+      "template": "TPL-BI",
+      "page_type": "landing",
+      "primary_keyword": "confirmation statement overdue",
+      "theme": "company_checks",
+      "traffic_score": 58,
+      "commercial_weight": 3,
+      "priority_score": 174,
+      "status": "ready",
+      "h1": "Confirmation statement overdue",
+      "source_term_rank": 61,
+      "path": "/confirmation-statement-overdue",
+      "build_rank": 48,
+      "demo_samples": [
+        {
+          "label": "Tesco PLC",
+          "number": "00445790"
+        },
+        {
+          "label": "Global Airlines (liquidation)",
+          "number": "13508008"
+        },
+        {
+          "label": "Dissolved company",
+          "number": "06481087"
+        }
+      ],
+      "modules": [
+        "demo",
+        "faq",
+        "curl"
+      ],
+      "does_not": [
+        "A credit score or solvency opinion",
+        "Sector licences (FCA/CQC/etc.) unless explicitly stated",
+        "Any affiliation with Companies House",
+        "Financial or regulated advice"
+      ],
+      "cta_endpoint": "/v1/company/risk",
+      "hero_sub": "UK Company Intelligence: check Companies House signals via /v1/company/risk for \u201cconfirmation statement overdue\u201d."
+    },
+    {
+      "id": "SIG-compulsory-strike-off",
+      "template": "TPL-SIGNAL",
+      "page_type": "status_signal",
+      "primary_keyword": "compulsory strike off",
+      "theme": "company_checks",
+      "traffic_score": 43,
+      "commercial_weight": 4,
+      "priority_score": 172,
+      "status": "ready",
+      "flag_codes": [
+        "compulsory_strike_off_notice",
+        "proposal_to_strike_off"
+      ],
+      "signal": "compulsory-strike-off",
+      "h1": "UK compulsory strike off check",
+      "hero_sub": "Run a live Companies House\u2013based check for compulsory strike off signals and get a counterparty verdict.",
+      "demo_samples": [
+        {
+          "label": "Tesco PLC",
+          "number": "00445790"
+        },
+        {
+          "label": "Global Airlines (liquidation)",
+          "number": "13508008"
+        },
+        {
+          "label": "Dissolved company",
+          "number": "06481087"
+        }
+      ],
+      "modules": [
+        "demo",
+        "gets",
+        "verdict_table",
+        "curl",
+        "faq"
+      ],
+      "coverage_note": "Register/filing signals only",
+      "path": "/compulsory-strike-off",
+      "build_rank": 49,
+      "does_not": [
+        "A credit score or solvency opinion",
+        "Sector licences (FCA/CQC/etc.) unless explicitly stated",
+        "Any affiliation with Companies House",
+        "Financial or regulated advice"
+      ],
+      "cta_endpoint": "/v1/company/risk",
+      "seo_title": "UK compulsory strike off check | UK Company Intelligence",
+      "meta_description": "Run a live Companies House\u2013based check for compulsory strike off signals and get a counterparty verdict."
+    },
+    {
+      "id": "PSEO-063",
+      "template": "TPL-BI",
+      "page_type": "landing",
+      "primary_keyword": "pre contract company checks",
+      "theme": "due_diligence",
+      "traffic_score": 34,
+      "commercial_weight": 5,
+      "priority_score": 170,
+      "status": "ready",
+      "h1": "Pre contract company checks",
+      "source_term_rank": 63,
+      "path": "/due-diligence/pre-contract",
+      "build_rank": 50,
+      "demo_samples": [
+        {
+          "label": "Tesco PLC",
+          "number": "00445790"
+        },
+        {
+          "label": "Global Airlines (liquidation)",
+          "number": "13508008"
+        },
+        {
+          "label": "Dissolved company",
+          "number": "06481087"
+        }
+      ],
+      "modules": [
+        "demo",
+        "faq",
+        "curl"
+      ],
+      "does_not": [
+        "A credit score or solvency opinion",
+        "Sector licences (FCA/CQC/etc.) unless explicitly stated",
+        "Any affiliation with Companies House",
+        "Financial or regulated advice"
+      ],
+      "cta_endpoint": "/v1/company/risk",
+      "hero_sub": "UK Company Intelligence: check Companies House signals via /v1/company/risk for \u201cpre contract company checks\u201d."
+    },
+    {
+      "id": "PSEO-062",
+      "template": "TPL-BI",
+      "page_type": "landing",
+      "primary_keyword": "fintech kyb companies house",
+      "theme": "due_diligence",
+      "traffic_score": 34,
+      "commercial_weight": 5,
+      "priority_score": 170,
+      "status": "ready",
+      "h1": "Fintech kyb companies house",
+      "source_term_rank": 62,
+      "path": "/fintech-kyb",
+      "build_rank": 51,
+      "demo_samples": [
+        {
+          "label": "Tesco PLC",
+          "number": "00445790"
+        },
+        {
+          "label": "Global Airlines (liquidation)",
+          "number": "13508008"
+        },
+        {
+          "label": "Dissolved company",
+          "number": "06481087"
+        }
+      ],
+      "modules": [
+        "demo",
+        "faq",
+        "curl"
+      ],
+      "does_not": [
+        "A credit score or solvency opinion",
+        "Sector licences (FCA/CQC/etc.) unless explicitly stated",
+        "Any affiliation with Companies House",
+        "Financial or regulated advice"
+      ],
+      "cta_endpoint": "/v1/company/risk",
+      "hero_sub": "UK Company Intelligence: check Companies House signals via /v1/company/risk for \u201cfintech kyb companies house\u201d."
+    },
+    {
+      "id": "CMP-company-check",
+      "template": "TPL-COMPARE",
+      "page_type": "comparison",
+      "primary_keyword": "company check alternative",
+      "theme": "business_intelligence",
+      "traffic_score": 42,
+      "commercial_weight": 4,
+      "priority_score": 168,
+      "status": "ready",
+      "competitor": "Company Check",
+      "h1": "Company Check alternative for UK company checks",
+      "hero_sub": "Compare Company Check with UK Company Intelligence for automated UK register/filing verdicts.",
+      "modules": [
+        "demo",
+        "comparison_table",
+        "gets",
+        "curl",
+        "faq"
+      ],
+      "demo_samples": [
+        {
+          "label": "Tesco PLC",
+          "number": "00445790"
+        },
+        {
+          "label": "Global Airlines (liquidation)",
+          "number": "13508008"
+        },
+        {
+          "label": "Dissolved company",
+          "number": "06481087"
+        }
+      ],
+      "path": "/vs/company-check",
+      "build_rank": 52,
+      "does_not": [
+        "A credit score or solvency opinion",
+        "Sector licences (FCA/CQC/etc.) unless explicitly stated",
+        "Any affiliation with Companies House",
+        "Financial or regulated advice"
+      ],
+      "cta_endpoint": "/v1/company/risk",
+      "seo_title": "Company Check alternative for UK company checks | UK Company Intelligence",
+      "meta_description": "Compare Company Check with UK Company Intelligence for automated UK register/filing verdicts."
+    },
+    {
+      "id": "PSEO-067",
+      "template": "TPL-EDU",
+      "page_type": "guide",
+      "primary_keyword": "director appointments companies house",
+      "theme": "company_directors",
+      "traffic_score": 55,
+      "commercial_weight": 3,
+      "priority_score": 165,
+      "status": "ready",
+      "h1": "Director appointments companies house",
+      "source_term_rank": 67,
+      "path": "/guides/director-appointments",
+      "build_rank": 53,
+      "demo_samples": [
+        {
+          "label": "Tesco PLC",
+          "number": "00445790"
+        },
+        {
+          "label": "Global Airlines (liquidation)",
+          "number": "13508008"
+        },
+        {
+          "label": "Dissolved company",
+          "number": "06481087"
+        }
+      ],
+      "modules": [
+        "demo",
+        "faq",
+        "curl"
+      ],
+      "does_not": [
+        "A credit score or solvency opinion",
+        "Sector licences (FCA/CQC/etc.) unless explicitly stated",
+        "Any affiliation with Companies House",
+        "Financial or regulated advice"
+      ],
+      "cta_endpoint": "/v1/company/risk",
+      "hero_sub": "UK Company Intelligence: check Companies House signals via /v1/company/risk for \u201cdirector appointments companies house\u201d."
+    },
+    {
+      "id": "PSEO-065",
+      "template": "TPL-EDU",
+      "page_type": "guide",
+      "primary_keyword": "companies house filing history",
+      "theme": "companies_house",
+      "traffic_score": 55,
+      "commercial_weight": 3,
+      "priority_score": 165,
+      "status": "ready",
+      "h1": "Companies house filing history",
+      "source_term_rank": 65,
+      "path": "/guides/filing-history",
+      "build_rank": 54,
+      "demo_samples": [
+        {
+          "label": "Tesco PLC",
+          "number": "00445790"
+        },
+        {
+          "label": "Global Airlines (liquidation)",
+          "number": "13508008"
+        },
+        {
+          "label": "Dissolved company",
+          "number": "06481087"
+        }
+      ],
+      "modules": [
+        "demo",
+        "faq",
+        "curl"
+      ],
+      "does_not": [
+        "A credit score or solvency opinion",
+        "Sector licences (FCA/CQC/etc.) unless explicitly stated",
+        "Any affiliation with Companies House",
+        "Financial or regulated advice"
+      ],
+      "cta_endpoint": "/v1/company/risk",
+      "hero_sub": "UK Company Intelligence: check Companies House signals via /v1/company/risk for \u201ccompanies house filing history\u201d."
+    },
+    {
+      "id": "PSEO-066",
+      "template": "TPL-COMPARE",
+      "page_type": "comparison",
+      "primary_keyword": "company watch",
+      "theme": "business_intelligence",
+      "traffic_score": 55,
+      "commercial_weight": 3,
+      "priority_score": 165,
+      "status": "ready",
+      "h1": "Company watch",
+      "source_term_rank": 66,
+      "path": "/vs/companywatch",
+      "build_rank": 55,
+      "demo_samples": [
+        {
+          "label": "Tesco PLC",
+          "number": "00445790"
+        },
+        {
+          "label": "Global Airlines (liquidation)",
+          "number": "13508008"
+        },
+        {
+          "label": "Dissolved company",
+          "number": "06481087"
+        }
+      ],
+      "modules": [
+        "demo",
+        "faq",
+        "curl"
+      ],
+      "does_not": [
+        "A credit score or solvency opinion",
+        "Sector licences (FCA/CQC/etc.) unless explicitly stated",
+        "Any affiliation with Companies House",
+        "Financial or regulated advice"
+      ],
+      "cta_endpoint": "/v1/company/risk",
+      "hero_sub": "UK Company Intelligence: check Companies House signals via /v1/company/risk for \u201ccompany watch\u201d."
+    },
+    {
+      "id": "PSEO-068",
+      "template": "TPL-EDU",
+      "page_type": "guide",
+      "primary_keyword": "phoenix company directors",
+      "theme": "company_directors",
+      "traffic_score": 33,
+      "commercial_weight": 5,
+      "priority_score": 165,
+      "status": "ready",
+      "h1": "Phoenix company directors",
+      "source_term_rank": 68,
+      "path": "/guides/phoenix-companies",
+      "build_rank": 56,
+      "demo_samples": [
+        {
+          "label": "Tesco PLC",
+          "number": "00445790"
+        },
+        {
+          "label": "Global Airlines (liquidation)",
+          "number": "13508008"
+        },
+        {
+          "label": "Dissolved company",
+          "number": "06481087"
+        }
+      ],
+      "modules": [
+        "demo",
+        "faq",
+        "curl"
+      ],
+      "does_not": [
+        "A credit score or solvency opinion",
+        "Sector licences (FCA/CQC/etc.) unless explicitly stated",
+        "Any affiliation with Companies House",
+        "Financial or regulated advice"
+      ],
+      "cta_endpoint": "/v1/company/risk",
+      "hero_sub": "UK Company Intelligence: check Companies House signals via /v1/company/risk for \u201cphoenix company directors\u201d."
+    },
+    {
+      "id": "PSEO-069",
+      "template": "TPL-BI",
+      "page_type": "landing",
+      "primary_keyword": "procurement supplier screening uk",
+      "theme": "due_diligence",
+      "traffic_score": 33,
+      "commercial_weight": 5,
+      "priority_score": 165,
+      "status": "ready",
+      "h1": "Procurement supplier screening uk",
+      "source_term_rank": 69,
+      "path": "/procurement-screening",
+      "build_rank": 57,
+      "demo_samples": [
+        {
+          "label": "Tesco PLC",
+          "number": "00445790"
+        },
+        {
+          "label": "Global Airlines (liquidation)",
+          "number": "13508008"
+        },
+        {
+          "label": "Dissolved company",
+          "number": "06481087"
+        }
+      ],
+      "modules": [
+        "demo",
+        "faq",
+        "curl"
+      ],
+      "does_not": [
+        "A credit score or solvency opinion",
+        "Sector licences (FCA/CQC/etc.) unless explicitly stated",
+        "Any affiliation with Companies House",
+        "Financial or regulated advice"
+      ],
+      "cta_endpoint": "/v1/company/risk",
+      "hero_sub": "UK Company Intelligence: check Companies House signals via /v1/company/risk for \u201cprocurement supplier screening uk\u201d."
+    },
+    {
+      "id": "PSEO-070",
+      "template": "TPL-BI",
+      "page_type": "landing",
+      "primary_keyword": "business intelligence uk companies",
+      "theme": "business_intelligence",
+      "traffic_score": 40,
+      "commercial_weight": 4,
+      "priority_score": 160,
+      "status": "ready",
+      "h1": "Business intelligence uk companies",
+      "source_term_rank": 70,
+      "path": "/business-intelligence/uk-companies",
+      "build_rank": 58,
+      "demo_samples": [
+        {
+          "label": "Tesco PLC",
+          "number": "00445790"
+        },
+        {
+          "label": "Global Airlines (liquidation)",
+          "number": "13508008"
+        },
+        {
+          "label": "Dissolved company",
+          "number": "06481087"
+        }
+      ],
+      "modules": [
+        "demo",
+        "faq",
+        "curl"
+      ],
+      "does_not": [
+        "A credit score or solvency opinion",
+        "Sector licences (FCA/CQC/etc.) unless explicitly stated",
+        "Any affiliation with Companies House",
+        "Financial or regulated advice"
+      ],
+      "cta_endpoint": "/v1/company/risk",
+      "hero_sub": "UK Company Intelligence: check Companies House signals via /v1/company/risk for \u201cbusiness intelligence uk companies\u201d."
+    },
+    {
+      "id": "IND-recruitment",
+      "template": "TPL-INDUSTRY",
+      "page_type": "industry",
+      "primary_keyword": "recruitment agency company check",
+      "theme": "due_diligence",
+      "traffic_score": 40,
+      "commercial_weight": 4,
+      "priority_score": 160,
+      "status": "ready",
+      "sector": "recruitment",
+      "sector_label": "Recruitment",
+      "h1": "Recruitment company due diligence (UK)",
+      "hero_sub": "Screen recruitment counterparties using Companies House register and filing signals \u2014 then escalate automatically.",
+      "does_not_extra": [
+        "Sector-specific licences and professional registers"
+      ],
+      "modules": [
+        "demo",
+        "gets",
+        "faq",
+        "curl"
+      ],
+      "demo_samples": [
+        {
+          "label": "Tesco PLC",
+          "number": "00445790"
+        },
+        {
+          "label": "Global Airlines (liquidation)",
+          "number": "13508008"
+        },
+        {
+          "label": "Dissolved company",
+          "number": "06481087"
+        }
+      ],
+      "sections": [
+        {
+          "heading": "Workflow",
+          "bullets": [
+            "Capture company number at onboarding",
+            "Call /v1/company/risk",
+            "Escalate on severe/not_trading",
+            "Store evidence URLs in the vendor/client file"
+          ]
+        }
+      ],
+      "path": "/industry/recruitment",
+      "build_rank": 59,
+      "does_not": [
+        "A credit score or solvency opinion",
+        "Sector licences (FCA/CQC/etc.) unless explicitly stated",
+        "Any affiliation with Companies House",
+        "Financial or regulated advice"
+      ],
+      "cta_endpoint": "/v1/company/risk",
+      "seo_title": "Recruitment company due diligence (UK) | UK Company Intelligence",
+      "meta_description": "Screen recruitment counterparties using Companies House register and filing signals \u2014 then escalate automatically."
+    },
+    {
+      "id": "IND-logistics",
+      "template": "TPL-INDUSTRY",
+      "page_type": "industry",
+      "primary_keyword": "logistics supplier screening uk",
+      "theme": "due_diligence",
+      "traffic_score": 38,
+      "commercial_weight": 4,
+      "priority_score": 152,
+      "status": "ready",
+      "sector": "logistics",
+      "sector_label": "Logistics",
+      "h1": "Logistics company due diligence (UK)",
+      "hero_sub": "Screen logistics counterparties using Companies House register and filing signals \u2014 then escalate automatically.",
+      "does_not_extra": [
+        "Sector-specific licences and professional registers"
+      ],
+      "modules": [
+        "demo",
+        "gets",
+        "faq",
+        "curl"
+      ],
+      "demo_samples": [
+        {
+          "label": "Tesco PLC",
+          "number": "00445790"
+        },
+        {
+          "label": "Global Airlines (liquidation)",
+          "number": "13508008"
+        },
+        {
+          "label": "Dissolved company",
+          "number": "06481087"
+        }
+      ],
+      "sections": [
+        {
+          "heading": "Workflow",
+          "bullets": [
+            "Capture company number at onboarding",
+            "Call /v1/company/risk",
+            "Escalate on severe/not_trading",
+            "Store evidence URLs in the vendor/client file"
+          ]
+        }
+      ],
+      "path": "/industry/logistics",
+      "build_rank": 60,
+      "does_not": [
+        "A credit score or solvency opinion",
+        "Sector licences (FCA/CQC/etc.) unless explicitly stated",
+        "Any affiliation with Companies House",
+        "Financial or regulated advice"
+      ],
+      "cta_endpoint": "/v1/company/risk",
+      "seo_title": "Logistics company due diligence (UK) | UK Company Intelligence",
+      "meta_description": "Screen logistics counterparties using Companies House register and filing signals \u2014 then escalate automatically."
+    },
+    {
+      "id": "PSEO-075",
+      "template": "TPL-EDU",
+      "page_type": "guide",
+      "primary_keyword": "companies house api documentation",
+      "theme": "companies_house",
+      "traffic_score": 50,
+      "commercial_weight": 3,
+      "priority_score": 150,
+      "status": "ready",
+      "h1": "Companies house api documentation",
+      "source_term_rank": 75,
+      "path": "/guides/companies-house-api-docs",
+      "build_rank": 61,
+      "demo_samples": [
+        {
+          "label": "Tesco PLC",
+          "number": "00445790"
+        },
+        {
+          "label": "Global Airlines (liquidation)",
+          "number": "13508008"
+        },
+        {
+          "label": "Dissolved company",
+          "number": "06481087"
+        }
+      ],
+      "modules": [
+        "demo",
+        "faq",
+        "curl"
+      ],
+      "does_not": [
+        "A credit score or solvency opinion",
+        "Sector licences (FCA/CQC/etc.) unless explicitly stated",
+        "Any affiliation with Companies House",
+        "Financial or regulated advice"
+      ],
+      "cta_endpoint": "/v1/company/risk",
+      "hero_sub": "UK Company Intelligence: check Companies House signals via /v1/company/risk for \u201ccompanies house api documentation\u201d."
+    },
+    {
+      "id": "PSEO-077",
+      "template": "TPL-SIGNAL",
+      "page_type": "landing",
+      "primary_keyword": "director churn uk company",
+      "theme": "company_directors",
+      "traffic_score": 36,
+      "commercial_weight": 4,
+      "priority_score": 144,
+      "status": "ready",
+      "h1": "Director churn uk company",
+      "source_term_rank": 77,
+      "path": "/director-churn-check",
+      "build_rank": 62,
+      "demo_samples": [
+        {
+          "label": "Tesco PLC",
+          "number": "00445790"
+        },
+        {
+          "label": "Global Airlines (liquidation)",
+          "number": "13508008"
+        },
+        {
+          "label": "Dissolved company",
+          "number": "06481087"
+        }
+      ],
+      "modules": [
+        "demo",
+        "faq",
+        "curl"
+      ],
+      "does_not": [
+        "A credit score or solvency opinion",
+        "Sector licences (FCA/CQC/etc.) unless explicitly stated",
+        "Any affiliation with Companies House",
+        "Financial or regulated advice"
+      ],
+      "cta_endpoint": "/v1/company/risk",
+      "hero_sub": "UK Company Intelligence: check Companies House signals via /v1/company/risk for \u201cdirector churn uk company\u201d."
+    },
+    {
+      "id": "IND-healthcare",
+      "template": "TPL-INDUSTRY",
+      "page_type": "industry",
+      "primary_keyword": "healthcare provider company check uk",
+      "theme": "due_diligence",
+      "traffic_score": 36,
+      "commercial_weight": 4,
+      "priority_score": 144,
+      "status": "ready",
+      "sector": "healthcare",
+      "sector_label": "Healthcare",
+      "h1": "Healthcare company due diligence (UK)",
+      "hero_sub": "Screen healthcare counterparties using Companies House register and filing signals \u2014 then escalate automatically.",
+      "does_not_extra": [
+        "Sector-specific licences and professional registers"
+      ],
+      "modules": [
+        "demo",
+        "gets",
+        "faq",
+        "curl"
+      ],
+      "demo_samples": [
+        {
+          "label": "Tesco PLC",
+          "number": "00445790"
+        },
+        {
+          "label": "Global Airlines (liquidation)",
+          "number": "13508008"
+        },
+        {
+          "label": "Dissolved company",
+          "number": "06481087"
+        }
+      ],
+      "sections": [
+        {
+          "heading": "Workflow",
+          "bullets": [
+            "Capture company number at onboarding",
+            "Call /v1/company/risk",
+            "Escalate on severe/not_trading",
+            "Store evidence URLs in the vendor/client file"
+          ]
+        }
+      ],
+      "path": "/industry/healthcare",
+      "build_rank": 63,
+      "does_not": [
+        "A credit score or solvency opinion",
+        "Sector licences (FCA/CQC/etc.) unless explicitly stated",
+        "Any affiliation with Companies House",
+        "Financial or regulated advice"
+      ],
+      "cta_endpoint": "/v1/company/risk",
+      "seo_title": "Healthcare company due diligence (UK) | UK Company Intelligence",
+      "meta_description": "Screen healthcare counterparties using Companies House register and filing signals \u2014 then escalate automatically."
+    },
+    {
+      "id": "IND-property",
+      "template": "TPL-INDUSTRY",
+      "page_type": "industry",
+      "primary_keyword": "commercial tenant company check uk",
+      "theme": "due_diligence",
+      "traffic_score": 35,
+      "commercial_weight": 4,
+      "priority_score": 140,
+      "status": "ready",
+      "sector": "property",
+      "sector_label": "Property & lettings",
+      "h1": "Property & lettings company due diligence (UK)",
+      "hero_sub": "Screen property & lettings counterparties using Companies House register and filing signals \u2014 then escalate automatically.",
+      "does_not_extra": [
+        "Sector-specific licences and professional registers"
+      ],
+      "modules": [
+        "demo",
+        "gets",
+        "faq",
+        "curl"
+      ],
+      "demo_samples": [
+        {
+          "label": "Tesco PLC",
+          "number": "00445790"
+        },
+        {
+          "label": "Global Airlines (liquidation)",
+          "number": "13508008"
+        },
+        {
+          "label": "Dissolved company",
+          "number": "06481087"
+        }
+      ],
+      "sections": [
+        {
+          "heading": "Workflow",
+          "bullets": [
+            "Capture company number at onboarding",
+            "Call /v1/company/risk",
+            "Escalate on severe/not_trading",
+            "Store evidence URLs in the vendor/client file"
+          ]
+        }
+      ],
+      "path": "/industry/property",
+      "build_rank": 64,
+      "does_not": [
+        "A credit score or solvency opinion",
+        "Sector licences (FCA/CQC/etc.) unless explicitly stated",
+        "Any affiliation with Companies House",
+        "Financial or regulated advice"
+      ],
+      "cta_endpoint": "/v1/company/risk",
+      "seo_title": "Property & lettings company due diligence (UK) | UK Company Intelligence",
+      "meta_description": "Screen property & lettings counterparties using Companies House register and filing signals \u2014 then escalate automatically."
+    },
+    {
+      "id": "SIG-voluntary-strike-off",
+      "template": "TPL-SIGNAL",
+      "page_type": "status_signal",
+      "primary_keyword": "voluntary strike off check uk",
+      "theme": "company_checks",
+      "traffic_score": 35,
+      "commercial_weight": 4,
+      "priority_score": 140,
+      "status": "ready",
+      "flag_codes": [
+        "voluntary_strike_off_application"
+      ],
+      "signal": "voluntary-strike-off",
+      "h1": "UK voluntary strike off check",
+      "hero_sub": "Run a live Companies House\u2013based check for voluntary strike off signals and get a counterparty verdict.",
+      "demo_samples": [
+        {
+          "label": "Tesco PLC",
+          "number": "00445790"
+        },
+        {
+          "label": "Global Airlines (liquidation)",
+          "number": "13508008"
+        },
+        {
+          "label": "Dissolved company",
+          "number": "06481087"
+        }
+      ],
+      "modules": [
+        "demo",
+        "gets",
+        "verdict_table",
+        "curl",
+        "faq"
+      ],
+      "coverage_note": "Register/filing signals only",
+      "path": "/voluntary-strike-off",
+      "build_rank": 65,
+      "does_not": [
+        "A credit score or solvency opinion",
+        "Sector licences (FCA/CQC/etc.) unless explicitly stated",
+        "Any affiliation with Companies House",
+        "Financial or regulated advice"
+      ],
+      "cta_endpoint": "/v1/company/risk",
+      "seo_title": "UK voluntary strike off check | UK Company Intelligence",
+      "meta_description": "Run a live Companies House\u2013based check for voluntary strike off signals and get a counterparty verdict."
+    },
+    {
+      "id": "IND-legal",
+      "template": "TPL-INDUSTRY",
+      "page_type": "industry",
+      "primary_keyword": "law firm client company check",
+      "theme": "due_diligence",
+      "traffic_score": 34,
+      "commercial_weight": 4,
+      "priority_score": 136,
+      "status": "ready",
+      "sector": "legal",
+      "sector_label": "Legal services",
+      "h1": "Legal services company due diligence (UK)",
+      "hero_sub": "Screen legal services counterparties using Companies House register and filing signals \u2014 then escalate automatically.",
+      "does_not_extra": [
+        "Sector-specific licences and professional registers"
+      ],
+      "modules": [
+        "demo",
+        "gets",
+        "faq",
+        "curl"
+      ],
+      "demo_samples": [
+        {
+          "label": "Tesco PLC",
+          "number": "00445790"
+        },
+        {
+          "label": "Global Airlines (liquidation)",
+          "number": "13508008"
+        },
+        {
+          "label": "Dissolved company",
+          "number": "06481087"
+        }
+      ],
+      "sections": [
+        {
+          "heading": "Workflow",
+          "bullets": [
+            "Capture company number at onboarding",
+            "Call /v1/company/risk",
+            "Escalate on severe/not_trading",
+            "Store evidence URLs in the vendor/client file"
+          ]
+        }
+      ],
+      "path": "/industry/legal",
+      "build_rank": 66,
+      "does_not": [
+        "A credit score or solvency opinion",
+        "Sector licences (FCA/CQC/etc.) unless explicitly stated",
+        "Any affiliation with Companies House",
+        "Financial or regulated advice"
+      ],
+      "cta_endpoint": "/v1/company/risk",
+      "seo_title": "Legal services company due diligence (UK) | UK Company Intelligence",
+      "meta_description": "Screen legal services counterparties using Companies House register and filing signals \u2014 then escalate automatically."
+    },
+    {
+      "id": "PSEO-079",
+      "template": "TPL-EDU",
+      "page_type": "guide",
+      "primary_keyword": "serial director uk",
+      "theme": "company_directors",
+      "traffic_score": 33,
+      "commercial_weight": 4,
+      "priority_score": 132,
+      "status": "ready",
+      "h1": "Serial director uk",
+      "source_term_rank": 79,
+      "path": "/guides/serial-directors",
+      "build_rank": 67,
+      "demo_samples": [
+        {
+          "label": "Tesco PLC",
+          "number": "00445790"
+        },
+        {
+          "label": "Global Airlines (liquidation)",
+          "number": "13508008"
+        },
+        {
+          "label": "Dissolved company",
+          "number": "06481087"
+        }
+      ],
+      "modules": [
+        "demo",
+        "faq",
+        "curl"
+      ],
+      "does_not": [
+        "A credit score or solvency opinion",
+        "Sector licences (FCA/CQC/etc.) unless explicitly stated",
+        "Any affiliation with Companies House",
+        "Financial or regulated advice"
+      ],
+      "cta_endpoint": "/v1/company/risk",
+      "hero_sub": "UK Company Intelligence: check Companies House signals via /v1/company/risk for \u201cserial director uk\u201d."
+    },
+    {
+      "id": "PSEO-080",
+      "template": "TPL-BI",
+      "page_type": "landing",
+      "primary_keyword": "business partner due diligence uk",
+      "theme": "due_diligence",
+      "traffic_score": 32,
+      "commercial_weight": 4,
+      "priority_score": 128,
+      "status": "ready",
+      "h1": "Business partner due diligence uk",
+      "source_term_rank": 80,
+      "path": "/due-diligence/business-partner",
+      "build_rank": 68,
+      "demo_samples": [
+        {
+          "label": "Tesco PLC",
+          "number": "00445790"
+        },
+        {
+          "label": "Global Airlines (liquidation)",
+          "number": "13508008"
+        },
+        {
+          "label": "Dissolved company",
+          "number": "06481087"
+        }
+      ],
+      "modules": [
+        "demo",
+        "faq",
+        "curl"
+      ],
+      "does_not": [
+        "A credit score or solvency opinion",
+        "Sector licences (FCA/CQC/etc.) unless explicitly stated",
+        "Any affiliation with Companies House",
+        "Financial or regulated advice"
+      ],
+      "cta_endpoint": "/v1/company/risk",
+      "hero_sub": "UK Company Intelligence: check Companies House signals via /v1/company/risk for \u201cbusiness partner due diligence uk\u201d."
+    },
+    {
+      "id": "IND-retail",
+      "template": "TPL-INDUSTRY",
+      "page_type": "industry",
+      "primary_keyword": "retail supplier due diligence uk",
+      "theme": "due_diligence",
+      "traffic_score": 32,
+      "commercial_weight": 4,
+      "priority_score": 128,
+      "status": "ready",
+      "sector": "retail",
+      "sector_label": "Retail",
+      "h1": "Retail company due diligence (UK)",
+      "hero_sub": "Screen retail counterparties using Companies House register and filing signals \u2014 then escalate automatically.",
+      "does_not_extra": [
+        "Sector-specific licences and professional registers"
+      ],
+      "modules": [
+        "demo",
+        "gets",
+        "faq",
+        "curl"
+      ],
+      "demo_samples": [
+        {
+          "label": "Tesco PLC",
+          "number": "00445790"
+        },
+        {
+          "label": "Global Airlines (liquidation)",
+          "number": "13508008"
+        },
+        {
+          "label": "Dissolved company",
+          "number": "06481087"
+        }
+      ],
+      "sections": [
+        {
+          "heading": "Workflow",
+          "bullets": [
+            "Capture company number at onboarding",
+            "Call /v1/company/risk",
+            "Escalate on severe/not_trading",
+            "Store evidence URLs in the vendor/client file"
+          ]
+        }
+      ],
+      "path": "/industry/retail",
+      "build_rank": 69,
+      "does_not": [
+        "A credit score or solvency opinion",
+        "Sector licences (FCA/CQC/etc.) unless explicitly stated",
+        "Any affiliation with Companies House",
+        "Financial or regulated advice"
+      ],
+      "cta_endpoint": "/v1/company/risk",
+      "seo_title": "Retail company due diligence (UK) | UK Company Intelligence",
+      "meta_description": "Screen retail counterparties using Companies House register and filing signals \u2014 then escalate automatically."
+    },
+    {
+      "id": "PSEO-082",
+      "template": "TPL-EDU",
+      "page_type": "guide",
+      "primary_keyword": "companies house charges",
+      "theme": "companies_house",
+      "traffic_score": 42,
+      "commercial_weight": 3,
+      "priority_score": 126,
+      "status": "ready",
+      "h1": "Companies house charges",
+      "source_term_rank": 82,
+      "path": "/guides/outstanding-charges",
+      "build_rank": 70,
+      "demo_samples": [
+        {
+          "label": "Tesco PLC",
+          "number": "00445790"
+        },
+        {
+          "label": "Global Airlines (liquidation)",
+          "number": "13508008"
+        },
+        {
+          "label": "Dissolved company",
+          "number": "06481087"
+        }
+      ],
+      "modules": [
+        "demo",
+        "faq",
+        "curl"
+      ],
+      "does_not": [
+        "A credit score or solvency opinion",
+        "Sector licences (FCA/CQC/etc.) unless explicitly stated",
+        "Any affiliation with Companies House",
+        "Financial or regulated advice"
+      ],
+      "cta_endpoint": "/v1/company/risk",
+      "hero_sub": "UK Company Intelligence: check Companies House signals via /v1/company/risk for \u201ccompanies house charges\u201d."
+    },
+    {
+      "id": "SIG-outstanding-charges",
+      "template": "TPL-SIGNAL",
+      "page_type": "status_signal",
+      "primary_keyword": "companies house charges",
+      "theme": "company_checks",
+      "traffic_score": 42,
+      "commercial_weight": 3,
+      "priority_score": 126,
+      "status": "ready",
+      "flag_codes": [
+        "outstanding_charges",
+        "new_charge_recent"
+      ],
+      "signal": "outstanding-charges",
+      "h1": "UK outstanding charges check",
+      "hero_sub": "Run a live Companies House\u2013based check for outstanding charges signals and get a counterparty verdict.",
+      "demo_samples": [
+        {
+          "label": "Tesco PLC",
+          "number": "00445790"
+        },
+        {
+          "label": "Global Airlines (liquidation)",
+          "number": "13508008"
+        },
+        {
+          "label": "Dissolved company",
+          "number": "06481087"
+        }
+      ],
+      "modules": [
+        "demo",
+        "gets",
+        "verdict_table",
+        "curl",
+        "faq"
+      ],
+      "coverage_note": "Register/filing signals only",
+      "path": "/outstanding-charges-check",
+      "build_rank": 71,
+      "does_not": [
+        "A credit score or solvency opinion",
+        "Sector licences (FCA/CQC/etc.) unless explicitly stated",
+        "Any affiliation with Companies House",
+        "Financial or regulated advice"
+      ],
+      "cta_endpoint": "/v1/company/risk",
+      "seo_title": "UK outstanding charges check | UK Company Intelligence",
+      "meta_description": "Run a live Companies House\u2013based check for outstanding charges signals and get a counterparty verdict."
+    },
+    {
+      "id": "CMP-opencorporates",
+      "template": "TPL-COMPARE",
+      "page_type": "comparison",
+      "primary_keyword": "opencorporates",
+      "theme": "business_intelligence",
+      "traffic_score": 41,
+      "commercial_weight": 3,
+      "priority_score": 123,
+      "status": "ready",
+      "competitor": "OpenCorporates",
+      "h1": "OpenCorporates alternative for UK company checks",
+      "hero_sub": "Compare OpenCorporates with UK Company Intelligence for automated UK register/filing verdicts.",
+      "modules": [
+        "demo",
+        "comparison_table",
+        "gets",
+        "curl",
+        "faq"
+      ],
+      "demo_samples": [
+        {
+          "label": "Tesco PLC",
+          "number": "00445790"
+        },
+        {
+          "label": "Global Airlines (liquidation)",
+          "number": "13508008"
+        },
+        {
+          "label": "Dissolved company",
+          "number": "06481087"
+        }
+      ],
+      "path": "/vs/opencorporates",
+      "build_rank": 72,
+      "does_not": [
+        "A credit score or solvency opinion",
+        "Sector licences (FCA/CQC/etc.) unless explicitly stated",
+        "Any affiliation with Companies House",
+        "Financial or regulated advice"
+      ],
+      "cta_endpoint": "/v1/company/risk",
+      "seo_title": "OpenCorporates alternative for UK company checks | UK Company Intelligence",
+      "meta_description": "Compare OpenCorporates with UK Company Intelligence for automated UK register/filing verdicts."
+    },
+    {
+      "id": "IND-accountancy",
+      "template": "TPL-INDUSTRY",
+      "page_type": "industry",
+      "primary_keyword": "accountant client company check",
+      "theme": "due_diligence",
+      "traffic_score": 30,
+      "commercial_weight": 4,
+      "priority_score": 120,
+      "status": "ready",
+      "sector": "accountancy",
+      "sector_label": "Accountancy",
+      "h1": "Accountancy company due diligence (UK)",
+      "hero_sub": "Screen accountancy counterparties using Companies House register and filing signals \u2014 then escalate automatically.",
+      "does_not_extra": [
+        "Sector-specific licences and professional registers"
+      ],
+      "modules": [
+        "demo",
+        "gets",
+        "faq",
+        "curl"
+      ],
+      "demo_samples": [
+        {
+          "label": "Tesco PLC",
+          "number": "00445790"
+        },
+        {
+          "label": "Global Airlines (liquidation)",
+          "number": "13508008"
+        },
+        {
+          "label": "Dissolved company",
+          "number": "06481087"
+        }
+      ],
+      "sections": [
+        {
+          "heading": "Workflow",
+          "bullets": [
+            "Capture company number at onboarding",
+            "Call /v1/company/risk",
+            "Escalate on severe/not_trading",
+            "Store evidence URLs in the vendor/client file"
+          ]
+        }
+      ],
+      "path": "/industry/accountancy",
+      "build_rank": 73,
+      "does_not": [
+        "A credit score or solvency opinion",
+        "Sector licences (FCA/CQC/etc.) unless explicitly stated",
+        "Any affiliation with Companies House",
+        "Financial or regulated advice"
+      ],
+      "cta_endpoint": "/v1/company/risk",
+      "seo_title": "Accountancy company due diligence (UK) | UK Company Intelligence",
+      "meta_description": "Screen accountancy counterparties using Companies House register and filing signals \u2014 then escalate automatically."
+    },
+    {
+      "id": "IND-manufacturing",
+      "template": "TPL-INDUSTRY",
+      "page_type": "industry",
+      "primary_keyword": "manufacturing supplier check uk",
+      "theme": "due_diligence",
+      "traffic_score": 30,
+      "commercial_weight": 4,
+      "priority_score": 120,
+      "status": "ready",
+      "sector": "manufacturing",
+      "sector_label": "Manufacturing",
+      "h1": "Manufacturing company due diligence (UK)",
+      "hero_sub": "Screen manufacturing counterparties using Companies House register and filing signals \u2014 then escalate automatically.",
+      "does_not_extra": [
+        "Sector-specific licences and professional registers"
+      ],
+      "modules": [
+        "demo",
+        "gets",
+        "faq",
+        "curl"
+      ],
+      "demo_samples": [
+        {
+          "label": "Tesco PLC",
+          "number": "00445790"
+        },
+        {
+          "label": "Global Airlines (liquidation)",
+          "number": "13508008"
+        },
+        {
+          "label": "Dissolved company",
+          "number": "06481087"
+        }
+      ],
+      "sections": [
+        {
+          "heading": "Workflow",
+          "bullets": [
+            "Capture company number at onboarding",
+            "Call /v1/company/risk",
+            "Escalate on severe/not_trading",
+            "Store evidence URLs in the vendor/client file"
+          ]
+        }
+      ],
+      "path": "/industry/manufacturing",
+      "build_rank": 74,
+      "does_not": [
+        "A credit score or solvency opinion",
+        "Sector licences (FCA/CQC/etc.) unless explicitly stated",
+        "Any affiliation with Companies House",
+        "Financial or regulated advice"
+      ],
+      "cta_endpoint": "/v1/company/risk",
+      "seo_title": "Manufacturing company due diligence (UK) | UK Company Intelligence",
+      "meta_description": "Screen manufacturing counterparties using Companies House register and filing signals \u2014 then escalate automatically."
+    },
+    {
+      "id": "SIG-receivership",
+      "template": "TPL-SIGNAL",
+      "page_type": "status_signal",
+      "primary_keyword": "uk company receivership check",
+      "theme": "company_checks",
+      "traffic_score": 30,
+      "commercial_weight": 4,
+      "priority_score": 120,
+      "status": "ready",
+      "flag_codes": [
+        "in_insolvency_process"
+      ],
+      "signal": "receivership",
+      "h1": "UK receivership check",
+      "hero_sub": "Run a live Companies House\u2013based check for receivership signals and get a counterparty verdict.",
+      "demo_samples": [
+        {
+          "label": "Tesco PLC",
+          "number": "00445790"
+        },
+        {
+          "label": "Global Airlines (liquidation)",
+          "number": "13508008"
+        },
+        {
+          "label": "Dissolved company",
+          "number": "06481087"
+        }
+      ],
+      "modules": [
+        "demo",
+        "gets",
+        "verdict_table",
+        "curl",
+        "faq"
+      ],
+      "coverage_note": "Register/filing signals only",
+      "path": "/receivership-check",
+      "build_rank": 75,
+      "does_not": [
+        "A credit score or solvency opinion",
+        "Sector licences (FCA/CQC/etc.) unless explicitly stated",
+        "Any affiliation with Companies House",
+        "Financial or regulated advice"
+      ],
+      "cta_endpoint": "/v1/company/risk",
+      "seo_title": "UK receivership check | UK Company Intelligence",
+      "meta_description": "Run a live Companies House\u2013based check for receivership signals and get a counterparty verdict."
+    },
+    {
+      "id": "IND-charity-suppliers",
+      "template": "TPL-INDUSTRY",
+      "page_type": "industry",
+      "primary_keyword": "charity supplier company check",
+      "theme": "due_diligence",
+      "traffic_score": 28,
+      "commercial_weight": 4,
+      "priority_score": 112,
+      "status": "ready",
+      "sector": "charity-suppliers",
+      "sector_label": "Charity suppliers",
+      "h1": "Charity suppliers company due diligence (UK)",
+      "hero_sub": "Screen charity suppliers counterparties using Companies House register and filing signals \u2014 then escalate automatically.",
+      "does_not_extra": [
+        "Sector-specific licences and professional registers"
+      ],
+      "modules": [
+        "demo",
+        "gets",
+        "faq",
+        "curl"
+      ],
+      "demo_samples": [
+        {
+          "label": "Tesco PLC",
+          "number": "00445790"
+        },
+        {
+          "label": "Global Airlines (liquidation)",
+          "number": "13508008"
+        },
+        {
+          "label": "Dissolved company",
+          "number": "06481087"
+        }
+      ],
+      "sections": [
+        {
+          "heading": "Workflow",
+          "bullets": [
+            "Capture company number at onboarding",
+            "Call /v1/company/risk",
+            "Escalate on severe/not_trading",
+            "Store evidence URLs in the vendor/client file"
+          ]
+        }
+      ],
+      "path": "/industry/charity-suppliers",
+      "build_rank": 76,
+      "does_not": [
+        "A credit score or solvency opinion",
+        "Sector licences (FCA/CQC/etc.) unless explicitly stated",
+        "Any affiliation with Companies House",
+        "Financial or regulated advice"
+      ],
+      "cta_endpoint": "/v1/company/risk",
+      "seo_title": "Charity suppliers company due diligence (UK) | UK Company Intelligence",
+      "meta_description": "Screen charity suppliers counterparties using Companies House register and filing signals \u2014 then escalate automatically."
+    },
+    {
+      "id": "PSEO-086",
+      "template": "TPL-EDU",
+      "page_type": "guide",
+      "primary_keyword": "companies house rate limit",
+      "theme": "companies_house",
+      "traffic_score": 37,
+      "commercial_weight": 3,
+      "priority_score": 111,
+      "status": "ready",
+      "h1": "Companies house rate limit",
+      "source_term_rank": 86,
+      "path": "/guides/companies-house-rate-limits",
+      "build_rank": 77,
+      "demo_samples": [
+        {
+          "label": "Tesco PLC",
+          "number": "00445790"
+        },
+        {
+          "label": "Global Airlines (liquidation)",
+          "number": "13508008"
+        },
+        {
+          "label": "Dissolved company",
+          "number": "06481087"
+        }
+      ],
+      "modules": [
+        "demo",
+        "faq",
+        "curl"
+      ],
+      "does_not": [
+        "A credit score or solvency opinion",
+        "Sector licences (FCA/CQC/etc.) unless explicitly stated",
+        "Any affiliation with Companies House",
+        "Financial or regulated advice"
+      ],
+      "cta_endpoint": "/v1/company/risk",
+      "hero_sub": "UK Company Intelligence: check Companies House signals via /v1/company/risk for \u201ccompanies house rate limit\u201d."
+    },
+    {
+      "id": "PSEO-087",
+      "template": "TPL-COMPARE",
+      "page_type": "comparison",
+      "primary_keyword": "companystack",
+      "theme": "business_intelligence",
+      "traffic_score": 27,
+      "commercial_weight": 4,
+      "priority_score": 108,
+      "status": "ready",
+      "h1": "Companystack",
+      "source_term_rank": 87,
+      "path": "/vs/companystack",
+      "build_rank": 78,
+      "demo_samples": [
+        {
+          "label": "Tesco PLC",
+          "number": "00445790"
+        },
+        {
+          "label": "Global Airlines (liquidation)",
+          "number": "13508008"
+        },
+        {
+          "label": "Dissolved company",
+          "number": "06481087"
+        }
+      ],
+      "modules": [
+        "demo",
+        "faq",
+        "curl"
+      ],
+      "does_not": [
+        "A credit score or solvency opinion",
+        "Sector licences (FCA/CQC/etc.) unless explicitly stated",
+        "Any affiliation with Companies House",
+        "Financial or regulated advice"
+      ],
+      "cta_endpoint": "/v1/company/risk",
+      "hero_sub": "UK Company Intelligence: check Companies House signals via /v1/company/risk for \u201ccompanystack\u201d."
+    },
+    {
+      "id": "PSEO-088",
+      "template": "TPL-BI",
+      "page_type": "landing",
+      "primary_keyword": "filing compliance intelligence",
+      "theme": "business_intelligence",
+      "traffic_score": 26,
+      "commercial_weight": 4,
+      "priority_score": 104,
+      "status": "ready",
+      "h1": "Filing compliance intelligence",
+      "source_term_rank": 88,
+      "path": "/filing-compliance-score",
+      "build_rank": 79,
+      "demo_samples": [
+        {
+          "label": "Tesco PLC",
+          "number": "00445790"
+        },
+        {
+          "label": "Global Airlines (liquidation)",
+          "number": "13508008"
+        },
+        {
+          "label": "Dissolved company",
+          "number": "06481087"
+        }
+      ],
+      "modules": [
+        "demo",
+        "faq",
+        "curl"
+      ],
+      "does_not": [
+        "A credit score or solvency opinion",
+        "Sector licences (FCA/CQC/etc.) unless explicitly stated",
+        "Any affiliation with Companies House",
+        "Financial or regulated advice"
+      ],
+      "cta_endpoint": "/v1/company/risk",
+      "hero_sub": "UK Company Intelligence: check Companies House signals via /v1/company/risk for \u201cfiling compliance intelligence\u201d."
+    },
+    {
+      "id": "PSEO-089",
+      "template": "TPL-EDU",
+      "page_type": "guide",
+      "primary_keyword": "red flags uk limited company",
+      "theme": "due_diligence",
+      "traffic_score": 24,
+      "commercial_weight": 4,
+      "priority_score": 96,
+      "status": "ready",
+      "h1": "Red flags uk limited company",
+      "source_term_rank": 89,
+      "path": "/guides/red-flags-uk-company",
+      "build_rank": 80,
+      "demo_samples": [
+        {
+          "label": "Tesco PLC",
+          "number": "00445790"
+        },
+        {
+          "label": "Global Airlines (liquidation)",
+          "number": "13508008"
+        },
+        {
+          "label": "Dissolved company",
+          "number": "06481087"
+        }
+      ],
+      "modules": [
+        "demo",
+        "faq",
+        "curl"
+      ],
+      "does_not": [
+        "A credit score or solvency opinion",
+        "Sector licences (FCA/CQC/etc.) unless explicitly stated",
+        "Any affiliation with Companies House",
+        "Financial or regulated advice"
+      ],
+      "cta_endpoint": "/v1/company/risk",
+      "hero_sub": "UK Company Intelligence: check Companies House signals via /v1/company/risk for \u201cred flags uk limited company\u201d."
+    },
+    {
+      "id": "PSEO-090",
+      "template": "TPL-EDU",
+      "page_type": "guide",
+      "primary_keyword": "companies house sic codes",
+      "theme": "companies_house",
+      "traffic_score": 45,
+      "commercial_weight": 2,
+      "priority_score": 90,
+      "status": "ready",
+      "h1": "Companies house sic codes",
+      "source_term_rank": 90,
+      "path": "/guides/sic-codes",
+      "build_rank": 81,
+      "demo_samples": [
+        {
+          "label": "Tesco PLC",
+          "number": "00445790"
+        },
+        {
+          "label": "Global Airlines (liquidation)",
+          "number": "13508008"
+        },
+        {
+          "label": "Dissolved company",
+          "number": "06481087"
+        }
+      ],
+      "modules": [
+        "demo",
+        "faq",
+        "curl"
+      ],
+      "does_not": [
+        "A credit score or solvency opinion",
+        "Sector licences (FCA/CQC/etc.) unless explicitly stated",
+        "Any affiliation with Companies House",
+        "Financial or regulated advice"
+      ],
+      "cta_endpoint": "/v1/company/risk",
+      "hero_sub": "UK Company Intelligence: check Companies House signals via /v1/company/risk for \u201ccompanies house sic codes\u201d."
+    },
+    {
+      "id": "PSEO-094",
+      "template": "TPL-INDUSTRY",
+      "page_type": "industry",
+      "primary_keyword": "market intelligence uk companies",
+      "theme": "business_intelligence",
+      "traffic_score": 30,
+      "commercial_weight": 3,
+      "priority_score": 90,
+      "status": "ready",
+      "h1": "Market intelligence uk companies",
+      "source_term_rank": 94,
+      "path": "/industry/market-intelligence",
+      "build_rank": 82,
+      "demo_samples": [
+        {
+          "label": "Tesco PLC",
+          "number": "00445790"
+        },
+        {
+          "label": "Global Airlines (liquidation)",
+          "number": "13508008"
+        },
+        {
+          "label": "Dissolved company",
+          "number": "06481087"
+        }
+      ],
+      "modules": [
+        "demo",
+        "faq",
+        "curl"
+      ],
+      "does_not": [
+        "A credit score or solvency opinion",
+        "Sector licences (FCA/CQC/etc.) unless explicitly stated",
+        "Any affiliation with Companies House",
+        "Financial or regulated advice"
+      ],
+      "cta_endpoint": "/v1/company/risk",
+      "hero_sub": "UK Company Intelligence: check Companies House signals via /v1/company/risk for \u201cmarket intelligence uk companies\u201d."
+    },
+    {
+      "id": "SIG-newly-incorporated",
+      "template": "TPL-SIGNAL",
+      "page_type": "status_signal",
+      "primary_keyword": "newly incorporated company risk uk",
+      "theme": "company_checks",
+      "traffic_score": 30,
+      "commercial_weight": 3,
+      "priority_score": 90,
+      "status": "ready",
+      "flag_codes": [
+        "newly_incorporated"
+      ],
+      "signal": "newly-incorporated",
+      "h1": "UK newly incorporated check",
+      "hero_sub": "Run a live Companies House\u2013based check for newly incorporated signals and get a counterparty verdict.",
+      "demo_samples": [
+        {
+          "label": "Tesco PLC",
+          "number": "00445790"
+        },
+        {
+          "label": "Global Airlines (liquidation)",
+          "number": "13508008"
+        },
+        {
+          "label": "Dissolved company",
+          "number": "06481087"
+        }
+      ],
+      "modules": [
+        "demo",
+        "gets",
+        "verdict_table",
+        "curl",
+        "faq"
+      ],
+      "coverage_note": "Register/filing signals only",
+      "path": "/newly-incorporated-company-risk",
+      "build_rank": 83,
+      "does_not": [
+        "A credit score or solvency opinion",
+        "Sector licences (FCA/CQC/etc.) unless explicitly stated",
+        "Any affiliation with Companies House",
+        "Financial or regulated advice"
+      ],
+      "cta_endpoint": "/v1/company/risk",
+      "seo_title": "UK newly incorporated check | UK Company Intelligence",
+      "meta_description": "Run a live Companies House\u2013based check for newly incorporated signals and get a counterparty verdict."
+    },
+    {
+      "id": "IND-hospitality",
+      "template": "TPL-INDUSTRY",
+      "page_type": "industry",
+      "primary_keyword": "hospitality company due diligence uk",
+      "theme": "due_diligence",
+      "traffic_score": 28,
+      "commercial_weight": 3,
+      "priority_score": 84,
+      "status": "ready",
+      "sector": "hospitality",
+      "sector_label": "Hospitality",
+      "h1": "Hospitality company due diligence (UK)",
+      "hero_sub": "Screen hospitality counterparties using Companies House register and filing signals \u2014 then escalate automatically.",
+      "does_not_extra": [
+        "Sector-specific licences and professional registers"
+      ],
+      "modules": [
+        "demo",
+        "gets",
+        "faq",
+        "curl"
+      ],
+      "demo_samples": [
+        {
+          "label": "Tesco PLC",
+          "number": "00445790"
+        },
+        {
+          "label": "Global Airlines (liquidation)",
+          "number": "13508008"
+        },
+        {
+          "label": "Dissolved company",
+          "number": "06481087"
+        }
+      ],
+      "sections": [
+        {
+          "heading": "Workflow",
+          "bullets": [
+            "Capture company number at onboarding",
+            "Call /v1/company/risk",
+            "Escalate on severe/not_trading",
+            "Store evidence URLs in the vendor/client file"
+          ]
+        }
+      ],
+      "path": "/industry/hospitality",
+      "build_rank": 84,
+      "does_not": [
+        "A credit score or solvency opinion",
+        "Sector licences (FCA/CQC/etc.) unless explicitly stated",
+        "Any affiliation with Companies House",
+        "Financial or regulated advice"
+      ],
+      "cta_endpoint": "/v1/company/risk",
+      "seo_title": "Hospitality company due diligence (UK) | UK Company Intelligence",
+      "meta_description": "Screen hospitality counterparties using Companies House register and filing signals \u2014 then escalate automatically."
+    },
+    {
+      "id": "SIG-registered-office-churn",
+      "template": "TPL-SIGNAL",
+      "page_type": "status_signal",
+      "primary_keyword": "registered office churn check",
+      "theme": "company_checks",
+      "traffic_score": 28,
+      "commercial_weight": 3,
+      "priority_score": 84,
+      "status": "ready",
+      "flag_codes": [
+        "registered_office_churn"
+      ],
+      "signal": "registered-office-churn",
+      "h1": "UK registered office churn check",
+      "hero_sub": "Run a live Companies House\u2013based check for registered office churn signals and get a counterparty verdict.",
+      "demo_samples": [
+        {
+          "label": "Tesco PLC",
+          "number": "00445790"
+        },
+        {
+          "label": "Global Airlines (liquidation)",
+          "number": "13508008"
+        },
+        {
+          "label": "Dissolved company",
+          "number": "06481087"
+        }
+      ],
+      "modules": [
+        "demo",
+        "gets",
+        "verdict_table",
+        "curl",
+        "faq"
+      ],
+      "coverage_note": "Register/filing signals only",
+      "path": "/registered-office-churn",
+      "build_rank": 85,
+      "does_not": [
+        "A credit score or solvency opinion",
+        "Sector licences (FCA/CQC/etc.) unless explicitly stated",
+        "Any affiliation with Companies House",
+        "Financial or regulated advice"
+      ],
+      "cta_endpoint": "/v1/company/risk",
+      "seo_title": "UK registered office churn check | UK Company Intelligence",
+      "meta_description": "Run a live Companies House\u2013based check for registered office churn signals and get a counterparty verdict."
+    },
+    {
+      "id": "IND-energy",
+      "template": "TPL-INDUSTRY",
+      "page_type": "industry",
+      "primary_keyword": "energy supplier company check uk",
+      "theme": "due_diligence",
+      "traffic_score": 27,
+      "commercial_weight": 3,
+      "priority_score": 81,
+      "status": "ready",
+      "sector": "energy",
+      "sector_label": "Energy",
+      "h1": "Energy company due diligence (UK)",
+      "hero_sub": "Screen energy counterparties using Companies House register and filing signals \u2014 then escalate automatically.",
+      "does_not_extra": [
+        "Sector-specific licences and professional registers"
+      ],
+      "modules": [
+        "demo",
+        "gets",
+        "faq",
+        "curl"
+      ],
+      "demo_samples": [
+        {
+          "label": "Tesco PLC",
+          "number": "00445790"
+        },
+        {
+          "label": "Global Airlines (liquidation)",
+          "number": "13508008"
+        },
+        {
+          "label": "Dissolved company",
+          "number": "06481087"
+        }
+      ],
+      "sections": [
+        {
+          "heading": "Workflow",
+          "bullets": [
+            "Capture company number at onboarding",
+            "Call /v1/company/risk",
+            "Escalate on severe/not_trading",
+            "Store evidence URLs in the vendor/client file"
+          ]
+        }
+      ],
+      "path": "/industry/energy",
+      "build_rank": 86,
+      "does_not": [
+        "A credit score or solvency opinion",
+        "Sector licences (FCA/CQC/etc.) unless explicitly stated",
+        "Any affiliation with Companies House",
+        "Financial or regulated advice"
+      ],
+      "cta_endpoint": "/v1/company/risk",
+      "seo_title": "Energy company due diligence (UK) | UK Company Intelligence",
+      "meta_description": "Screen energy counterparties using Companies House register and filing signals \u2014 then escalate automatically."
+    },
+    {
+      "id": "IND-marketing-agencies",
+      "template": "TPL-INDUSTRY",
+      "page_type": "industry",
+      "primary_keyword": "agency client company check uk",
+      "theme": "due_diligence",
+      "traffic_score": 26,
+      "commercial_weight": 3,
+      "priority_score": 78,
+      "status": "ready",
+      "sector": "marketing-agencies",
+      "sector_label": "Marketing agencies",
+      "h1": "Marketing agencies company due diligence (UK)",
+      "hero_sub": "Screen marketing agencies counterparties using Companies House register and filing signals \u2014 then escalate automatically.",
+      "does_not_extra": [
+        "Sector-specific licences and professional registers"
+      ],
+      "modules": [
+        "demo",
+        "gets",
+        "faq",
+        "curl"
+      ],
+      "demo_samples": [
+        {
+          "label": "Tesco PLC",
+          "number": "00445790"
+        },
+        {
+          "label": "Global Airlines (liquidation)",
+          "number": "13508008"
+        },
+        {
+          "label": "Dissolved company",
+          "number": "06481087"
+        }
+      ],
+      "sections": [
+        {
+          "heading": "Workflow",
+          "bullets": [
+            "Capture company number at onboarding",
+            "Call /v1/company/risk",
+            "Escalate on severe/not_trading",
+            "Store evidence URLs in the vendor/client file"
+          ]
+        }
+      ],
+      "path": "/industry/marketing-agencies",
+      "build_rank": 87,
+      "does_not": [
+        "A credit score or solvency opinion",
+        "Sector licences (FCA/CQC/etc.) unless explicitly stated",
+        "Any affiliation with Companies House",
+        "Financial or regulated advice"
+      ],
+      "cta_endpoint": "/v1/company/risk",
+      "seo_title": "Marketing agencies company due diligence (UK) | UK Company Intelligence",
+      "meta_description": "Screen marketing agencies counterparties using Companies House register and filing signals \u2014 then escalate automatically."
+    },
+    {
+      "id": "IND-telecoms",
+      "template": "TPL-INDUSTRY",
+      "page_type": "industry",
+      "primary_keyword": "telecoms supplier screening uk",
+      "theme": "due_diligence",
+      "traffic_score": 26,
+      "commercial_weight": 3,
+      "priority_score": 78,
+      "status": "ready",
+      "sector": "telecoms",
+      "sector_label": "Telecoms",
+      "h1": "Telecoms company due diligence (UK)",
+      "hero_sub": "Screen telecoms counterparties using Companies House register and filing signals \u2014 then escalate automatically.",
+      "does_not_extra": [
+        "Sector-specific licences and professional registers"
+      ],
+      "modules": [
+        "demo",
+        "gets",
+        "faq",
+        "curl"
+      ],
+      "demo_samples": [
+        {
+          "label": "Tesco PLC",
+          "number": "00445790"
+        },
+        {
+          "label": "Global Airlines (liquidation)",
+          "number": "13508008"
+        },
+        {
+          "label": "Dissolved company",
+          "number": "06481087"
+        }
+      ],
+      "sections": [
+        {
+          "heading": "Workflow",
+          "bullets": [
+            "Capture company number at onboarding",
+            "Call /v1/company/risk",
+            "Escalate on severe/not_trading",
+            "Store evidence URLs in the vendor/client file"
+          ]
+        }
+      ],
+      "path": "/industry/telecoms",
+      "build_rank": 88,
+      "does_not": [
+        "A credit score or solvency opinion",
+        "Sector licences (FCA/CQC/etc.) unless explicitly stated",
+        "Any affiliation with Companies House",
+        "Financial or regulated advice"
+      ],
+      "cta_endpoint": "/v1/company/risk",
+      "seo_title": "Telecoms company due diligence (UK) | UK Company Intelligence",
+      "meta_description": "Screen telecoms counterparties using Companies House register and filing signals \u2014 then escalate automatically."
+    },
+    {
+      "id": "IND-education",
+      "template": "TPL-INDUSTRY",
+      "page_type": "industry",
+      "primary_keyword": "education provider company check uk",
+      "theme": "due_diligence",
+      "traffic_score": 25,
+      "commercial_weight": 3,
+      "priority_score": 75,
+      "status": "ready",
+      "sector": "education",
+      "sector_label": "Education providers",
+      "h1": "Education providers company due diligence (UK)",
+      "hero_sub": "Screen education providers counterparties using Companies House register and filing signals \u2014 then escalate automatically.",
+      "does_not_extra": [
+        "Sector-specific licences and professional registers"
+      ],
+      "modules": [
+        "demo",
+        "gets",
+        "faq",
+        "curl"
+      ],
+      "demo_samples": [
+        {
+          "label": "Tesco PLC",
+          "number": "00445790"
+        },
+        {
+          "label": "Global Airlines (liquidation)",
+          "number": "13508008"
+        },
+        {
+          "label": "Dissolved company",
+          "number": "06481087"
+        }
+      ],
+      "sections": [
+        {
+          "heading": "Workflow",
+          "bullets": [
+            "Capture company number at onboarding",
+            "Call /v1/company/risk",
+            "Escalate on severe/not_trading",
+            "Store evidence URLs in the vendor/client file"
+          ]
+        }
+      ],
+      "path": "/industry/education",
+      "build_rank": 89,
+      "does_not": [
+        "A credit score or solvency opinion",
+        "Sector licences (FCA/CQC/etc.) unless explicitly stated",
+        "Any affiliation with Companies House",
+        "Financial or regulated advice"
+      ],
+      "cta_endpoint": "/v1/company/risk",
+      "seo_title": "Education providers company due diligence (UK) | UK Company Intelligence",
+      "meta_description": "Screen education providers counterparties using Companies House register and filing signals \u2014 then escalate automatically."
+    },
+    {
+      "id": "IND-security",
+      "template": "TPL-INDUSTRY",
+      "page_type": "industry",
+      "primary_keyword": "security contractor due diligence uk",
+      "theme": "due_diligence",
+      "traffic_score": 24,
+      "commercial_weight": 3,
+      "priority_score": 72,
+      "status": "ready",
+      "sector": "security",
+      "sector_label": "Security contractors",
+      "h1": "Security contractors company due diligence (UK)",
+      "hero_sub": "Screen security contractors counterparties using Companies House register and filing signals \u2014 then escalate automatically.",
+      "does_not_extra": [
+        "Sector-specific licences and professional registers"
+      ],
+      "modules": [
+        "demo",
+        "gets",
+        "faq",
+        "curl"
+      ],
+      "demo_samples": [
+        {
+          "label": "Tesco PLC",
+          "number": "00445790"
+        },
+        {
+          "label": "Global Airlines (liquidation)",
+          "number": "13508008"
+        },
+        {
+          "label": "Dissolved company",
+          "number": "06481087"
+        }
+      ],
+      "sections": [
+        {
+          "heading": "Workflow",
+          "bullets": [
+            "Capture company number at onboarding",
+            "Call /v1/company/risk",
+            "Escalate on severe/not_trading",
+            "Store evidence URLs in the vendor/client file"
+          ]
+        }
+      ],
+      "path": "/industry/security",
+      "build_rank": 90,
+      "does_not": [
+        "A credit score or solvency opinion",
+        "Sector licences (FCA/CQC/etc.) unless explicitly stated",
+        "Any affiliation with Companies House",
+        "Financial or regulated advice"
+      ],
+      "cta_endpoint": "/v1/company/risk",
+      "seo_title": "Security contractors company due diligence (UK) | UK Company Intelligence",
+      "meta_description": "Screen security contractors counterparties using Companies House register and filing signals \u2014 then escalate automatically."
+    },
+    {
+      "id": "PSEO-098",
+      "template": "TPL-EDU",
+      "page_type": "guide",
+      "primary_keyword": "companies house open data",
+      "theme": "companies_house",
+      "traffic_score": 35,
+      "commercial_weight": 2,
+      "priority_score": 70,
+      "status": "ready",
+      "h1": "Companies house open data",
+      "source_term_rank": 98,
+      "path": "/methodology",
+      "build_rank": 91,
+      "demo_samples": [
+        {
+          "label": "Tesco PLC",
+          "number": "00445790"
+        },
+        {
+          "label": "Global Airlines (liquidation)",
+          "number": "13508008"
+        },
+        {
+          "label": "Dissolved company",
+          "number": "06481087"
+        }
+      ],
+      "modules": [
+        "demo",
+        "faq",
+        "curl"
+      ],
+      "does_not": [
+        "A credit score or solvency opinion",
+        "Sector licences (FCA/CQC/etc.) unless explicitly stated",
+        "Any affiliation with Companies House",
+        "Financial or regulated advice"
+      ],
+      "cta_endpoint": "/v1/company/risk",
+      "hero_sub": "UK Company Intelligence: check Companies House signals via /v1/company/risk for \u201ccompanies house open data\u201d."
+    },
+    {
+      "id": "IND-cleaning",
+      "template": "TPL-INDUSTRY",
+      "page_type": "industry",
+      "primary_keyword": "cleaning contractor company check",
+      "theme": "due_diligence",
+      "traffic_score": 22,
+      "commercial_weight": 3,
+      "priority_score": 66,
+      "status": "ready",
+      "sector": "cleaning",
+      "sector_label": "Facilities / cleaning",
+      "h1": "Facilities / cleaning company due diligence (UK)",
+      "hero_sub": "Screen facilities / cleaning counterparties using Companies House register and filing signals \u2014 then escalate automatically.",
+      "does_not_extra": [
+        "Sector-specific licences and professional registers"
+      ],
+      "modules": [
+        "demo",
+        "gets",
+        "faq",
+        "curl"
+      ],
+      "demo_samples": [
+        {
+          "label": "Tesco PLC",
+          "number": "00445790"
+        },
+        {
+          "label": "Global Airlines (liquidation)",
+          "number": "13508008"
+        },
+        {
+          "label": "Dissolved company",
+          "number": "06481087"
+        }
+      ],
+      "sections": [
+        {
+          "heading": "Workflow",
+          "bullets": [
+            "Capture company number at onboarding",
+            "Call /v1/company/risk",
+            "Escalate on severe/not_trading",
+            "Store evidence URLs in the vendor/client file"
+          ]
+        }
+      ],
+      "path": "/industry/cleaning",
+      "build_rank": 92,
+      "does_not": [
+        "A credit score or solvency opinion",
+        "Sector licences (FCA/CQC/etc.) unless explicitly stated",
+        "Any affiliation with Companies House",
+        "Financial or regulated advice"
+      ],
+      "cta_endpoint": "/v1/company/risk",
+      "seo_title": "Facilities / cleaning company due diligence (UK) | UK Company Intelligence",
+      "meta_description": "Screen facilities / cleaning counterparties using Companies House register and filing signals \u2014 then escalate automatically."
+    },
+    {
+      "id": "CMP-companypulse",
+      "template": "TPL-COMPARE",
+      "page_type": "comparison",
+      "primary_keyword": "companypulse alternative",
+      "theme": "business_intelligence",
+      "traffic_score": 22,
+      "commercial_weight": 3,
+      "priority_score": 66,
+      "status": "ready",
+      "competitor": "CompanyPulse",
+      "h1": "CompanyPulse alternative for UK company checks",
+      "hero_sub": "Compare CompanyPulse with UK Company Intelligence for automated UK register/filing verdicts.",
+      "modules": [
+        "demo",
+        "comparison_table",
+        "gets",
+        "curl",
+        "faq"
+      ],
+      "demo_samples": [
+        {
+          "label": "Tesco PLC",
+          "number": "00445790"
+        },
+        {
+          "label": "Global Airlines (liquidation)",
+          "number": "13508008"
+        },
+        {
+          "label": "Dissolved company",
+          "number": "06481087"
+        }
+      ],
+      "path": "/vs/companypulse",
+      "build_rank": 93,
+      "does_not": [
+        "A credit score or solvency opinion",
+        "Sector licences (FCA/CQC/etc.) unless explicitly stated",
+        "Any affiliation with Companies House",
+        "Financial or regulated advice"
+      ],
+      "cta_endpoint": "/v1/company/risk",
+      "seo_title": "CompanyPulse alternative for UK company checks | UK Company Intelligence",
+      "meta_description": "Compare CompanyPulse with UK Company Intelligence for automated UK register/filing verdicts."
+    },
+    {
+      "id": "CMP-companytrack",
+      "template": "TPL-COMPARE",
+      "page_type": "comparison",
+      "primary_keyword": "companytrack alternative",
+      "theme": "business_intelligence",
+      "traffic_score": 20,
+      "commercial_weight": 3,
+      "priority_score": 60,
+      "status": "ready",
+      "competitor": "CompanyTrack",
+      "h1": "CompanyTrack alternative for UK company checks",
+      "hero_sub": "Compare CompanyTrack with UK Company Intelligence for automated UK register/filing verdicts.",
+      "modules": [
+        "demo",
+        "comparison_table",
+        "gets",
+        "curl",
+        "faq"
+      ],
+      "demo_samples": [
+        {
+          "label": "Tesco PLC",
+          "number": "00445790"
+        },
+        {
+          "label": "Global Airlines (liquidation)",
+          "number": "13508008"
+        },
+        {
+          "label": "Dissolved company",
+          "number": "06481087"
+        }
+      ],
+      "path": "/vs/companytrack",
+      "build_rank": 94,
+      "does_not": [
+        "A credit score or solvency opinion",
+        "Sector licences (FCA/CQC/etc.) unless explicitly stated",
+        "Any affiliation with Companies House",
+        "Financial or regulated advice"
+      ],
+      "cta_endpoint": "/v1/company/risk",
+      "seo_title": "CompanyTrack alternative for UK company checks | UK Company Intelligence",
+      "meta_description": "Compare CompanyTrack with UK Company Intelligence for automated UK register/filing verdicts."
+    },
+    {
+      "id": "IND-agriculture",
+      "template": "TPL-INDUSTRY",
+      "page_type": "industry",
+      "primary_keyword": "farming company due diligence uk",
+      "theme": "due_diligence",
+      "traffic_score": 18,
+      "commercial_weight": 2,
+      "priority_score": 36,
+      "status": "ready",
+      "sector": "agriculture",
+      "sector_label": "Agriculture",
+      "h1": "Agriculture company due diligence (UK)",
+      "hero_sub": "Screen agriculture counterparties using Companies House register and filing signals \u2014 then escalate automatically.",
+      "does_not_extra": [
+        "Sector-specific licences and professional registers"
+      ],
+      "modules": [
+        "demo",
+        "gets",
+        "faq",
+        "curl"
+      ],
+      "demo_samples": [
+        {
+          "label": "Tesco PLC",
+          "number": "00445790"
+        },
+        {
+          "label": "Global Airlines (liquidation)",
+          "number": "13508008"
+        },
+        {
+          "label": "Dissolved company",
+          "number": "06481087"
+        }
+      ],
+      "sections": [
+        {
+          "heading": "Workflow",
+          "bullets": [
+            "Capture company number at onboarding",
+            "Call /v1/company/risk",
+            "Escalate on severe/not_trading",
+            "Store evidence URLs in the vendor/client file"
+          ]
+        }
+      ],
+      "path": "/industry/agriculture",
+      "build_rank": 95,
+      "does_not": [
+        "A credit score or solvency opinion",
+        "Sector licences (FCA/CQC/etc.) unless explicitly stated",
+        "Any affiliation with Companies House",
+        "Financial or regulated advice"
+      ],
+      "cta_endpoint": "/v1/company/risk",
+      "seo_title": "Agriculture company due diligence (UK) | UK Company Intelligence",
+      "meta_description": "Screen agriculture counterparties using Companies House register and filing signals \u2014 then escalate automatically."
+    }
+  ]
+}
