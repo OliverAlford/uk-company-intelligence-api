@@ -120,14 +120,17 @@ async function main() {
       if (STRICT && typeof body === "string") {
         check("sitemap lists wave-3 dissolved", body.includes("/guides/uk-company-dissolved-check"));
         check("sitemap lists charges guide", body.includes("/guides/uk-company-charges-api"));
+        check("sitemap lists administration guide", body.includes("/guides/uk-company-administration-check"));
       }
     }
   }
 
   {
-    const sample = "/use-cases/agent-tools";
-    const { res } = await get(sample);
-    check(`lander ${sample} is 200`, res.status === 200);
+    const samples = ["/use-cases/agent-tools", "/guides/uk-company-administration-check"];
+    for (const sample of samples) {
+      const { res } = await get(sample);
+      check(`lander ${sample} is 200`, res.status === 200);
+    }
   }
 
   {

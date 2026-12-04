@@ -117,7 +117,9 @@
 | 97 | SEO | Marketing+Eng | Engineering | Next organic/conversion while Owner on GSC/WA/publish | Done (administration lander + demo conversion test) |
 | 98 | Mkt | Marketing | Marketing | Owner publish one-pager | Done (OWNER_PUBLISH_NOW.md) |
 | 99 | Research | Research | Research | Competitor delta + ROADMAP Wave1 sync | Done (this wake) |
-| 100 | SEO | Marketing+Eng | Engineering | Next organic/conversion after Owner GSC/WA/publish | Next |
+| 100 | SEO | Marketing+Eng | Engineering | Next organic/conversion after Owner GSC/WA/publish | Done (insolvency conversion links + launch verify checks) |
+| 101 | QA | QA | QA | Strict probes: admin lander + sitemap checks | Done (this wake) |
+| 102 | SEO | Marketing+Eng | Engineering | Next organic/conversion while Owner on GSC/WA/publish | Next |
 
 ## Loop
 

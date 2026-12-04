@@ -28,3 +28,16 @@
 ## Honesty (every channel)
 
 No payment live · not affiliated with Companies House · not a credit score · free during beta.
+
+
+## Fast verify after merge+redeploy
+
+Run these from shell:
+
+```bash
+curl -sS -o /dev/null -w "%{http_code}\n" https://api.ukcompanyintelligence.com/guides/uk-company-administration-check
+curl -sS -o /dev/null -w "%{http_code}\n" https://api.ukcompanyintelligence.com/use-cases/uk-due-diligence-api
+curl -sS -o /dev/null -w "%{http_code}\n" https://api.ukcompanyintelligence.com/guides/uk-company-name-change-api
+```
+
+Expect `200` on all three.
