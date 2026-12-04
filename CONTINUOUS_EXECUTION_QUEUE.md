@@ -8,11 +8,11 @@
 
 | Item | Why |
 |---|---|
-| **`wrangler deploy` of `main` (ex-#25)** | Soft-block — merge done; live still OpenAPI 1.1.0 |
-| Attach apex (+ www) Worker custom domains | Apex currently 521 |
-| WA token / GSC verify / secrets / billing | Owner §3 credentials |
+| Attach apex (+ www) Worker custom domains | Apex/www **521** — post-launch #1 |
+| Search Console verify + sitemap | Owner Google — post-launch #2 |
+| `CF_WEB_ANALYTICS_TOKEN` + redeploy | HTML beacon — post-launch #3 |
+| Live Dev.to / directory / HN / PH publish | Owner accounts — post-launch #4 |
 | Pricing, x402 | Owner §3 |
-| Live directory submit | After deploy (+ prefer apex) |
 | Allow auto-merge + AUTOMERGE_TOKEN | Owner settings |
 
 ## Active queue (Auto) — ordered by ROI then dept
@@ -94,6 +94,9 @@
 | 73 | Mkt | Marketing | Marketing | Hashnode article draft (hold publish) | Done (this PR) |
 | 74 | CEO | Research | Research | Hard-stop: #25 merged; deploy is bottleneck | Done (this PR) |
 | 75 | SEO | Marketing+Eng | Engineering | Next SERP-gap lander after deploy + WA weekly | Next |
+| 76 | CEO | Research | Research | Post-launch execution plan (Owner priority order) | Done (this PR) |
+| 77 | Product | Eng+Mkt | Engineering | Demo → convert: changes + OpenAPI + monitor links | Done (this PR) |
+| 78 | Mkt | Marketing | Marketing | Acquisition packs: tip-live; Owner publish checklist | Done (this PR) |
 
 ## Loop
 

@@ -1,6 +1,6 @@
 # Dev.to draft — UK company risk API for agents
 
-**Status:** Draft only — publish after Owner deploys tip (landers live)  
+**Status:** Ready to publish — tip live on api. (Owner publishes)  
 **UTM CTA:** `https://api.ukcompanyintelligence.com/?utm_source=devto&utm_medium=article&utm_campaign=growth_wa&utm_content=cta_try`
 
 ---

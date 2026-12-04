@@ -2,7 +2,7 @@
 
 **Dept:** Marketing · **Date:** 4 December 2026 (Europe/London)  
 **Live demo URL:** `https://api.ukcompanyintelligence.com`  
-**Hold live submit** until Owner deploys PR #25 (landers + `/metrics` + host-aware tip). Paste packs are ready so publish is a click, not a rewrite.
+**Tip is live** on api. Paste packs are ready — **Owner publishes** (third-party accounts). Prefer apex when attached.
 
 UTMs: [`UTM_CONVENTIONS.md`](./UTM_CONVENTIONS.md) · Brand: [`BRAND_URLS.md`](./BRAND_URLS.md)
 
@@ -42,9 +42,9 @@ Full draft: [`DEVTO_ARTICLE_DRAFT.md`](./DEVTO_ARTICLE_DRAFT.md)
 
 Hold until apex serves 200 and tip is deployed. Assets: [`PRODUCT_HUNT_DRAFT.md`](./PRODUCT_HUNT_DRAFT.md)
 
-## Publish checklist (Owner or Auto with go)
+## Publish checklist (Owner)
 
-- [ ] PR #25 deployed (landers 200, `/metrics` 200, OpenAPI 1.2.0)  
-- [ ] Prefer apex 200 for human-facing listings  
+- [x] Tip deployed (landers 200, `/metrics` 200, OpenAPI 1.2.0) — verified 4 Dec 2026  
+- [ ] Prefer apex 200 for human-facing listings (apex still 521)  
 - [ ] Paste pack above with matching UTM  
 - [ ] No payment / affiliation / credit-score claims  

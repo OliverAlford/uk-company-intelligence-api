@@ -97,16 +97,16 @@ Each item must re-pass the decision framework before build.
 
 | ID | Task | Owner | Status |
 |---|---|---|---|
-| G-01 | Merge PR #25 + deploy tip to api. | Owner / Eng | **Merged**; Blocked (Owner `wrangler deploy`) |
+| G-01 | Merge PR #25 + deploy tip to api. | Owner / Eng | **Done** (OpenAPI 1.2.0 live) |
 | G-02 | WA Worker beacon secret + redeploy | Owner / Eng | Blocked (credential) — zone WA collecting |
-| G-03 | Apex attach + GSC verify | Owner | Blocked (§3 / Google) |
+| G-03 | Apex attach + GSC verify | Owner | Blocked (§3 / Google) — post-launch #1–2 |
 | G-04 | Weekly WA read → one growth fix | Mkt+Eng+Research | Auto — [`engineering/WA_WEEKLY_READ.md`](./engineering/WA_WEEKLY_READ.md) |
-| G-05 | Expand SEO landers from SERP gaps | Mkt+Eng | Auto / In PR #25 |
-| G-06 | Acquisition paste packs + Dev.to draft | Marketing | Done (hold live submit) |
-| G-07 | Homepage workflows + conversion CTAs | Eng+Mkt | In PR #25 |
-| G-08 | `/metrics` + strict probes post-deploy | Eng+QA | Blocked (deploy) |
+| G-05 | Expand SEO landers from SERP gaps | Mkt+Eng | Auto / PR #26 |
+| G-06 | Acquisition paste packs + Dev.to draft | Marketing | **Ready to publish** (Owner go) |
+| G-07 | Homepage workflows + conversion CTAs | Eng+Mkt | Live + further Auto polish |
+| G-08 | `/metrics` + strict probes post-deploy | Eng+QA | **Done** (strict PASS) |
 
-Brief: [`research/GROWTH_EXEC_BRIEFING.md`](./research/GROWTH_EXEC_BRIEFING.md)
+Post-launch plan: [`research/POST_LAUNCH_EXECUTION_PLAN.md`](./research/POST_LAUNCH_EXECUTION_PLAN.md)
 
 ## Immediate CEO coordination focus
 

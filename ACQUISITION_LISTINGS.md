@@ -1,6 +1,6 @@
 # Acquisition listing drafts
 
-Marketing drafts for directories and marketplaces. **Hold live submit** until current tip is deployed (landers + `/metrics`) and preferably apex is attached. API demos may use the live custom domain now.
+Marketing drafts for directories and marketplaces. **Tip is live** on `api.ukcompanyintelligence.com` (landers + `/metrics` + changes). **Live submit still needs Owner go** (third-party accounts). Prefer apex once attached (still 521).
 
 **Live API:** `https://api.ukcompanyintelligence.com`  
 **Preview fallback:** `https://company-api.ukcompanyintel.workers.dev`  
