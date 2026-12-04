@@ -1,8 +1,9 @@
-# Acquisition paste packs (api. live)
+# Acquisition paste packs (apex + api. live)
 
 **Dept:** Marketing · **Date:** 4 December 2026 (Europe/London)  
-**Live demo URL:** `https://api.ukcompanyintelligence.com`  
-**Tip is live** on api. Paste packs are ready — **Owner publishes** (third-party accounts). Prefer apex when attached.
+**Brand demo:** `https://ukcompanyintelligence.com`  
+**API:** `https://api.ukcompanyintelligence.com`  
+**Owner publishes** (third-party accounts).
 
 UTMs: [`UTM_CONVENTIONS.md`](./UTM_CONVENTIONS.md) · Brand: [`BRAND_URLS.md`](./BRAND_URLS.md)
 
@@ -12,39 +13,40 @@ UTMs: [`UTM_CONVENTIONS.md`](./UTM_CONVENTIONS.md) · Brand: [`BRAND_URLS.md`](.
 
 **Title:** UK Company Intelligence — counterparty risk API  
 **One-liner:** Free beta API that turns Companies House register data into concern + action + evidence-linked flags for agents.  
-**URL:** `https://api.ukcompanyintelligence.com/use-cases/agent-tools?utm_source=mcp_dir&utm_medium=listing&utm_campaign=growth_wa`  
-**llms.txt:** `https://api.ukcompanyintelligence.com/llms.txt?utm_source=mcp_dir&utm_medium=listing&utm_campaign=growth_wa`  
+**URL:** `https://ukcompanyintelligence.com/use-cases/agent-tools?utm_source=mcp_dir&utm_medium=listing&utm_campaign=growth_wa`  
+**llms.txt:** `https://ukcompanyintelligence.com/llms.txt?utm_source=mcp_dir&utm_medium=listing&utm_campaign=growth_wa`  
+**API:** `https://api.ukcompanyintelligence.com`  
 **Tags:** uk, companies-house, kyb, risk, agents, openapi
 
 ## 2) Awesome / curated API lists
 
 **Name:** UK Company Intelligence  
 **Description:** Agent-ready UK company risk verdicts from Companies House public data (OpenAPI + llms.txt).  
-**Homepage:** `https://api.ukcompanyintelligence.com/?utm_source=awesome_agents&utm_medium=listing&utm_campaign=growth_wa`  
+**Homepage:** `https://ukcompanyintelligence.com/?utm_source=awesome_agents&utm_medium=listing&utm_campaign=growth_wa`  
 **Docs:** `https://api.ukcompanyintelligence.com/openapi.json`
 
 ## 3) Dev.to / Hashnode (article meta)
 
 **Title:** A free UK company risk API for agents (Companies House → verdict)  
-**Canonical intent:** `/guides/companies-house-risk-api` (after tip deploy)  
-**Hero link:** `https://api.ukcompanyintelligence.com/?utm_source=devto&utm_medium=article&utm_campaign=growth_wa&utm_content=cta_try`  
-**Body outline:** problem (agents need a gate) → curl liquidation example → coverage honesty → monitoring with `/v1/company/changes` → OpenAPI/llms → not a credit score.
+**Canonical intent:** `/guides/companies-house-risk-api`  
+**Hero link:** `https://ukcompanyintelligence.com/?utm_source=devto&utm_medium=article&utm_campaign=growth_wa&utm_content=cta_try`  
 
 Full draft: [`DEVTO_ARTICLE_DRAFT.md`](./DEVTO_ARTICLE_DRAFT.md)
 
-## 4) Show HN (ready when tip is live)
+## 4) Show HN
 
 **Title:** Show HN: UK company risk API for agents (Companies House → concern + action)  
-**First comment / body:** see [`SHOW_HN_NARRATIVE.md`](./SHOW_HN_NARRATIVE.md)  
-**Link:** `https://api.ukcompanyintelligence.com/?utm_source=hn&utm_medium=social&utm_campaign=growth_wa`
+**Body:** [`SHOW_HN_NARRATIVE.md`](./SHOW_HN_NARRATIVE.md)  
+**Link:** `https://ukcompanyintelligence.com/?utm_source=hn&utm_medium=social&utm_campaign=growth_wa`
 
-## 5) Product Hunt (later)
+## 5) Product Hunt
 
-Hold until apex serves 200 and tip is deployed. Assets: [`PRODUCT_HUNT_DRAFT.md`](./PRODUCT_HUNT_DRAFT.md)
+Assets: [`PRODUCT_HUNT_DRAFT.md`](./PRODUCT_HUNT_DRAFT.md) — tip + apex ready; Owner timing.
 
 ## Publish checklist (Owner)
 
-- [x] Tip deployed (landers 200, `/metrics` 200, OpenAPI 1.2.0) — verified 4 Dec 2026  
-- [ ] Prefer apex 200 for human-facing listings (apex still 521)  
-- [ ] Paste pack above with matching UTM  
+- [x] Tip deployed (OpenAPI 1.2.0, landers, metrics, changes)  
+- [x] Apex 200 + www→apex 301  
+- [ ] GSC domain verify + sitemap submit  
+- [ ] Paste pack with matching UTM  
 - [ ] No payment / affiliation / credit-score claims  

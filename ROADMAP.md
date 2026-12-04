@@ -99,7 +99,7 @@ Each item must re-pass the decision framework before build.
 |---|---|---|---|
 | G-01 | Merge PR #25 + deploy tip to api. | Owner / Eng | **Done** (OpenAPI 1.2.0 live) |
 | G-02 | WA Worker beacon secret + redeploy | Owner / Eng | Blocked (credential) — zone WA collecting |
-| G-03 | Apex attach + GSC verify | Owner | Blocked (§3 / Google) — post-launch #1–2 |
+| G-03 | Apex attach + GSC verify | Owner | Apex **Done**; GSC still Owner |
 | G-04 | Weekly WA read → one growth fix | Mkt+Eng+Research | Auto — [`engineering/WA_WEEKLY_READ.md`](./engineering/WA_WEEKLY_READ.md) |
 | G-05 | Expand SEO landers from SERP gaps | Mkt+Eng | Auto / PR #26 |
 | G-06 | Acquisition paste packs + Dev.to draft | Marketing | **Ready to publish** (Owner go) |

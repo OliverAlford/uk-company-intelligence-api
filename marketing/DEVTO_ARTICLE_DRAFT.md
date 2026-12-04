@@ -1,7 +1,7 @@
 # Dev.to draft — UK company risk API for agents
 
 **Status:** Ready to publish — tip live on api. (Owner publishes)  
-**UTM CTA:** `https://api.ukcompanyintelligence.com/?utm_source=devto&utm_medium=article&utm_campaign=growth_wa&utm_content=cta_try`
+**UTM CTA:** `https://ukcompanyintelligence.com/?utm_source=devto&utm_medium=article&utm_campaign=growth_wa&utm_content=cta_try`
 
 ---
 
@@ -41,6 +41,7 @@ Not a credit score. Not affiliated with Companies House. Filed accounts figures,
 
 ## Links
 
-- Live demo: https://api.ukcompanyintelligence.com/?utm_source=devto&utm_medium=article&utm_campaign=growth_wa&utm_content=cta_try  
+- Live demo: https://ukcompanyintelligence.com/?utm_source=devto&utm_medium=article&utm_campaign=growth_wa&utm_content=cta_try  
+- API: https://api.ukcompanyintelligence.com/
 - Guide: `/guides/companies-house-risk-api` (on the tip)  
 - MCP vs risk: `/compare/companies-house-mcp-vs-risk-api`

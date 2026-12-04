@@ -8,10 +8,9 @@
 
 | Item | Why |
 |---|---|
-| Attach apex (+ www) Worker custom domains | Apex/www **521** — post-launch #1 |
-| Search Console verify + sitemap | Owner Google — post-launch #2 |
-| `CF_WEB_ANALYTICS_TOKEN` + redeploy | HTML beacon — post-launch #3 |
-| Live Dev.to / directory / HN / PH publish | Owner accounts — post-launch #4 |
+| Search Console verify + sitemap | Owner Google — post-launch #1 now (apex live) |
+| `CF_WEB_ANALYTICS_TOKEN` + redeploy | HTML beacon — post-launch #2 |
+| Live Dev.to / directory / HN / PH publish | Owner accounts — post-launch #3 (prefer apex URLs) |
 | Pricing, x402 | Owner §3 |
 | Allow auto-merge + AUTOMERGE_TOKEN | Owner settings |
 
@@ -100,7 +99,10 @@
 | 79 | SEO | Marketing+Eng | Engineering | Next organic lander (post-GSC) | Done (AI agent check guide; GSC still Owner) |
 | 80 | Research | Research | Research | Weekly competitor delta (post-launch) | Done (this wake) |
 | 81 | Product | Eng+Mkt | Engineering | Homepage workflows + monitoring/agent guides | Done (this wake) |
-| 82 | SEO | Marketing+Eng | Engineering | Next organic lander after Owner GSC/apex | Next |
+| 82 | SEO | Marketing+Eng | Engineering | Next organic lander after Owner GSC/apex | Done (apex live; Show HN tip-ready) |
+| 83 | DOM | Eng+Research | Research | Verify apex/www live; flip post-launch hard-stops | Done (this wake) |
+| 84 | Mkt | Marketing | Marketing | Brand/UTM/Show HN prefer apex host | Done (this wake) |
+| 85 | SEO | Marketing+Eng | Engineering | Next organic lander / conversion after GSC | Next |
 
 ## Loop
 
@@ -111,5 +113,5 @@
 
 ## Blocked for Owner (not in active queue)
 
-Apex + www attach · GSC verify · Worker `CF_WEB_ANALYTICS_TOKEN` + redeploy · live listing/HN/PH/Dev.to publish · payment enablement · automerge settings · merge PR #26.  
-Tip (ex-#25) is **deployed**; zone WA collecting; HTML beacon still needs secret.
+GSC verify · Worker `CF_WEB_ANALYTICS_TOKEN` + redeploy · live listing/HN/PH/Dev.to publish · payment enablement · automerge settings · merge PR #26 + redeploy.  
+Tip deployed; **apex + www live** (www→apex 301); zone WA collecting; HTML beacon still needs secret.
