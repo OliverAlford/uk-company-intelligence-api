@@ -64,9 +64,15 @@
 | 45 | T049 | QA | QA | OpenAPI↔router drift keep failing closed | Done (`qa/OPENAPI_ROUTER_DRIFT.md`) |
 | 46 | T050 | QA | QA | Upstream 429/502/504 mapping tests | Done (mapping doc + changes 429 case) |
 | 47 | T079 | Research | Research | OpenCorporates overlap analysis | Done (`research/OPENCORPORATES_OVERLAP.md`) |
-| 48 | T051 | QA | QA | XSS / CSV formula injection suites keep green | Next (verify/doc) |
-| 49 | T094 | QA | QA | Visual regression screenshots refresh | Next |
-| 50 | T028 | Product | Engineering | WA beacon hook (token placeholder only) | Next |
+| 48 | T051 | QA | QA | XSS / CSV formula injection suites keep green | Done (PR #19) |
+| 49 | T094 | QA | QA | Visual regression screenshots refresh | Done (PR #19; live shots after deploy) |
+| 50 | T028 | Product | Engineering | WA beacon hook (token placeholder only) | Next / soft-block on Owner token |
+| 51 | SEO | Marketing+Eng | Engineering | Gazette + agent-onboarding landers + dual CTAs | Done (this PR) |
+| 52 | QA | QA | QA | Lander a11y smoke (CTA group) | Done (this PR) |
+| 53 | Research | Research | Research | Post-cutover SERP spot-check plan (`.com`) | Done (this PR) |
+| 54 | T095 | Product | Engineering | Absolute sitemap locs when brand host live | Blocked (§3 cutover) |
+| 55 | DOM | CEO | Research | Domain cutover checklists (`.com` purchased) | In PR #22 |
+| 56 | SEO | Marketing+Eng | Engineering | Next briefs: free CH risk layer / bulk vs verdict | Next |
 
 ## Loop
 

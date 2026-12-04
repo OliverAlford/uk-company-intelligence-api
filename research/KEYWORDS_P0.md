@@ -19,10 +19,10 @@
 | 11 | invoice risk check uk company | fintech | Commercial | `/use-cases/invoice-risk` |
 | 12 | monitor uk company filing changes api | product | Transactional | `/use-cases/portfolio-monitoring` |
 | 13 | endole api alternative | compare | Commercial | `/compare/endole-alternative` |
-| 14 | companystack alternative | compare | Commercial | (next lander) |
+| 14 | companystack alternative | compare | Commercial | `/compare/companystack-alternative` |
 | 15 | companies house mcp server | agents | Commercial | (after MCP ships) |
-| 16 | uk company overdue accounts api | product | Commercial | (next guide) |
-| 17 | gazette notice company api | product | Informational | strike-off guide |
+| 16 | uk company overdue accounts api | product | Commercial | `/guides/uk-company-overdue-accounts-api` |
+| 17 | gazette notice company api | product | Informational | `/guides/uk-gazette-notice-company-check` |
 | 18 | uk psc check api | compliance | Commercial | ownership SKU later |
 | 19 | counterparty monitoring api uk | product | Transactional | portfolio-monitoring |
 | 20 | openapi companies house risk | agents | Informational | `/openapi.json` via guides |
