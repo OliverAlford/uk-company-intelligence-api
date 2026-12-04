@@ -15,5 +15,25 @@
 4. Spot-check liquidation `13508008` + Tesco `00445790`  
 5. Note version in weekly KPI snapshot  
 
+## Brand domain (Owner §3 — after bind)
+
+Owned primary: `ukcompanyintelligence.com` (purchased; CF NS propagating) · API: `api.ukcompanyintelligence.com`  
+Remaining: attach Worker custom domains + deploy. Runbooks: [`../research/DOMAIN_CUTOVER.md`](../research/DOMAIN_CUTOVER.md)
+
+After custom domains are attached:
+
+```text
+npm run probes -- --base https://api.ukcompanyintelligence.com --strict
+```
+
+Optional analytics (after WA site created):
+
+```text
+npx wrangler secret put CF_WEB_ANALYTICS_TOKEN
+npx wrangler deploy
+```
+
+Host-aware OpenAPI/llms/sitemap activate automatically on the request host. Keep `workers.dev` as fallback.
+
 ## Rollback
 Cloudflare dashboard → prior Worker version. Never touch `wild-glade-df70`.

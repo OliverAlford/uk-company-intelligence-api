@@ -9,9 +9,9 @@
 | 2 | Overdue accounts signals | `/guides/uk-company-overdue-accounts-api` | uk company overdue accounts api | In PR #11 |
 | 3 | Confirmation statement overdue | `/guides/uk-confirmation-statement-overdue` | confirmation statement overdue api | Brief |
 | 4 | UK company monitoring API | `/use-cases/uk-company-monitoring-api` | counterparty monitoring api uk | Brief |
-| 5 | Gazette notice checks | `/guides/uk-gazette-notice-company-check` | gazette notice company api | Brief |
-| 6 | Agent onboarding checklist | `/guides/agent-uk-company-onboarding` | ai agent company check uk | Brief |
-| 7 | Free Companies House risk layer | `/guides/free-companies-house-risk-layer` | companies house risk scoring api | Brief |
+| 5 | Gazette notice checks | `/guides/uk-gazette-notice-company-check` | gazette notice company api | Shipped (landers) |
+| 6 | Agent onboarding checklist | `/guides/agent-uk-company-onboarding` | ai agent company check uk | Shipped (landers) |
+| 7 | Free Companies House risk layer | `/guides/free-companies-house-risk-layer` | companies house risk scoring api | Shipped (landers) |
 | 8 | PSC / control — honest limits | `/guides/uk-psc-check-limits` | uk psc check api | Brief (no ownership SKU yet) |
 | 9 | Bulk screening vs risk verdict | `/compare/bulk-screening-vs-verdict` | uk company risk api | Brief |
 | 10 | OpenAPI for CH intelligence | `/guides/openapi-uk-company-intelligence` | openapi companies house risk | Brief |

@@ -86,11 +86,18 @@ describe("SEO static landers", () => {
   it("serves sitemap and use-case pages", async () => {
     const sm = await call(`/sitemap.xml`);
     expect(sm.status).toBe(200);
-    expect(await sm.text()).toContain("/use-cases/supplier-vetting");
+    const smText = await sm.text();
+    expect(smText).toContain("/use-cases/supplier-vetting");
+    expect(smText).toContain("/guides/uk-gazette-notice-company-check");
     const page = await call(`/use-cases/supplier-vetting`);
     expect(page.status).toBe(200);
-    expect(await page.text()).toContain("Supplier vetting");
+    const html = await page.text();
+    expect(html).toContain("Supplier vetting");
+    expect(html).toContain("Try a risk check");
+    expect(html).toContain("Monitor with changes");
+    const gazette = await call(`/guides/uk-gazette-notice-company-check`);
+    expect(gazette.status).toBe(200);
     const robots = await (await call(`/robots.txt`)).text();
-    expect(robots).toContain("Sitemap: /sitemap.xml");
+    expect(robots).toMatch(/Sitemap: https?:\/\/.+\/sitemap\.xml/);
   });
 });
