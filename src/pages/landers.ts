@@ -20,20 +20,23 @@ nav{font-family:system-ui,sans-serif;font-size:14px;margin-bottom:28px}
 nav a{color:var(--brand);text-decoration:none;margin-right:14px}
 h1{font-size:34px;line-height:1.15;letter-spacing:-.02em;margin:0 0 14px}
 p.lead{font-size:18px;color:var(--muted);margin:0 0 22px}
-.cta{display:inline-block;font-family:system-ui,sans-serif;background:var(--brand);color:#fff;text-decoration:none;padding:12px 16px;border-radius:8px;font-weight:600;margin-right:10px}
+.cta{display:inline-block;font-family:system-ui,sans-serif;background:var(--brand);color:#fff;text-decoration:none;padding:12px 16px;border-radius:8px;font-weight:600;margin:0 10px 10px 0}
+.cta.secondary{background:#0b2a6b}
+.cta.tertiary{background:transparent;color:var(--brand);border:1px solid var(--line);padding:11px 16px}
 ul{padding-left:1.2em}li{margin:6px 0}code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:0.92em}
 footer{margin-top:40px;padding-top:18px;border-top:1px solid var(--line);font-family:system-ui,sans-serif;font-size:13px;color:var(--muted)}
 </style>
 </head>
 <body>
 <div class="wrap">
-<nav><a href="/">Home</a><a href="/openapi.json">OpenAPI</a><a href="/llms.txt">llms.txt</a><a href="/sitemap.xml">Sitemap</a></nav>
+<nav aria-label="Primary"><a href="/">Home</a><a href="/openapi.json">OpenAPI</a><a href="/llms.txt">llms.txt</a><a href="/sitemap.xml">Sitemap</a></nav>
 <h1>${h1}</h1>
 <p class="lead">${description}</p>
 ${body}
-<p style="margin-top:28px">
-<a class="cta" href="/#try">Try a live company check</a>
-<a class="cta" href="/openapi.json" style="background:#0b2a6b">OpenAPI</a>
+<p class="cta-row" style="margin-top:28px" role="group" aria-label="Primary actions">
+<a class="cta" href="/#try">Try a risk check</a>
+<a class="cta secondary" href="/use-cases/uk-company-monitoring-api">Monitor with changes</a>
+<a class="cta tertiary" href="/openapi.json">OpenAPI</a>
 </p>
 <footer>Contains public sector information from Companies House licensed under the <a href="https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/">Open Government Licence v3.0</a>. Not affiliated with Companies House. Register and filing-compliance signals only; not a credit score and not financial advice. Free during beta — no payment protocol is implemented yet.</footer>
 </div>
@@ -222,6 +225,33 @@ export const LANDERS: Record<string, string> = {
 <li>Primary loop: <code>/v1/company/changes?number=…&amp;since=…</code></li>
 <li>Escalate with <code>/v1/company/risk</code> when severity is high or critical.</li>
 <li>OpenAPI + <code>/llms.txt</code> for tool wiring. Free during beta.</li>
+</ul>`,
+  }),
+  "/guides/uk-gazette-notice-company-check": page({
+    path: "/guides/uk-gazette-notice-company-check",
+    title: "UK Gazette notice company check via API | UK Company Intelligence",
+    description:
+      "How agents detect Companies House Gazette compulsory and voluntary strike-off notices as evidence-linked risk flags — not a full Gazette search product.",
+    h1: "Gazette notice signals for UK companies",
+    body: `<ul>
+<li>Filing slugs such as <code>gazette-notice-compulsory</code> and voluntary strike-off notices raise critical flags when recent.</li>
+<li>Pair with profile <code>company_status_detail</code> for active proposals to strike off.</li>
+<li>Use <code>/v1/company/risk</code> for onboarding gates and <code>/v1/company/changes</code> to poll for new notices.</li>
+<li>We are not affiliated with The Gazette or Companies House. Filing-compliance signals only — not a credit score.</li>
+</ul>`,
+  }),
+  "/guides/agent-uk-company-onboarding": page({
+    path: "/guides/agent-uk-company-onboarding",
+    title: "Agent checklist: UK company onboarding checks | UK Company Intelligence",
+    description:
+      "A short agent workflow for UK counterparty onboarding: resolve the number, call risk, then poll changes — with honest coverage limits.",
+    h1: "Agent onboarding checklist for UK counterparties",
+    body: `<ul>
+<li>Resolve name → number with <code>/search</code> when needed.</li>
+<li>Gate with <code>GET /v1/company/risk?number=…</code> — liquidation is never Low or Proceed.</li>
+<li>After accept, poll <code>GET /v1/company/changes?since=…</code> on a schedule (no webhooks).</li>
+<li>Read <code>coverage.not_covered</code>: accounts figures, CCJs, sanctions and media are out of scope in v1.</li>
+<li>Discover tools via <code>/llms.txt</code> and <code>/openapi.json</code>. Free during beta; no payment protocol.</li>
 </ul>`,
   }),
 };

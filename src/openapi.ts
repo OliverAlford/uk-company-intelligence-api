@@ -197,6 +197,8 @@ export const OPENAPI_SPEC = {
     "/guides/agent-uk-company-changes": { get: { tags: ["Meta"], operationId: "getGuideAgentChanges", summary: "SEO guide: agents polling changes", responses: { "200": ok("HTML", { type: "string" }, "text/html") } } },
     "/guides/uk-confirmation-statement-overdue": { get: { tags: ["Meta"], operationId: "getGuideConfirmationOverdue", summary: "SEO guide: confirmation statement overdue", responses: { "200": ok("HTML", { type: "string" }, "text/html") } } },
     "/use-cases/uk-company-monitoring-api": { get: { tags: ["Meta"], operationId: "getUseCaseMonitoringApi", summary: "SEO landing: UK company monitoring API", responses: { "200": ok("HTML", { type: "string" }, "text/html") } } },
+    "/guides/uk-gazette-notice-company-check": { get: { tags: ["Meta"], operationId: "getGuideGazetteNotice", summary: "SEO guide: Gazette notice company checks", responses: { "200": ok("HTML", { type: "string" }, "text/html") } } },
+    "/guides/agent-uk-company-onboarding": { get: { tags: ["Meta"], operationId: "getGuideAgentOnboarding", summary: "SEO guide: agent UK company onboarding checklist", responses: { "200": ok("HTML", { type: "string" }, "text/html") } } },
   },
   components: {
     parameters: {
