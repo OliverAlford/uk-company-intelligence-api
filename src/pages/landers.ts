@@ -372,6 +372,34 @@ export const LANDERS: Record<string, string> = {
 <li>Not affiliated with Companies House. Not a credit score. Free during beta; no payment protocol.</li>
 </ul>`,
   }),
+  "/guides/uk-counterparty-risk-api": page({
+    path: "/guides/uk-counterparty-risk-api",
+    title: "UK counterparty risk API for agents | UK Company Intelligence",
+    description:
+      "Gate UK counterparties with a free-beta risk API: concern, action, evidence-linked Companies House flags, and honest coverage — then poll for material changes.",
+    h1: "UK counterparty risk API",
+    body: `<ul>
+<li>Before an agent commits to a UK counterparty, call <code>GET /v1/company/risk?number=…</code>.</li>
+<li>You get concern, action, evidence-linked flags, and <code>coverage.not_covered</code> so silence is never a pass.</li>
+<li>Liquidation / insolvency is never Low or Proceed.</li>
+<li>After accept, poll <code>/v1/company/changes</code> for filing and register drift.</li>
+<li>Not a credit score. Not KYB/AML clearance. Not affiliated with Companies House. Free during beta.</li>
+</ul>`,
+  }),
+  "/guides/uk-kyb-register-checks-api": page({
+    path: "/guides/uk-kyb-register-checks-api",
+    title: "UK KYB register-check API (honest scope) | UK Company Intelligence",
+    description:
+      "Use Companies House register signals as a KYB-adjacent gate for UK companies — status, insolvency, overdue filings — with explicit limits versus full KYB suites.",
+    h1: "UK KYB-style register checks via API",
+    body: `<ul>
+<li>Full KYB products cover identity, sanctions, and ownership investigation. We cover <strong>register and filing-compliance signals</strong> only.</li>
+<li>Start with <code>GET /v1/company/risk</code> for a decision-ready verdict; use <code>/use-cases/aml-kyb-checks</code> for workflow framing.</li>
+<li>Read <code>coverage.not_covered</code>: CCJs, sanctions, adverse media, and accounts figures are out of scope in v1.</li>
+<li>Monitor accepted counterparties with <code>/v1/company/changes</code> (poll; no webhooks).</li>
+<li>Not affiliated with Companies House. Not a credit score. Free during beta.</li>
+</ul>`,
+  }),
 };
 
 export const SITEMAP_XML = `<?xml version="1.0" encoding="UTF-8"?>

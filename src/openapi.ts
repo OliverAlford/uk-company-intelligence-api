@@ -207,6 +207,8 @@ export const OPENAPI_SPEC = {
     "/compare/companies-house-mcp-vs-risk-api": { get: { tags: ["Meta"], operationId: "getCompareChMcpVsRisk", summary: "SEO compare: Companies House MCP vs risk API", responses: { "200": ok("HTML", { type: "string" }, "text/html") } } },
     "/guides/uk-company-filing-changes-api": { get: { tags: ["Meta"], operationId: "getGuideFilingChangesApi", summary: "SEO guide: monitor UK company filing changes", responses: { "200": ok("HTML", { type: "string" }, "text/html") } } },
     "/guides/uk-company-intelligence-api": { get: { tags: ["Meta"], operationId: "getGuideUkciApi", summary: "SEO guide: UK Company Intelligence API overview", responses: { "200": ok("HTML", { type: "string" }, "text/html") } } },
+    "/guides/uk-counterparty-risk-api": { get: { tags: ["Meta"], operationId: "getGuideCounterpartyRisk", summary: "SEO guide: UK counterparty risk API", responses: { "200": ok("HTML", { type: "string" }, "text/html") } } },
+    "/guides/uk-kyb-register-checks-api": { get: { tags: ["Meta"], operationId: "getGuideKybRegisterChecks", summary: "SEO guide: UK KYB register-check honest scope", responses: { "200": ok("HTML", { type: "string" }, "text/html") } } },
   },
   components: {
     parameters: {

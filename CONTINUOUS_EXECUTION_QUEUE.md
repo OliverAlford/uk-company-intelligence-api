@@ -8,7 +8,7 @@
 
 | Item | Why |
 |---|---|
-| Merge PR #25 (+ other greens) + `wrangler deploy` | Unlocks `/metrics`, landers, `/changes` on api. |
+| **`wrangler deploy` of `main` (ex-#25)** | Soft-block — merge done; live still OpenAPI 1.1.0 |
 | Attach apex (+ www) Worker custom domains | Apex currently 521 |
 | WA token / GSC verify / secrets / billing | Owner §3 credentials |
 | Pricing, x402 | Owner §3 |
@@ -89,8 +89,11 @@
 | 68 | Product | Eng+Mkt | Engineering | Homepage workflows expand (8 entry points) | Done |
 | 69 | QA | QA | QA | Lander a11y invariants across all SEO pages | Done |
 | 70 | Mkt | Marketing | Marketing | Acquisition paste packs + Dev.to draft | Done (hold publish) |
-| 71 | SEO | Marketing+Eng | Engineering | Next SERP-gap lander (post WA weekly) | Next |
+| 71 | SEO | Marketing+Eng | Engineering | Next SERP-gap lander (post WA weekly) | Done (counterparty + KYB guides) |
 | 72 | QA | QA | QA | Strict probes + beacon grep after Owner deploy | Blocked (deploy) |
+| 73 | Mkt | Marketing | Marketing | Hashnode article draft (hold publish) | Done (this PR) |
+| 74 | CEO | Research | Research | Hard-stop: #25 merged; deploy is bottleneck | Done (this PR) |
+| 75 | SEO | Marketing+Eng | Engineering | Next SERP-gap lander after deploy + WA weekly | Next |
 
 ## Loop
 

@@ -97,7 +97,7 @@ Each item must re-pass the decision framework before build.
 
 | ID | Task | Owner | Status |
 |---|---|---|---|
-| G-01 | Merge PR #25 + deploy tip to api. | Owner / Eng | Blocked (Owner merge+deploy) |
+| G-01 | Merge PR #25 + deploy tip to api. | Owner / Eng | **Merged**; Blocked (Owner `wrangler deploy`) |
 | G-02 | WA Worker beacon secret + redeploy | Owner / Eng | Blocked (credential) — zone WA collecting |
 | G-03 | Apex attach + GSC verify | Owner | Blocked (§3 / Google) |
 | G-04 | Weekly WA read → one growth fix | Mkt+Eng+Research | Auto — [`engineering/WA_WEEKLY_READ.md`](./engineering/WA_WEEKLY_READ.md) |

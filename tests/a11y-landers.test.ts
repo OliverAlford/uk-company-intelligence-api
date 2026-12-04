@@ -28,11 +28,14 @@ describe("lander accessibility smoke", () => {
     }
   });
 
-  it("growth landers exist for filing changes, product overview, MCP compare", () => {
+  it("growth landers exist for filing changes, product overview, MCP, counterparty, KYB", () => {
     expect(LANDERS["/guides/uk-company-filing-changes-api"]).toBeTruthy();
     expect(LANDERS["/guides/uk-company-intelligence-api"]).toBeTruthy();
     expect(LANDERS["/compare/companies-house-mcp-vs-risk-api"]).toBeTruthy();
+    expect(LANDERS["/guides/uk-counterparty-risk-api"]).toBeTruthy();
+    expect(LANDERS["/guides/uk-kyb-register-checks-api"]).toBeTruthy();
     expect(LANDERS["/guides/uk-company-filing-changes-api"]).toContain("filing changes");
     expect(LANDERS["/guides/uk-company-intelligence-api"]).toContain("/v1/company/risk");
+    expect(LANDERS["/guides/uk-counterparty-risk-api"]).toContain("counterparty");
   });
 });
