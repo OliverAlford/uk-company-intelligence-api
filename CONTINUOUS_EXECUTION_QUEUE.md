@@ -52,9 +52,12 @@
 | 33 | T085 | QA | QA | Accessibility smoke on homepage | Done (fixes + `tests/a11y-home.test.ts`) |
 | 34 | T057 | Marketing | Marketing | Screenshot/GIF demo storyboard | Done (`marketing/DEMO_STORYBOARD.md`) |
 | 35 | T078 | Research | Research | Legal disclaimer review vs OGL | Done (`research/OGL_DISCLAIMER_REVIEW.md`) |
-| 36 | T069 | Marketing | Marketing | Partner embed one-pager | Next |
-| 37 | T090 | Marketing | Marketing | Brand voice guide (short) | Next |
-| 38 | T088 | Research | Research | Browser vs agent traffic hypothesis | Next |
+| 36 | T069 | Marketing | Marketing | Partner embed one-pager | Done (`marketing/PARTNER_EMBED.md`) |
+| 37 | T090 | Marketing | Marketing | Brand voice guide (short) | Done (`marketing/BRAND_VOICE.md`) |
+| 38 | T088 | Research | Research | Browser vs agent traffic hypothesis | Done (`research/BROWSER_VS_AGENT_TRAFFIC.md`) |
+| 39 | T080 | Marketing | Marketing | Case-study template (synthetic) | Next |
+| 40 | T081 | Marketing | Marketing | Social thread drafts (no payment claims) | Next |
+| 41 | T087 | Research | Research | Academic/open datasets for distress signals | Next |
 
 ## Loop
 
