@@ -35,6 +35,7 @@
 | 27 | uk due diligence api | compliance | Commercial | `/use-cases/uk-due-diligence-api` |
 | 28 | uk company administration check api | product | Transactional | `/guides/uk-company-administration-check` |
 | 29 | uk company insolvency check api | product | Transactional | `/guides/uk-company-administration-check` |
+| 30 | uk company receivership check api | product | Transactional | `/guides/uk-company-receivership-check` |
 
 ## Next Research actions
 1. Manual SERP spot-check wave-3 keywords after GSC impressions appear  

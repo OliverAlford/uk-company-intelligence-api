@@ -246,6 +246,7 @@ footer{border-top:1px solid var(--line);background:#fff;padding:28px 0;color:var
     <div class="card"><h3 style="margin-top:0"><a href="/guides/uk-company-name-change-api">Name change API</a></h3><p class="sub" style="margin:0">Spot company name changes after accept.</p></div>
     <div class="card"><h3 style="margin-top:0"><a href="/use-cases/uk-due-diligence-api">Due diligence layer</a></h3><p class="sub" style="margin:0">Register DD gate with honest coverage limits.</p></div>
     <div class="card"><h3 style="margin-top:0"><a href="/guides/uk-company-administration-check">Administration check</a></h3><p class="sub" style="margin:0">Catch administration before the agent commits.</p></div>
+    <div class="card"><h3 style="margin-top:0"><a href="/guides/uk-company-receivership-check">Receivership check</a></h3><p class="sub" style="margin:0">Surface receivership as severe, never Low.</p></div>
   </div>
   <p class="links" style="margin-top:18px"><a href="/sitemap.xml">All pages</a><a href="/guides/openapi-uk-company-intelligence">OpenAPI guide</a><a href="#try">Try the demo</a></p>
 </div></section>

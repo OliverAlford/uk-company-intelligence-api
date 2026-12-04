@@ -10,7 +10,7 @@
 |---|---|---|---|
 | 1 | **GSC** | Domain property `ukcompanyintelligence.com` + TXT · submit `https://ukcompanyintelligence.com/sitemap.xml` | Verified + sitemap Success |
 | 2 | **WA beacon** | `npx wrangler secret put CF_WEB_ANALYTICS_TOKEN` then deploy `main` | View-source shows `beacon.min.js` |
-| 3 | **Merge #26** | Merge PR + redeploy Worker (newest landers) | Dissolved/DD/admin paths 200 |
+| 3 | **Merge #26** | Merge PR + redeploy Worker (newest landers) — inventory: `research/PR26_LANDER_INVENTORY.md` | Dissolved/DD/admin/receivership paths 200 |
 | 4 | **Publish** | Prefer apex UTMs from paste packs | Live URLs |
 
 ## Paste pack index
@@ -36,8 +36,9 @@ Run these from shell:
 
 ```bash
 curl -sS -o /dev/null -w "%{http_code}\n" https://api.ukcompanyintelligence.com/guides/uk-company-administration-check
+curl -sS -o /dev/null -w "%{http_code}\n" https://api.ukcompanyintelligence.com/guides/uk-company-receivership-check
 curl -sS -o /dev/null -w "%{http_code}\n" https://api.ukcompanyintelligence.com/use-cases/uk-due-diligence-api
 curl -sS -o /dev/null -w "%{http_code}\n" https://api.ukcompanyintelligence.com/guides/uk-company-name-change-api
 ```
 
-Expect `200` on all three.
+Expect `200` on all four.

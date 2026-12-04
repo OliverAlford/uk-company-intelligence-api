@@ -70,7 +70,7 @@
 | T048 | 4 | QA | Metrics disclaimer test (no PII in /metrics) | QA | Yes | Done | tests/metrics.test.ts  |
 | T049 | 4 | QA | OpenAPI↔router drift test keep failing closed | QA | Yes | Done | qa/OPENAPI_ROUTER_DRIFT.md |
 | T050 | 4 | QA | Upstream 429/502/504 mapping tests | QA | Yes | Done | qa/UPSTREAM_ERROR_MAPPING.md |
-| T051 | 4 | QA | XSS / CSV formula injection suites keep green | QA | Yes | Todo |  |
+| T051 | 4 | QA | XSS / CSV formula injection suites keep green | QA | Yes | Done | tests/http.test.ts |
 | T052 | 4 | Research | Accounts filing coverage research for financials SKU | Research | Yes | Done | research/FINANCIALS_COVERAGE.md  |
 | T053 | 4 | Research | CH API quota / rate-limit public docs digest | Research | Yes | Done | research/CH_QUOTA_DIGEST.md  |
 | T054 | 4 | Research | Pricing hypothesis sensitivity table | Research | Yes | Done | research/PRICING_HYPOTHESES.md |
@@ -113,7 +113,7 @@
 | T091 | 8 | Product | TypeScript strictness / dead route audit | Engineering | Yes | Done | stricter tsconfig + TS_DEAD_ROUTE_AUDIT |
 | T092 | 8 | Product | Wrangler preview environment docs in CI | Engineering | Yes | Done | preview:dry + WRANGLER_PREVIEW.md |
 | T093 | 8 | Product | npm audit cleanup for devDependencies | Engineering | Yes | Done | vitest 5; npm audit 0 |
-| T094 | 8 | QA | Visual regression screenshots refresh | QA | Yes | Todo |  |
+| T094 | 8 | QA | Visual regression screenshots refresh | QA | Yes | Done | PR #19; refresh after #26 deploy |
 | T095 | 8 | Research | Patent/trademark watch — low priority | Research | Yes | Parked | Park |
 | T096 | 9 | Marketing | Paid ads tests | Marketing | No | Blocked | Owner billing |
 | T097 | 9 | Product | Demo server parity with new routes | Engineering | Yes | Done | tests/demo-parity.test.ts |
@@ -243,7 +243,7 @@
 | T048 | 4 | Metrics disclaimer test (no PII in /metrics) | QA | Yes | Done | tests/metrics.test.ts
 | T049 | 4 | OpenAPI↔router drift test keep failing closed | QA | Yes | Done | qa/OPENAPI_ROUTER_DRIFT.md |
 | T050 | 4 | Upstream 429/502/504 mapping tests | QA | Yes | Done | qa/UPSTREAM_ERROR_MAPPING.md |
-| T051 | 4 | XSS / CSV formula injection suites keep green | QA | Yes | Todo |
+| T051 | 4 | XSS / CSV formula injection suites keep green | QA | Yes | Done | tests/http.test.ts |
 | T062 | 5 | Nightly probe schedule docs | QA | Yes | Done | qa/NIGHTLY_PROBES.md
 | T063 | 5 | Payment E2E design (execute when unlocked) | QA | Yes | Todo |
 | T064 | 5 | Probe flakiness budget / retries | QA | Yes | Done | qa/PROBE_FLAKINESS.md
@@ -252,7 +252,7 @@
 | T076 | 6 | Preview vs prod probe matrix | QA | Yes | Done | qa/PREVIEW_PROD_MATRIX.md
 | T085 | 7 | Accessibility smoke on homepage | QA | Yes | Done | tests/a11y-home.test.ts |
 | T086 | 7 | PR template requires Quality evidence | QA | Yes | In PR |
-| T094 | 8 | Visual regression screenshots refresh | QA | Yes | Todo |
+| T094 | 8 | Visual regression screenshots refresh | QA | Yes | Done | PR #19; refresh after #26 deploy |
 | T099 | 9 | Pen-test vendor — Owner billing if ever | QA | No | Blocked |
 
 ## Autonomous progress queue (Auto=Yes, Status≠Blocked/Parked)

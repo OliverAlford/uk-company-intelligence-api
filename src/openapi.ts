@@ -220,6 +220,7 @@ export const OPENAPI_SPEC = {
     "/guides/uk-company-name-change-api": { get: { tags: ["Meta"], operationId: "getGuideNameChangeApi", summary: "SEO guide: UK company name change API", responses: { "200": ok("HTML", { type: "string" }, "text/html") } } },
     "/use-cases/uk-due-diligence-api": { get: { tags: ["Meta"], operationId: "getUseCaseDueDiligenceApi", summary: "SEO use-case: UK due diligence register layer", responses: { "200": ok("HTML", { type: "string" }, "text/html") } } },
     "/guides/uk-company-administration-check": { get: { tags: ["Meta"], operationId: "getGuideAdministrationCheck", summary: "SEO guide: UK company administration check", responses: { "200": ok("HTML", { type: "string" }, "text/html") } } },
+    "/guides/uk-company-receivership-check": { get: { tags: ["Meta"], operationId: "getGuideReceivershipCheck", summary: "SEO guide: UK company receivership check", responses: { "200": ok("HTML", { type: "string" }, "text/html") } } },
   },
   components: {
     parameters: {

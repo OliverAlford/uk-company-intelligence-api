@@ -45,3 +45,4 @@ Each page: one H1, one promise, CTA to risk/changes, honesty footer, host-agnost
 | 26 | UK due diligence register layer | `/use-cases/uk-due-diligence-api` | uk due diligence api | Shipped (this PR) |
 | 27 | Administration check | `/guides/uk-company-administration-check` | uk company administration check api | Shipped (this PR) |
 | 28 | Insolvency history check | `/guides/uk-company-administration-check` | uk company insolvency check api | Shipped (this PR) |
+| 29 | Receivership check | `/guides/uk-company-receivership-check` | uk company receivership check api | Shipped (this PR) |

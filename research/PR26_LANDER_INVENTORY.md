@@ -1,0 +1,26 @@
+# PR #26 lander inventory (pre-merge)
+
+**Dept:** Research / Eng · **Date:** 4 December 2026 (Europe/London) · **Tip SHA:** see PR #26  
+**Live tip:** many first-wave landers 200; wave-3+ still **404** until merge+redeploy
+
+## Already useful on live tip (examples)
+
+- `/use-cases/agent-tools`, supplier-vetting, monitoring, risk/compare pages from #25 deploy
+
+## Added on PR #26 (need merge + redeploy)
+
+| Path | Intent |
+|---|---|
+| `/guides/uk-company-dissolved-check` | dissolved / not-trading |
+| `/guides/uk-company-director-changes-api` | officer churn monitoring |
+| `/compare/companies-house-webhook-alternative` | poll vs webhook |
+| `/guides/uk-company-charges-api` | charges monitoring |
+| `/guides/uk-registered-office-change-api` | office moves |
+| `/guides/uk-company-name-change-api` | name changes |
+| `/use-cases/uk-due-diligence-api` | register DD layer |
+| `/guides/uk-company-administration-check` | administration |
+| `/guides/uk-company-receivership-check` | receivership |
+
+## Owner verify after redeploy
+
+See curl block in [`../marketing/OWNER_PUBLISH_NOW.md`](../marketing/OWNER_PUBLISH_NOW.md).

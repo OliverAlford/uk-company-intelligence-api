@@ -42,10 +42,10 @@ ${body}
 <strong style="color:var(--ink)">Related</strong>
 <a href="/guides/companies-house-risk-api" style="margin-left:10px;color:var(--brand);text-decoration:none">Risk API guide</a>
 <a href="/guides/uk-company-filing-changes-api" style="margin-left:10px;color:var(--brand);text-decoration:none">Filing changes</a>
-<a href="/guides/uk-counterparty-monitoring-api" style="margin-left:10px;color:var(--brand);text-decoration:none">Monitoring</a>
+<a href="/guides/uk-company-administration-check" style="margin-left:10px;color:var(--brand);text-decoration:none">Administration</a>
+<a href="/guides/uk-company-dissolved-check" style="margin-left:10px;color:var(--brand);text-decoration:none">Dissolved</a>
+<a href="/use-cases/uk-due-diligence-api" style="margin-left:10px;color:var(--brand);text-decoration:none">Due diligence</a>
 <a href="/guides/ai-agent-uk-company-check" style="margin-left:10px;color:var(--brand);text-decoration:none">AI agents</a>
-<a href="/compare/uk-company-risk-api" style="margin-left:10px;color:var(--brand);text-decoration:none">Risk API compare</a>
-<a href="/guides/uk-company-intelligence-api" style="margin-left:10px;color:var(--brand);text-decoration:none">Product overview</a>
 </nav>
 <footer>Contains public sector information from Companies House licensed under the <a href="https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/">Open Government Licence v3.0</a>. Not affiliated with Companies House. Register and filing-compliance signals only; not a credit score and not financial advice. Free during beta — no payment protocol is implemented yet.</footer>
 </div>
@@ -551,8 +551,22 @@ export const LANDERS: Record<string, string> = {
 <li><code>GET /v1/company/risk</code> maps administration / liquidation / receivership into <code>severe</code> concern with evidence.</li>
 <li>Invariant: not-active insolvency statuses are never scored Low or Proceed.</li>
 <li>Afterwards poll <code>/v1/company/changes</code> for further insolvency steps.</li>
-<li>Related: <code>/guides/companies-house-liquidation-api</code>, <code>/guides/uk-company-dissolved-check</code>.</li>
+<li>Related: <code>/guides/companies-house-liquidation-api</code>, <code>/guides/uk-company-dissolved-check</code>, <code>/guides/uk-company-receivership-check</code>.</li>
 <li>Not a credit score. Not affiliated with Companies House. Free during beta.</li>
+</ul>`,
+  }),
+  "/guides/uk-company-receivership-check": page({
+    path: "/guides/uk-company-receivership-check",
+    title: "UK company receivership check API | UK Company Intelligence",
+    description:
+      "Detect UK company receivership before an agent onboards or pays — register-status verdict with evidence, never a false Low score.",
+    h1: "Receivership checks for UK counterparties",
+    body: `<ul>
+<li>Gate with <code>GET /v1/company/risk?number=…</code> — receivership maps to severe concern with evidence-linked flags.</li>
+<li>Same invariant as liquidation/administration: never Low or Proceed while not active.</li>
+<li>After accept on a live company, poll <code>/v1/company/changes</code> for later insolvency steps.</li>
+<li>Cousins: <code>/guides/uk-company-administration-check</code>, <code>/guides/companies-house-liquidation-api</code>.</li>
+<li>Not a credit score. Free during beta. Not affiliated with Companies House.</li>
 </ul>`,
   }),
 };
