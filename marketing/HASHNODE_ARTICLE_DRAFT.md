@@ -1,7 +1,7 @@
 # Hashnode draft — UK counterparty risk for agents
 
-**Status:** Draft only — publish after Owner deploys tip (landers live on api.)  
-**Mirror of:** Dev.to growth draft · UTM `utm_source=hashnode`
+**Status:** Ready to publish — tip + apex live (Owner publishes)  
+**UTM CTA:** `https://ukcompanyintelligence.com/?utm_source=hashnode&utm_medium=article&utm_campaign=growth_wa&utm_content=cta_try`
 
 ---
 
@@ -22,10 +22,10 @@ Expect `severe` / `escalate` for a company in liquidation — never Low or Proce
 1. **Gate:** `GET /v1/company/risk`  
 2. **Monitor:** `GET /v1/company/changes?since=…` (poll; no webhooks)
 
-Docs: [OpenAPI](https://api.ukcompanyintelligence.com/openapi.json) · [llms.txt](https://api.ukcompanyintelligence.com/llms.txt)
+Docs: [OpenAPI](https://api.ukcompanyintelligence.com/openapi.json) · [llms.txt](https://ukcompanyintelligence.com/llms.txt)
 
 ## Honest limits
 
 Not a credit score. Not full KYB. Not affiliated with Companies House. Free during beta.
 
-**CTA:** https://api.ukcompanyintelligence.com/?utm_source=hashnode&utm_medium=article&utm_campaign=growth_wa&utm_content=cta_try
+**CTA:** https://ukcompanyintelligence.com/?utm_source=hashnode&utm_medium=article&utm_campaign=growth_wa&utm_content=cta_try

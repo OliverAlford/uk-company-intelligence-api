@@ -102,7 +102,10 @@
 | 82 | SEO | Marketing+Eng | Engineering | Next organic lander after Owner GSC/apex | Done (apex live; Show HN tip-ready) |
 | 83 | DOM | Eng+Research | Research | Verify apex/www live; flip post-launch hard-stops | Done (this wake) |
 | 84 | Mkt | Marketing | Marketing | Brand/UTM/Show HN prefer apex host | Done (this wake) |
-| 85 | SEO | Marketing+Eng | Engineering | Next organic lander / conversion after GSC | Next |
+| 85 | SEO | Marketing+Eng | Engineering | Next organic lander / conversion after GSC | Done (related-nav + X draft + GSC checklist) |
+| 86 | Research | Research | Research | GSC apex-ready checklist | Done (this wake) |
+| 87 | Mkt | Marketing | Marketing | X launch post + UTM apex conventions | Done (this wake) |
+| 88 | SEO | Marketing+Eng | Engineering | Next conversion/organic after Owner GSC/publish | Next |
 
 ## Loop
 

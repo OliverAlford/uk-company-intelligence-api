@@ -42,8 +42,9 @@ ${body}
 <strong style="color:var(--ink)">Related</strong>
 <a href="/guides/companies-house-risk-api" style="margin-left:10px;color:var(--brand);text-decoration:none">Risk API guide</a>
 <a href="/guides/uk-company-filing-changes-api" style="margin-left:10px;color:var(--brand);text-decoration:none">Filing changes</a>
+<a href="/guides/uk-counterparty-monitoring-api" style="margin-left:10px;color:var(--brand);text-decoration:none">Monitoring</a>
+<a href="/guides/ai-agent-uk-company-check" style="margin-left:10px;color:var(--brand);text-decoration:none">AI agents</a>
 <a href="/compare/uk-company-risk-api" style="margin-left:10px;color:var(--brand);text-decoration:none">Risk API compare</a>
-<a href="/compare/companies-house-mcp-vs-risk-api" style="margin-left:10px;color:var(--brand);text-decoration:none">MCP vs risk</a>
 <a href="/guides/uk-company-intelligence-api" style="margin-left:10px;color:var(--brand);text-decoration:none">Product overview</a>
 </nav>
 <footer>Contains public sector information from Companies House licensed under the <a href="https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/">Open Government Licence v3.0</a>. Not affiliated with Companies House. Register and filing-compliance signals only; not a credit score and not financial advice. Free during beta — no payment protocol is implemented yet.</footer>
