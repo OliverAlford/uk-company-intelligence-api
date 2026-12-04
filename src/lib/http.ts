@@ -21,10 +21,14 @@ export const RATE_LIMIT_STUB_HEADERS: Record<string, string> = {
 };
 
 const JSON_CSP = "default-src 'none'; frame-ancestors 'none'";
+/** Baseline HTML CSP (no third-party analytics). */
 export const HTML_CSP =
   "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'";
 
-export function withStandardHeaders(res: Response, opts: { cors?: boolean } = {}): Response {
+export function withStandardHeaders(
+  res: Response,
+  opts: { cors?: boolean; htmlCsp?: string } = {}
+): Response {
   const headers = new Headers(res.headers);
   for (const [k, v] of Object.entries(SECURITY_HEADERS)) headers.set(k, v);
   for (const [k, v] of Object.entries(RATE_LIMIT_STUB_HEADERS)) {
@@ -33,7 +37,8 @@ export function withStandardHeaders(res: Response, opts: { cors?: boolean } = {}
   if (opts.cors !== false) for (const [k, v] of Object.entries(CORS_HEADERS)) headers.set(k, v);
   const ct = headers.get("Content-Type") || "";
   if (!headers.has("Content-Security-Policy")) {
-    headers.set("Content-Security-Policy", ct.includes("text/html") ? HTML_CSP : JSON_CSP);
+    const htmlCsp = opts.htmlCsp || HTML_CSP;
+    headers.set("Content-Security-Policy", ct.includes("text/html") ? htmlCsp : JSON_CSP);
   }
   return new Response(res.body, { status: res.status, statusText: res.statusText, headers });
 }

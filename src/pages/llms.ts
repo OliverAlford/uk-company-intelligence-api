@@ -50,7 +50,7 @@ Credit scores, solvency, filed accounts figures, director/PSC networks across ot
 ## Discoverability
 - GET /use-cases/*, /guides/*, /compare/*, /sitemap.xml: human SEO pages (host-agnostic paths)
 - GET /status: liveness JSON (payments_enabled: false)
-- GET /metrics: privacy-safe per-isolate route counters plus pathname-only upstream CH call/cache-hit budget (no company numbers)
+- GET /metrics: privacy-safe per-isolate traffic snapshot (routes, popular_pages, referrers, allowlisted utm_sources, conversions, upstream CH call/cache-hit budget; no company numbers)
 - Static HTML/JS/docs support ETag / If-None-Match (304)
 - Errors are JSON: {"error": "...", "code": "..."}
 
