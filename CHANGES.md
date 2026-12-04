@@ -1,5 +1,11 @@
 # UK Company Intelligence: what changed and why
 
+## Main SoT (4 December 2026) — PR #14
+
+Wave tip (#7 + #9 + #11) is on **`main`** (`27ed33e`). Callers still see the **previous production Worker** until Owner deploys `company-api` and Quality runs `npm run probes -- --strict`.
+
+Roadmap / backlog / continuous queue updated for post-#14 sequencing (deploy → #13 traffic → Phase 2 auto-merge settings).
+
 ## 1.2.0 (Wave 1 follow-up — documentation, reliability, SEO, metrics)
 
 Callers can notice:
