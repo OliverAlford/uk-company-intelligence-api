@@ -40,6 +40,8 @@ curl -sS https://api.ukcompanyintelligence.com/ | grep -F cloudflareinsights || 
 
 ## KPI read path (weekly)
 
+Follow [`WA_WEEKLY_READ.md`](./WA_WEEKLY_READ.md).
+
 1. **WA dashboard** → visits, referrers, top pages, bounce proxy  
 2. **`/metrics`** (post-deploy) → `/`, `/v1/company/risk`, `/v1/company/changes`, landers  
 3. **GSC** (post-verify) → queries → Research SERP → new landers  

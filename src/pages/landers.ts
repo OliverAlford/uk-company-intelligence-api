@@ -38,6 +38,14 @@ ${body}
 <a class="cta secondary" href="/use-cases/uk-company-monitoring-api">Monitor with changes</a>
 <a class="cta tertiary" href="/openapi.json">OpenAPI</a>
 </p>
+<nav class="related" aria-label="Related pages" style="margin-top:22px;font-family:system-ui,sans-serif;font-size:14px;color:var(--muted)">
+<strong style="color:var(--ink)">Related</strong>
+<a href="/guides/companies-house-risk-api" style="margin-left:10px;color:var(--brand);text-decoration:none">Risk API guide</a>
+<a href="/guides/uk-company-filing-changes-api" style="margin-left:10px;color:var(--brand);text-decoration:none">Filing changes</a>
+<a href="/compare/uk-company-risk-api" style="margin-left:10px;color:var(--brand);text-decoration:none">Risk API compare</a>
+<a href="/compare/companies-house-mcp-vs-risk-api" style="margin-left:10px;color:var(--brand);text-decoration:none">MCP vs risk</a>
+<a href="/guides/uk-company-intelligence-api" style="margin-left:10px;color:var(--brand);text-decoration:none">Product overview</a>
+</nav>
 <footer>Contains public sector information from Companies House licensed under the <a href="https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/">Open Government Licence v3.0</a>. Not affiliated with Companies House. Register and filing-compliance signals only; not a credit score and not financial advice. Free during beta — no payment protocol is implemented yet.</footer>
 </div>
 </body>
@@ -334,6 +342,34 @@ export const LANDERS: Record<string, string> = {
 <li>Use MCP (or raw CH) to explore the register; use <code>GET /v1/company/risk</code> when the workflow needs a gate before commit.</li>
 <li>Add <code>GET /v1/company/changes?since=…</code> for monitoring (poll; no webhooks).</li>
 <li>Wire either path via <code>/openapi.json</code> and <code>/llms.txt</code>. Free during beta. Not affiliated with Companies House. Not a credit score.</li>
+</ul>`,
+  }),
+  "/guides/uk-company-filing-changes-api": page({
+    path: "/guides/uk-company-filing-changes-api",
+    title: "Monitor UK company filing changes via API | UK Company Intelligence",
+    description:
+      "Poll material UK company filing and register changes with GET /v1/company/changes — ranked events since a date, for agents and monitoring workflows.",
+    h1: "Monitor UK company filing changes with an API",
+    body: `<ul>
+<li>After onboarding, agents need drift detection — not another one-shot score.</li>
+<li>Call <code>GET /v1/company/changes?number=…&amp;since=YYYY-MM-DD</code> on a schedule (poll; no webhooks yet).</li>
+<li>Events are ranked material changes (insolvency steps, strike-off, overdue filings, director churn, charges, and more).</li>
+<li>Pair with <code>/v1/company/risk</code> for the gate, then changes for retain/monitor.</li>
+<li>Free during beta. Not a credit score. Not affiliated with Companies House.</li>
+</ul>`,
+  }),
+  "/guides/uk-company-intelligence-api": page({
+    path: "/guides/uk-company-intelligence-api",
+    title: "UK Company Intelligence API — agent risk + monitoring | UK Company Intelligence",
+    description:
+      "UK Company Intelligence is a free-beta API for AI agents: Companies House register data becomes a counterparty risk verdict plus pollable filing-change monitoring.",
+    h1: "UK Company Intelligence API",
+    body: `<ul>
+<li><strong>Primary:</strong> <code>GET /v1/company/risk?number=…</code> — concern, action, evidence-linked flags, coverage.</li>
+<li><strong>Monitoring:</strong> <code>GET /v1/company/changes?number=…&amp;since=…</code> — ranked material changes (poll).</li>
+<li><strong>Discovery:</strong> <code>/openapi.json</code> and <code>/llms.txt</code> on <code>https://api.ukcompanyintelligence.com</code>.</li>
+<li>Invariant: liquidation / insolvency is never Low or Proceed.</li>
+<li>Not affiliated with Companies House. Not a credit score. Free during beta; no payment protocol.</li>
 </ul>`,
   }),
 };

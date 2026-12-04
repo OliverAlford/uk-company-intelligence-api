@@ -29,11 +29,12 @@ Measurement has started at the Cloudflare Analytics layer, but **growth conversi
 
 ## Auto executed this wave
 
-1. Homepage **Workflows** section (6 internal links) for crawl paths + conversion  
-2. New lander `/compare/companies-house-mcp-vs-risk-api`  
-3. WA-era measurement stack + growth funnel docs  
+1. Homepage **Workflows** section (8 internal links) for crawl paths + conversion  
+2. Landers: MCP compare, filing-changes API, product overview + **related-page nav** on every SEO page  
+3. WA-era measurement stack + `engineering/WA_WEEKLY_READ.md` + growth funnel  
 4. Acquisition paste packs + Dev.to article draft  
-5. Updated SEO briefs (wave item 12 → shipped)
+5. Roadmap Growth wave + backlog/queue maintenance  
+6. Lander a11y invariants across all SEO pages (CI)
 
 ---
 

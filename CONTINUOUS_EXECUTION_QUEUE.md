@@ -81,8 +81,16 @@
 | 60 | CEO | CEO | Research | Post-bind exec plan + top-10 ROI briefing | Done (this commit) |
 | 61 | Eng | Engineering | Engineering | Measurement stack docs + api. probe guide | Done (this wake) |
 | 62 | SEO | Marketing+Eng | Engineering | PSC limits + OpenAPI SEO landers | Done (this wake) |
-| 63 | SEO | Marketing+Eng | Engineering | Next: new briefs beyond first-10 pack | Next |
+| 63 | SEO | Marketing+Eng | Engineering | Beyond first-10: risk-API + MCP compare landers | Done |
 | 64 | QA | QA | QA | Strict probes on api. after Owner deploy | Blocked (deploy) |
+| 65 | Growth | CEO | Research | Growth exec briefing + funnel (WA collecting) | Done |
+| 66 | SEO | Marketing+Eng | Engineering | Filing-changes + product-overview landers + related nav | Done (this commit) |
+| 67 | Analytics | Engineering | Engineering | WA weekly read SOP | Done |
+| 68 | Product | Eng+Mkt | Engineering | Homepage workflows expand (8 entry points) | Done |
+| 69 | QA | QA | QA | Lander a11y invariants across all SEO pages | Done |
+| 70 | Mkt | Marketing | Marketing | Acquisition paste packs + Dev.to draft | Done (hold publish) |
+| 71 | SEO | Marketing+Eng | Engineering | Next SERP-gap lander (post WA weekly) | Next |
+| 72 | QA | QA | QA | Strict probes + beacon grep after Owner deploy | Blocked (deploy) |
 
 ## Loop
 
@@ -93,4 +101,5 @@
 
 ## Blocked for Owner (not in active queue)
 
-Live WA beacon token, domain bind, payment enablement, merge/deploy of Wave stack.
+Merge/deploy PR #25 · Worker `CF_WEB_ANALYTICS_TOKEN` · apex bind · GSC verify · live listing/HN/PH submit · payment enablement · automerge settings.  
+Zone WA collecting does **not** unblock tip landers/`/metrics` — still need deploy.

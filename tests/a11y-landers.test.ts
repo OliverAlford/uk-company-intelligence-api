@@ -1,31 +1,38 @@
-// Q59 — lander accessibility smoke (static HTML invariants + dual CTAs).
+// Lander accessibility + conversion invariants (all SEO pages).
 import { describe, expect, it } from "vitest";
 import { LANDERS } from "../src/pages/landers";
 
 describe("lander accessibility smoke", () => {
-  const sample = LANDERS["/use-cases/supplier-vetting"];
-  const gazette = LANDERS["/guides/uk-gazette-notice-company-check"];
+  const paths = Object.keys(LANDERS);
 
-  it("has lang, viewport, labelled nav and CTA group", () => {
-    expect(sample).toMatch(/<html lang="en">/);
-    expect(sample).toMatch(/name="viewport"/);
-    expect(sample).toMatch(/<nav aria-label="Primary">/);
-    expect(sample).toMatch(/role="group"/);
-    expect(sample).toMatch(/aria-label="Primary actions"/);
+  it("ships a non-empty lander set", () => {
+    expect(paths.length).toBeGreaterThanOrEqual(20);
   });
 
-  it("exposes dual conversion CTAs (risk + changes) plus OpenAPI", () => {
-    expect(sample).toContain("Try a risk check");
-    expect(sample).toContain('href="/#try"');
-    expect(sample).toContain("Monitor with changes");
-    expect(sample).toContain('href="/use-cases/uk-company-monitoring-api"');
-    expect(sample).toContain('href="/openapi.json"');
+  it("every lander has lang, viewport, nav, dual CTAs, related links, honesty", () => {
+    for (const path of paths) {
+      const html = LANDERS[path];
+      expect(html, path).toMatch(/<html lang="en">/);
+      expect(html, path).toMatch(/name="viewport"/);
+      expect(html, path).toMatch(/<nav aria-label="Primary">/);
+      expect(html, path).toMatch(/role="group"/);
+      expect(html, path).toMatch(/aria-label="Primary actions"/);
+      expect(html, path).toContain("Try a risk check");
+      expect(html, path).toContain('href="/#try"');
+      expect(html, path).toContain("Monitor with changes");
+      expect(html, path).toContain('href="/use-cases/uk-company-monitoring-api"');
+      expect(html, path).toContain('href="/openapi.json"');
+      expect(html, path).toMatch(/aria-label="Related pages"/);
+      expect(html, path).toContain("Not affiliated with Companies House");
+      expect(html, path).toContain("not a credit score");
+    }
   });
 
-  it("ships gazette notice lander with honesty footer cues", () => {
-    expect(gazette).toBeTruthy();
-    expect(gazette).toContain("Gazette notice");
-    expect(gazette).toContain("Not affiliated with Companies House");
-    expect(gazette).toContain("not a credit score");
+  it("growth landers exist for filing changes, product overview, MCP compare", () => {
+    expect(LANDERS["/guides/uk-company-filing-changes-api"]).toBeTruthy();
+    expect(LANDERS["/guides/uk-company-intelligence-api"]).toBeTruthy();
+    expect(LANDERS["/compare/companies-house-mcp-vs-risk-api"]).toBeTruthy();
+    expect(LANDERS["/guides/uk-company-filing-changes-api"]).toContain("filing changes");
+    expect(LANDERS["/guides/uk-company-intelligence-api"]).toContain("/v1/company/risk");
   });
 });

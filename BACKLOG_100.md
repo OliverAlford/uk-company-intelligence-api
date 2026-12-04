@@ -1,6 +1,6 @@
 # UK Company Intelligence — 100-task backlog
 
-**Updated:** 3 December 2026 (Europe/London) — autonomous execution pass  
+**Updated:** 4 December 2026 (Europe/London) — growth objective; maintain via Continuous queue beyond T100  
 **Rank:** ROI `1` = highest expected return  
 **Owners:** Product → Engineering · Marketing · Research · QA  
 **Auto:** Yes = proceed without Owner approval under [`AUTONOMOUS_EXECUTION_POLICY.md`](./AUTONOMOUS_EXECUTION_POLICY.md)  
@@ -21,7 +21,7 @@
 | ID | ROI | Dept | Task | Owner | Auto | Status | Notes |
 |---|---|---|---|---|---|---|---|
 | T001 | 1 | Marketing | Maintain payment-honest ICP freeze | Marketing | Yes | Done | Done POSITIONING_ICP |
-| T002 | 1 | Marketing | Ship host-agnostic SEO landers to production (CTA to risk/changes) | Marketing | Yes | In PR | In PR #9 |
+| T002 | 1 | Marketing | Ship host-agnostic SEO landers to production (CTA to risk/changes) | Marketing | Yes | In PR | PR #25 tip (20+ landers); live after Owner deploy |
 | T003 | 1 | Product | Keep /v1/company/risk liquidation invariant rock-solid | Engineering | Yes | Done | Live |
 | T004 | 1 | Product | Merge & deploy Wave 1 changes + metrics + SEO landers | Engineering | Yes | In PR | In PR #7/#9 |
 | T005 | 1 | QA | CI green gate on every PR | QA | Yes | In PR | In PR #5/#7/#9 |
@@ -29,7 +29,7 @@
 | T007 | 1 | QA | Liquidation never Proceed regression pack | QA | Yes | Done | Live tests |
 | T008 | 1 | Research | Weekly CompanyStack competitor delta | Research | Yes | Done | Done week-0 |
 | T009 | 2 | Marketing | Comparison pages: CH vs UKCI, Endole alternative copy refresh | Marketing | Yes | In PR | In PR #9 routes |
-| T010 | 2 | Marketing | Directory listing paste-packs (RapidAPI, awesome-lists, MCP indexes) | Marketing | Yes | Done | ACQUISITION_LISTINGS + UTM |
+| T010 | 2 | Marketing | Directory listing paste-packs (RapidAPI, awesome-lists, MCP indexes) | Marketing | Yes | Done | marketing/ACQUISITION_PASTE_PACKS.md |
 | T011 | 2 | Marketing | Live directory submit — wait for domain | Marketing | No | Blocked | Owner domain |
 | T012 | 2 | Marketing | UTM conventions for all listing/outbound links | Marketing | Yes | Done | marketing/UTM_CONVENTIONS.md |
 | T013 | 2 | Product | Demote raw CH-proxy routes in homepage/docs | Engineering | Yes | In PR | In PR #9 |
@@ -45,9 +45,9 @@
 | T023 | 2 | Research | P0 keyword list with clusters for SEO | Research | Yes | Done | research/KEYWORDS_P0.md |
 | T024 | 3 | Marketing | Acquisition listings UTM-tagged URL examples | Marketing | Yes | Done | marketing/ACQUISITION_LISTINGS.md |
 | T025 | 3 | Marketing | Agent tool-definition snippet pack for READMEs | Marketing | Yes | Done | marketing/AGENT_TOOL_SNIPPETS.md  |
-| T026 | 3 | Marketing | Dev.to / Hashnode technical article draft | Marketing | Yes | Done | marketing/DEVTO_ARTICLE_DRAFT.md |
+| T026 | 3 | Marketing | Dev.to / Hashnode technical article draft | Marketing | Yes | Done | marketing/DEVTO_ARTICLE_DRAFT.md (publish after tip deploy) |
 | T027 | 3 | Marketing | Homepage message hierarchy audit vs ICP | Marketing | Yes | Done | marketing/HOMEPAGE_ICP_AUDIT.md  |
-| T028 | 3 | Product | CSP-safe Cloudflare Web Analytics beacon hook (token placeholder) | Engineering | Yes | Blocked | Needs Owner token — see PR #13 prep |
+| T028 | 3 | Product | CSP-safe Cloudflare Web Analytics beacon hook (token placeholder) | Engineering | Yes | In PR | Code in #25; zone WA collecting; Worker secret still Owner |
 | T029 | 3 | Product | Feature-flag scaffold for future payments (off by default) | Engineering | Yes | Done | engineering/PAYMENTS_FLAG.md |
 | T030 | 3 | Product | Per-request upstream call budget dashboards via /metrics | Engineering | Yes | Done | /metrics upstream.* by pathname |
 | T031 | 3 | Product | Usage analytics: durable counters design (no PII) | Engineering | Yes | Done | engineering/DURABLE_COUNTERS_DESIGN.md |
@@ -120,6 +120,16 @@
 | T098 | 9 | Product | ETag / conditional request support for static pages | Engineering | Yes | Done | weak ETag + If-None-Match |
 | T099 | 9 | QA | Pen-test vendor — Owner billing if ever | QA | No | Blocked | Owner billing |
 | T100 | 10 | Product | Internationalisation stubs — reject (non-goal) | Engineering | Yes | Parked | Park |
+
+### Growth maintenance (beyond T100 — Continuous queue)
+
+| Queue # | Task | Owner | Auto | Status |
+|---|---|---|---|---|
+| 65+ | Filing-changes + product-overview landers; related nav | Eng+Mkt | Yes | In PR #25 |
+| 66+ | WA weekly read SOP | Eng+Mkt | Yes | Done `engineering/WA_WEEKLY_READ.md` |
+| 67+ | Roadmap Growth wave G-01…G-08 | CEO | Yes | Active |
+| — | Live directory / HN / PH submit | Marketing | No | After tip deploy (+ prefer apex) |
+| — | Strict probes + `/metrics` on api. | QA | Yes | Blocked (Owner deploy) |
 
 ## By department
 

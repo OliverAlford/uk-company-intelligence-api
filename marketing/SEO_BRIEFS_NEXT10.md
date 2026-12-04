@@ -24,3 +24,5 @@ Each page: one H1, one promise, CTA to risk/changes, honesty footer, host-agnost
 |---|---|---|---|---|
 | 11 | UK company risk API (free vs paid) | `/compare/uk-company-risk-api` | uk company risk api | Shipped (landers) |
 | 12 | Companies House MCP vs risk API | `/compare/companies-house-mcp-vs-risk-api` | companies house mcp server | Shipped (landers) |
+| 13 | Filing changes monitoring API | `/guides/uk-company-filing-changes-api` | monitor uk company filing changes api | Shipped (landers) |
+| 14 | UK Company Intelligence API overview | `/guides/uk-company-intelligence-api` | uk company intelligence api | Shipped (landers) |

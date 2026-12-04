@@ -205,6 +205,8 @@ export const OPENAPI_SPEC = {
     "/guides/openapi-uk-company-intelligence": { get: { tags: ["Meta"], operationId: "getGuideOpenapiUkci", summary: "SEO guide: OpenAPI for UK company intelligence", responses: { "200": ok("HTML", { type: "string" }, "text/html") } } },
     "/compare/uk-company-risk-api": { get: { tags: ["Meta"], operationId: "getCompareUkCompanyRiskApi", summary: "SEO compare: UK company risk API positioning", responses: { "200": ok("HTML", { type: "string" }, "text/html") } } },
     "/compare/companies-house-mcp-vs-risk-api": { get: { tags: ["Meta"], operationId: "getCompareChMcpVsRisk", summary: "SEO compare: Companies House MCP vs risk API", responses: { "200": ok("HTML", { type: "string" }, "text/html") } } },
+    "/guides/uk-company-filing-changes-api": { get: { tags: ["Meta"], operationId: "getGuideFilingChangesApi", summary: "SEO guide: monitor UK company filing changes", responses: { "200": ok("HTML", { type: "string" }, "text/html") } } },
+    "/guides/uk-company-intelligence-api": { get: { tags: ["Meta"], operationId: "getGuideUkciApi", summary: "SEO guide: UK Company Intelligence API overview", responses: { "200": ok("HTML", { type: "string" }, "text/html") } } },
   },
   components: {
     parameters: {
