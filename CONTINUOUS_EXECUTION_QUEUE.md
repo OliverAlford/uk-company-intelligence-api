@@ -112,7 +112,9 @@
 | 92 | QA | QA | QA | Live probes: sample lander + strict sitemap wave-3 | Done (this wake) |
 | 93 | Research | Research | Research | SERP post-cutover refresh (apex live + wave-3) | Done (this wake) |
 | 94 | Mkt | Marketing | Marketing | IndieHackers/Reddit paste pack | Done (this wake) |
-| 95 | SEO | Marketing+Eng | Engineering | Next organic/conversion after Owner GSC/WA/publish | Next |
+| 95 | SEO | Marketing+Eng | Engineering | Next organic/conversion after Owner GSC/WA/publish | Done (name-change + due-diligence landers) |
+| 96 | Mkt | Marketing | Marketing | Growth funnel refresh (apex+tip live) | Done (this wake) |
+| 97 | SEO | Marketing+Eng | Engineering | Next organic/conversion while Owner on GSC/WA/publish | Next |
 
 ## Loop
 

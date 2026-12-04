@@ -217,6 +217,8 @@ export const OPENAPI_SPEC = {
     "/compare/companies-house-webhook-alternative": { get: { tags: ["Meta"], operationId: "getCompareWebhookAlternative", summary: "SEO compare: Companies House webhook alternative (poll)", responses: { "200": ok("HTML", { type: "string" }, "text/html") } } },
     "/guides/uk-company-charges-api": { get: { tags: ["Meta"], operationId: "getGuideChargesApi", summary: "SEO guide: UK company charges API", responses: { "200": ok("HTML", { type: "string" }, "text/html") } } },
     "/guides/uk-registered-office-change-api": { get: { tags: ["Meta"], operationId: "getGuideRegisteredOfficeChange", summary: "SEO guide: UK registered office change API", responses: { "200": ok("HTML", { type: "string" }, "text/html") } } },
+    "/guides/uk-company-name-change-api": { get: { tags: ["Meta"], operationId: "getGuideNameChangeApi", summary: "SEO guide: UK company name change API", responses: { "200": ok("HTML", { type: "string" }, "text/html") } } },
+    "/use-cases/uk-due-diligence-api": { get: { tags: ["Meta"], operationId: "getUseCaseDueDiligenceApi", summary: "SEO use-case: UK due diligence register layer", responses: { "200": ok("HTML", { type: "string" }, "text/html") } } },
   },
   components: {
     parameters: {

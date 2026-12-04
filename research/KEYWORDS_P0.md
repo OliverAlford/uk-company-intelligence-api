@@ -31,6 +31,8 @@
 | 23 | companies house webhook alternative | product | Commercial | `/compare/companies-house-webhook-alternative` |
 | 24 | uk company charges api | product | Transactional | `/guides/uk-company-charges-api` |
 | 25 | uk registered office change api | product | Transactional | `/guides/uk-registered-office-change-api` |
+| 26 | uk company name change api | product | Transactional | `/guides/uk-company-name-change-api` |
+| 27 | uk due diligence api | compliance | Commercial | `/use-cases/uk-due-diligence-api` |
 
 ## Next Research actions
 1. Manual SERP spot-check wave-3 keywords after GSC impressions appear  

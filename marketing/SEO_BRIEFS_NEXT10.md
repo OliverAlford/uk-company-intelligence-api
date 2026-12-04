@@ -41,3 +41,5 @@ Each page: one H1, one promise, CTA to risk/changes, honesty footer, host-agnost
 | 22 | CH webhook alternative (poll) | `/compare/companies-house-webhook-alternative` | companies house webhook alternative | Shipped (this PR) |
 | 23 | Company charges monitoring | `/guides/uk-company-charges-api` | uk company charges api | Shipped (this PR) |
 | 24 | Registered office change | `/guides/uk-registered-office-change-api` | uk registered office change api | Shipped (this PR) |
+| 25 | Company name change | `/guides/uk-company-name-change-api` | uk company name change api | Shipped (this PR) |
+| 26 | UK due diligence register layer | `/use-cases/uk-due-diligence-api` | uk due diligence api | Shipped (this PR) |

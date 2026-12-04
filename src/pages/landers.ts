@@ -513,6 +513,34 @@ export const LANDERS: Record<string, string> = {
 <li>Register signals only — not KYB completeness. Free during beta.</li>
 </ul>`,
   }),
+  "/guides/uk-company-name-change-api": page({
+    path: "/guides/uk-company-name-change-api",
+    title: "UK company name change API | UK Company Intelligence",
+    description:
+      "Detect UK company name changes after you accept a counterparty — poll ranked material changes; gate first with a risk verdict.",
+    h1: "UK company name-change monitoring",
+    body: `<ul>
+<li>Gate with <code>GET /v1/company/risk</code> so liquidation/dissolved status is never missed.</li>
+<li>Poll <code>/v1/company/changes?since=…</code> for ranked material changes including name changes.</li>
+<li>Pair with director and office-change guides for a fuller watch loop.</li>
+<li>Related: <code>/guides/uk-company-director-changes-api</code>, <code>/guides/uk-registered-office-change-api</code>.</li>
+<li>Not a credit score. Free during beta. Not affiliated with Companies House.</li>
+</ul>`,
+  }),
+  "/use-cases/uk-due-diligence-api": page({
+    path: "/use-cases/uk-due-diligence-api",
+    title: "UK due diligence API (register layer) | UK Company Intelligence",
+    description:
+      "Add a Companies House register due-diligence layer to UK supplier and counterparty workflows — concern, action, evidence, honest coverage.",
+    h1: "UK due diligence: register layer for agents",
+    body: `<ul>
+<li>Use <code>/v1/company/risk</code> as the register DD gate before contracts or payments.</li>
+<li>Evidence-linked flags for insolvency, strike-off, overdue filings — plus what was not checked.</li>
+<li>After accept, poll <code>/v1/company/changes</code> (no webhooks).</li>
+<li>Workflow cousins: <code>/use-cases/supplier-vetting</code>, <code>/guides/uk-kyb-register-checks-api</code>.</li>
+<li>Honest scope: not full KYB, not credit, not adverse media. Free during beta.</li>
+</ul>`,
+  }),
 };
 
 export const SITEMAP_XML = `<?xml version="1.0" encoding="UTF-8"?>

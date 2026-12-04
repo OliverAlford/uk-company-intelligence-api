@@ -21,7 +21,7 @@
 | ID | ROI | Dept | Task | Owner | Auto | Status | Notes |
 |---|---|---|---|---|---|---|---|
 | T001 | 1 | Marketing | Maintain payment-honest ICP freeze | Marketing | Yes | Done | Done POSITIONING_ICP |
-| T002 | 1 | Marketing | Ship host-agnostic SEO landers to production (CTA to risk/changes) | Marketing | Yes | In PR | PR #25 tip (20+ landers); live after Owner deploy |
+| T002 | 1 | Marketing | Ship host-agnostic SEO landers to production (CTA to risk/changes) | Marketing | Yes | Done | Tip live; PR #26 adds more landers pending merge+redeploy |
 | T003 | 1 | Product | Keep /v1/company/risk liquidation invariant rock-solid | Engineering | Yes | Done | Live |
 | T004 | 1 | Product | Merge & deploy Wave 1 changes + metrics + SEO landers | Engineering | Yes | In PR | In PR #7/#9 |
 | T005 | 1 | QA | CI green gate on every PR | QA | Yes | In PR | In PR #5/#7/#9 |
@@ -145,10 +145,10 @@
 | T014 | 2 | Deploy runbook one-pager for Owner promote | Engineering | Yes | Done |
 | T015 | 2 | OpenAPI + llms.txt always match router | Engineering | Yes | Done | CI sync tests
 | T016 | 2 | Production /metrics path counters live + documented | Engineering | Yes | In PR |
-| T028 | 3 | CSP-safe Cloudflare Web Analytics beacon hook (token placeholder) | Engineering | Yes | Todo |
+| T028 | 3 | CSP-safe Cloudflare Web Analytics beacon hook (token placeholder) | Engineering | Yes | Done | Code shipped; Owner secret optional |
 | T029 | 3 | Feature-flag scaffold for future payments (off by default) | Engineering | Yes | Done |
 | T030 | 3 | Per-request upstream call budget dashboards via /metrics | Engineering | Yes | Done | /metrics upstream block |
-| T031 | 3 | Usage analytics: durable counters design (no PII) | Engineering | Yes | Todo |
+| T031 | 3 | Usage analytics: durable counters design (no PII) | Engineering | Yes | Done | engineering/DURABLE_COUNTERS_DESIGN.md |
 | T044 | 4 | Cache-Control tuning for HTML landers vs API JSON | Engineering | Yes | Done | landers max-age 3600
 | T045 | 4 | MCP server wrapper for risk + changes | Engineering | Yes | Done | mcp/server.mjs
 | T046 | 4 | Rate-limit design doc + stub headers (implement after domain) | Engineering | Yes | Done | design + stub header |
@@ -175,7 +175,7 @@
 | ID | ROI | Task | Owner | Auto | Status |
 |---|---|---|---|---|---|
 | T001 | 1 | Maintain payment-honest ICP freeze | Marketing | Yes | Done |
-| T002 | 1 | Ship host-agnostic SEO landers to production (CTA to risk/changes) | Marketing | Yes | In PR |
+| T002 | 1 | Ship host-agnostic SEO landers to production (CTA to risk/changes) | Marketing | Yes | Done |
 | T009 | 2 | Comparison pages: CH vs UKCI, Endole alternative copy refresh | Marketing | Yes | In PR |
 | T010 | 2 | Directory listing paste-packs (RapidAPI, awesome-lists, MCP indexes) | Marketing | Yes | Done |
 | T011 | 2 | Live directory submit — wait for domain | Marketing | No | Blocked |
