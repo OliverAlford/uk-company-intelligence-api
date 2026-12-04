@@ -20,7 +20,9 @@ nav{font-family:system-ui,sans-serif;font-size:14px;margin-bottom:28px}
 nav a{color:var(--brand);text-decoration:none;margin-right:14px}
 h1{font-size:34px;line-height:1.15;letter-spacing:-.02em;margin:0 0 14px}
 p.lead{font-size:18px;color:var(--muted);margin:0 0 22px}
-.cta{display:inline-block;font-family:system-ui,sans-serif;background:var(--brand);color:#fff;text-decoration:none;padding:12px 16px;border-radius:8px;font-weight:600;margin-right:10px}
+.cta{display:inline-block;font-family:system-ui,sans-serif;background:var(--brand);color:#fff;text-decoration:none;padding:12px 16px;border-radius:8px;font-weight:600;margin:0 10px 10px 0}
+.cta.secondary{background:#0b2a6b}
+.cta.tertiary{background:transparent;color:var(--brand);border:1px solid var(--line);padding:11px 16px}
 ul{padding-left:1.2em}li{margin:6px 0}code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:0.92em}
 footer{margin-top:40px;padding-top:18px;border-top:1px solid var(--line);font-family:system-ui,sans-serif;font-size:13px;color:var(--muted)}
 </style>
@@ -31,9 +33,10 @@ footer{margin-top:40px;padding-top:18px;border-top:1px solid var(--line);font-fa
 <h1>${h1}</h1>
 <p class="lead">${description}</p>
 ${body}
-<p style="margin-top:28px">
-<a class="cta" href="/#try">Try a live company check</a>
-<a class="cta" href="/openapi.json" style="background:#0b2a6b">OpenAPI</a>
+<p class="cta-row" style="margin-top:28px" role="group" aria-label="Primary actions">
+<a class="cta" href="/#try">Try a risk check</a>
+<a class="cta secondary" href="/use-cases/uk-company-monitoring-api">Monitor with changes</a>
+<a class="cta tertiary" href="/openapi.json">OpenAPI</a>
 </p>
 <footer>Contains public sector information from Companies House licensed under the <a href="https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/">Open Government Licence v3.0</a>. Not affiliated with Companies House. Register and filing-compliance signals only; not a credit score and not financial advice. Free during beta — no payment protocol is implemented yet.</footer>
 </div>

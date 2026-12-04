@@ -81,18 +81,23 @@ These are **process** requirements, not Owner approval:
 
 ## 5. Deferred Owner product decisions (prep OK, ship gated)
 
-Pricing, x402 enablement, and domain finalisation remain **Owner decisions**. Departments MAY:
+Pricing and x402 enablement remain **Owner decisions**. Domain primary **`ukcompanyintelligence.com` is purchased** (cutover pack in `research/DOMAIN_CUTOVER.md`); **DNS / bind / WA token** remain §3.
+
+Departments MAY:
 
 - Draft pricing hypotheses in docs  
 - Research facilitators and write memos  
 - Build host-agnostic SEO  
 - Design payment E2E packs  
+- Write DNS / CF / analytics / GSC / migration runbooks  
+- Ship automerge **policy + workflow** that no-ops without Owner settings  
 
 Departments MUST NOT:
 
 - Enable live payments  
-- Bind production domains  
+- Purchase or bind production domains  
 - Publish “payments work” claims  
+- Submit live directory listings on the brand host before bind  
 
 until Owner approval under §3.
 

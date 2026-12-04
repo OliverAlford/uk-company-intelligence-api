@@ -15,5 +15,18 @@
 4. Spot-check liquidation `13508008` + Tesco `00445790`  
 5. Note version in weekly KPI snapshot  
 
+## Brand domain (Owner §3 — after bind)
+
+Owned primary: `ukcompanyintelligence.com` (purchased) · API: `api.ukcompanyintelligence.com`  
+Bind still Owner §3. Full runbooks: [`../research/DOMAIN_CUTOVER.md`](../research/DOMAIN_CUTOVER.md) · checklist [`../research/DOMAIN_CLOUDFLARE_CHECKLIST.md`](../research/DOMAIN_CLOUDFLARE_CHECKLIST.md)
+
+After custom domains are attached:
+
+```text
+npm run probes -- --base https://api.ukcompanyintelligence.com --strict
+```
+
+Keep `workers.dev` as fallback until migration Phase 4.
+
 ## Rollback
 Cloudflare dashboard → prior Worker version. Never touch `wild-glade-df70`.
