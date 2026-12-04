@@ -108,7 +108,11 @@
 | 88 | SEO | Marketing+Eng | Engineering | Next conversion/organic after Owner GSC/publish | Done (dissolved + director + webhook landers) |
 | 89 | Mkt | Marketing | Marketing | Wave-3 SEO briefs recorded | Done (this wake) |
 | 90 | Product | Eng+Mkt | Engineering | Homepage workflows → wave-3 landers | Done (this wake) |
-| 91 | SEO | Marketing+Eng | Engineering | Next organic/conversion while Owner on GSC/WA/publish | Next |
+| 91 | SEO | Marketing+Eng | Engineering | Next organic/conversion while Owner on GSC/WA/publish | Done (charges + office landers + demo agent link) |
+| 92 | QA | QA | QA | Live probes: sample lander + strict sitemap wave-3 | Done (this wake) |
+| 93 | Research | Research | Research | SERP post-cutover refresh (apex live + wave-3) | Done (this wake) |
+| 94 | Mkt | Marketing | Marketing | IndieHackers/Reddit paste pack | Done (this wake) |
+| 95 | SEO | Marketing+Eng | Engineering | Next organic/conversion after Owner GSC/WA/publish | Next |
 
 ## Loop
 

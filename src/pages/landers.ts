@@ -485,6 +485,34 @@ export const LANDERS: Record<string, string> = {
 <li>Also see <code>/guides/uk-counterparty-monitoring-api</code> and <code>/use-cases/uk-company-monitoring-api</code>.</li>
 </ul>`,
   }),
+  "/guides/uk-company-charges-api": page({
+    path: "/guides/uk-company-charges-api",
+    title: "UK company charges API | UK Company Intelligence",
+    description:
+      "Detect new UK company charges and material register drift with a pollable changes API — gate first with a risk verdict, free during beta.",
+    h1: "UK company charges and security monitoring",
+    body: `<ul>
+<li>Gate with <code>GET /v1/company/risk</code> before you accept the counterparty.</li>
+<li>Poll <code>/v1/company/changes?since=…</code> for ranked material changes, including new charges when present on the register feed.</li>
+<li>Not a full charges register dump — decision-oriented change ranking for agents and operators.</li>
+<li>Related: <code>/guides/uk-company-filing-changes-api</code>, <code>/compare/companies-house-webhook-alternative</code>.</li>
+<li>Not a credit score. Not affiliated with Companies House. Free during beta.</li>
+</ul>`,
+  }),
+  "/guides/uk-registered-office-change-api": page({
+    path: "/guides/uk-registered-office-change-api",
+    title: "UK registered office change API | UK Company Intelligence",
+    description:
+      "Monitor UK company registered office moves after onboarding — poll material changes without webhooks, free during beta.",
+    h1: "Registered office change monitoring",
+    body: `<ul>
+<li>Accept gate: <code>/v1/company/risk</code> (status, insolvency, overdue filings, strike-off).</li>
+<li>Afterwards poll <code>/v1/company/changes</code> for ranked material changes including registered office moves.</li>
+<li>Useful for supplier portfolios and agent watch loops that cannot wait on push webhooks.</li>
+<li>Also see <code>/guides/uk-company-director-changes-api</code> and <code>/use-cases/portfolio-monitoring</code>.</li>
+<li>Register signals only — not KYB completeness. Free during beta.</li>
+</ul>`,
+  }),
 };
 
 export const SITEMAP_XML = `<?xml version="1.0" encoding="UTF-8"?>

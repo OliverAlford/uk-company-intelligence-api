@@ -117,7 +117,17 @@ async function main() {
     } else {
       check("sitemap is 200", res.status === 200);
       check("sitemap lists landers", typeof body === "string" && body.includes("/use-cases/supplier-vetting"));
+      if (STRICT && typeof body === "string") {
+        check("sitemap lists wave-3 dissolved", body.includes("/guides/uk-company-dissolved-check"));
+        check("sitemap lists charges guide", body.includes("/guides/uk-company-charges-api"));
+      }
     }
+  }
+
+  {
+    const sample = "/use-cases/agent-tools";
+    const { res } = await get(sample);
+    check(`lander ${sample} is 200`, res.status === 200);
   }
 
   {

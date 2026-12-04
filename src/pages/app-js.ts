@@ -66,6 +66,7 @@ async function check(n){
     links.appendChild(link("/v1/company/changes?number="+encodeURIComponent(c.company_number)+"&since="+sinceStr,"Changes (1y)"));
     links.appendChild(link("/openapi.json","OpenAPI"));
     links.appendChild(link("/guides/uk-company-filing-changes-api","Monitor next"));
+    links.appendChild(link("/guides/ai-agent-uk-company-check","Agent guide"));
     links.appendChild(link("/company/"+encodeURIComponent(c.company_number),"Company page"));
     if(d.sources&&/^https:\/\/find-and-update\.company-information\.service\.gov\.uk\//.test(d.sources.register_page))
       links.appendChild(link(d.sources.register_page,"Companies House register"));

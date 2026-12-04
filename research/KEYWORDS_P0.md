@@ -29,6 +29,8 @@
 | 21 | uk company dissolved check api | product | Transactional | `/guides/uk-company-dissolved-check` |
 | 22 | uk company director changes api | product | Transactional | `/guides/uk-company-director-changes-api` |
 | 23 | companies house webhook alternative | product | Commercial | `/compare/companies-house-webhook-alternative` |
+| 24 | uk company charges api | product | Transactional | `/guides/uk-company-charges-api` |
+| 25 | uk registered office change api | product | Transactional | `/guides/uk-registered-office-change-api` |
 
 ## Next Research actions
 1. Manual SERP spot-check wave-3 keywords after GSC impressions appear  

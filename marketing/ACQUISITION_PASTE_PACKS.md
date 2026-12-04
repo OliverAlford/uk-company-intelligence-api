@@ -43,6 +43,13 @@ Full draft: [`DEVTO_ARTICLE_DRAFT.md`](./DEVTO_ARTICLE_DRAFT.md)
 
 Assets: [`PRODUCT_HUNT_DRAFT.md`](./PRODUCT_HUNT_DRAFT.md) — tip + apex ready; Owner timing.
 
+## 6) Indie Hackers / Reddit (r/SideProject, r/saas) — Owner paste only
+
+**Title:** Free UK company risk API for agents (Companies House → verdict)  
+**Body (short):** Built a free-beta API that turns Companies House register data into concern + action + evidence-linked flags for agent gates. Poll `/changes` afterwards — no webhooks, no credit score claims.  
+**Link:** `https://ukcompanyintelligence.com/?utm_source=indiehackers&utm_medium=social&utm_campaign=growth_wa&utm_content=cta_try`  
+**Honesty:** Not affiliated with Companies House; payments not live.
+
 ## Publish checklist (Owner)
 
 - [x] Tip deployed (OpenAPI 1.2.0, landers, metrics, changes)  

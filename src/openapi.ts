@@ -215,6 +215,8 @@ export const OPENAPI_SPEC = {
     "/guides/uk-company-dissolved-check": { get: { tags: ["Meta"], operationId: "getGuideDissolvedCheck", summary: "SEO guide: UK company dissolved check", responses: { "200": ok("HTML", { type: "string" }, "text/html") } } },
     "/guides/uk-company-director-changes-api": { get: { tags: ["Meta"], operationId: "getGuideDirectorChangesApi", summary: "SEO guide: UK company director changes API", responses: { "200": ok("HTML", { type: "string" }, "text/html") } } },
     "/compare/companies-house-webhook-alternative": { get: { tags: ["Meta"], operationId: "getCompareWebhookAlternative", summary: "SEO compare: Companies House webhook alternative (poll)", responses: { "200": ok("HTML", { type: "string" }, "text/html") } } },
+    "/guides/uk-company-charges-api": { get: { tags: ["Meta"], operationId: "getGuideChargesApi", summary: "SEO guide: UK company charges API", responses: { "200": ok("HTML", { type: "string" }, "text/html") } } },
+    "/guides/uk-registered-office-change-api": { get: { tags: ["Meta"], operationId: "getGuideRegisteredOfficeChange", summary: "SEO guide: UK registered office change API", responses: { "200": ok("HTML", { type: "string" }, "text/html") } } },
   },
   components: {
     parameters: {

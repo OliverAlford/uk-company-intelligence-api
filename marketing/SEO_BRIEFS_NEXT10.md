@@ -39,3 +39,5 @@ Each page: one H1, one promise, CTA to risk/changes, honesty footer, host-agnost
 | 20 | Dissolved company check | `/guides/uk-company-dissolved-check` | uk company dissolved check api | Shipped (this PR) |
 | 21 | Director changes monitoring | `/guides/uk-company-director-changes-api` | uk company director changes api | Shipped (this PR) |
 | 22 | CH webhook alternative (poll) | `/compare/companies-house-webhook-alternative` | companies house webhook alternative | Shipped (this PR) |
+| 23 | Company charges monitoring | `/guides/uk-company-charges-api` | uk company charges api | Shipped (this PR) |
+| 24 | Registered office change | `/guides/uk-registered-office-change-api` | uk registered office change api | Shipped (this PR) |
