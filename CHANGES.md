@@ -19,6 +19,9 @@ Oliver, this is a local rebuild of the live `company-api` Worker. It started fro
 
 ## The short version
 - **`GET /status`** liveness JSON (`ok`, `payments_enabled: false`). SEO lander HTML cache `max-age` raised to 3600s.
+- **Homepage demo JS shrunk** (same textContent-only behaviour; smaller `/app.js` payload).
+- **Batch ↔ `/v1/company/risk` contract tests** lock concern/risk agreement (and document that batch omits filing-history-only flags).
+- **MCP stdio scaffold** (`mcp/server.mjs`): tools `uk_company_risk` + `uk_company_changes` only; no payment tools.
 
 
 - **It can no longer tell an agent to trust a company in liquidation.** Before this change, `/compare` rated GLOBAL AIRLINES LTD (13508008, in liquidation) "Low" or "Proceed" on some routes, because three different scoring rubrics disagreed. Now there is one assessment function behind every route. A company that is not active is never Low or Proceed anywhere. A dissolved company is "Not assessed" with a `null` score, rather than shown as a failed score.

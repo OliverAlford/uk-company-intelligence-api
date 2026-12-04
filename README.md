@@ -18,7 +18,8 @@ curl -sS "https://company-api.ukcompanyintel.workers.dev/v1/company/changes?numb
 curl -sS "https://company-api.ukcompanyintel.workers.dev/llms.txt"
 ```
 
-Tool-definition JSON: [`marketing/AGENT_TOOL_SNIPPETS.md`](./marketing/AGENT_TOOL_SNIPPETS.md)
+Tool-definition JSON: [`marketing/AGENT_TOOL_SNIPPETS.md`](./marketing/AGENT_TOOL_SNIPPETS.md)  
+MCP stdio scaffold: [`mcp/README.md`](./mcp/README.md) (`node mcp/server.mjs`)
 
 ## Local development
 
@@ -38,6 +39,7 @@ Worker name: `company-api`. Companies House key is the Cloudflare secret binding
 - [`BACKLOG_100.md`](./BACKLOG_100.md) — 100 ROI-ranked tasks (Product / Marketing / Research / QA)
 - [`CONTINUOUS_EXECUTION_QUEUE.md`](./CONTINUOUS_EXECUTION_QUEUE.md) — Auto task queue (no Owner wait)
 - [`AUTONOMOUS_CONTINUITY.md`](./AUTONOMOUS_CONTINUITY.md) — why the queue stops offline + timer-based continuity design
+- [`AUTONOMOUS_EXECUTION_POLICY.md`](./AUTONOMOUS_EXECUTION_POLICY.md) — Auto vs Owner §3 gates
 - [`EXECUTION_PLAN.md`](./EXECUTION_PLAN.md) — unblocked work while pricing/x402/domain are deferred
 - [`GOVERNANCE.md`](./GOVERNANCE.md) — official operating system (CEO, Marketing, Engineering, Quality)
 - [`KPI_DASHBOARD.md`](./KPI_DASHBOARD.md) — weekly KPI scorecard

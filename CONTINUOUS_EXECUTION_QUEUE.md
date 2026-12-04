@@ -34,9 +34,12 @@
 | 15 | T064 | QA | QA | Probe flakiness budget / retries | Done (this PR) |
 | 16 | T076 | QA | QA | Preview vs prod probe matrix | Done (this PR) |
 | 17 | T074 | QA | QA | Expand honesty lint to marketing/ + research/ | Done (this PR) |
-| 18 | T045 | Product | Engineering | MCP server wrapper | Next (larger) |
-| 19 | T060 | Product | Engineering | Shrink demo JS | Next |
-| 20 | T058 | Product | Engineering | Batch risk contract tests | Next |
+| 18 | T045 | Product | Engineering | MCP server wrapper | Done (scaffold `mcp/server.mjs` + test) |
+| 19 | T060 | Product | Engineering | Shrink demo JS | Done (~6.4KB → ~5.3KB source) |
+| 20 | T058 | Product | Engineering | Batch risk contract tests | Done (`tests/batch-risk-contract.test.ts`) |
+| 21 | T059 | Product | Engineering | Changelog discipline on contract PRs | Next |
+| 22 | T071 | Product | Engineering | KV shared cache spike (free tier) design | Next |
+| 23 | T072 | Product | Engineering | Signed poll watchlist token prototype | Next |
 
 ## Loop
 

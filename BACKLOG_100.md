@@ -64,7 +64,7 @@
 | T042 | 4 | Marketing | Next 10 SEO briefs from P0 keywords | Marketing | Yes | Done | marketing/SEO_BRIEFS_NEXT10.md  |
 | T043 | 4 | Marketing | Programmatic /company/{n} SEO policy draft | Marketing | Yes | Done | marketing/PROGRAMMATIC_COMPANY_SEO.md  |
 | T044 | 4 | Product | Cache-Control tuning for HTML landers vs API JSON | Engineering | Yes | Done | landers max-age 3600  |
-| T045 | 4 | Product | MCP server wrapper for risk + changes | Engineering | Yes | Todo |  |
+| T045 | 4 | Product | MCP server wrapper for risk + changes | Engineering | Yes | Done | mcp/server.mjs + README + test |
 | T046 | 4 | Product | Rate-limit design doc + stub headers (implement after domain) | Engineering | Yes | Done | engineering/RATE_LIMIT_DESIGN.md  |
 | T047 | 4 | Product | Robots/sitemap keep host-agnostic as landers grow | Engineering | Yes | In PR | In PR #9 |
 | T048 | 4 | QA | Metrics disclaimer test (no PII in /metrics) | QA | Yes | Done | tests/metrics.test.ts  |
@@ -77,9 +77,9 @@
 | T055 | 5 | Marketing | Email waitlist copy — reject until domain/email stack | Marketing | Yes | Parked | Park |
 | T056 | 5 | Marketing | Product Hunt draft (hold publish) | Marketing | Yes | Done | marketing/PRODUCT_HUNT_DRAFT.md  |
 | T057 | 5 | Marketing | Screenshot/GIF demo storyboard | Marketing | Yes | Todo |  |
-| T058 | 5 | Product | Batch /v1 risk semantics contract tests | Engineering | Yes | Todo |  |
+| T058 | 5 | Product | Batch /v1 risk semantics contract tests | Engineering | Yes | Done | tests/batch-risk-contract.test.ts |
 | T059 | 5 | Product | Changelog discipline on every contract PR | Engineering | Yes | Todo |  |
-| T060 | 5 | Product | Homepage performance: shrink demo JS | Engineering | Yes | Todo |  |
+| T060 | 5 | Product | Homepage performance: shrink demo JS | Engineering | Yes | Done | Compact APP_JS (textContent-only) |
 | T061 | 5 | Product | Improve error messages for invalid since= on changes | Engineering | Yes | Done | Done on Wave 1 |
 | T062 | 5 | QA | Nightly probe schedule docs | QA | Yes | Done | qa/NIGHTLY_PROBES.md  |
 | T063 | 5 | QA | Payment E2E design (execute when unlocked) | QA | Yes | Done | qa/PAYMENT_E2E_DESIGN.md |
@@ -138,12 +138,12 @@
 | T030 | 3 | Per-request upstream call budget dashboards via /metrics | Engineering | Yes | Todo |
 | T031 | 3 | Usage analytics: durable counters design (no PII) | Engineering | Yes | Todo |
 | T044 | 4 | Cache-Control tuning for HTML landers vs API JSON | Engineering | Yes | Done | landers max-age 3600
-| T045 | 4 | MCP server wrapper for risk + changes | Engineering | Yes | Todo |
+| T045 | 4 | MCP server wrapper for risk + changes | Engineering | Yes | Done | mcp/server.mjs
 | T046 | 4 | Rate-limit design doc + stub headers (implement after domain) | Engineering | Yes | Done | engineering/RATE_LIMIT_DESIGN.md
 | T047 | 4 | Robots/sitemap keep host-agnostic as landers grow | Engineering | Yes | In PR |
-| T058 | 5 | Batch /v1 risk semantics contract tests | Engineering | Yes | Todo |
+| T058 | 5 | Batch /v1 risk semantics contract tests | Engineering | Yes | Done | tests/batch-risk-contract.test.ts |
 | T059 | 5 | Changelog discipline on every contract PR | Engineering | Yes | Todo |
-| T060 | 5 | Homepage performance: shrink demo JS | Engineering | Yes | Todo |
+| T060 | 5 | Homepage performance: shrink demo JS | Engineering | Yes | Done | Compact APP_JS |
 | T061 | 5 | Improve error messages for invalid since= on changes | Engineering | Yes | Done |
 | T071 | 6 | KV shared cache spike (free tier) design | Engineering | Yes | Todo |
 | T072 | 6 | Signed poll watchlist token prototype (no webhooks) | Engineering | Yes | Todo |
