@@ -89,7 +89,11 @@ describe("SEO static landers", () => {
     expect(await sm.text()).toContain("/use-cases/supplier-vetting");
     const page = await call(`/use-cases/supplier-vetting`);
     expect(page.status).toBe(200);
-    expect(await page.text()).toContain("Supplier vetting");
+    const html = await page.text();
+    expect(html).toContain("Supplier vetting");
+    expect(html).toContain("Try a risk check");
+    expect(html).toContain("/use-cases/uk-company-monitoring-api");
+    expect(html).toContain("Monitor with changes");
     const robots = await (await call(`/robots.txt`)).text();
     expect(robots).toContain("Sitemap: /sitemap.xml");
   });

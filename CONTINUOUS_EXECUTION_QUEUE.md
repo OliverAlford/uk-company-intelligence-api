@@ -8,10 +8,11 @@
 
 | Item | Why |
 |---|---|
-| Merge #7 → #9 → #11 → #8 (+ #13 traffic if desired) | Human/reviewer merge |
+| Merge open green PRs (#15–#22+) into `main` | Human/reviewer merge (agents cannot merge) |
 | Production `wrangler deploy` | Promote after merge |
-| Pricing, x402, DNS, secrets, billing, WA token value | Owner §3 |
-| Live brand directory submit | Domain |
+| Pricing, x402, DNS purchase/bind, secrets, billing, WA token value | Owner §3 |
+| Live brand directory submit | After DNS bind (`ukcompanyintelligence.co.uk`) |
+| Automerge token + Allow auto-merge | Owner settings (workflow no-ops without) |
 
 ## Active queue (Auto) — ordered by ROI then dept
 
@@ -64,9 +65,19 @@
 | 45 | T049 | QA | QA | OpenAPI↔router drift keep failing closed | Done (`qa/OPENAPI_ROUTER_DRIFT.md`) |
 | 46 | T050 | QA | QA | Upstream 429/502/504 mapping tests | Done (mapping doc + changes 429 case) |
 | 47 | T079 | Research | Research | OpenCorporates overlap analysis | Done (`research/OPENCORPORATES_OVERLAP.md`) |
-| 48 | T051 | QA | QA | XSS / CSV formula injection suites keep green | Next (verify/doc) |
-| 49 | T094 | QA | QA | Visual regression screenshots refresh | Next |
-| 50 | T028 | Product | Engineering | WA beacon hook (token placeholder only) | Next |
+| 48 | T051 | QA | QA | XSS / CSV formula injection suites keep green | Done (PR #19) |
+| 49 | T094 | QA | QA | Visual regression screenshots refresh | Done (PR #19; live shots after deploy) |
+| 50 | T028 | Product | Engineering | WA beacon hook (token placeholder only) | Next / soft-block on Owner token |
+| 51 | DOM | Research+CEO | Research | Domain strategy + cutover pack (DNS/CF/WA/GSC/migration) | Done (this PR; §3 exec Owner) |
+| 52 | AUTO | Engineering | Engineering | Automerge policy + workflow (no-op without token) | Done (this PR) |
+| 53 | MKT | Marketing | Marketing | Brand URL templates for `ukcompanyintelligence.co.uk` | Done (this PR) |
+| 54 | SEO | Product | Engineering | Lander dual CTA (risk + changes) | Done (this PR) |
+| 55 | T095 | Product | Engineering | Absolute sitemap locs when brand host live | Blocked (§3 cutover) |
+| 56 | T096 | Marketing | Marketing | Switch live UTM base post-cutover | Blocked (§3) |
+| 57 | T099 | Product | Engineering | OpenAPI/llms base URL swap on migration day | Blocked (§3) |
+| 58 | SEO | Marketing+Eng | Engineering | Next SEO lander from KEYWORDS_P0 gap | Next |
+| 59 | QA | QA | QA | Expand lander a11y smoke (CTA group) | Next |
+| 60 | Research | Research | Research | Post-cutover SERP spot-check plan (brand host) | Next |
 
 ## Loop
 

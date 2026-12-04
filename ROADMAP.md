@@ -1,10 +1,10 @@
 # UK Company Intelligence — Roadmap
 
 **Document type:** Company operating system (sequencing)  
-**Updated:** 3 December 2026 (Europe/London) — autonomous execution pass  
+**Updated:** 4 December 2026 (Europe/London) — domain cutover planning  
 **Rule:** Every task has an owning department: Engineering, Marketing, Quality, or Research.  
-**Detail backlog:** [`BACKLOG_100.md`](./BACKLOG_100.md)  
-**CEO priority lock (while pricing/x402/domain deferred):** Quality → SEO → Docs → CI/CD → Acquisition prep.
+**Detail backlog:** [`BACKLOG_100.md`](./BACKLOG_100.md) · **Queue:** [`CONTINUOUS_EXECUTION_QUEUE.md`](./CONTINUOUS_EXECUTION_QUEUE.md)  
+**CEO priority lock:** Product quality → traffic/SEO → analytics → automation (pricing/x402 still deferred; domain **planning** primary = `ukcompanyintelligence.co.uk`, bind still Owner §3).
 
 Status legend: `Done` · `In PR` · `Next` · `Blocked (Owner)` · `Later`
 
@@ -52,7 +52,7 @@ Ship without Owner pricing/x402/domain decisions.
 
 | ID | Task | Owner | Status |
 |---|---|---|---|
-| W2-01 | Custom-domain Worker route + Cache API | Engineering | Blocked (Owner DNS) |
+| W2-01 | Custom-domain Worker route + Cache API (`ukcompanyintelligence.co.uk`) | Engineering | Blocked (Owner DNS) — cutover pack ready |
 | W2-02 | Per-client rate limiting | Engineering | Later → after domain/auth |
 | W2-03 | x402 preview on risk + changes | Engineering | Blocked (price/wallet/facilitator) |
 | W2-04 | Full payment E2E pack (success/fail/replay) | Quality | Blocked (payments) |
@@ -63,7 +63,8 @@ Ship without Owner pricing/x402/domain decisions.
 | W2-09 | Demote raw CH-proxy routes in homepage/docs | Engineering + Marketing | In PR (follow-up) |
 | W2-10 | OpenAPI↔router drift check in CI | Quality | Done in test suite / keep green |
 | W2-11 | Live strike-off / Gazette verification pack | Quality | Notes in RELEASE_CHECKLIST; live sample Next |
-| W2-12 | Domain fork A/B recommendation pack | Research | Next (advice only) |
+| W2-12 | Domain strategy + DNS/CF/WA/GSC/migration plans | Research + CEO | Done (planning); exec Owner §3 |
+| W2-13 | Low-risk automerge policy + workflow | Engineering | Done (no-op until Owner token/settings) |
 
 ---
 
