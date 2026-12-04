@@ -1,10 +1,11 @@
 # Acquisition listing drafts
 
-Marketing drafts for directories and marketplaces. **Do not submit live** until Owner completes DNS bind for the owned primary. Use the current workers.dev host only if a listing explicitly allows a temporary URL.
+Marketing drafts for directories and marketplaces. **Hold live submit** until current tip is deployed (landers + `/metrics`) and preferably apex is attached. API demos may use the live custom domain now.
 
-**Live base (temporary):** `https://company-api.ukcompanyintel.workers.dev`  
-**Owned brand (CF zone Active; Worker bind pending):** `https://ukcompanyintelligence.com` · API `https://api.ukcompanyintelligence.com`  
-**Templates:** [`marketing/BRAND_URLS.md`](./marketing/BRAND_URLS.md) · plan [`research/DOMAIN_ACTIVE_IMPLEMENTATION.md`](./research/DOMAIN_ACTIVE_IMPLEMENTATION.md)
+**Live API:** `https://api.ukcompanyintelligence.com`  
+**Preview fallback:** `https://company-api.ukcompanyintel.workers.dev`  
+**Apex (attach pending):** `https://ukcompanyintelligence.com`  
+**Templates:** [`marketing/BRAND_URLS.md`](./marketing/BRAND_URLS.md) · plan [`research/POST_BIND_EXECUTION_PLAN.md`](./research/POST_BIND_EXECUTION_PLAN.md)
 
 ## Positioning (one line)
 
@@ -39,8 +40,9 @@ Not a credit bureau. Not financial advice. Filed accounts figures, CCJs, sanctio
 ## Curl examples for listings
 
 ```bash
-curl -sS "https://company-api.ukcompanyintel.workers.dev/v1/company/risk?number=13508008" | jq .verdict
-curl -sS "https://company-api.ukcompanyintel.workers.dev/v1/company/changes?number=13508008&since=2020-01-01" | jq .summary
+curl -sS "https://api.ukcompanyintelligence.com/v1/company/risk?number=13508008" | jq .verdict
+# After deploy of current tip:
+# curl -sS "https://api.ukcompanyintelligence.com/v1/company/changes?number=13508008&since=2020-01-01" | jq .summary
 ```
 
 ## Claims we will not make
@@ -48,7 +50,8 @@ curl -sS "https://company-api.ukcompanyintel.workers.dev/v1/company/changes?numb
 - Guaranteed solvency or creditworthiness
 - Affiliation with Companies House
 - That x402 or paid metering is live (deferred)
-- That Cache API / custom-domain rate limits are active on workers.dev
+- That `/metrics`, SEO landers, or `/v1/company/changes` are live before the current tip is deployed  
+- That apex `ukcompanyintelligence.com` is serving the Worker while it returns 521
 
 ## Next Marketing actions (unblocked)
 

@@ -167,7 +167,11 @@ export const STATIC_ROUTES: Record<string, () => Response> = {
   "/llms.txt": () => text(LLMS_TXT, "text/plain; charset=utf-8"),
   "/robots.txt": () => text("User-agent: *\nAllow: /\nSitemap: /sitemap.xml\n", "text/plain; charset=utf-8"),
   // Inventory only — live handler uses host-aware absoluteSitemap() in staticResponse.
-  "/sitemap.xml": () => text(absoluteSitemap(publicOrigin(new Request("https://company-api.ukcompanyintel.workers.dev/")), Object.keys(LANDERS).sort()), "application/xml; charset=utf-8"),
+  "/sitemap.xml": () =>
+    text(
+      absoluteSitemap(publicOrigin(new Request("https://api.ukcompanyintelligence.com/")), Object.keys(LANDERS).sort()),
+      "application/xml; charset=utf-8"
+    ),
   "/metrics": STATIC_FIXED["/metrics"],
   ...Object.fromEntries(
     Object.entries(LANDERS).map(([path, html]) => [path, () => text(html, "text/html; charset=utf-8", 3600)])

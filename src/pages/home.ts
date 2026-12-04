@@ -39,7 +39,7 @@ const TOOL_DEF = `{
     "required": ["number"]
   }
 }
-// GET https://company-api.ukcompanyintel.workers.dev/v1/company/risk?number={number}`;
+// GET https://api.ukcompanyintelligence.com/v1/company/risk?number={number}`;
 
 function esc(s: string) {
   return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
@@ -196,7 +196,7 @@ footer{border-top:1px solid var(--line);background:#fff;padding:28px 0;color:var
   <p class="sub">No sign-up and no key. Product endpoints first — legacy register views remain for compatibility but are not the intelligence wedge.</p>
   <div class="grid2">
     <div>
-      <pre>curl "https://company-api.ukcompanyintel.workers.dev/v1/company/risk?number=13508008"</pre>
+      <pre>curl "https://api.ukcompanyintelligence.com/v1/company/risk?number=13508008"</pre>
       <p class="sub" style="margin-top:16px">Response (trimmed):</p>
       <pre>${esc(EXAMPLE_RESPONSE)}</pre>
     </div>

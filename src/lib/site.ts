@@ -1,6 +1,8 @@
 /** Public host helpers for brand cutover (`ukcompanyintelligence.com`). */
 
-export const FALLBACK_ORIGIN = "https://company-api.ukcompanyintel.workers.dev";
+/** Canonical public API origin (custom domain live). workers.dev remains a preview fallback. */
+export const FALLBACK_ORIGIN = "https://api.ukcompanyintelligence.com";
+export const PREVIEW_ORIGIN = "https://company-api.ukcompanyintel.workers.dev";
 export const BRAND_APEX = "ukcompanyintelligence.com";
 export const BRAND_API_HOST = "api.ukcompanyintelligence.com";
 export const BRAND_WWW = "www.ukcompanyintelligence.com";
@@ -24,7 +26,11 @@ export function publicOrigin(request: Request): string {
 }
 
 export function rewriteOriginPlaceholders(body: string, origin: string): string {
-  return body.split(FALLBACK_ORIGIN).join(origin);
+  return body
+    .split(FALLBACK_ORIGIN)
+    .join(origin)
+    .split(PREVIEW_ORIGIN)
+    .join(origin);
 }
 
 export function absoluteSitemap(origin: string, paths: string[]): string {

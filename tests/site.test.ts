@@ -11,9 +11,13 @@ import {
 import worker from "../src/index";
 
 describe("site helpers", () => {
-  it("rewrites fallback origin placeholders", () => {
-    const out = rewriteOriginPlaceholders(`curl "${FALLBACK_ORIGIN}/v1/company/risk"`, "https://api.ukcompanyintelligence.com");
-    expect(out).toContain("https://api.ukcompanyintelligence.com/v1/company/risk");
+  it("rewrites fallback and preview origin placeholders", () => {
+    const out = rewriteOriginPlaceholders(
+      `curl "https://company-api.ukcompanyintel.workers.dev/v1/company/risk" and ${FALLBACK_ORIGIN}/x`,
+      "https://ukcompanyintelligence.com"
+    );
+    expect(out).toContain("https://ukcompanyintelligence.com/v1/company/risk");
+    expect(out).toContain("https://ukcompanyintelligence.com/x");
     expect(out).not.toContain("workers.dev");
   });
 

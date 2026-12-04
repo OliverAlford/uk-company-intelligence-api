@@ -1,10 +1,10 @@
 # Domain cutover pack — `ukcompanyintelligence.com`
 
 **Date:** 4 December 2026 (Europe/London)  
-**Status:** Zone **Active** in Cloudflare · Worker custom-domain bind still outstanding  
+**Status:** Zone **Active** · **`api.` custom domain live** · apex attach pending · tip deploy pending  
 **Primary:** `ukcompanyintelligence.com`  
-**Live today:** `https://company-api.ukcompanyintel.workers.dev` (until Worker custom domains + deploy)  
-**Exact next steps:** [`DOMAIN_ACTIVE_IMPLEMENTATION.md`](./DOMAIN_ACTIVE_IMPLEMENTATION.md)
+**Live API:** `https://api.ukcompanyintelligence.com`  
+**Next plan:** [`POST_BIND_EXECUTION_PLAN.md`](./POST_BIND_EXECUTION_PLAN.md) · briefing [`EXEC_BRIEFING_POST_API_BIND.md`](./EXEC_BRIEFING_POST_API_BIND.md)
 
 ---
 
@@ -14,7 +14,7 @@
 |---|---|---|
 | `ukcompanyintelligence.com` | Canonical human + SEO | **CF zone Active** |
 | `www.ukcompanyintelligence.com` | 301 → apex | Pending attach / redirect |
-| `api.ukcompanyintelligence.com` | API + landers | Pending Worker custom domain |
+| `api.ukcompanyintelligence.com` | API + landers | **Live** (stale tip until deploy) |
 | `*.workers.dev` | Fallback / preview | Live |
 
 ---
@@ -22,17 +22,17 @@
 ## Done (Owner)
 
 - [x] Purchase `ukcompanyintelligence.com`
-- [x] Cloudflare nameservers
-- [x] Zone **Active**
+- [x] Cloudflare nameservers / zone **Active**
+- [x] Connect `api.` to Worker `company-api`
 
 ## Remaining Owner (only when necessary)
 
 | # | Action |
 |---|---|
-| 1 | Merge PR #25 + `wrangler deploy` |
-| 2 | Add Worker custom domains: `api.` + apex (+ www) |
-| 3 | Optional: WA site + `CF_WEB_ANALYTICS_TOKEN` |
-| 4 | Optional: Search Console verify |
+| 1 | Merge PR #25 + `wrangler deploy` (unlocks `/metrics`, landers, `/changes`) |
+| 2 | Attach apex (+ www) custom domains |
+| 3 | WA site + `CF_WEB_ANALYTICS_TOKEN` |
+| 4 | Search Console verify |
 | 5 | Optional: automerge settings |
 
 ## Proceed immediately (Auto)

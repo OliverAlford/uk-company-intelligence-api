@@ -1,7 +1,7 @@
 // OpenAPI 3.1 description of every public route.
 // Sync with the router is enforced in tests/http.test.ts ("OpenAPI matches the router").
 
-const SERVER = "https://company-api.ukcompanyintel.workers.dev";
+const SERVER = "https://api.ukcompanyintelligence.com";
 
 const numberParam = { $ref: "#/components/parameters/CompanyNumber" };
 const numbersParam = { $ref: "#/components/parameters/CompanyNumbers" };

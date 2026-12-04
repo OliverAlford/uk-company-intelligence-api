@@ -10,7 +10,8 @@ Callers can notice:
 | More SEO landers under `/use-cases/*`, `/guides/*`, `/compare/*` + sitemap entries | Host-agnostic discoverability while domain is deferred |
 | `/guides/uk-gazette-notice-company-check` + `/guides/agent-uk-company-onboarding` + `/guides/free-companies-house-risk-layer` + `/compare/bulk-screening-vs-verdict` | P0 keyword coverage |
 | Lander dual CTAs (risk + changes monitoring) | Clearer conversion path on SEO pages |
-| Host-aware OpenAPI / llms / sitemap / homepage curl | Request `Host` becomes the advertised base (brand or workers.dev) |
+| Host-aware OpenAPI / llms / sitemap / homepage curl | Request `Host` becomes the advertised base |
+| Documented production server | `https://api.ukcompanyintelligence.com` (custom domain live) |
 | Optional `CF_WEB_ANALYTICS_TOKEN` HTML beacon + CSP | Visitor analytics when Owner sets the secret; no-op without |
 | `www.ukcompanyintelligence.com` → 301 apex | Canonical brand host when www is routed to the Worker |
 | Homepage / `llms.txt` demote raw proxy-style routes | Product wedge is `/v1/company/risk` + `/v1/company/changes` |

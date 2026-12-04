@@ -1,7 +1,8 @@
 # Agent tool-definition snippets
 
 **Department:** Marketing + Engineering · **Date:** 3 December 2026 (Europe/London)  
-**Base (temporary):** `https://company-api.ukcompanyintel.workers.dev`
+**Live API base:** `https://api.ukcompanyintelligence.com`  
+**Preview fallback:** `https://company-api.ukcompanyintel.workers.dev`
 
 ## OpenAI-style function tool (risk)
 

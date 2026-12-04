@@ -8,10 +8,12 @@
 
 | Item | Why |
 |---|---|
-| Merge #7 → #9 → #11 → #8 (+ #13 traffic if desired) | Human/reviewer merge |
-| Production `wrangler deploy` | Promote after merge |
-| Pricing, x402, DNS, secrets, billing, WA token value | Owner §3 |
-| Live brand directory submit | Domain |
+| Merge PR #25 (+ other greens) + `wrangler deploy` | Unlocks `/metrics`, landers, `/changes` on api. |
+| Attach apex (+ www) Worker custom domains | Apex currently 521 |
+| WA token / GSC verify / secrets / billing | Owner §3 credentials |
+| Pricing, x402 | Owner §3 |
+| Live directory submit | After deploy (+ prefer apex) |
+| Allow auto-merge + AUTOMERGE_TOKEN | Owner settings |
 
 ## Active queue (Auto) — ordered by ROI then dept
 
@@ -74,8 +76,11 @@
 | 55 | DOM | CEO | Research | Domain cutover ready (zone Active; host-aware Worker) | Done |
 | 56 | AUTO | Engineering | Engineering | www→apex redirect + automerge no-op | Done |
 | 57 | DOM | CEO | Research | Exact Active-zone implementation plan (bind/WA/GSC/refs) | Done (this commit) |
-| 58 | SEO | Marketing+Eng | Engineering | Bulk vs verdict compare lander | Done (this commit) |
-| 59 | MKT | Marketing | Marketing | Listing drafts — hold live submit until bind HTTPS | Next |
+| 58 | SEO | Marketing+Eng | Engineering | Bulk vs verdict compare lander | Done |
+| 59 | MKT | Marketing | Marketing | Flip live API base to api.ukcompanyintelligence.com | Done (this commit) |
+| 60 | CEO | CEO | Research | Post-bind exec plan + top-10 ROI briefing | Done (this commit) |
+| 61 | Eng | Engineering | Engineering | Measurement stack docs; probes against api. | Next after Owner deploy |
+| 62 | SEO | Marketing+Eng | Engineering | Next KEYWORDS_P0 lander gap | Next |
 
 ## Loop
 

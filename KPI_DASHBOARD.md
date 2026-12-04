@@ -1,18 +1,19 @@
 # UK Company Intelligence — KPI Dashboard
 
 **Companion to:** `GOVERNANCE.md` §6  
-**Updated:** 3 December 2026 (Europe/London)  
+**Updated:** 4 December 2026 (Europe/London)  
 **Review:** Every Monday CEO weekly review  
+**Live API:** `https://api.ukcompanyintelligence.com`
 
-Owner decisions on **pricing**, **x402**, and **domain finalisation** are deferred. Commercial conversion KPIs are tracked as blocked, not as team failures.
+Owner decisions on **pricing** and **x402** remain deferred. API custom domain is live; apex + WA + GSC still Owner.
 
 ## This week’s operating priorities (CEO)
 
-1. Product quality  
-2. SEO (host-agnostic prep; indexation waits on domain)  
-3. Documentation  
-4. CI/CD  
-5. User acquisition  
+1. Traffic measurement (`/metrics` deploy + WA)  
+2. Traffic growth (UTM’d api. acquisition)  
+3. SEO expansion (deploy landers + apex + GSC)  
+4. Product improvement (`/changes` live via deploy)  
+5. Reduced manual intervention (automerge settings)  
 
 ## Scorecard
 
@@ -24,7 +25,10 @@ Owner decisions on **pricing**, **x402**, and **domain finalisation** are deferr
 | Quality | Live probe pass rate | Nightly script vs public Worker | Quality | Target 100% once script ships |
 | Quality | Honesty incidents | Crawl `/`, `/llms.txt`, pricing/x402 messages | Quality + Marketing | Target 0 |
 | SEO | Landers 1–10 shipped | Count routes+copy | Marketing + Engineering | Count progress; do not require custom domain to draft |
-| SEO | Custom domain live | DNS + Worker route | Owner + Engineering | **DEFERRED** |
+| SEO | API custom domain live | `api.ukcompanyintelligence.com` | Owner + Engineering | **Done** |
+| SEO | Apex custom domain live | `ukcompanyintelligence.com` on Worker | Owner | **Pending** (521) |
+| Traffic | `/metrics` on api. | GET `/metrics` | Engineering | **Blocked on deploy** |
+| Traffic | Web Analytics | WA dashboard hits | Owner + Eng | **Blocked on token** |
 | Docs | README / OpenAPI / llms.txt current | Diff vs live behaviour | Engineering + Marketing | Required every RC |
 | Docs | Governance current | `GOVERNANCE.md` matches practice | CEO | Monthly |
 | CI/CD | CI on every PR | GitHub Actions | Engineering | Required after CI workflow merges |

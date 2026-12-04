@@ -2,9 +2,10 @@ export const LLMS_TXT = `# UK Company Intelligence API
 
 > Agent-ready UK counterparty risk from Companies House public data. One call returns a decision-ready verdict, evidence-linked flags, and an explicit list of what was not checked.
 
-Base URL: https://company-api.ukcompanyintel.workers.dev
-OpenAPI 3.1: https://company-api.ukcompanyintel.workers.dev/openapi.json
-Homepage / live demo: https://company-api.ukcompanyintel.workers.dev/
+Base URL: https://api.ukcompanyintelligence.com
+OpenAPI 3.1: https://api.ukcompanyintelligence.com/openapi.json
+Homepage / live demo: https://api.ukcompanyintelligence.com/
+Preview fallback: https://company-api.ukcompanyintel.workers.dev/
 MCP scaffold (stdio): see repo mcp/README.md — tools uk_company_risk + uk_company_changes only
 Cost: free during beta. No payment protocol (x402 or otherwise) is implemented; do not send payment headers.
 Auth: none.
