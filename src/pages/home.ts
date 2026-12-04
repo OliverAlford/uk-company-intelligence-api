@@ -115,7 +115,7 @@ footer{border-top:1px solid var(--line);background:#fff;padding:28px 0;color:var
 <a class="skip" href="#try">Skip to live demo</a>
 <header class="nav"><div class="wrap">
   <a class="logo" href="/">UK Company <span>Intelligence</span></a>
-  <nav aria-label="Primary"><a href="#try">Try it</a><a href="#api">API</a><a href="#verdict">How it decides</a><a href="/use-cases/agent-tools">Use cases</a><a href="/openapi.json">OpenAPI</a><a href="/llms.txt">llms.txt</a></nav>
+  <nav aria-label="Primary"><a href="#try">Try it</a><a href="#api">API</a><a href="#use-cases">Workflows</a><a href="#verdict">How it decides</a><a href="/openapi.json">OpenAPI</a><a href="/llms.txt">llms.txt</a></nav>
 </div></header>
 
 <main id="main">
@@ -222,6 +222,20 @@ footer{border-top:1px solid var(--line);background:#fff;padding:28px 0;color:var
       <pre>${esc(TOOL_DEF)}</pre>
     </div>
   </div>
+</div></section>
+
+<section id="use-cases" style="border-top:1px solid var(--line)"><div class="wrap">
+  <h2>Start with a workflow</h2>
+  <p class="sub">Short pages for the jobs agents and operators actually run — each links back to the live demo and OpenAPI.</p>
+  <div class="grid3">
+    <div class="card"><h3 style="margin-top:0"><a href="/use-cases/supplier-vetting">Supplier vetting</a></h3><p class="sub" style="margin:0">Gate a new UK supplier before onboarding.</p></div>
+    <div class="card"><h3 style="margin-top:0"><a href="/use-cases/agent-tools">Agent tools</a></h3><p class="sub" style="margin:0">Wire risk + changes into an agent loop.</p></div>
+    <div class="card"><h3 style="margin-top:0"><a href="/use-cases/uk-company-monitoring-api">Monitoring</a></h3><p class="sub" style="margin:0">Poll material changes after you accept a counterparty.</p></div>
+    <div class="card"><h3 style="margin-top:0"><a href="/guides/companies-house-risk-api">Companies House risk API</a></h3><p class="sub" style="margin:0">Register data → decision-ready verdict.</p></div>
+    <div class="card"><h3 style="margin-top:0"><a href="/compare/uk-company-risk-api">UK company risk API</a></h3><p class="sub" style="margin:0">Free register verdict vs paid score products.</p></div>
+    <div class="card"><h3 style="margin-top:0"><a href="/compare/companies-house-mcp-vs-risk-api">MCP vs risk API</a></h3><p class="sub" style="margin:0">When MCP register tools are enough — and when they are not.</p></div>
+  </div>
+  <p class="links" style="margin-top:18px"><a href="/sitemap.xml">All pages</a><a href="/guides/openapi-uk-company-intelligence">OpenAPI guide</a><a href="#try">Try the demo</a></p>
 </div></section>
 
 <section id="verdict" style="background:#fff;border-top:1px solid var(--line)"><div class="wrap">

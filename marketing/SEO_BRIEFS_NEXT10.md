@@ -23,4 +23,4 @@ Each page: one H1, one promise, CTA to risk/changes, honesty footer, host-agnost
 | # | Working title | Path | Primary keyword | Status |
 |---|---|---|---|---|
 | 11 | UK company risk API (free vs paid) | `/compare/uk-company-risk-api` | uk company risk api | Shipped (landers) |
-| 12 | Companies House MCP vs risk API | `/compare/companies-house-mcp-vs-risk-api` | companies house mcp server | Brief ready — next Eng lander |
+| 12 | Companies House MCP vs risk API | `/compare/companies-house-mcp-vs-risk-api` | companies house mcp server | Shipped (landers) |

@@ -204,6 +204,7 @@ export const OPENAPI_SPEC = {
     "/guides/uk-psc-check-limits": { get: { tags: ["Meta"], operationId: "getGuidePscLimits", summary: "SEO guide: PSC check honest limits", responses: { "200": ok("HTML", { type: "string" }, "text/html") } } },
     "/guides/openapi-uk-company-intelligence": { get: { tags: ["Meta"], operationId: "getGuideOpenapiUkci", summary: "SEO guide: OpenAPI for UK company intelligence", responses: { "200": ok("HTML", { type: "string" }, "text/html") } } },
     "/compare/uk-company-risk-api": { get: { tags: ["Meta"], operationId: "getCompareUkCompanyRiskApi", summary: "SEO compare: UK company risk API positioning", responses: { "200": ok("HTML", { type: "string" }, "text/html") } } },
+    "/compare/companies-house-mcp-vs-risk-api": { get: { tags: ["Meta"], operationId: "getCompareChMcpVsRisk", summary: "SEO compare: Companies House MCP vs risk API", responses: { "200": ok("HTML", { type: "string" }, "text/html") } } },
   },
   components: {
     parameters: {

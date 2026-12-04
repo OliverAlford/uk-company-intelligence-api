@@ -322,6 +322,20 @@ export const LANDERS: Record<string, string> = {
 <li>Not affiliated with Companies House. Not a credit score. Accounts figures, CCJs, sanctions and media are out of scope in v1.</li>
 </ul>`,
   }),
+  "/compare/companies-house-mcp-vs-risk-api": page({
+    path: "/compare/companies-house-mcp-vs-risk-api",
+    title: "Companies House MCP vs UK company risk API | UK Company Intelligence",
+    description:
+      "Companies House MCP servers expose register tools; UK Company Intelligence adds a free decision-ready risk verdict and pollable changes for agents — not affiliated with Companies House.",
+    h1: "MCP for the register vs a risk verdict API",
+    body: `<ul>
+<li>Companies House–style MCP tools are excellent for search, profile, officers, PSC and filings when you bring your own API key.</li>
+<li>They do not replace a product verdict: agents still need concern, action, evidence-linked flags and coverage honesty.</li>
+<li>Use MCP (or raw CH) to explore the register; use <code>GET /v1/company/risk</code> when the workflow needs a gate before commit.</li>
+<li>Add <code>GET /v1/company/changes?since=…</code> for monitoring (poll; no webhooks).</li>
+<li>Wire either path via <code>/openapi.json</code> and <code>/llms.txt</code>. Free during beta. Not affiliated with Companies House. Not a credit score.</li>
+</ul>`,
+  }),
 };
 
 export const SITEMAP_XML = `<?xml version="1.0" encoding="UTF-8"?>

@@ -55,6 +55,7 @@ curl -sS "https://api.ukcompanyintelligence.com/v1/company/risk?number=13508008"
 
 ## Next Marketing actions (unblocked)
 
-1. Turn this doc into platform-specific paste packs (one file per directory) once URL is final.
-2. Draft the Dev.to technical post from `/guides/companies-house-risk-api` copy.
+1. Paste packs: [`marketing/ACQUISITION_PASTE_PACKS.md`](./marketing/ACQUISITION_PASTE_PACKS.md) (ready).
+2. Dev.to draft: [`marketing/DEVTO_ARTICLE_DRAFT.md`](./marketing/DEVTO_ARTICLE_DRAFT.md) — publish after tip deploy.
 3. Collect screenshot/GIF of homepage demo after next production deploy that includes landers.
+4. Growth funnel + WA loop: [`marketing/GROWTH_FUNNEL.md`](./marketing/GROWTH_FUNNEL.md).
