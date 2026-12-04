@@ -1,23 +1,27 @@
 {
   "name": "uk-company-intelligence-api",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "private": true,
   "type": "module",
   "description": "UK Company Intelligence: agent-ready UK company risk signals built on Companies House public data (Cloudflare Worker).",
   "scripts": {
     "test": "vitest run",
     "typecheck": "tsc --noEmit",
-    "ci": "npm run typecheck && npm test",
+    "honesty": "node scripts/honesty-lint.mjs",
+    "changelog-check": "node scripts/changelog-discipline.mjs",
+    "ci": "npm run typecheck && npm test && npm run honesty && npm run changelog-check",
     "probes": "node scripts/live-probes.mjs",
     "dev": "wrangler dev",
     "deploy": "wrangler deploy",
+    "preview:dry": "wrangler deploy --dry-run --outdir .ci-bundle && CI_BUNDLE_DIR=.ci-bundle node scripts/ci-deploy-recommendations.mjs",
     "demo": "esbuild scripts/demo-server.ts --bundle --platform=node --format=esm --outfile=.demo/server.mjs --log-level=warning && node .demo/server.mjs"
   },
   "devDependencies": {
     "@cloudflare/workers-types": "^5.20261201.1",
+    "@types/node": "^26.6.11",
     "esbuild": "^0.28.2",
     "typescript": "^7.0.2",
-    "vitest": "^3.2.7",
+    "vitest": "^5.1.2",
     "wrangler": "^4.170.0"
   }
 }

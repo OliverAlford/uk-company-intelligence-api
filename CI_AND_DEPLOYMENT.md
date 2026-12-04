@@ -23,8 +23,10 @@ Jobs:
 
 1. **Typecheck** — `npm ci` → `npm run typecheck`
 2. **Test** — `npm ci` → `npm test` (Vitest + mock Companies House; dummy key only)
-3. **Bundle dry-run** — `npx wrangler deploy --dry-run --outdir .ci-bundle`, then `scripts/ci-deploy-recommendations.mjs` (GitHub Step Summary + artifact `worker-dry-run-bundle`)
-4. **CI** — aggregate gate; fails unless all three predecessors succeeded
+3. **Honesty lint** — `npm run honesty` (forbidden payment / affiliation / credit-score overclaims)
+4. **Changelog discipline** — contract paths require `CHANGES.md` updates on PRs
+5. **Bundle dry-run** — `npx wrangler deploy --dry-run` into `$RUNNER_TEMP`, then deploy recommendations + artifact
+6. **CI** — aggregate gate; fails unless all predecessors succeeded
 
 Hard rules baked into CI:
 
@@ -37,13 +39,9 @@ Local parity:
 
 ```bash
 npm ci
-npm run typecheck
-npm test
-npx wrangler deploy --dry-run --outdir .ci-bundle
-CI_BUNDLE_DIR=.ci-bundle node scripts/ci-deploy-recommendations.mjs
+npm run ci          # typecheck + test + honesty + changelog-check
+npm run preview:dry # wrangler dry-run + deploy recommendations (see engineering/WRANGLER_PREVIEW.md)
 ```
-
-Or: `npm run ci` (typecheck + test).
 
 On GitHub Actions the dry-run outdir is `$RUNNER_TEMP/ukci-bundle` so the artifact upload is not skipped by `.gitignore`.
 

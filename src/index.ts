@@ -3,8 +3,9 @@
 // routes are in src/routes, the single scoring function in src/lib/assess.ts.
 
 import { CompaniesHouse } from "./lib/companies-house";
-import { CORS_HEADERS, errorJson, withStandardHeaders } from "./lib/http";
+import { CORS_HEADERS, errorJson, json, withStandardHeaders } from "./lib/http";
 import { HttpError } from "./lib/load";
+import { metricsSnapshot, recordRoute, recordUpstreamBudget } from "./lib/metrics";
 import { normaliseCompanyNumber } from "./lib/numbers";
 import { OPENAPI_SPEC } from "./openapi";
 import { APP_JS } from "./pages/app-js";
@@ -53,8 +54,24 @@ export const LIST_ROUTES: Record<string, Simple> = {
   "/watchlist-report": (u) => batch.watchlistReport(u),
 };
 
+/** Weak ETag from body bytes (T098). Sync FNV-1a — fine for static strings. */
+function weakEtag(body: string): string {
+  let h = 2166136261;
+  for (let i = 0; i < body.length; i++) {
+    h ^= body.charCodeAt(i);
+    h = Math.imul(h, 16777619);
+  }
+  return `W/"${(h >>> 0).toString(16)}-${body.length.toString(16)}"`;
+}
+
 const text = (body: string, type: string, maxAge = 3600) =>
-  new Response(body, { headers: { "Content-Type": type, "Cache-Control": `public, max-age=${maxAge}` } });
+  new Response(body, {
+    headers: {
+      "Content-Type": type,
+      "Cache-Control": `public, max-age=${maxAge}`,
+      ETag: weakEtag(body),
+    },
+  });
 
 /** Static routes: safe for HEAD, no upstream calls. */
 export const STATIC_ROUTES: Record<string, () => Response> = {
@@ -65,21 +82,49 @@ export const STATIC_ROUTES: Record<string, () => Response> = {
   "/llms.txt": () => text(LLMS_TXT, "text/plain; charset=utf-8"),
   "/robots.txt": () => text("User-agent: *\nAllow: /\nSitemap: /sitemap.xml\n", "text/plain; charset=utf-8"),
   "/sitemap.xml": () => text(SITEMAP_XML, "application/xml; charset=utf-8"),
+  "/metrics": () => json(metricsSnapshot(), 200, { "Cache-Control": "no-store" }),
+  // Longer cache for SEO HTML; API JSON routes keep short/no-store TTLs elsewhere.
   ...Object.fromEntries(
-    Object.entries(LANDERS).map(([path, html]) => [path, () => text(html, "text/html; charset=utf-8", 600)])
+    Object.entries(LANDERS).map(([path, html]) => [path, () => text(html, "text/html; charset=utf-8", 3600)])
   ),
+  "/status": () =>
+    json(
+      {
+        ok: true,
+        service: "uk-company-intelligence-api",
+        api_version: "1",
+        payments_enabled: false,
+        generated_at: new Date().toISOString(),
+      },
+      200,
+      { "Cache-Control": "no-store" }
+    ),
 };
+
+function maybeNotModified(request: Request, res: Response): Response {
+  const etag = res.headers.get("ETag");
+  if (!etag) return res;
+  const inm = request.headers.get("If-None-Match");
+  if (!inm) return res;
+  const matched = inm.split(",").map((s) => s.trim()).includes(etag);
+  if (!matched) return res;
+  return new Response(null, { status: 304, headers: res.headers });
+}
 
 const COMPANY_PATH_RE = /^\/company\/([^/]+)$/;
 
 function notFound(pathname: string): Response {
   if (pathname === "/.well-known/x402" || pathname === "/pricing") {
-    return errorJson(404, "not_found", "Payments are not available. This API does not implement x402 or any payment protocol yet; all endpoints are currently free.", {
-      docs: "/openapi.json",
-    });
+    return errorJson(
+      404,
+      "payments_not_available",
+      "Payments are not available. This API does not implement x402, wallets, or any payment protocol yet. All documented endpoints are free during beta — do not send payment headers.",
+      { docs: "/openapi.json", llms: "/llms.txt", status: "/status" }
+    );
   }
   return errorJson(404, "not_found", "No such endpoint. See /openapi.json or /llms.txt for the list of endpoints.", {
     docs: "/openapi.json",
+    llms: "/llms.txt",
   });
 }
 
@@ -99,25 +144,40 @@ async function route(request: Request, env: Env, ctx?: ExecutionContext): Promis
   }
   const isStatic = pathname in STATIC_ROUTES;
   if (method === "HEAD" && isStatic) {
-    const r = STATIC_ROUTES[pathname]();
+    const r = maybeNotModified(request, STATIC_ROUTES[pathname]());
     return new Response(null, { status: r.status, headers: r.headers });
   }
   if (method !== "GET") {
     return errorJson(405, "method_not_allowed", "Only GET is supported.", {}, { Allow: isStatic ? "GET, HEAD, OPTIONS" : "GET, OPTIONS" });
   }
 
-  if (isStatic) return STATIC_ROUTES[pathname]();
+  // Pathname only — never record query strings (company numbers).
+  recordRoute(pathname);
+
+  if (isStatic) return maybeNotModified(request, STATIC_ROUTES[pathname]());
 
   const ch = new CompaniesHouse(env, ctx);
   const now = new Date();
 
-  if (pathname in LIST_ROUTES) return LIST_ROUTES[pathname](url, ch, now);
-
-  const raw = companyPathMatch ? decodeURIComponent(companyPathMatch[1]) : url.searchParams.get("number");
-  const number = normaliseCompanyNumber(raw);
-  if (!number) return company.invalidNumber(raw);
-  const handler = companyPathMatch ? company.companyPage : COMPANY_ROUTES[pathname];
-  return handler({ url, ch, now, number });
+  let res: Response;
+  try {
+    if (pathname in LIST_ROUTES) {
+      res = await LIST_ROUTES[pathname](url, ch, now);
+    } else {
+      const raw = companyPathMatch ? decodeURIComponent(companyPathMatch[1]) : url.searchParams.get("number");
+      const number = normaliseCompanyNumber(raw);
+      if (!number) {
+        res = company.invalidNumber(raw);
+      } else {
+        const handler = companyPathMatch ? company.companyPage : COMPANY_ROUTES[pathname];
+        res = await handler({ url, ch, now, number });
+      }
+    }
+  } finally {
+    // Pathname-only upstream budget (T030); never includes company numbers.
+    recordUpstreamBudget(pathname, ch.calls, ch.cacheHits);
+  }
+  return res;
 }
 
 export default {

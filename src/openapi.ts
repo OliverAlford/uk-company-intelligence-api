@@ -1,5 +1,5 @@
-// OpenAPI 3.1 description of every public route. tests/openapi.test.ts checks
-// that this list and the router stay in sync.
+// OpenAPI 3.1 description of every public route.
+// Sync with the router is enforced in tests/http.test.ts ("OpenAPI matches the router").
 
 const SERVER = "https://company-api.ukcompanyintel.workers.dev";
 
@@ -53,7 +53,7 @@ export const OPENAPI_SPEC = {
   openapi: "3.1.0",
   info: {
     title: "UK Company Intelligence API",
-    version: "1.1.0",
+    version: "1.2.0",
     description:
       "Counterparty risk signals for UK companies, derived from the Companies House public register.\n\n" +
       "## For agents\n\n" +
@@ -166,10 +166,37 @@ export const OPENAPI_SPEC = {
     "/openapi.json": { get: { tags: ["Meta"], operationId: "getOpenApi", summary: "This OpenAPI document (also /openapi)", responses: { "200": ok("OpenAPI 3.1") } } },
     "/llms.txt": { get: { tags: ["Meta"], operationId: "getLlmsTxt", summary: "Plain-text guide for LLM agents", responses: { "200": ok("Text", { type: "string" }, "text/plain") } } },
     "/sitemap.xml": { get: { tags: ["Meta"], operationId: "getSitemap", summary: "XML sitemap (host-agnostic paths)", responses: { "200": ok("Sitemap", { type: "string" }, "application/xml") } } },
+    "/metrics": {
+      get: {
+        tags: ["Meta"],
+        operationId: "getMetrics",
+        summary: "Privacy-safe per-isolate route counters (no query strings / company numbers)",
+        responses: { "200": ok("Metrics", { type: "object" }) },
+      },
+    },
+    "/status": {
+      get: {
+        tags: ["Meta"],
+        operationId: "getStatus",
+        summary: "Liveness JSON for uptime badges (no upstream calls)",
+        responses: { "200": ok("Status", { type: "object" }) },
+      },
+    },
     "/use-cases/supplier-vetting": { get: { tags: ["Meta"], operationId: "getUseCaseSupplierVetting", summary: "SEO landing: supplier vetting", responses: { "200": ok("HTML", { type: "string" }, "text/html") } } },
     "/use-cases/invoice-risk": { get: { tags: ["Meta"], operationId: "getUseCaseInvoiceRisk", summary: "SEO landing: invoice risk", responses: { "200": ok("HTML", { type: "string" }, "text/html") } } },
     "/use-cases/agent-tools": { get: { tags: ["Meta"], operationId: "getUseCaseAgentTools", summary: "SEO landing: agent tools", responses: { "200": ok("HTML", { type: "string" }, "text/html") } } },
+    "/use-cases/aml-kyb-checks": { get: { tags: ["Meta"], operationId: "getUseCaseAmlKyb", summary: "SEO landing: KYB register checks", responses: { "200": ok("HTML", { type: "string" }, "text/html") } } },
+    "/use-cases/portfolio-monitoring": { get: { tags: ["Meta"], operationId: "getUseCasePortfolioMonitoring", summary: "SEO landing: portfolio monitoring", responses: { "200": ok("HTML", { type: "string" }, "text/html") } } },
     "/guides/companies-house-risk-api": { get: { tags: ["Meta"], operationId: "getGuideCompaniesHouseRiskApi", summary: "SEO guide: Companies House risk API", responses: { "200": ok("HTML", { type: "string" }, "text/html") } } },
+    "/guides/uk-company-strike-off-check": { get: { tags: ["Meta"], operationId: "getGuideStrikeOff", summary: "SEO guide: strike-off checks", responses: { "200": ok("HTML", { type: "string" }, "text/html") } } },
+    "/guides/companies-house-liquidation-api": { get: { tags: ["Meta"], operationId: "getGuideLiquidation", summary: "SEO guide: liquidation signals", responses: { "200": ok("HTML", { type: "string" }, "text/html") } } },
+    "/compare/companies-house-vs-ukci": { get: { tags: ["Meta"], operationId: "getCompareCompaniesHouse", summary: "SEO compare: Companies House vs UKCI", responses: { "200": ok("HTML", { type: "string" }, "text/html") } } },
+    "/compare/endole-alternative": { get: { tags: ["Meta"], operationId: "getCompareEndoleAlt", summary: "SEO compare: automation-first alternative", responses: { "200": ok("HTML", { type: "string" }, "text/html") } } },
+    "/compare/companystack-alternative": { get: { tags: ["Meta"], operationId: "getCompareCompanystackAlt", summary: "SEO compare: CompanyStack alternative framing", responses: { "200": ok("HTML", { type: "string" }, "text/html") } } },
+    "/guides/uk-company-overdue-accounts-api": { get: { tags: ["Meta"], operationId: "getGuideOverdueAccounts", summary: "SEO guide: overdue accounts signals", responses: { "200": ok("HTML", { type: "string" }, "text/html") } } },
+    "/guides/agent-uk-company-changes": { get: { tags: ["Meta"], operationId: "getGuideAgentChanges", summary: "SEO guide: agents polling changes", responses: { "200": ok("HTML", { type: "string" }, "text/html") } } },
+    "/guides/uk-confirmation-statement-overdue": { get: { tags: ["Meta"], operationId: "getGuideConfirmationOverdue", summary: "SEO guide: confirmation statement overdue", responses: { "200": ok("HTML", { type: "string" }, "text/html") } } },
+    "/use-cases/uk-company-monitoring-api": { get: { tags: ["Meta"], operationId: "getUseCaseMonitoringApi", summary: "SEO landing: UK company monitoring API", responses: { "200": ok("HTML", { type: "string" }, "text/html") } } },
   },
   components: {
     parameters: {

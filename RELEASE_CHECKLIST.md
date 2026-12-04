@@ -32,3 +32,12 @@ Quality gate before merge to `main` or any production deploy. Owner hard gates (
 ## Probe failures
 
 Treat any probe failure as a release blocker. File under Quality; do not “fix” by weakening the liquidation/never-Proceed invariant.
+
+## Live strike-off / Gazette verification (EX-14)
+
+Mocks cover Gazette slug matching. After each production promote, Quality should also:
+
+1. Find a currently active company with a recent compulsory or voluntary Gazette strike-off notice on the public register (or a proposal-to-strike-off status).
+2. Call `GET /v1/company/risk?number=…` and confirm the expected flag (`compulsory_strike_off_notice`, `voluntary_strike_off_application`, or `proposal_to_strike_off`).
+3. Record the company number, observed flag codes, and date in the weekly Trust Report.
+4. If no live example is available that week, note **“no live strike-off sample”** — do not mark the gap as closed.
