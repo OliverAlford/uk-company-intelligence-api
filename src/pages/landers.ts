@@ -541,6 +541,20 @@ export const LANDERS: Record<string, string> = {
 <li>Honest scope: not full KYB, not credit, not adverse media. Free during beta.</li>
 </ul>`,
   }),
+  "/guides/uk-company-administration-check": page({
+    path: "/guides/uk-company-administration-check",
+    title: "UK company administration check API | UK Company Intelligence",
+    description:
+      "Check whether a UK company is in administration or another insolvency process before your agent commits — severe concern, never Low.",
+    h1: "Administration and insolvency-process checks",
+    body: `<ul>
+<li><code>GET /v1/company/risk</code> maps administration / liquidation / receivership into <code>severe</code> concern with evidence.</li>
+<li>Invariant: not-active insolvency statuses are never scored Low or Proceed.</li>
+<li>Afterwards poll <code>/v1/company/changes</code> for further insolvency steps.</li>
+<li>Related: <code>/guides/companies-house-liquidation-api</code>, <code>/guides/uk-company-dissolved-check</code>.</li>
+<li>Not a credit score. Not affiliated with Companies House. Free during beta.</li>
+</ul>`,
+  }),
 };
 
 export const SITEMAP_XML = `<?xml version="1.0" encoding="UTF-8"?>

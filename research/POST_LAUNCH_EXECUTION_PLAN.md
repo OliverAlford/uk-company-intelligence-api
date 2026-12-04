@@ -21,7 +21,7 @@
 
 **Also Owner (optional):** merge PR #26 (extra landers); Allow auto-merge + `AUTOMERGE_TOKEN`; never deploy `wild-glade-df70`.
 
-Companion: [`DOMAIN_ACTIVE_IMPLEMENTATION.md`](./DOMAIN_ACTIVE_IMPLEMENTATION.md) §1–3 · [`engineering/DEPLOY_RUNBOOK.md`](../engineering/DEPLOY_RUNBOOK.md)
+**One-pager:** [`../marketing/OWNER_PUBLISH_NOW.md`](../marketing/OWNER_PUBLISH_NOW.md) · Companion: [`DOMAIN_ACTIVE_IMPLEMENTATION.md`](./DOMAIN_ACTIVE_IMPLEMENTATION.md) §1–3 · [`engineering/DEPLOY_RUNBOOK.md`](../engineering/DEPLOY_RUNBOOK.md)
 
 ---
 

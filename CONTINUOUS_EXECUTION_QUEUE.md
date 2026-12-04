@@ -114,7 +114,10 @@
 | 94 | Mkt | Marketing | Marketing | IndieHackers/Reddit paste pack | Done (this wake) |
 | 95 | SEO | Marketing+Eng | Engineering | Next organic/conversion after Owner GSC/WA/publish | Done (name-change + due-diligence landers) |
 | 96 | Mkt | Marketing | Marketing | Growth funnel refresh (apex+tip live) | Done (this wake) |
-| 97 | SEO | Marketing+Eng | Engineering | Next organic/conversion while Owner on GSC/WA/publish | Next |
+| 97 | SEO | Marketing+Eng | Engineering | Next organic/conversion while Owner on GSC/WA/publish | Done (administration lander + demo conversion test) |
+| 98 | Mkt | Marketing | Marketing | Owner publish one-pager | Done (OWNER_PUBLISH_NOW.md) |
+| 99 | Research | Research | Research | Competitor delta + ROADMAP Wave1 sync | Done (this wake) |
+| 100 | SEO | Marketing+Eng | Engineering | Next organic/conversion after Owner GSC/WA/publish | Next |
 
 ## Loop
 

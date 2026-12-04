@@ -33,6 +33,7 @@
 | 25 | uk registered office change api | product | Transactional | `/guides/uk-registered-office-change-api` |
 | 26 | uk company name change api | product | Transactional | `/guides/uk-company-name-change-api` |
 | 27 | uk due diligence api | compliance | Commercial | `/use-cases/uk-due-diligence-api` |
+| 28 | uk company administration check api | product | Transactional | `/guides/uk-company-administration-check` |
 
 ## Next Research actions
 1. Manual SERP spot-check wave-3 keywords after GSC impressions appear  

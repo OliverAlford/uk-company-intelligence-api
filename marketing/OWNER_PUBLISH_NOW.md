@@ -1,0 +1,30 @@
+# Owner publish now (post-launch)
+
+**Date:** 4 December 2026 (Europe/London)  
+**Live:** apex + api. **200** · tip OpenAPI 1.2.0  
+**Do not publish until GSC is at least started** (sitemap can wait minutes after verify).
+
+## Ordered Owner actions
+
+| # | Action | Exact next step | Done when |
+|---|---|---|---|
+| 1 | **GSC** | Domain property `ukcompanyintelligence.com` + TXT · submit `https://ukcompanyintelligence.com/sitemap.xml` | Verified + sitemap Success |
+| 2 | **WA beacon** | `npx wrangler secret put CF_WEB_ANALYTICS_TOKEN` then deploy `main` | View-source shows `beacon.min.js` |
+| 3 | **Merge #26** | Merge PR + redeploy Worker (newest landers) | Dissolved/DD/admin paths 200 |
+| 4 | **Publish** | Prefer apex UTMs from paste packs | Live URLs |
+
+## Paste pack index
+
+| Channel | File |
+|---|---|
+| Dev.to | `DEVTO_ARTICLE_DRAFT.md` |
+| Hashnode | `HASHNODE_ARTICLE_DRAFT.md` |
+| Show HN | `SHOW_HN_NARRATIVE.md` |
+| LinkedIn | `LINKEDIN_LAUNCH_POST.md` |
+| X | `X_LAUNCH_POST.md` |
+| Product Hunt | `PRODUCT_HUNT_DRAFT.md` |
+| Directories / IH / Reddit | `ACQUISITION_PASTE_PACKS.md` |
+
+## Honesty (every channel)
+
+No payment live · not affiliated with Companies House · not a credit score · free during beta.

@@ -27,18 +27,18 @@ Ship without Owner pricing/x402/domain decisions.
 
 | ID | Task | Owner | Status |
 |---|---|---|---|
-| W1-01 | `GET /v1/company/changes` (+ tests, OpenAPI, llms) | Engineering | In PR (#7 / follow-up) |
-| W1-02 | GitHub Actions CI (typecheck + test + honesty + dry-run) | Engineering | In PR (#5/#7 / follow-up) |
-| W1-03 | Live probes + release checklist | Quality | In PR (#7) |
-| W1-04 | Flag coverage (charges, churn, strike-off) | Quality | In PR / expand |
-| W1-05 | Host-agnostic SEO landers (20+) + sitemap + related links | Engineering + Marketing | In PR (#25; expanding) |
-| W1-06 | Product README + CHANGES contract notes | Engineering | In PR |
-| W1-07 | Directory / MCP listing drafts + UTM + tool snippets | Marketing | In PR (#7/#11) |
-| W1-08 | Company OS docs (vision, plan, roadmap, backlog-100) | CEO | In PR (#8) |
-| W1-09 | Weekly competitor delta (CompanyStack first) | Research + Marketing | Done week-0 (refresh weekly) |
-| W1-10 | Merge execution PR → deploy → probes --strict | CEO / Quality | Next (merge stack) |
-| W1-11 | Usage analytics hooks (privacy-safe `/metrics`) | Engineering | In PR (#9/#11 probes) |
-| W1-12 | Honesty crawler / lint for payment/affiliation claims | Quality + Eng | In PR (#9) |
+| W1-01 | `GET /v1/company/changes` (+ tests, OpenAPI, llms) | Engineering | Done (live tip) |
+| W1-02 | GitHub Actions CI (typecheck + test + honesty + dry-run) | Engineering | Done |
+| W1-03 | Live probes + release checklist | Quality | Done |
+| W1-04 | Flag coverage (charges, churn, strike-off) | Quality | Done / expand |
+| W1-05 | Host-agnostic SEO landers (20+) + sitemap + related links | Engineering + Marketing | Done tip; #26 expanding |
+| W1-06 | Product README + CHANGES contract notes | Engineering | Done |
+| W1-07 | Directory / MCP listing drafts + UTM + tool snippets | Marketing | Done drafts (Owner publish) |
+| W1-08 | Company OS docs (vision, plan, roadmap, backlog-100) | CEO | Done |
+| W1-09 | Weekly competitor delta (CompanyStack first) | Research + Marketing | Done (refresh weekly) |
+| W1-10 | Merge execution PR → deploy → probes --strict | CEO / Quality | Done tip; #26 merge Next |
+| W1-11 | Usage analytics hooks (privacy-safe `/metrics`) | Engineering | Done (`/metrics` live) |
+| W1-12 | Honesty crawler / lint for payment/affiliation claims | Quality + Eng | Done |
 | W1-13 | Positioning + ICP freeze (payment-honest) | Marketing | Done (POSITIONING_ICP) |
 | W1-14 | Facilitator landscape + GDPR note for network | Research | Done drafts |
 | W1-15 | Agent tool snippets + changes agent guide | Marketing + Eng | In PR (#11) |
