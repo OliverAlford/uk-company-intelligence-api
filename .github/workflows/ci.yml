@@ -1,0 +1,109 @@
+# UK Company Intelligence — pull request and main-branch CI.
+# Required check name for branch protection: "CI"
+# This workflow never deploys and never reads CH_API_KEY.
+
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  typecheck:
+    name: Typecheck
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Typecheck
+        run: npm run typecheck
+
+  test:
+    name: Test
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Test
+        run: npm test
+
+  bundle:
+    name: Bundle dry-run
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      # Use $RUNNER_TEMP so upload-artifact is not blocked by .gitignore
+      # (local .ci-bundle stays gitignored for developer dry-runs).
+      - name: Wrangler dry-run (no deploy)
+        run: npx wrangler deploy --dry-run --outdir "$RUNNER_TEMP/ukci-bundle"
+
+      - name: Deployment recommendations
+        env:
+          CI_BUNDLE_DIR: ${{ runner.temp }}/ukci-bundle
+        run: node scripts/ci-deploy-recommendations.mjs
+
+      - name: Upload dry-run bundle artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: worker-dry-run-bundle
+          path: ${{ runner.temp }}/ukci-bundle
+          if-no-files-found: error
+          retention-days: 14
+
+  # Single aggregate job so branch protection can require one check: "CI"
+  ci:
+    name: CI
+    needs: [typecheck, test, bundle]
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - name: Require typecheck, test, and bundle to pass
+        run: |
+          echo "typecheck=${{ needs.typecheck.result }}"
+          echo "test=${{ needs.test.result }}"
+          echo "bundle=${{ needs.bundle.result }}"
+          test "${{ needs.typecheck.result }}" = "success"
+          test "${{ needs.test.result }}" = "success"
+          test "${{ needs.bundle.result }}" = "success"

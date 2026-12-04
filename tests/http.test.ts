@@ -173,7 +173,7 @@ describe("OpenAPI matches the router", () => {
     ]);
     expect([...routed].filter((p) => !documented.has(p))).toEqual([]);
     expect([...documented].filter((p) => !routed.has(p))).toEqual([]);
-    for (const p of ["/psc", "/timeline", "/redflags", "/strengths", "/decision", "/bulk-csv", "/watchlist-csv", "/watchlist-report", "/company-page", "/v1/company/risk"]) {
+    for (const p of ["/psc", "/timeline", "/redflags", "/strengths", "/decision", "/bulk-csv", "/watchlist-csv", "/watchlist-report", "/company-page", "/v1/company/risk", "/v1/company/changes", "/sitemap.xml"]) {
       expect(documented.has(p)).toBe(true);
     }
   });

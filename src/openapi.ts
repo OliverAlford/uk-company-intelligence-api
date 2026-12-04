@@ -85,6 +85,33 @@ export const OPENAPI_SPEC = {
       "One evidence-linked verdict for a UK company: register status, insolvency cases, strike-off and Gazette notices (from filing-history slugs), overdue filings, recent material changes (director churn, registered office and name changes), charges, plus explicit coverage of what was not checked. Uses 2-4 Companies House lookups.",
       { $ref: "#/components/schemas/RiskVerdict" }
     ),
+    "/v1/company/changes": {
+      get: {
+        tags: ["Verdict"],
+        operationId: "getCompanyChanges",
+        summary: "Material changes since a date",
+        description:
+          "Ranked digest of material register and filing changes since `since` (ISO date). Defaults to the last 90 days if omitted. Max lookback 730 days. Includes insolvency steps, Gazette/strike-off activity, director and address changes, name/control changes, new charges, and overdue filing signals from the profile. Monitoring agents can poll this endpoint; there are no webhooks.",
+        parameters: [
+          numberParam,
+          {
+            name: "since",
+            in: "query",
+            required: false,
+            description: "ISO date YYYY-MM-DD. Defaults to 90 days before today. Must not be in the future or older than 730 days.",
+            schema: { type: "string", format: "date", example: "2025-01-01" },
+          },
+        ],
+        responses: {
+          "200": ok("Change digest", { $ref: "#/components/schemas/ChangesDigest" }),
+          "400": err("Missing/invalid company number or invalid since"),
+          "404": err("Company not found"),
+          "429": err("Companies House rate limit reached; retry after the Retry-After header"),
+          "502": err("Companies House unavailable"),
+          "504": err("Companies House timed out"),
+        },
+      },
+    },
     "/health": companyOp("getCompanyHealth", "Assessment", "Filing compliance assessment", "Score (0-100, or null when the company is not active), risk, recommendation and per-check explanations.", { $ref: "#/components/schemas/Health" }),
     "/analysis": companyOp("getCompanyAnalysis", "Assessment", "Assessment with written summary", "The /health assessment plus a plain-English summary."),
     "/decision": companyOp("getCompanyDecision", "Assessment", "Decision with strengths and red flags", "The assessment recommendation as `decision`, with confidence (data coverage), strengths and red flags. Red flags include register status and insolvency."),
@@ -138,6 +165,11 @@ export const OPENAPI_SPEC = {
     "/": { get: { tags: ["Meta"], operationId: "getHomePage", summary: "Product page and live demo (HTML)", responses: { "200": ok("HTML", { type: "string" }, "text/html") } } },
     "/openapi.json": { get: { tags: ["Meta"], operationId: "getOpenApi", summary: "This OpenAPI document (also /openapi)", responses: { "200": ok("OpenAPI 3.1") } } },
     "/llms.txt": { get: { tags: ["Meta"], operationId: "getLlmsTxt", summary: "Plain-text guide for LLM agents", responses: { "200": ok("Text", { type: "string" }, "text/plain") } } },
+    "/sitemap.xml": { get: { tags: ["Meta"], operationId: "getSitemap", summary: "XML sitemap (host-agnostic paths)", responses: { "200": ok("Sitemap", { type: "string" }, "application/xml") } } },
+    "/use-cases/supplier-vetting": { get: { tags: ["Meta"], operationId: "getUseCaseSupplierVetting", summary: "SEO landing: supplier vetting", responses: { "200": ok("HTML", { type: "string" }, "text/html") } } },
+    "/use-cases/invoice-risk": { get: { tags: ["Meta"], operationId: "getUseCaseInvoiceRisk", summary: "SEO landing: invoice risk", responses: { "200": ok("HTML", { type: "string" }, "text/html") } } },
+    "/use-cases/agent-tools": { get: { tags: ["Meta"], operationId: "getUseCaseAgentTools", summary: "SEO landing: agent tools", responses: { "200": ok("HTML", { type: "string" }, "text/html") } } },
+    "/guides/companies-house-risk-api": { get: { tags: ["Meta"], operationId: "getGuideCompaniesHouseRiskApi", summary: "SEO guide: Companies House risk API", responses: { "200": ok("HTML", { type: "string" }, "text/html") } } },
   },
   components: {
     parameters: {
@@ -179,6 +211,7 @@ export const OPENAPI_SPEC = {
               "not_configured",
               "request_too_large",
               "method_not_allowed",
+              "invalid_since",
               "internal_error",
             ],
           },
@@ -264,6 +297,54 @@ export const OPENAPI_SPEC = {
           },
           flags: { type: "array", items: { $ref: "#/components/schemas/Flag" } },
           positives: { type: "array", items: { type: "string" } },
+          coverage: { type: "object" },
+          sources: { type: "object" },
+          disclaimer: { type: "string" },
+        },
+      },
+      ChangesDigest: {
+        type: "object",
+        properties: {
+          api_version: { type: "string", const: "1" },
+          generated_at: { type: "string", format: "date-time" },
+          company: { type: "object" },
+          since: { type: "string", format: "date" },
+          window: {
+            type: "object",
+            properties: {
+              from: { type: "string", format: "date" },
+              to: { type: "string", format: "date" },
+            },
+          },
+          changes: {
+            type: "array",
+            items: {
+              type: "object",
+              properties: {
+                code: { type: "string" },
+                severity: { type: "string", enum: ["critical", "high", "medium", "info"] },
+                title: { type: "string" },
+                detail: { type: "string" },
+                observed_on: { type: ["string", "null"], format: "date" },
+                evidence: { type: "array", items: { type: "object" } },
+              },
+            },
+          },
+          summary: {
+            type: "object",
+            properties: {
+              total: { type: "integer" },
+              by_severity: {
+                type: "object",
+                properties: {
+                  critical: { type: "integer" },
+                  high: { type: "integer" },
+                  medium: { type: "integer" },
+                  info: { type: "integer" },
+                },
+              },
+            },
+          },
           coverage: { type: "object" },
           sources: { type: "object" },
           disclaimer: { type: "string" },
