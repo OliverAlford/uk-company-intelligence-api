@@ -1,7 +1,7 @@
 // OpenAPI 3.1 description of every public route.
 // Sync with the router is enforced in tests/http.test.ts ("OpenAPI matches the router").
 
-const SERVER = "https://company-api.ukcompanyintel.workers.dev";
+import { LEGACY_WORKERS_ORIGIN, openApiServers, type PublicOriginEnv } from "./lib/public-origin";
 
 const numberParam = { $ref: "#/components/parameters/CompanyNumber" };
 const numbersParam = { $ref: "#/components/parameters/CompanyNumbers" };
@@ -66,9 +66,9 @@ export const OPENAPI_SPEC = {
       name: "Data from Companies House, used under the Open Government Licence v3.0",
       url: "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
     },
-    contact: { name: "UK Company Intelligence", url: `${SERVER}/` },
+    contact: { name: "UK Company Intelligence", url: `${LEGACY_WORKERS_ORIGIN}/` },
   },
-  servers: [{ url: SERVER, description: "Production" }],
+  servers: [{ url: LEGACY_WORKERS_ORIGIN, description: "Production" }],
   tags: [
     { name: "Verdict", description: "Decision-ready counterparty risk verdicts." },
     { name: "Assessment", description: "Filing-compliance assessment and its explanations." },
@@ -405,3 +405,14 @@ export const OPENAPI_SPEC = {
     },
   },
 } as const;
+
+/** Runtime OpenAPI document with env-driven servers (domain cutover). */
+export function buildOpenApiSpec(env: PublicOriginEnv = {}) {
+  const servers = openApiServers(env);
+  const contactUrl = `${servers[0].url}/`;
+  return {
+    ...OPENAPI_SPEC,
+    info: { ...OPENAPI_SPEC.info, contact: { ...OPENAPI_SPEC.info.contact, url: contactUrl } },
+    servers,
+  };
+}

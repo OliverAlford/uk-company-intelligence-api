@@ -17,3 +17,21 @@
 
 ## Rollback
 Cloudflare dashboard → prior Worker version. Never touch `wild-glade-df70`.
+
+## Domain cutover (see `DOMAIN_CUTOVER_PLAN.md`)
+
+Pre-DNS code can merge with `PUBLIC_*` **unset** (safe: relative sitemap/robots, workers.dev OpenAPI).
+
+When Owner attaches custom domains and certs are Active:
+
+1. Set Worker vars (plain text OK):
+   - `PUBLIC_SITE_ORIGIN=https://ukcompanyintelligence.com`
+   - `PUBLIC_API_ORIGIN=https://api.ukcompanyintelligence.com`
+2. Optional secret: `CF_WEB_ANALYTICS_TOKEN` (after analytics PR / ANALYTICS.md).
+3. Verify:
+   ```bash
+   node scripts/live-probes.mjs https://api.ukcompanyintelligence.com --strict
+   node scripts/live-probes.mjs https://ukcompanyintelligence.com --strict
+   ```
+4. Confirm `/openapi.json` `servers[0].url` is the api origin and `/sitemap.xml` uses absolute site URLs.
+5. Do **not** 301 workers.dev until Phase E (≥14 days soft cutover recommended).

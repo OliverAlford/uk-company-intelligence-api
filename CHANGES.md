@@ -10,8 +10,9 @@ Callers can notice:
 | More SEO landers under `/use-cases/*`, `/guides/*`, `/compare/*` + sitemap entries | Host-agnostic discoverability while domain is deferred |
 | Homepage / `llms.txt` demote raw proxy-style routes | Product wedge is `/v1/company/risk` + `/v1/company/changes` |
 | CI honesty lint | Block forbidden payment / affiliation / credit-score overclaims |
+| Optional `PUBLIC_SITE_ORIGIN` / `PUBLIC_API_ORIGIN` | Domain cutover: absolute sitemap/robots + OpenAPI `servers` (+ workers.dev fallback) when set; unset keeps today’s host-agnostic behaviour |
 
-Existing URLs keep their shapes. OpenAPI `info.version` is **1.2.0**.
+Existing URLs keep their shapes. OpenAPI `info.version` is **1.2.0**. Cutover plan: `engineering/DOMAIN_CUTOVER_PLAN.md`.
 
 ---
 

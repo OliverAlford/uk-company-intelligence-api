@@ -1,10 +1,13 @@
-export const LLMS_TXT = `# UK Company Intelligence API
+import { LEGACY_WORKERS_ORIGIN, apiOrigin, siteOrigin, type PublicOriginEnv } from "../lib/public-origin";
+
+function llmsBody(apiBase: string, siteBase: string): string {
+  return `# UK Company Intelligence API
 
 > Agent-ready UK counterparty risk from Companies House public data. One call returns a decision-ready verdict, evidence-linked flags, and an explicit list of what was not checked.
 
-Base URL: https://company-api.ukcompanyintel.workers.dev
-OpenAPI 3.1: https://company-api.ukcompanyintel.workers.dev/openapi.json
-Homepage / live demo: https://company-api.ukcompanyintel.workers.dev/
+Base URL: ${apiBase}
+OpenAPI 3.1: ${apiBase}/openapi.json
+Homepage / live demo: ${siteBase}/
 MCP scaffold (stdio): see repo mcp/README.md — tools uk_company_risk + uk_company_changes only
 Cost: free during beta. No payment protocol (x402 or otherwise) is implemented; do not send payment headers.
 Auth: none.
@@ -48,7 +51,7 @@ Credit scores, solvency, filed accounts figures, director/PSC networks across ot
 - GET /compare?numbers=a,b and /bulk?numbers=a,b,c: up to 20 companies; prefer risk+changes for agents
 
 ## Discoverability
-- GET /use-cases/*, /guides/*, /compare/*, /sitemap.xml: human SEO pages (host-agnostic paths)
+- GET /use-cases/*, /guides/*, /compare/*, /sitemap.xml: human SEO pages (host-agnostic paths until PUBLIC_SITE_ORIGIN is set)
 - GET /status: liveness JSON (payments_enabled: false)
 - GET /metrics: privacy-safe per-isolate route counters plus pathname-only upstream CH call/cache-hit budget (no company numbers)
 - Static HTML/JS/docs support ETag / If-None-Match (304)
@@ -57,3 +60,12 @@ Credit scores, solvency, filed accounts figures, director/PSC networks across ot
 ## Data licence
 Contains public sector information from Companies House licensed under the Open Government Licence v3.0.
 `;
+}
+
+/** Default static body (workers.dev) for tests and unset-env deploys. */
+export const LLMS_TXT = llmsBody(LEGACY_WORKERS_ORIGIN, LEGACY_WORKERS_ORIGIN);
+
+/** Env-aware llms.txt for domain cutover (PUBLIC_API_ORIGIN / PUBLIC_SITE_ORIGIN). */
+export function llmsTxt(env: PublicOriginEnv = {}): string {
+  return llmsBody(apiOrigin(env), siteOrigin(env));
+}

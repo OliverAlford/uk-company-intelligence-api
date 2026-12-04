@@ -7,11 +7,12 @@ import { CORS_HEADERS, errorJson, json, withStandardHeaders } from "./lib/http";
 import { HttpError } from "./lib/load";
 import { metricsSnapshot, recordRoute, recordUpstreamBudget } from "./lib/metrics";
 import { normaliseCompanyNumber } from "./lib/numbers";
-import { OPENAPI_SPEC } from "./openapi";
+import { robotsTxt } from "./lib/public-origin";
+import { buildOpenApiSpec } from "./openapi";
 import { APP_JS } from "./pages/app-js";
 import { HOME_HTML } from "./pages/home";
-import { LANDERS, SITEMAP_XML } from "./pages/landers";
-import { LLMS_TXT } from "./pages/llms";
+import { LANDERS, sitemapXml } from "./pages/landers";
+import { llmsTxt } from "./pages/llms";
 import * as company from "./routes/company";
 import * as batch from "./routes/batch";
 import { search } from "./routes/search";
@@ -20,6 +21,10 @@ import type { Handler } from "./routes/context";
 
 export interface Env {
   CH_API_KEY?: string;
+  /** Canonical HTML / sitemap origin after domain cutover (e.g. https://ukcompanyintelligence.com). */
+  PUBLIC_SITE_ORIGIN?: string;
+  /** Canonical API / OpenAPI origin after domain cutover (e.g. https://api.ukcompanyintelligence.com). */
+  PUBLIC_API_ORIGIN?: string;
 }
 
 /** Routes that take ?number= */
@@ -73,15 +78,17 @@ const text = (body: string, type: string, maxAge = 3600) =>
     },
   });
 
-/** Static routes: safe for HEAD, no upstream calls. */
-export const STATIC_ROUTES: Record<string, () => Response> = {
+type StaticHandler = (env: Env) => Response;
+
+/** Static routes: safe for HEAD, no upstream calls. Env drives public origins after cutover. */
+export const STATIC_ROUTES: Record<string, StaticHandler> = {
   "/": () => text(HOME_HTML, "text/html; charset=utf-8", 300),
   "/app.js": () => text(APP_JS, "application/javascript; charset=utf-8", 300),
-  "/openapi.json": () => text(JSON.stringify(OPENAPI_SPEC), "application/json; charset=utf-8"),
-  "/openapi": () => text(JSON.stringify(OPENAPI_SPEC), "application/json; charset=utf-8"),
-  "/llms.txt": () => text(LLMS_TXT, "text/plain; charset=utf-8"),
-  "/robots.txt": () => text("User-agent: *\nAllow: /\nSitemap: /sitemap.xml\n", "text/plain; charset=utf-8"),
-  "/sitemap.xml": () => text(SITEMAP_XML, "application/xml; charset=utf-8"),
+  "/openapi.json": (env) => text(JSON.stringify(buildOpenApiSpec(env)), "application/json; charset=utf-8"),
+  "/openapi": (env) => text(JSON.stringify(buildOpenApiSpec(env)), "application/json; charset=utf-8"),
+  "/llms.txt": (env) => text(llmsTxt(env), "text/plain; charset=utf-8"),
+  "/robots.txt": (env) => text(robotsTxt(env), "text/plain; charset=utf-8"),
+  "/sitemap.xml": (env) => text(sitemapXml(env), "application/xml; charset=utf-8"),
   "/metrics": () => json(metricsSnapshot(), 200, { "Cache-Control": "no-store" }),
   // Longer cache for SEO HTML; API JSON routes keep short/no-store TTLs elsewhere.
   ...Object.fromEntries(
@@ -144,7 +151,7 @@ async function route(request: Request, env: Env, ctx?: ExecutionContext): Promis
   }
   const isStatic = pathname in STATIC_ROUTES;
   if (method === "HEAD" && isStatic) {
-    const r = maybeNotModified(request, STATIC_ROUTES[pathname]());
+    const r = maybeNotModified(request, STATIC_ROUTES[pathname](env));
     return new Response(null, { status: r.status, headers: r.headers });
   }
   if (method !== "GET") {
@@ -154,7 +161,7 @@ async function route(request: Request, env: Env, ctx?: ExecutionContext): Promis
   // Pathname only — never record query strings (company numbers).
   recordRoute(pathname);
 
-  if (isStatic) return maybeNotModified(request, STATIC_ROUTES[pathname]());
+  if (isStatic) return maybeNotModified(request, STATIC_ROUTES[pathname](env));
 
   const ch = new CompaniesHouse(env, ctx);
   const now = new Date();

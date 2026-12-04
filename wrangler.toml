@@ -9,3 +9,9 @@ enabled = true
 # CH_API_KEY (Companies House REST API key) is a Cloudflare secret binding that already
 # exists on the deployed Worker. To set it on a new account run:
 #   npx wrangler secret put CH_API_KEY
+#
+# Domain cutover (set in Cloudflare dashboard / wrangler vars AFTER custom domains attach):
+#   PUBLIC_SITE_ORIGIN = "https://ukcompanyintelligence.com"
+#   PUBLIC_API_ORIGIN  = "https://api.ukcompanyintelligence.com"
+# Leave unset until DNS + TLS are green — unset keeps host-agnostic relative sitemap/robots
+# and workers.dev OpenAPI servers. See engineering/DOMAIN_CUTOVER_PLAN.md.
