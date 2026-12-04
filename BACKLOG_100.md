@@ -68,8 +68,8 @@
 | T046 | 4 | Product | Rate-limit design doc + stub headers (implement after domain) | Engineering | Yes | Done | design + X-UKCI-Client-RateLimit stub |
 | T047 | 4 | Product | Robots/sitemap keep host-agnostic as landers grow | Engineering | Yes | In PR | In PR #9 |
 | T048 | 4 | QA | Metrics disclaimer test (no PII in /metrics) | QA | Yes | Done | tests/metrics.test.ts  |
-| T049 | 4 | QA | OpenAPI↔router drift test keep failing closed | QA | Yes | Todo |  |
-| T050 | 4 | QA | Upstream 429/502/504 mapping tests | QA | Yes | Todo |  |
+| T049 | 4 | QA | OpenAPI↔router drift test keep failing closed | QA | Yes | Done | qa/OPENAPI_ROUTER_DRIFT.md |
+| T050 | 4 | QA | Upstream 429/502/504 mapping tests | QA | Yes | Done | qa/UPSTREAM_ERROR_MAPPING.md |
 | T051 | 4 | QA | XSS / CSV formula injection suites keep green | QA | Yes | Todo |  |
 | T052 | 4 | Research | Accounts filing coverage research for financials SKU | Research | Yes | Done | research/FINANCIALS_COVERAGE.md  |
 | T053 | 4 | Research | CH API quota / rate-limit public docs digest | Research | Yes | Done | research/CH_QUOTA_DIGEST.md  |
@@ -98,7 +98,7 @@
 | T076 | 6 | QA | Preview vs prod probe matrix | QA | Yes | Done | qa/PREVIEW_PROD_MATRIX.md  |
 | T077 | 6 | Research | IE/FR expansion feasibility — after UK works | Research | Yes | Parked | Park |
 | T078 | 6 | Research | Legal disclaimer review vs OGL | Research | Yes | Done | research/OGL_DISCLAIMER_REVIEW.md |
-| T079 | 6 | Research | OpenCorporates overlap analysis | Research | Yes | Todo |  |
+| T079 | 6 | Research | OpenCorporates overlap analysis | Research | Yes | Done | research/OPENCORPORATES_OVERLAP.md |
 | T080 | 7 | Marketing | Case-study template (synthetic) | Marketing | Yes | Done | marketing/CASE_STUDY_TEMPLATE.md |
 | T081 | 7 | Marketing | Social thread drafts (X/LinkedIn) without payment claims | Marketing | Yes | Done | marketing/SOCIAL_THREAD_DRAFTS.md |
 | T082 | 7 | Product | /v1/company/financials accounts-distress spike plan | Engineering | Yes | Done | engineering/FINANCIALS_SPIKE_PLAN.md |
@@ -208,7 +208,7 @@
 | T067 | 5 | x402 ecosystem maturity watch | Research | Yes | Done | research/X402_WATCH.md
 | T077 | 6 | IE/FR expansion feasibility — after UK works | Research | Yes | Parked |
 | T078 | 6 | Legal disclaimer review vs OGL | Research | Yes | Done | research/OGL_DISCLAIMER_REVIEW.md |
-| T079 | 6 | OpenCorporates overlap analysis | Research | Yes | Todo |
+| T079 | 6 | OpenCorporates overlap analysis | Research | Yes | Done | research/OPENCORPORATES_OVERLAP.md |
 | T087 | 7 | Academic/open datasets for distress signals | Research | Yes | Done | research/DISTRESS_DATASETS.md |
 | T088 | 7 | Browser vs agent traffic hypothesis note | Research | Yes | Done | research/BROWSER_VS_AGENT_TRAFFIC.md |
 | T095 | 8 | Patent/trademark watch — low priority | Research | Yes | Parked |
@@ -229,8 +229,8 @@
 | T034 | 3 | Flag coverage: churn, charges, name change | QA | Yes | In PR |
 | T035 | 3 | Strike-off / Gazette live verification pack | QA | Yes | Done |
 | T048 | 4 | Metrics disclaimer test (no PII in /metrics) | QA | Yes | Done | tests/metrics.test.ts
-| T049 | 4 | OpenAPI↔router drift test keep failing closed | QA | Yes | Todo |
-| T050 | 4 | Upstream 429/502/504 mapping tests | QA | Yes | Todo |
+| T049 | 4 | OpenAPI↔router drift test keep failing closed | QA | Yes | Done | qa/OPENAPI_ROUTER_DRIFT.md |
+| T050 | 4 | Upstream 429/502/504 mapping tests | QA | Yes | Done | qa/UPSTREAM_ERROR_MAPPING.md |
 | T051 | 4 | XSS / CSV formula injection suites keep green | QA | Yes | Todo |
 | T062 | 5 | Nightly probe schedule docs | QA | Yes | Done | qa/NIGHTLY_PROBES.md
 | T063 | 5 | Payment E2E design (execute when unlocked) | QA | Yes | Todo |

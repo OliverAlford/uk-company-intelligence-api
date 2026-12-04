@@ -36,4 +36,12 @@ describe("CH 429 chaos / load simulation", () => {
     expect(body.verdict).toBeUndefined();
     expect(body.flags).toBeUndefined();
   });
+
+  it("changes endpoint under filings 429 is an error, not an empty digest", async () => {
+    reset("filings_rate_limited");
+    const { res, body } = await getJson(`/v1/company/changes?number=00445790`);
+    expect(res.status).toBe(429);
+    expect(body.changes).toBeUndefined();
+    expect(body.summary).toBeUndefined();
+  });
 });

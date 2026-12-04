@@ -61,9 +61,12 @@
 | 42 | T089 | Marketing | Marketing | 404/pricing honest microcopy review | Done (`payments_not_available` + doc) |
 | 43 | T075 | QA | QA | Load/chaos under CH 429 simulation | Done (`tests/chaos-429.test.ts`) |
 | 44 | T092 | Product | Engineering | Wrangler preview environment docs in CI | Done (`preview:dry` + WRANGLER_PREVIEW.md) |
-| 45 | T049 | QA | QA | OpenAPI↔router drift keep failing closed | Next (already tested; verify/doc) |
-| 46 | T050 | QA | QA | Upstream 429/502/504 mapping tests | Next (extend coverage doc) |
-| 47 | T079 | Research | Research | OpenCorporates overlap analysis | Next |
+| 45 | T049 | QA | QA | OpenAPI↔router drift keep failing closed | Done (`qa/OPENAPI_ROUTER_DRIFT.md`) |
+| 46 | T050 | QA | QA | Upstream 429/502/504 mapping tests | Done (mapping doc + changes 429 case) |
+| 47 | T079 | Research | Research | OpenCorporates overlap analysis | Done (`research/OPENCORPORATES_OVERLAP.md`) |
+| 48 | T051 | QA | QA | XSS / CSV formula injection suites keep green | Next (verify/doc) |
+| 49 | T094 | QA | QA | Visual regression screenshots refresh | Next |
+| 50 | T028 | Product | Engineering | WA beacon hook (token placeholder only) | Next |
 
 ## Loop
 
