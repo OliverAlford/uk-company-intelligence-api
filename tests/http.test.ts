@@ -157,6 +157,14 @@ describe("HTTP hygiene", () => {
     expect(t).toContain("/v1/company/risk");
     expect(t).toMatch(/No payment protocol/);
   });
+  it("static pages support ETag / If-None-Match 304", async () => {
+    const first = await call(`/llms.txt`);
+    const etag = first.headers.get("ETag");
+    expect(etag).toMatch(/^W\/"/);
+    const again = await call(`/llms.txt`, { headers: { "If-None-Match": etag! } });
+    expect(again.status).toBe(304);
+    expect(await again.text()).toBe("");
+  });
 });
 
 describe("OpenAPI matches the router", () => {

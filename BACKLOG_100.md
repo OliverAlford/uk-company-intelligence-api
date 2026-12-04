@@ -89,7 +89,7 @@
 | T067 | 5 | Research | x402 ecosystem maturity watch | Research | Yes | Done | research/X402_WATCH.md  |
 | T068 | 6 | Marketing | Competitor claim rebuttal snippets | Marketing | Yes | Done | marketing/CLAIM_REBUTTALS.md  |
 | T069 | 6 | Marketing | Partner embed one-pager | Marketing | Yes | Todo |  |
-| T070 | 6 | Marketing | llms.txt human-readable marketing pass | Marketing | Yes | Todo |  |
+| T070 | 6 | Marketing | llms.txt human-readable marketing pass | Marketing | Yes | Done | Why/start-here sections |
 | T071 | 6 | Product | KV shared cache spike (free tier) design | Engineering | Yes | Done | engineering/KV_SHARED_CACHE_DESIGN.md |
 | T072 | 6 | Product | Signed poll watchlist token prototype (no webhooks) | Engineering | Yes | Done | src/lib/watchlist-token.ts + tests |
 | T073 | 6 | Product | Status JSON endpoint for uptime badges | Engineering | Yes | Done | GET /status  |
@@ -112,12 +112,12 @@
 | T090 | 8 | Marketing | Brand voice guide (short) | Marketing | Yes | Todo |  |
 | T091 | 8 | Product | TypeScript strictness / dead route audit | Engineering | Yes | Done | stricter tsconfig + TS_DEAD_ROUTE_AUDIT |
 | T092 | 8 | Product | Wrangler preview environment docs in CI | Engineering | Yes | Todo | Partial |
-| T093 | 8 | Product | npm audit cleanup for devDependencies | Engineering | Yes | Todo |  |
+| T093 | 8 | Product | npm audit cleanup for devDependencies | Engineering | Yes | Done | vitest 5; npm audit 0 |
 | T094 | 8 | QA | Visual regression screenshots refresh | QA | Yes | Todo |  |
 | T095 | 8 | Research | Patent/trademark watch — low priority | Research | Yes | Parked | Park |
 | T096 | 9 | Marketing | Paid ads tests | Marketing | No | Blocked | Owner billing |
 | T097 | 9 | Product | Demo server parity with new routes | Engineering | Yes | Done | tests/demo-parity.test.ts |
-| T098 | 9 | Product | ETag / conditional request support for static pages | Engineering | Yes | Todo |  |
+| T098 | 9 | Product | ETag / conditional request support for static pages | Engineering | Yes | Done | weak ETag + If-None-Match |
 | T099 | 9 | QA | Pen-test vendor — Owner billing if ever | QA | No | Blocked | Owner billing |
 | T100 | 10 | Product | Internationalisation stubs — reject (non-goal) | Engineering | Yes | Parked | Park |
 
@@ -153,9 +153,9 @@
 | T084 | 7 | /v1/company/ownership PSC chain spike plan | Engineering | Yes | Done | engineering/OWNERSHIP_SPIKE_PLAN.md |
 | T091 | 8 | TypeScript strictness / dead route audit | Engineering | Yes | Done | stricter tsconfig + audit doc |
 | T092 | 8 | Wrangler preview environment docs in CI | Engineering | Yes | Todo |
-| T093 | 8 | npm audit cleanup for devDependencies | Engineering | Yes | Todo |
+| T093 | 8 | npm audit cleanup for devDependencies | Engineering | Yes | Done | vitest 5; audit 0 |
 | T097 | 9 | Demo server parity with new routes | Engineering | Yes | Done | tests/demo-parity.test.ts |
-| T098 | 9 | ETag / conditional request support for static pages | Engineering | Yes | Todo |
+| T098 | 9 | ETag / conditional request support for static pages | Engineering | Yes | Done | weak ETag + 304 |
 | T100 | 10 | Internationalisation stubs — reject (non-goal) | Engineering | Yes | Parked |
 
 ### Marketing
@@ -181,7 +181,7 @@
 | T057 | 5 | Screenshot/GIF demo storyboard | Marketing | Yes | Todo |
 | T068 | 6 | Competitor claim rebuttal snippets | Marketing | Yes | Done | marketing/CLAIM_REBUTTALS.md
 | T069 | 6 | Partner embed one-pager | Marketing | Yes | Todo |
-| T070 | 6 | llms.txt human-readable marketing pass | Marketing | Yes | Todo |
+| T070 | 6 | llms.txt human-readable marketing pass | Marketing | Yes | Done | Why/start-here sections |
 | T080 | 7 | Case-study template (synthetic) | Marketing | Yes | Todo |
 | T081 | 7 | Social thread drafts (X/LinkedIn) without payment claims | Marketing | Yes | Todo |
 | T089 | 8 | 404/pricing honest microcopy review | Marketing | Yes | Todo |

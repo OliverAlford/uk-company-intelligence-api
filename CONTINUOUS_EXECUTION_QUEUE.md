@@ -46,9 +46,12 @@
 | 27 | T091 | Product | Engineering | TypeScript strictness / dead route audit | Done (stricter tsconfig + audit doc) |
 | 28 | T030 | Product | Engineering | Upstream call budget via /metrics | Done (`upstream` block on /metrics) |
 | 29 | T097 | Product | Engineering | Demo server parity with new routes | Done (parity test + doc) |
-| 30 | T098 | Product | Engineering | ETag / conditional request support for static pages | Next |
-| 31 | T093 | Product | Engineering | npm audit cleanup for devDependencies | Next |
-| 32 | T070 | Marketing | Marketing | llms.txt human-readable marketing pass | Next |
+| 30 | T098 | Product | Engineering | ETag / conditional request support for static pages | Done (weak ETag + 304) |
+| 31 | T093 | Product | Engineering | npm audit cleanup for devDependencies | Done (vitest 5 + wrangler; 0 vulns) |
+| 32 | T070 | Marketing | Marketing | llms.txt human-readable marketing pass | Done |
+| 33 | T085 | QA | QA | Accessibility smoke on homepage | Next |
+| 34 | T057 | Marketing | Marketing | Screenshot/GIF demo storyboard | Next |
+| 35 | T078 | Research | Research | Legal disclaimer review vs OGL | Next |
 
 ## Loop
 

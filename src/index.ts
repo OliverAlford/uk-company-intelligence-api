@@ -54,8 +54,24 @@ export const LIST_ROUTES: Record<string, Simple> = {
   "/watchlist-report": (u) => batch.watchlistReport(u),
 };
 
+/** Weak ETag from body bytes (T098). Sync FNV-1a — fine for static strings. */
+function weakEtag(body: string): string {
+  let h = 2166136261;
+  for (let i = 0; i < body.length; i++) {
+    h ^= body.charCodeAt(i);
+    h = Math.imul(h, 16777619);
+  }
+  return `W/"${(h >>> 0).toString(16)}-${body.length.toString(16)}"`;
+}
+
 const text = (body: string, type: string, maxAge = 3600) =>
-  new Response(body, { headers: { "Content-Type": type, "Cache-Control": `public, max-age=${maxAge}` } });
+  new Response(body, {
+    headers: {
+      "Content-Type": type,
+      "Cache-Control": `public, max-age=${maxAge}`,
+      ETag: weakEtag(body),
+    },
+  });
 
 /** Static routes: safe for HEAD, no upstream calls. */
 export const STATIC_ROUTES: Record<string, () => Response> = {
@@ -84,6 +100,16 @@ export const STATIC_ROUTES: Record<string, () => Response> = {
       { "Cache-Control": "no-store" }
     ),
 };
+
+function maybeNotModified(request: Request, res: Response): Response {
+  const etag = res.headers.get("ETag");
+  if (!etag) return res;
+  const inm = request.headers.get("If-None-Match");
+  if (!inm) return res;
+  const matched = inm.split(",").map((s) => s.trim()).includes(etag);
+  if (!matched) return res;
+  return new Response(null, { status: 304, headers: res.headers });
+}
 
 const COMPANY_PATH_RE = /^\/company\/([^/]+)$/;
 
@@ -114,7 +140,7 @@ async function route(request: Request, env: Env, ctx?: ExecutionContext): Promis
   }
   const isStatic = pathname in STATIC_ROUTES;
   if (method === "HEAD" && isStatic) {
-    const r = STATIC_ROUTES[pathname]();
+    const r = maybeNotModified(request, STATIC_ROUTES[pathname]());
     return new Response(null, { status: r.status, headers: r.headers });
   }
   if (method !== "GET") {
@@ -124,7 +150,7 @@ async function route(request: Request, env: Env, ctx?: ExecutionContext): Promis
   // Pathname only — never record query strings (company numbers).
   recordRoute(pathname);
 
-  if (isStatic) return STATIC_ROUTES[pathname]();
+  if (isStatic) return maybeNotModified(request, STATIC_ROUTES[pathname]());
 
   const ch = new CompaniesHouse(env, ctx);
   const now = new Date();
