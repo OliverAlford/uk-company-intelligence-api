@@ -99,14 +99,14 @@
 | T077 | 6 | Research | IE/FR expansion feasibility — after UK works | Research | Yes | Parked | Park |
 | T078 | 6 | Research | Legal disclaimer review vs OGL | Research | Yes | Done | research/OGL_DISCLAIMER_REVIEW.md |
 | T079 | 6 | Research | OpenCorporates overlap analysis | Research | Yes | Todo |  |
-| T080 | 7 | Marketing | Case-study template (synthetic) | Marketing | Yes | Todo |  |
-| T081 | 7 | Marketing | Social thread drafts (X/LinkedIn) without payment claims | Marketing | Yes | Todo |  |
+| T080 | 7 | Marketing | Case-study template (synthetic) | Marketing | Yes | Done | marketing/CASE_STUDY_TEMPLATE.md |
+| T081 | 7 | Marketing | Social thread drafts (X/LinkedIn) without payment claims | Marketing | Yes | Done | marketing/SOCIAL_THREAD_DRAFTS.md |
 | T082 | 7 | Product | /v1/company/financials accounts-distress spike plan | Engineering | Yes | Done | engineering/FINANCIALS_SPIKE_PLAN.md |
 | T083 | 7 | Product | /v1/company/network design after GDPR pass | Engineering | Yes | Todo | Blocked on Research checklist pass |
 | T084 | 7 | Product | /v1/company/ownership PSC chain spike plan | Engineering | Yes | Done | engineering/OWNERSHIP_SPIKE_PLAN.md |
 | T085 | 7 | QA | Accessibility smoke on homepage | QA | Yes | Done | tests/a11y-home.test.ts + home fixes |
 | T086 | 7 | QA | PR template requires Quality evidence | QA | Yes | In PR | In PR #9 |
-| T087 | 7 | Research | Academic/open datasets for distress signals | Research | Yes | Todo |  |
+| T087 | 7 | Research | Academic/open datasets for distress signals | Research | Yes | Done | research/DISTRESS_DATASETS.md |
 | T088 | 7 | Research | Browser vs agent traffic hypothesis note | Research | Yes | Done | research/BROWSER_VS_AGENT_TRAFFIC.md |
 | T089 | 8 | Marketing | 404/pricing honest microcopy review | Marketing | Yes | Todo |  |
 | T090 | 8 | Marketing | Brand voice guide (short) | Marketing | Yes | Done | marketing/BRAND_VOICE.md |
@@ -182,8 +182,8 @@
 | T068 | 6 | Competitor claim rebuttal snippets | Marketing | Yes | Done | marketing/CLAIM_REBUTTALS.md
 | T069 | 6 | Partner embed one-pager | Marketing | Yes | Done | marketing/PARTNER_EMBED.md |
 | T070 | 6 | llms.txt human-readable marketing pass | Marketing | Yes | Done | Why/start-here sections |
-| T080 | 7 | Case-study template (synthetic) | Marketing | Yes | Todo |
-| T081 | 7 | Social thread drafts (X/LinkedIn) without payment claims | Marketing | Yes | Todo |
+| T080 | 7 | Case-study template (synthetic) | Marketing | Yes | Done | marketing/CASE_STUDY_TEMPLATE.md |
+| T081 | 7 | Social thread drafts (X/LinkedIn) without payment claims | Marketing | Yes | Done | marketing/SOCIAL_THREAD_DRAFTS.md |
 | T089 | 8 | 404/pricing honest microcopy review | Marketing | Yes | Todo |
 | T090 | 8 | Brand voice guide (short) | Marketing | Yes | Done | marketing/BRAND_VOICE.md |
 | T096 | 9 | Paid ads tests | Marketing | No | Blocked |
@@ -209,7 +209,7 @@
 | T077 | 6 | IE/FR expansion feasibility — after UK works | Research | Yes | Parked |
 | T078 | 6 | Legal disclaimer review vs OGL | Research | Yes | Done | research/OGL_DISCLAIMER_REVIEW.md |
 | T079 | 6 | OpenCorporates overlap analysis | Research | Yes | Todo |
-| T087 | 7 | Academic/open datasets for distress signals | Research | Yes | Todo |
+| T087 | 7 | Academic/open datasets for distress signals | Research | Yes | Done | research/DISTRESS_DATASETS.md |
 | T088 | 7 | Browser vs agent traffic hypothesis note | Research | Yes | Done | research/BROWSER_VS_AGENT_TRAFFIC.md |
 | T095 | 8 | Patent/trademark watch — low priority | Research | Yes | Parked |
 

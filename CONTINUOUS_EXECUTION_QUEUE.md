@@ -55,9 +55,12 @@
 | 36 | T069 | Marketing | Marketing | Partner embed one-pager | Done (`marketing/PARTNER_EMBED.md`) |
 | 37 | T090 | Marketing | Marketing | Brand voice guide (short) | Done (`marketing/BRAND_VOICE.md`) |
 | 38 | T088 | Research | Research | Browser vs agent traffic hypothesis | Done (`research/BROWSER_VS_AGENT_TRAFFIC.md`) |
-| 39 | T080 | Marketing | Marketing | Case-study template (synthetic) | Next |
-| 40 | T081 | Marketing | Marketing | Social thread drafts (no payment claims) | Next |
-| 41 | T087 | Research | Research | Academic/open datasets for distress signals | Next |
+| 39 | T080 | Marketing | Marketing | Case-study template (synthetic) | Done (`marketing/CASE_STUDY_TEMPLATE.md`) |
+| 40 | T081 | Marketing | Marketing | Social thread drafts (no payment claims) | Done (`marketing/SOCIAL_THREAD_DRAFTS.md`) |
+| 41 | T087 | Research | Research | Academic/open datasets for distress signals | Done (`research/DISTRESS_DATASETS.md`) |
+| 42 | T089 | Marketing | Marketing | 404/pricing honest microcopy review | Next |
+| 43 | T075 | QA | QA | Load/chaos under CH 429 simulation | Next |
+| 44 | T092 | Product | Engineering | Wrangler preview environment docs in CI | Next |
 
 ## Loop
 
