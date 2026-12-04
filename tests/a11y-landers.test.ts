@@ -36,6 +36,7 @@ describe("lander accessibility smoke", () => {
     expect(LANDERS["/guides/uk-kyb-register-checks-api"]).toBeTruthy();
     expect(LANDERS["/guides/uk-counterparty-monitoring-api"]).toBeTruthy();
     expect(LANDERS["/guides/uk-invoice-risk-check-api"]).toBeTruthy();
+    expect(LANDERS["/guides/ai-agent-uk-company-check"]).toBeTruthy();
     expect(LANDERS["/guides/uk-company-filing-changes-api"]).toContain("filing changes");
     expect(LANDERS["/guides/uk-company-intelligence-api"]).toContain("/v1/company/risk");
     expect(LANDERS["/guides/uk-counterparty-risk-api"]).toContain("counterparty");

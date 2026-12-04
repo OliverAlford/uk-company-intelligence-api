@@ -236,6 +236,8 @@ footer{border-top:1px solid var(--line);background:#fff;padding:28px 0;color:var
     <div class="card"><h3 style="margin-top:0"><a href="/compare/companies-house-mcp-vs-risk-api">MCP vs risk API</a></h3><p class="sub" style="margin:0">When MCP register tools are enough — and when they are not.</p></div>
     <div class="card"><h3 style="margin-top:0"><a href="/guides/uk-company-filing-changes-api">Filing changes API</a></h3><p class="sub" style="margin:0">Poll material register and filing drift after accept.</p></div>
     <div class="card"><h3 style="margin-top:0"><a href="/guides/uk-company-intelligence-api">Product overview</a></h3><p class="sub" style="margin:0">Risk + monitoring in one agent-ready surface.</p></div>
+    <div class="card"><h3 style="margin-top:0"><a href="/guides/uk-counterparty-monitoring-api">Counterparty monitoring</a></h3><p class="sub" style="margin:0">Poll filing and register drift after accept.</p></div>
+    <div class="card"><h3 style="margin-top:0"><a href="/guides/ai-agent-uk-company-check">AI agent company check</a></h3><p class="sub" style="margin:0">OpenAPI + llms.txt wiring for agent gates.</p></div>
   </div>
   <p class="links" style="margin-top:18px"><a href="/sitemap.xml">All pages</a><a href="/guides/openapi-uk-company-intelligence">OpenAPI guide</a><a href="#try">Try the demo</a></p>
 </div></section>

@@ -10,7 +10,7 @@
 | 2 | companies house api alternative | compare | Commercial | `/compare/companies-house-vs-ukci` |
 | 3 | uk counterparty risk api | product | Transactional | `/guides/uk-counterparty-risk-api` + supplier-vetting |
 | 4 | uk company intelligence api | product | Transactional | `/` + `/guides/uk-company-intelligence-api` |
-| 5 | ai agent company check uk | agents | Commercial | `/use-cases/agent-tools` |
+| 5 | ai agent company check uk | agents | Commercial | `/guides/ai-agent-uk-company-check` + agent-tools |
 | 6 | companies house risk scoring api | api | Commercial | `/guides/companies-house-risk-api` |
 | 7 | uk kyb api | compliance | Transactional | `/guides/uk-kyb-register-checks-api` + aml-kyb-checks |
 | 8 | supplier due diligence api uk | compliance | Commercial | `/use-cases/supplier-vetting` |

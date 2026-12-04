@@ -211,6 +211,7 @@ export const OPENAPI_SPEC = {
     "/guides/uk-kyb-register-checks-api": { get: { tags: ["Meta"], operationId: "getGuideKybRegisterChecks", summary: "SEO guide: UK KYB register-check honest scope", responses: { "200": ok("HTML", { type: "string" }, "text/html") } } },
     "/guides/uk-counterparty-monitoring-api": { get: { tags: ["Meta"], operationId: "getGuideCounterpartyMonitoring", summary: "SEO guide: UK counterparty monitoring API", responses: { "200": ok("HTML", { type: "string" }, "text/html") } } },
     "/guides/uk-invoice-risk-check-api": { get: { tags: ["Meta"], operationId: "getGuideInvoiceRiskCheck", summary: "SEO guide: UK invoice risk check API", responses: { "200": ok("HTML", { type: "string" }, "text/html") } } },
+    "/guides/ai-agent-uk-company-check": { get: { tags: ["Meta"], operationId: "getGuideAiAgentUkCheck", summary: "SEO guide: AI agent UK company check", responses: { "200": ok("HTML", { type: "string" }, "text/html") } } },
   },
   components: {
     parameters: {

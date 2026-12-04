@@ -428,6 +428,20 @@ export const LANDERS: Record<string, string> = {
 <li>Not affiliated with Companies House. Free during beta.</li>
 </ul>`,
   }),
+  "/guides/ai-agent-uk-company-check": page({
+    path: "/guides/ai-agent-uk-company-check",
+    title: "AI agent UK company check API | UK Company Intelligence",
+    description:
+      "Give AI agents a free UK company check: concern, action, evidence-linked Companies House flags, coverage honesty, and pollable monitoring — via OpenAPI and llms.txt.",
+    h1: "UK company checks for AI agents",
+    body: `<ul>
+<li>Wire <code>GET /v1/company/risk?number=…</code> as the gate tool — concern, action, evidence-linked flags.</li>
+<li>Discover the contract with <code>/openapi.json</code> and <code>/llms.txt</code> (no API key in beta).</li>
+<li>After accept, poll <code>/v1/company/changes?since=…</code> (no webhooks).</li>
+<li>See also <code>/use-cases/agent-tools</code> and <code>/guides/agent-uk-company-onboarding</code>.</li>
+<li>Not a credit score. Not affiliated with Companies House. Free during beta.</li>
+</ul>`,
+  }),
 };
 
 export const SITEMAP_XML = `<?xml version="1.0" encoding="UTF-8"?>

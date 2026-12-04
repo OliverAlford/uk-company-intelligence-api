@@ -97,7 +97,10 @@
 | 76 | CEO | Research | Research | Post-launch execution plan (Owner priority order) | Done (this PR) |
 | 77 | Product | Eng+Mkt | Engineering | Demo → convert: changes + OpenAPI + monitor links | Done (this PR) |
 | 78 | Mkt | Marketing | Marketing | Acquisition packs: tip-live; Owner publish checklist | Done (this PR) |
-| 79 | SEO | Marketing+Eng | Engineering | Next organic lander (post-GSC) | Next |
+| 79 | SEO | Marketing+Eng | Engineering | Next organic lander (post-GSC) | Done (AI agent check guide; GSC still Owner) |
+| 80 | Research | Research | Research | Weekly competitor delta (post-launch) | Done (this wake) |
+| 81 | Product | Eng+Mkt | Engineering | Homepage workflows + monitoring/agent guides | Done (this wake) |
+| 82 | SEO | Marketing+Eng | Engineering | Next organic lander after Owner GSC/apex | Next |
 
 ## Loop
 

@@ -30,3 +30,4 @@ Each page: one H1, one promise, CTA to risk/changes, honesty footer, host-agnost
 | 16 | UK KYB register checks (honest) | `/guides/uk-kyb-register-checks-api` | uk kyb api | Shipped (landers) |
 | 17 | Counterparty monitoring API | `/guides/uk-counterparty-monitoring-api` | counterparty monitoring api uk | Shipped (landers) |
 | 18 | Invoice risk check API | `/guides/uk-invoice-risk-check-api` | invoice risk check uk company | Shipped (landers) |
+| 19 | AI agent UK company check | `/guides/ai-agent-uk-company-check` | ai agent company check uk | Shipped (landers) |
