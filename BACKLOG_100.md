@@ -128,7 +128,8 @@
 | 65+ | Filing-changes + product-overview landers; related nav | Eng+Mkt | Yes | Merged #25 |
 | 66+ | WA weekly read SOP | Eng+Mkt | Yes | Done `engineering/WA_WEEKLY_READ.md` |
 | 67+ | Roadmap Growth wave G-01…G-08 | CEO | Yes | Active — deploy soft-block |
-| 71–73 | Counterparty + KYB landers; Hashnode draft | Eng+Mkt | Yes | In PR (post-#25 Auto queue) |
+| 71–73 | Counterparty + KYB landers; Hashnode draft | Eng+Mkt | Yes | In PR #26 |
+| 75+ | Monitoring + invoice SEO guides; LinkedIn launch draft | Eng+Mkt | Yes | In PR #26 |
 | — | Live directory / HN / PH submit | Marketing | No | After tip deploy (+ prefer apex) |
 | — | Strict probes + `/metrics` on api. | QA | Yes | Blocked (Owner deploy) |
 

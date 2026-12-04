@@ -82,21 +82,22 @@
 | 61 | Eng | Engineering | Engineering | Measurement stack docs + api. probe guide | Done (this wake) |
 | 62 | SEO | Marketing+Eng | Engineering | PSC limits + OpenAPI SEO landers | Done (this wake) |
 | 63 | SEO | Marketing+Eng | Engineering | Beyond first-10: risk-API + MCP compare landers | Done |
-| 64 | QA | QA | QA | Strict probes on api. after Owner deploy | Blocked (deploy) |
+| 64 | QA | QA | QA | Strict probes on api. after Owner deploy | Done (strict PASS post-deploy) |
 | 65 | Growth | CEO | Research | Growth exec briefing + funnel (WA collecting) | Done |
 | 66 | SEO | Marketing+Eng | Engineering | Filing-changes + product-overview landers + related nav | Done (this commit) |
 | 67 | Analytics | Engineering | Engineering | WA weekly read SOP | Done |
 | 68 | Product | Eng+Mkt | Engineering | Homepage workflows expand (8 entry points) | Done |
 | 69 | QA | QA | QA | Lander a11y invariants across all SEO pages | Done |
-| 70 | Mkt | Marketing | Marketing | Acquisition paste packs + Dev.to draft | Done (hold publish) |
+| 70 | Mkt | Marketing | Marketing | Acquisition paste packs + Dev.to draft | Done (Owner publish) |
 | 71 | SEO | Marketing+Eng | Engineering | Next SERP-gap lander (post WA weekly) | Done (counterparty + KYB guides) |
-| 72 | QA | QA | QA | Strict probes + beacon grep after Owner deploy | Blocked (deploy) |
+| 72 | QA | QA | QA | Strict probes + beacon grep after Owner deploy | Probes Done; beacon grep Blocked (secret) |
 | 73 | Mkt | Marketing | Marketing | Hashnode article draft (hold publish) | Done (this PR) |
 | 74 | CEO | Research | Research | Hard-stop: #25 merged; deploy is bottleneck | Done (this PR) |
-| 75 | SEO | Marketing+Eng | Engineering | Next SERP-gap lander after deploy + WA weekly | Next |
+| 75 | SEO | Marketing+Eng | Engineering | Next SERP-gap lander after deploy + WA weekly | Done (monitoring + invoice guides) |
 | 76 | CEO | Research | Research | Post-launch execution plan (Owner priority order) | Done (this PR) |
 | 77 | Product | Eng+Mkt | Engineering | Demo → convert: changes + OpenAPI + monitor links | Done (this PR) |
 | 78 | Mkt | Marketing | Marketing | Acquisition packs: tip-live; Owner publish checklist | Done (this PR) |
+| 79 | SEO | Marketing+Eng | Engineering | Next organic lander (post-GSC) | Next |
 
 ## Loop
 
@@ -107,5 +108,5 @@
 
 ## Blocked for Owner (not in active queue)
 
-Merge/deploy PR #25 · Worker `CF_WEB_ANALYTICS_TOKEN` · apex bind · GSC verify · live listing/HN/PH submit · payment enablement · automerge settings.  
-Zone WA collecting does **not** unblock tip landers/`/metrics` — still need deploy.
+Apex + www attach · GSC verify · Worker `CF_WEB_ANALYTICS_TOKEN` + redeploy · live listing/HN/PH/Dev.to publish · payment enablement · automerge settings · merge PR #26.  
+Tip (ex-#25) is **deployed**; zone WA collecting; HTML beacon still needs secret.

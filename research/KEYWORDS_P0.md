@@ -16,7 +16,7 @@
 | 8 | supplier due diligence api uk | compliance | Commercial | `/use-cases/supplier-vetting` |
 | 9 | uk company liquidation check api | product | Transactional | `/guides/companies-house-liquidation-api` |
 | 10 | companies house strike off check | informational | Informational | `/guides/uk-company-strike-off-check` |
-| 11 | invoice risk check uk company | fintech | Commercial | `/use-cases/invoice-risk` |
+| 11 | invoice risk check uk company | fintech | Commercial | `/guides/uk-invoice-risk-check-api` + invoice-risk |
 | 12 | monitor uk company filing changes api | product | Transactional | `/guides/uk-company-filing-changes-api` + portfolio-monitoring |
 | 13 | endole api alternative | compare | Commercial | `/compare/endole-alternative` |
 | 14 | companystack alternative | compare | Commercial | `/compare/companystack-alternative` |
@@ -24,7 +24,7 @@
 | 16 | uk company overdue accounts api | product | Commercial | `/guides/uk-company-overdue-accounts-api` |
 | 17 | gazette notice company api | product | Informational | `/guides/uk-gazette-notice-company-check` |
 | 18 | uk psc check api | compliance | Commercial | `/guides/uk-psc-check-limits` |
-| 19 | counterparty monitoring api uk | product | Transactional | portfolio-monitoring |
+| 19 | counterparty monitoring api uk | product | Transactional | `/guides/uk-counterparty-monitoring-api` + portfolio-monitoring |
 | 20 | openapi companies house risk | agents | Informational | `/guides/openapi-uk-company-intelligence` |
 
 ## Next Research actions

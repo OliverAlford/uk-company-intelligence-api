@@ -8,7 +8,7 @@ Callers can notice:
 |---|---|
 | `GET /metrics` | Privacy-safe per-isolate route counters (pathnames only; no company numbers) |
 | More SEO landers under `/use-cases/*`, `/guides/*`, `/compare/*` + sitemap entries | Host-agnostic discoverability while domain is deferred |
-| `/guides/uk-gazette-notice-company-check` + `/guides/agent-uk-company-onboarding` + `/guides/free-companies-house-risk-layer` + `/compare/bulk-screening-vs-verdict` + `/guides/uk-psc-check-limits` + `/guides/openapi-uk-company-intelligence` + `/compare/uk-company-risk-api` + `/compare/companies-house-mcp-vs-risk-api` + `/guides/uk-company-filing-changes-api` + `/guides/uk-company-intelligence-api` + `/guides/uk-counterparty-risk-api` + `/guides/uk-kyb-register-checks-api` | P0 keyword coverage |
+| `/guides/uk-gazette-notice-company-check` + `/guides/agent-uk-company-onboarding` + `/guides/free-companies-house-risk-layer` + `/compare/bulk-screening-vs-verdict` + `/guides/uk-psc-check-limits` + `/guides/openapi-uk-company-intelligence` + `/compare/uk-company-risk-api` + `/compare/companies-house-mcp-vs-risk-api` + `/guides/uk-company-filing-changes-api` + `/guides/uk-company-intelligence-api` + `/guides/uk-counterparty-risk-api` + `/guides/uk-kyb-register-checks-api` + `/guides/uk-counterparty-monitoring-api` + `/guides/uk-invoice-risk-check-api` | P0 keyword coverage |
 | Homepage Workflows section (internal links to landers) | Conversion + crawl path for growth |
 | Related-page nav on every SEO lander | Internal linking for SEO + conversion |
 | Demo verdict links: changes JSON + OpenAPI + monitor guide | Post-demo conversion to integrate/monitor |

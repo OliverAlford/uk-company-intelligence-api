@@ -400,6 +400,34 @@ export const LANDERS: Record<string, string> = {
 <li>Not affiliated with Companies House. Not a credit score. Free during beta.</li>
 </ul>`,
   }),
+  "/guides/uk-counterparty-monitoring-api": page({
+    path: "/guides/uk-counterparty-monitoring-api",
+    title: "UK counterparty monitoring API | UK Company Intelligence",
+    description:
+      "Poll material Companies House changes for accepted UK counterparties — insolvency steps, strike-off, overdue filings, director churn — with GET /v1/company/changes.",
+    h1: "Counterparty monitoring API for UK companies",
+    body: `<ul>
+<li>After a risk gate passes, keep watching: <code>GET /v1/company/changes?number=…&amp;since=YYYY-MM-DD</code>.</li>
+<li>Poll on a schedule (no webhooks yet). Events are ranked material register/filing changes.</li>
+<li>Pair with <code>/v1/company/risk</code> for onboarding; use monitoring for retain.</li>
+<li>Also see <code>/use-cases/uk-company-monitoring-api</code> and <code>/use-cases/portfolio-monitoring</code>.</li>
+<li>Not a credit score. Not affiliated with Companies House. Free during beta.</li>
+</ul>`,
+  }),
+  "/guides/uk-invoice-risk-check-api": page({
+    path: "/guides/uk-invoice-risk-check-api",
+    title: "UK invoice risk check via company API | UK Company Intelligence",
+    description:
+      "Before paying a UK invoice, gate the supplier with a register-based risk verdict — liquidation, strike-off, overdue filings — then monitor with /v1/company/changes.",
+    h1: "Invoice risk check for UK companies",
+    body: `<ul>
+<li>Resolve the supplier’s company number, then call <code>GET /v1/company/risk?number=…</code> before payment workflows commit.</li>
+<li>Liquidation / insolvency is never Low or Proceed.</li>
+<li>This is filing-compliance intelligence — not invoice fraud detection, credit limits, or bank verification.</li>
+<li>Workflow framing: <code>/use-cases/invoice-risk</code>. Monitor afterwards with <code>/v1/company/changes</code>.</li>
+<li>Not affiliated with Companies House. Free during beta.</li>
+</ul>`,
+  }),
 };
 
 export const SITEMAP_XML = `<?xml version="1.0" encoding="UTF-8"?>
