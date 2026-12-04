@@ -20,10 +20,10 @@ No further Owner input required. Departments should treat these as active work.
 
 | ID | Task | Dept | Why now |
 |---|---|---|---|
-| EX-01 | Merge Wave 1 execution PR (changes, CI, probes, SEO landers, listings drafts) | CEO | Unlocks production path; CI already green |
-| EX-02 | After merge: Owner deploy `company-api` (existing `CH_API_KEY`) | Owner | Required for live changes/SEO; not a new secret |
+| EX-01 | ~~Merge Wave tip onto `main`~~ | CEO | **Done** — PR #14 (4 Dec 2026) |
+| EX-02 | Owner deploy `company-api` from current `main` (existing `CH_API_KEY`) | Owner | **Next** — required for live changes/SEO/metrics; not a new secret |
 | EX-03 | Post-deploy `npm run probes -- --strict` | Quality | Confirms Wave 1 on production |
-| EX-04 | Publish company OS docs (this pack) to `main` | CEO | Departments need a single SoT |
+| EX-04 | Fold remaining #8 OS docs; close superseded early PRs | CEO | Core OS already on `main` via #14 |
 | EX-05 | Weekly CompanyStack competitor delta | Research | Informs positioning before paid launch |
 | EX-06 | Freeze payment-honest ICP + positioning copy | Marketing | Unblocks SEO/comparison pages |
 | EX-07 | Draft next SEO pages (host-agnostic) from keyword P0 list | Marketing | Domain not required for path drafts |

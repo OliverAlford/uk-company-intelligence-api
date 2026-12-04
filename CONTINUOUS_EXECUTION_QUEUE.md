@@ -8,10 +8,12 @@
 
 | Item | Why |
 |---|---|
-| Merge #7 → #9 → #11 → #8 (+ #13 traffic if desired) | Human/reviewer merge |
-| Production `wrangler deploy` | Promote after merge |
+| ~~Merge Wave tip #7→#9→#11~~ → **Done via #14 on `main`** | Cleared 4 Dec 2026 |
+| Merge #13 (traffic) after retarget → `main`; merge #15 (Phase 2 plan) | Human/reviewer merge |
+| Production `wrangler deploy` + `probes --strict` | Promote `main` to live |
 | Pricing, x402, DNS, secrets, billing, WA token value | Owner §3 |
 | Live brand directory submit | Domain |
+| Fold #8 leftovers; close superseded #2–#4/#10 | Hygiene |
 
 ## Active queue (Auto) — ordered by ROI then dept
 
@@ -77,4 +79,4 @@
 
 ## Blocked for Owner (not in active queue)
 
-Live WA beacon token, domain bind, payment enablement, merge/deploy of Wave stack.
+Live WA beacon token, domain bind, payment enablement, **production deploy of current `main`**.
