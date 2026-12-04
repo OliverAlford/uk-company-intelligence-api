@@ -144,9 +144,11 @@ describe("HTTP hygiene", () => {
     expect(res.headers.get("Access-Control-Allow-Origin")).toBe("*");
     expect(res.headers.get("X-Content-Type-Options")).toBe("nosniff");
     expect(res.headers.get("Content-Security-Policy")).toContain("default-src 'none'");
+    expect(res.headers.get("X-UKCI-Client-RateLimit")).toBe("not_enforced");
     const html = await call(`/`);
     expect(html.headers.get("Content-Security-Policy")).toContain("script-src 'self'");
     expect(html.headers.get("X-Frame-Options")).toBe("DENY");
+    expect(html.headers.get("X-UKCI-Client-RateLimit")).toBe("not_enforced");
   });
   it("/llms.txt is a real text document", async () => {
     const res = await call(`/llms.txt`);

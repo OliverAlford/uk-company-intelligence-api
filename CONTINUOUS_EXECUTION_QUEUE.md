@@ -40,9 +40,12 @@
 | 21 | T059 | Product | Engineering | Changelog discipline on contract PRs | Done (`changelog-check` + CI job) |
 | 22 | T071 | Product | Engineering | KV shared cache spike (free tier) design | Done (`engineering/KV_SHARED_CACHE_DESIGN.md`) |
 | 23 | T072 | Product | Engineering | Signed poll watchlist token prototype | Done (lib + tests; no HTTP route) |
-| 24 | T046 | Product | Engineering | Rate-limit headers stub (design exists) | Next (review/implement stub) |
-| 25 | T082 | Product | Engineering | Financials accounts-distress spike plan | Next |
-| 26 | T084 | Product | Engineering | Ownership PSC chain spike plan | Next |
+| 24 | T046 | Product | Engineering | Rate-limit headers stub | Done (`X-UKCI-Client-RateLimit: not_enforced`) |
+| 25 | T082 | Product | Engineering | Financials accounts-distress spike plan | Done (`engineering/FINANCIALS_SPIKE_PLAN.md`) |
+| 26 | T084 | Product | Engineering | Ownership PSC chain spike plan | Done (`engineering/OWNERSHIP_SPIKE_PLAN.md`) |
+| 27 | T091 | Product | Engineering | TypeScript strictness / dead route audit | Next |
+| 28 | T030 | Product | Engineering | Upstream call budget via /metrics | Next |
+| 29 | T097 | Product | Engineering | Demo server parity with new routes | Next |
 
 ## Loop
 

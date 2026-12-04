@@ -26,6 +26,7 @@ GET /v1/company/changes?number=00445790&since=2025-01-01
 - A company that is not active (liquidation, administration, dissolved, etc.) is never Low risk or Proceed. Its score is null ("not assessed") and the verdict says why.
 - Missing data is never a pass. Checks are passed: true | false | null.
 - Upstream problems return an error status (429 with Retry-After, 502, 504), never empty data.
+- Per-client rate limits are not enforced yet; responses include X-UKCI-Client-RateLimit: not_enforced.
 - The same assessment is used by every endpoint (/health, /decision, /report, /compare, /bulk, /watchlist, /v1/company/risk).
 
 ## Not covered

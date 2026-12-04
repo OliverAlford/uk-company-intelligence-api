@@ -15,6 +15,11 @@ export const SECURITY_HEADERS: Record<string, string> = {
   "Permissions-Policy": "camera=(), microphone=(), geolocation=()",
 };
 
+/** Honest stub until domain/auth rate limits ship (T046). Upstream CH 429 still sets Retry-After. */
+export const RATE_LIMIT_STUB_HEADERS: Record<string, string> = {
+  "X-UKCI-Client-RateLimit": "not_enforced",
+};
+
 const JSON_CSP = "default-src 'none'; frame-ancestors 'none'";
 export const HTML_CSP =
   "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'";
@@ -22,6 +27,9 @@ export const HTML_CSP =
 export function withStandardHeaders(res: Response, opts: { cors?: boolean } = {}): Response {
   const headers = new Headers(res.headers);
   for (const [k, v] of Object.entries(SECURITY_HEADERS)) headers.set(k, v);
+  for (const [k, v] of Object.entries(RATE_LIMIT_STUB_HEADERS)) {
+    if (!headers.has(k)) headers.set(k, v);
+  }
   if (opts.cors !== false) for (const [k, v] of Object.entries(CORS_HEADERS)) headers.set(k, v);
   const ct = headers.get("Content-Type") || "";
   if (!headers.has("Content-Security-Policy")) {

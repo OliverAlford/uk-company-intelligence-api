@@ -65,7 +65,7 @@
 | T043 | 4 | Marketing | Programmatic /company/{n} SEO policy draft | Marketing | Yes | Done | marketing/PROGRAMMATIC_COMPANY_SEO.md  |
 | T044 | 4 | Product | Cache-Control tuning for HTML landers vs API JSON | Engineering | Yes | Done | landers max-age 3600  |
 | T045 | 4 | Product | MCP server wrapper for risk + changes | Engineering | Yes | Done | mcp/server.mjs + README + test |
-| T046 | 4 | Product | Rate-limit design doc + stub headers (implement after domain) | Engineering | Yes | Done | engineering/RATE_LIMIT_DESIGN.md  |
+| T046 | 4 | Product | Rate-limit design doc + stub headers (implement after domain) | Engineering | Yes | Done | design + X-UKCI-Client-RateLimit stub |
 | T047 | 4 | Product | Robots/sitemap keep host-agnostic as landers grow | Engineering | Yes | In PR | In PR #9 |
 | T048 | 4 | QA | Metrics disclaimer test (no PII in /metrics) | QA | Yes | Done | tests/metrics.test.ts  |
 | T049 | 4 | QA | OpenAPI↔router drift test keep failing closed | QA | Yes | Todo |  |
@@ -101,9 +101,9 @@
 | T079 | 6 | Research | OpenCorporates overlap analysis | Research | Yes | Todo |  |
 | T080 | 7 | Marketing | Case-study template (synthetic) | Marketing | Yes | Todo |  |
 | T081 | 7 | Marketing | Social thread drafts (X/LinkedIn) without payment claims | Marketing | Yes | Todo |  |
-| T082 | 7 | Product | /v1/company/financials accounts-distress spike plan | Engineering | Yes | Todo |  |
+| T082 | 7 | Product | /v1/company/financials accounts-distress spike plan | Engineering | Yes | Done | engineering/FINANCIALS_SPIKE_PLAN.md |
 | T083 | 7 | Product | /v1/company/network design after GDPR pass | Engineering | Yes | Todo | Blocked on Research checklist pass |
-| T084 | 7 | Product | /v1/company/ownership PSC chain spike plan | Engineering | Yes | Todo |  |
+| T084 | 7 | Product | /v1/company/ownership PSC chain spike plan | Engineering | Yes | Done | engineering/OWNERSHIP_SPIKE_PLAN.md |
 | T085 | 7 | QA | Accessibility smoke on homepage | QA | Yes | Todo |  |
 | T086 | 7 | QA | PR template requires Quality evidence | QA | Yes | In PR | In PR #9 |
 | T087 | 7 | Research | Academic/open datasets for distress signals | Research | Yes | Todo |  |
@@ -139,7 +139,7 @@
 | T031 | 3 | Usage analytics: durable counters design (no PII) | Engineering | Yes | Todo |
 | T044 | 4 | Cache-Control tuning for HTML landers vs API JSON | Engineering | Yes | Done | landers max-age 3600
 | T045 | 4 | MCP server wrapper for risk + changes | Engineering | Yes | Done | mcp/server.mjs
-| T046 | 4 | Rate-limit design doc + stub headers (implement after domain) | Engineering | Yes | Done | engineering/RATE_LIMIT_DESIGN.md
+| T046 | 4 | Rate-limit design doc + stub headers (implement after domain) | Engineering | Yes | Done | design + stub header |
 | T047 | 4 | Robots/sitemap keep host-agnostic as landers grow | Engineering | Yes | In PR |
 | T058 | 5 | Batch /v1 risk semantics contract tests | Engineering | Yes | Done | tests/batch-risk-contract.test.ts |
 | T059 | 5 | Changelog discipline on every contract PR | Engineering | Yes | Done | changelog-check + CI |
@@ -148,9 +148,9 @@
 | T071 | 6 | KV shared cache spike (free tier) design | Engineering | Yes | Done | engineering/KV_SHARED_CACHE_DESIGN.md |
 | T072 | 6 | Signed poll watchlist token prototype (no webhooks) | Engineering | Yes | Done | src/lib/watchlist-token.ts |
 | T073 | 6 | Status JSON endpoint for uptime badges | Engineering | Yes | Done | GET /status
-| T082 | 7 | /v1/company/financials accounts-distress spike plan | Engineering | Yes | Todo |
+| T082 | 7 | /v1/company/financials accounts-distress spike plan | Engineering | Yes | Done | engineering/FINANCIALS_SPIKE_PLAN.md |
 | T083 | 7 | /v1/company/network design after GDPR pass | Engineering | Yes | Todo |
-| T084 | 7 | /v1/company/ownership PSC chain spike plan | Engineering | Yes | Todo |
+| T084 | 7 | /v1/company/ownership PSC chain spike plan | Engineering | Yes | Done | engineering/OWNERSHIP_SPIKE_PLAN.md |
 | T091 | 8 | TypeScript strictness / dead route audit | Engineering | Yes | Todo |
 | T092 | 8 | Wrangler preview environment docs in CI | Engineering | Yes | Todo |
 | T093 | 8 | npm audit cleanup for devDependencies | Engineering | Yes | Todo |
