@@ -43,9 +43,12 @@
 | 24 | T046 | Product | Engineering | Rate-limit headers stub | Done (`X-UKCI-Client-RateLimit: not_enforced`) |
 | 25 | T082 | Product | Engineering | Financials accounts-distress spike plan | Done (`engineering/FINANCIALS_SPIKE_PLAN.md`) |
 | 26 | T084 | Product | Engineering | Ownership PSC chain spike plan | Done (`engineering/OWNERSHIP_SPIKE_PLAN.md`) |
-| 27 | T091 | Product | Engineering | TypeScript strictness / dead route audit | Next |
-| 28 | T030 | Product | Engineering | Upstream call budget via /metrics | Next |
-| 29 | T097 | Product | Engineering | Demo server parity with new routes | Next |
+| 27 | T091 | Product | Engineering | TypeScript strictness / dead route audit | Done (stricter tsconfig + audit doc) |
+| 28 | T030 | Product | Engineering | Upstream call budget via /metrics | Done (`upstream` block on /metrics) |
+| 29 | T097 | Product | Engineering | Demo server parity with new routes | Done (parity test + doc) |
+| 30 | T098 | Product | Engineering | ETag / conditional request support for static pages | Next |
+| 31 | T093 | Product | Engineering | npm audit cleanup for devDependencies | Next |
+| 32 | T070 | Marketing | Marketing | llms.txt human-readable marketing pass | Next |
 
 ## Loop
 

@@ -43,7 +43,7 @@ Credit scores, solvency, filed accounts figures, director/PSC networks across ot
 
 ## Discoverability
 - GET /use-cases/*, /guides/*, /compare/*, /sitemap.xml: human SEO pages (host-agnostic paths)
-- GET /metrics: privacy-safe per-isolate route counters (no company numbers)
+- GET /metrics: privacy-safe per-isolate route counters plus pathname-only upstream CH call/cache-hit budget (no company numbers)
 - Errors are JSON: {"error": "...", "code": "..."}
 
 ## Data licence

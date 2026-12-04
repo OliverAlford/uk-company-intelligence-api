@@ -25,6 +25,7 @@ Oliver, this is a local rebuild of the live `company-api` Worker. It started fro
 - **Changelog discipline** on contract PRs: `npm run changelog-check` + CI job (see `engineering/CHANGELOG_DISCIPLINE.md`).
 - **Watchlist token prototype** (library only): HMAC-signed poll tokens; no public mint/poll routes until a Worker secret exists.
 - **Rate-limit stub header:** every response includes `X-UKCI-Client-RateLimit: not_enforced` (per-client limits still deferred; upstream CH 429 still uses `Retry-After`).
+- **`/metrics` upstream budget:** pathname-only `upstream.total_calls` / `calls_by_route` (and cache hits) for CH subrequest observability — still no company numbers.
 
 
 - **It can no longer tell an agent to trust a company in liquidation.** Before this change, `/compare` rated GLOBAL AIRLINES LTD (13508008, in liquidation) "Low" or "Proceed" on some routes, because three different scoring rubrics disagreed. Now there is one assessment function behind every route. A company that is not active is never Low or Proceed anywhere. A dissolved company is "Not assessed" with a `null` score, rather than shown as a failed score.

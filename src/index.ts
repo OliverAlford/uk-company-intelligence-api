@@ -5,7 +5,7 @@
 import { CompaniesHouse } from "./lib/companies-house";
 import { CORS_HEADERS, errorJson, json, withStandardHeaders } from "./lib/http";
 import { HttpError } from "./lib/load";
-import { metricsSnapshot, recordRoute } from "./lib/metrics";
+import { metricsSnapshot, recordRoute, recordUpstreamBudget } from "./lib/metrics";
 import { normaliseCompanyNumber } from "./lib/numbers";
 import { OPENAPI_SPEC } from "./openapi";
 import { APP_JS } from "./pages/app-js";
@@ -129,13 +129,25 @@ async function route(request: Request, env: Env, ctx?: ExecutionContext): Promis
   const ch = new CompaniesHouse(env, ctx);
   const now = new Date();
 
-  if (pathname in LIST_ROUTES) return LIST_ROUTES[pathname](url, ch, now);
-
-  const raw = companyPathMatch ? decodeURIComponent(companyPathMatch[1]) : url.searchParams.get("number");
-  const number = normaliseCompanyNumber(raw);
-  if (!number) return company.invalidNumber(raw);
-  const handler = companyPathMatch ? company.companyPage : COMPANY_ROUTES[pathname];
-  return handler({ url, ch, now, number });
+  let res: Response;
+  try {
+    if (pathname in LIST_ROUTES) {
+      res = await LIST_ROUTES[pathname](url, ch, now);
+    } else {
+      const raw = companyPathMatch ? decodeURIComponent(companyPathMatch[1]) : url.searchParams.get("number");
+      const number = normaliseCompanyNumber(raw);
+      if (!number) {
+        res = company.invalidNumber(raw);
+      } else {
+        const handler = companyPathMatch ? company.companyPage : COMPANY_ROUTES[pathname];
+        res = await handler({ url, ch, now, number });
+      }
+    }
+  } finally {
+    // Pathname-only upstream budget (T030); never includes company numbers.
+    recordUpstreamBudget(pathname, ch.calls, ch.cacheHits);
+  }
+  return res;
 }
 
 export default {

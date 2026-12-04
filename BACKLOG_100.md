@@ -49,7 +49,7 @@
 | T027 | 3 | Marketing | Homepage message hierarchy audit vs ICP | Marketing | Yes | Done | marketing/HOMEPAGE_ICP_AUDIT.md  |
 | T028 | 3 | Product | CSP-safe Cloudflare Web Analytics beacon hook (token placeholder) | Engineering | Yes | Blocked | Needs Owner token — see PR #13 prep |
 | T029 | 3 | Product | Feature-flag scaffold for future payments (off by default) | Engineering | Yes | Done | engineering/PAYMENTS_FLAG.md |
-| T030 | 3 | Product | Per-request upstream call budget dashboards via /metrics | Engineering | Yes | Todo |  |
+| T030 | 3 | Product | Per-request upstream call budget dashboards via /metrics | Engineering | Yes | Done | /metrics upstream.* by pathname |
 | T031 | 3 | Product | Usage analytics: durable counters design (no PII) | Engineering | Yes | Done | engineering/DURABLE_COUNTERS_DESIGN.md |
 | T032 | 3 | QA | Changes endpoint contract tests maintain | QA | Yes | In PR | In PR #7 |
 | T033 | 3 | QA | Document known unverified live cases from handover | QA | Yes | Done | qa/UNVERIFIED_LIVE_CASES.md |
@@ -110,13 +110,13 @@
 | T088 | 7 | Research | Browser vs agent traffic hypothesis note | Research | Yes | Todo |  |
 | T089 | 8 | Marketing | 404/pricing honest microcopy review | Marketing | Yes | Todo |  |
 | T090 | 8 | Marketing | Brand voice guide (short) | Marketing | Yes | Todo |  |
-| T091 | 8 | Product | TypeScript strictness / dead route audit | Engineering | Yes | Todo |  |
+| T091 | 8 | Product | TypeScript strictness / dead route audit | Engineering | Yes | Done | stricter tsconfig + TS_DEAD_ROUTE_AUDIT |
 | T092 | 8 | Product | Wrangler preview environment docs in CI | Engineering | Yes | Todo | Partial |
 | T093 | 8 | Product | npm audit cleanup for devDependencies | Engineering | Yes | Todo |  |
 | T094 | 8 | QA | Visual regression screenshots refresh | QA | Yes | Todo |  |
 | T095 | 8 | Research | Patent/trademark watch — low priority | Research | Yes | Parked | Park |
 | T096 | 9 | Marketing | Paid ads tests | Marketing | No | Blocked | Owner billing |
-| T097 | 9 | Product | Demo server parity with new routes | Engineering | Yes | Todo |  |
+| T097 | 9 | Product | Demo server parity with new routes | Engineering | Yes | Done | tests/demo-parity.test.ts |
 | T098 | 9 | Product | ETag / conditional request support for static pages | Engineering | Yes | Todo |  |
 | T099 | 9 | QA | Pen-test vendor — Owner billing if ever | QA | No | Blocked | Owner billing |
 | T100 | 10 | Product | Internationalisation stubs — reject (non-goal) | Engineering | Yes | Parked | Park |
@@ -135,7 +135,7 @@
 | T016 | 2 | Production /metrics path counters live + documented | Engineering | Yes | In PR |
 | T028 | 3 | CSP-safe Cloudflare Web Analytics beacon hook (token placeholder) | Engineering | Yes | Todo |
 | T029 | 3 | Feature-flag scaffold for future payments (off by default) | Engineering | Yes | Done |
-| T030 | 3 | Per-request upstream call budget dashboards via /metrics | Engineering | Yes | Todo |
+| T030 | 3 | Per-request upstream call budget dashboards via /metrics | Engineering | Yes | Done | /metrics upstream block |
 | T031 | 3 | Usage analytics: durable counters design (no PII) | Engineering | Yes | Todo |
 | T044 | 4 | Cache-Control tuning for HTML landers vs API JSON | Engineering | Yes | Done | landers max-age 3600
 | T045 | 4 | MCP server wrapper for risk + changes | Engineering | Yes | Done | mcp/server.mjs
@@ -151,10 +151,10 @@
 | T082 | 7 | /v1/company/financials accounts-distress spike plan | Engineering | Yes | Done | engineering/FINANCIALS_SPIKE_PLAN.md |
 | T083 | 7 | /v1/company/network design after GDPR pass | Engineering | Yes | Todo |
 | T084 | 7 | /v1/company/ownership PSC chain spike plan | Engineering | Yes | Done | engineering/OWNERSHIP_SPIKE_PLAN.md |
-| T091 | 8 | TypeScript strictness / dead route audit | Engineering | Yes | Todo |
+| T091 | 8 | TypeScript strictness / dead route audit | Engineering | Yes | Done | stricter tsconfig + audit doc |
 | T092 | 8 | Wrangler preview environment docs in CI | Engineering | Yes | Todo |
 | T093 | 8 | npm audit cleanup for devDependencies | Engineering | Yes | Todo |
-| T097 | 9 | Demo server parity with new routes | Engineering | Yes | Todo |
+| T097 | 9 | Demo server parity with new routes | Engineering | Yes | Done | tests/demo-parity.test.ts |
 | T098 | 9 | ETag / conditional request support for static pages | Engineering | Yes | Todo |
 | T100 | 10 | Internationalisation stubs — reject (non-goal) | Engineering | Yes | Parked |
 
