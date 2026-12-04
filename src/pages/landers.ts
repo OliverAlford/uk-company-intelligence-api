@@ -35,7 +35,7 @@ ${body}
 <a class="cta" href="/#try">Try a live company check</a>
 <a class="cta" href="/openapi.json" style="background:#0b2a6b">OpenAPI</a>
 </p>
-<footer>Contains public sector information from Companies House licensed under the Open Government Licence v3.0. Not affiliated with Companies House. Register and filing-compliance signals only; not a credit score and not financial advice. Free during beta — no payment protocol is implemented yet.</footer>
+<footer>Contains public sector information from Companies House licensed under the <a href="https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/">Open Government Licence v3.0</a>. Not affiliated with Companies House. Register and filing-compliance signals only; not a credit score and not financial advice. Free during beta — no payment protocol is implemented yet.</footer>
 </div>
 </body>
 </html>`;

@@ -76,7 +76,7 @@
 | T054 | 4 | Research | Pricing hypothesis sensitivity table | Research | Yes | Done | research/PRICING_HYPOTHESES.md |
 | T055 | 5 | Marketing | Email waitlist copy — reject until domain/email stack | Marketing | Yes | Parked | Park |
 | T056 | 5 | Marketing | Product Hunt draft (hold publish) | Marketing | Yes | Done | marketing/PRODUCT_HUNT_DRAFT.md  |
-| T057 | 5 | Marketing | Screenshot/GIF demo storyboard | Marketing | Yes | Todo |  |
+| T057 | 5 | Marketing | Screenshot/GIF demo storyboard | Marketing | Yes | Done | marketing/DEMO_STORYBOARD.md |
 | T058 | 5 | Product | Batch /v1 risk semantics contract tests | Engineering | Yes | Done | tests/batch-risk-contract.test.ts |
 | T059 | 5 | Product | Changelog discipline on every contract PR | Engineering | Yes | Done | changelog-check + CI |
 | T060 | 5 | Product | Homepage performance: shrink demo JS | Engineering | Yes | Done | Compact APP_JS (textContent-only) |
@@ -97,14 +97,14 @@
 | T075 | 6 | QA | Load/chaos under CH 429 simulation | QA | Yes | Todo |  |
 | T076 | 6 | QA | Preview vs prod probe matrix | QA | Yes | Done | qa/PREVIEW_PROD_MATRIX.md  |
 | T077 | 6 | Research | IE/FR expansion feasibility — after UK works | Research | Yes | Parked | Park |
-| T078 | 6 | Research | Legal disclaimer review vs OGL | Research | Yes | Todo |  |
+| T078 | 6 | Research | Legal disclaimer review vs OGL | Research | Yes | Done | research/OGL_DISCLAIMER_REVIEW.md |
 | T079 | 6 | Research | OpenCorporates overlap analysis | Research | Yes | Todo |  |
 | T080 | 7 | Marketing | Case-study template (synthetic) | Marketing | Yes | Todo |  |
 | T081 | 7 | Marketing | Social thread drafts (X/LinkedIn) without payment claims | Marketing | Yes | Todo |  |
 | T082 | 7 | Product | /v1/company/financials accounts-distress spike plan | Engineering | Yes | Done | engineering/FINANCIALS_SPIKE_PLAN.md |
 | T083 | 7 | Product | /v1/company/network design after GDPR pass | Engineering | Yes | Todo | Blocked on Research checklist pass |
 | T084 | 7 | Product | /v1/company/ownership PSC chain spike plan | Engineering | Yes | Done | engineering/OWNERSHIP_SPIKE_PLAN.md |
-| T085 | 7 | QA | Accessibility smoke on homepage | QA | Yes | Todo |  |
+| T085 | 7 | QA | Accessibility smoke on homepage | QA | Yes | Done | tests/a11y-home.test.ts + home fixes |
 | T086 | 7 | QA | PR template requires Quality evidence | QA | Yes | In PR | In PR #9 |
 | T087 | 7 | Research | Academic/open datasets for distress signals | Research | Yes | Todo |  |
 | T088 | 7 | Research | Browser vs agent traffic hypothesis note | Research | Yes | Todo |  |
@@ -178,7 +178,7 @@
 | T043 | 4 | Programmatic /company/{n} SEO policy draft | Marketing | Yes | Done | marketing/PROGRAMMATIC_COMPANY_SEO.md
 | T055 | 5 | Email waitlist copy — reject until domain/email stack | Marketing | Yes | Parked |
 | T056 | 5 | Product Hunt draft (hold publish) | Marketing | Yes | Done | marketing/PRODUCT_HUNT_DRAFT.md
-| T057 | 5 | Screenshot/GIF demo storyboard | Marketing | Yes | Todo |
+| T057 | 5 | Screenshot/GIF demo storyboard | Marketing | Yes | Done | marketing/DEMO_STORYBOARD.md |
 | T068 | 6 | Competitor claim rebuttal snippets | Marketing | Yes | Done | marketing/CLAIM_REBUTTALS.md
 | T069 | 6 | Partner embed one-pager | Marketing | Yes | Todo |
 | T070 | 6 | llms.txt human-readable marketing pass | Marketing | Yes | Done | Why/start-here sections |
@@ -207,7 +207,7 @@
 | T066 | 5 | UK KYB buyer interview script | Research | Yes | Done | research/KYB_INTERVIEW_SCRIPT.md
 | T067 | 5 | x402 ecosystem maturity watch | Research | Yes | Done | research/X402_WATCH.md
 | T077 | 6 | IE/FR expansion feasibility — after UK works | Research | Yes | Parked |
-| T078 | 6 | Legal disclaimer review vs OGL | Research | Yes | Todo |
+| T078 | 6 | Legal disclaimer review vs OGL | Research | Yes | Done | research/OGL_DISCLAIMER_REVIEW.md |
 | T079 | 6 | OpenCorporates overlap analysis | Research | Yes | Todo |
 | T087 | 7 | Academic/open datasets for distress signals | Research | Yes | Todo |
 | T088 | 7 | Browser vs agent traffic hypothesis note | Research | Yes | Todo |
@@ -238,7 +238,7 @@
 | T074 | 6 | Honesty crawl of landers after each SEO PR | QA | Yes | Done | honesty-lint scans marketing/research/qa
 | T075 | 6 | Load/chaos under CH 429 simulation | QA | Yes | Todo |
 | T076 | 6 | Preview vs prod probe matrix | QA | Yes | Done | qa/PREVIEW_PROD_MATRIX.md
-| T085 | 7 | Accessibility smoke on homepage | QA | Yes | Todo |
+| T085 | 7 | Accessibility smoke on homepage | QA | Yes | Done | tests/a11y-home.test.ts |
 | T086 | 7 | PR template requires Quality evidence | QA | Yes | In PR |
 | T094 | 8 | Visual regression screenshots refresh | QA | Yes | Todo |
 | T099 | 9 | Pen-test vendor — Owner billing if ever | QA | No | Blocked |

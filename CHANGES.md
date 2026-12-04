@@ -28,6 +28,7 @@ Oliver, this is a local rebuild of the live `company-api` Worker. It started fro
 - **`/metrics` upstream budget:** pathname-only `upstream.total_calls` / `calls_by_route` (and cache hits) for CH subrequest observability — still no company numbers.
 - **Static ETag / 304:** cacheable static pages (`/`, landers, `/llms.txt`, OpenAPI, `/app.js`, …) send weak `ETag` and honour `If-None-Match`.
 - **`/llms.txt` marketing pass:** clearer “why / start here” for agents; still no payment claims.
+- **Homepage a11y smoke:** skip link, `<main>`, labelled form control, live regions; lander footers link OGL URL.
 
 
 - **It can no longer tell an agent to trust a company in liquidation.** Before this change, `/compare` rated GLOBAL AIRLINES LTD (13508008, in liquidation) "Low" or "Proceed" on some routes, because three different scoring rubrics disagreed. Now there is one assessment function behind every route. A company that is not active is never Low or Proceed anywhere. A dissolved company is "Not assessed" with a `null` score, rather than shown as a failed score.

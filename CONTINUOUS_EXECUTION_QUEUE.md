@@ -49,9 +49,12 @@
 | 30 | T098 | Product | Engineering | ETag / conditional request support for static pages | Done (weak ETag + 304) |
 | 31 | T093 | Product | Engineering | npm audit cleanup for devDependencies | Done (vitest 5 + wrangler; 0 vulns) |
 | 32 | T070 | Marketing | Marketing | llms.txt human-readable marketing pass | Done |
-| 33 | T085 | QA | QA | Accessibility smoke on homepage | Next |
-| 34 | T057 | Marketing | Marketing | Screenshot/GIF demo storyboard | Next |
-| 35 | T078 | Research | Research | Legal disclaimer review vs OGL | Next |
+| 33 | T085 | QA | QA | Accessibility smoke on homepage | Done (fixes + `tests/a11y-home.test.ts`) |
+| 34 | T057 | Marketing | Marketing | Screenshot/GIF demo storyboard | Done (`marketing/DEMO_STORYBOARD.md`) |
+| 35 | T078 | Research | Research | Legal disclaimer review vs OGL | Done (`research/OGL_DISCLAIMER_REVIEW.md`) |
+| 36 | T069 | Marketing | Marketing | Partner embed one-pager | Next |
+| 37 | T090 | Marketing | Marketing | Brand voice guide (short) | Next |
+| 38 | T088 | Research | Research | Browser vs agent traffic hypothesis | Next |
 
 ## Loop
 

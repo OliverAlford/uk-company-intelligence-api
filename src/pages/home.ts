@@ -105,39 +105,46 @@ table{width:100%;border-collapse:collapse;font-size:15px}th,td{text-align:left;p
 td code{background:var(--bg);padding:2px 6px;border-radius:6px;font-size:13.5px}
 footer{border-top:1px solid var(--line);background:#fff;padding:28px 0;color:var(--muted);font-size:14px}
 .note{background:#eff6ff;border:1px solid #bfdbfe;border-radius:10px;padding:12px 14px;font-size:14px;color:#1e3a8a}
+.skip{position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden}
+.skip:focus{position:fixed;left:12px;top:12px;width:auto;height:auto;padding:10px 14px;background:#fff;color:var(--brand2);z-index:20;border-radius:8px;border:2px solid var(--brand)}
+:focus-visible{outline:3px solid #93c5fd;outline-offset:2px}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 </style>
 </head>
 <body>
+<a class="skip" href="#try">Skip to live demo</a>
 <header class="nav"><div class="wrap">
   <a class="logo" href="/">UK Company <span>Intelligence</span></a>
-  <nav><a href="#try">Try it</a><a href="#api">API</a><a href="#verdict">How it decides</a><a href="/use-cases/agent-tools">Use cases</a><a href="/openapi.json">OpenAPI</a><a href="/llms.txt">llms.txt</a></nav>
+  <nav aria-label="Primary"><a href="#try">Try it</a><a href="#api">API</a><a href="#verdict">How it decides</a><a href="/use-cases/agent-tools">Use cases</a><a href="/openapi.json">OpenAPI</a><a href="/llms.txt">llms.txt</a></nav>
 </div></header>
 
+<main id="main">
 <div class="hero"><div class="wrap">
   <h1>Check a UK counterparty in one API call before your agent commits.</h1>
   <p class="lead">UK Company Intelligence turns the Companies House register into a decision-ready verdict: a concern level, a recommended action, flags linked to the exact filing or field they came from, and an honest list of what was not checked.</p>
   <a class="btn primary" href="#try">Try a company</a><a class="btn ghost" href="#api">Read the API</a>
-  <div class="chips"><span class="chip">No API key</span><span class="chip">Free during beta</span><span class="chip">JSON + OpenAPI 3.1</span><span class="chip">Companies House data, OGL v3.0</span></div>
+  <div class="chips" aria-label="Product facts"><span class="chip">No API key</span><span class="chip">Free during beta</span><span class="chip">JSON + OpenAPI 3.1</span><span class="chip">Companies House data, OGL v3.0</span></div>
 </div></div>
 
-<section id="try"><div class="wrap">
-  <h2>Live demo</h2>
+<section id="try" aria-labelledby="try-heading"><div class="wrap">
+  <h2 id="try-heading">Live demo</h2>
   <p class="sub">Enter a company name or an 8-character company number. The demo calls the same <code>/v1/company/risk</code> endpoint your agent would.</p>
   <div class="card">
     <form class="try" id="try-form" autocomplete="off">
-      <input id="q" name="q" maxlength="160" placeholder="e.g. Tesco, or 00445790" aria-label="Company name or number">
+      <label class="sr-only" for="q">Company name or number</label>
+      <input id="q" name="q" maxlength="160" placeholder="e.g. Tesco, or 00445790" autocomplete="organization">
       <button id="go" type="submit">Check company</button>
     </form>
-    <div class="samples" aria-label="Examples">
+    <div class="samples" role="group" aria-label="Example companies">
       <button type="button" data-number="00445790">Tesco PLC</button>
       <button type="button" data-number="03977902">Google UK Ltd</button>
       <button type="button" data-number="13508008">Global Airlines (in liquidation)</button>
       <button type="button" data-number="06481087">A dissolved company</button>
     </div>
-    <p id="message" role="status"></p>
+    <p id="message" role="status" aria-live="polite"></p>
     <div id="results" hidden><ul id="results-list"></ul></div>
 
-    <div class="verdict" id="verdict">
+    <div class="verdict" id="verdict" aria-live="polite">
       <div class="vhead">
         <div><h3 id="v-name"></h3><div class="meta" id="v-meta"></div></div>
         <span class="badge" id="v-badge"></span>
@@ -230,6 +237,7 @@ footer{border-top:1px solid var(--line);background:#fff;padding:28px 0;color:var
   </table>
   <p class="note" style="margin-top:18px">A company that is not active on the register is never rated Low risk or Proceed. Its compliance score is <code>null</code> (not assessed) rather than a misleading number.</p>
 </div></section>
+</main>
 
 <footer><div class="wrap">
   <p>Contains public sector information from Companies House licensed under the <a href="https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/">Open Government Licence v3.0</a>. Not affiliated with Companies House. Register and filing-compliance signals only; not a credit assessment and not financial advice.</p>
