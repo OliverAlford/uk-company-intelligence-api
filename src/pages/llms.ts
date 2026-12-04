@@ -31,12 +31,18 @@ GET /v1/company/changes?number=00445790&since=2025-01-01
 ## Not covered
 Credit scores, solvency, filed accounts figures, director/PSC networks across other companies, CCJs, sanctions, adverse media. Not financial advice.
 
-## Other endpoints
-- GET /search?q=Tesco: find a company number by name
-- GET /health, /decision, /redflags, /strengths, /alerts, /analysis, /report ?number=: assessment views
-- GET /summary, /filings, /officers (page, items_per_page), /directors, /psc, /timeline ?number=: evidence
-- GET /compare?numbers=a,b and /bulk?numbers=a,b,c: up to 20 companies per request; invalid numbers are reported in "invalid"
-- GET /use-cases/*, /guides/*, /sitemap.xml: human SEO pages (host-agnostic paths)
+## Prefer these
+- GET /v1/company/risk and GET /v1/company/changes are the product surface.
+- GET /search?q=Tesco to resolve a name first.
+
+## Legacy / evidence (compatibility; not the paid wedge)
+- GET /health, /decision, /redflags, /strengths, /alerts, /analysis, /report ?number=: same assess() views
+- GET /summary, /filings, /officers, /directors, /psc, /timeline ?number=: closer to raw Companies House slices
+- GET /compare?numbers=a,b and /bulk?numbers=a,b,c: up to 20 companies; prefer risk+changes for agents
+
+## Discoverability
+- GET /use-cases/*, /guides/*, /compare/*, /sitemap.xml: human SEO pages (host-agnostic paths)
+- GET /metrics: privacy-safe per-isolate route counters (no company numbers)
 - Errors are JSON: {"error": "...", "code": "..."}
 
 ## Data licence

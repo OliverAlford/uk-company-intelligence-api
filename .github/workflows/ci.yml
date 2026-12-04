@@ -57,6 +57,26 @@ jobs:
       - name: Test
         run: npm test
 
+  honesty:
+    name: Honesty lint
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Honesty lint
+        run: npm run honesty
+
   bundle:
     name: Bundle dry-run
     runs-on: ubuntu-latest
@@ -95,15 +115,17 @@ jobs:
   # Single aggregate job so branch protection can require one check: "CI"
   ci:
     name: CI
-    needs: [typecheck, test, bundle]
+    needs: [typecheck, test, honesty, bundle]
     if: always()
     runs-on: ubuntu-latest
     steps:
-      - name: Require typecheck, test, and bundle to pass
+      - name: Require typecheck, test, honesty, and bundle to pass
         run: |
           echo "typecheck=${{ needs.typecheck.result }}"
           echo "test=${{ needs.test.result }}"
+          echo "honesty=${{ needs.honesty.result }}"
           echo "bundle=${{ needs.bundle.result }}"
           test "${{ needs.typecheck.result }}" = "success"
           test "${{ needs.test.result }}" = "success"
+          test "${{ needs.honesty.result }}" = "success"
           test "${{ needs.bundle.result }}" = "success"

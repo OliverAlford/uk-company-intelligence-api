@@ -23,6 +23,8 @@ Worker name: `company-api`. Companies House key is the Cloudflare secret binding
 
 ## Company governance
 
+- [`ROADMAP.md`](./ROADMAP.md) — wave sequencing
+- [`BACKLOG.md`](./BACKLOG.md) — execute / automate / approval inventory
 - [`EXECUTION_PLAN.md`](./EXECUTION_PLAN.md) — unblocked work while pricing/x402/domain are deferred
 - [`GOVERNANCE.md`](./GOVERNANCE.md) — official operating system (CEO, Marketing, Engineering, Quality)
 - [`KPI_DASHBOARD.md`](./KPI_DASHBOARD.md) — weekly KPI scorecard
@@ -32,6 +34,12 @@ Worker name: `company-api`. Companies House key is the Cloudflare secret binding
 - [`CEO_INSTRUCTIONS.md`](./CEO_INSTRUCTIONS.md) — Owner mandate and hard approval gates
 - [`PROJECT_VISION.md`](./PROJECT_VISION.md) — product handover and architecture
 - [`CHANGES.md`](./CHANGES.md) — contract and behaviour changes
+
+## CI locally
+
+```bash
+npm run ci   # typecheck + vitest + honesty lint
+```
 
 ## Licence note
 

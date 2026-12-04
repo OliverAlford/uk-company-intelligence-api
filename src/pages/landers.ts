@@ -1,5 +1,5 @@
 // Host-agnostic SEO landing pages. Paths only — no final domain assumed.
-// Expand this map as Marketing locks more keywords; keep pages thin and CTA to /v1/company/risk.
+// Target: first 10 Marketing-ready landers; CTAs to /v1/company/risk (+ changes).
 
 function page(opts: { path: string; title: string; description: string; h1: string; body: string }): string {
   const { path, title, description, h1, body } = opts;
@@ -20,19 +20,22 @@ nav{font-family:system-ui,sans-serif;font-size:14px;margin-bottom:28px}
 nav a{color:var(--brand);text-decoration:none;margin-right:14px}
 h1{font-size:34px;line-height:1.15;letter-spacing:-.02em;margin:0 0 14px}
 p.lead{font-size:18px;color:var(--muted);margin:0 0 22px}
-.cta{display:inline-block;font-family:system-ui,sans-serif;background:var(--brand);color:#fff;text-decoration:none;padding:12px 16px;border-radius:8px;font-weight:600}
+.cta{display:inline-block;font-family:system-ui,sans-serif;background:var(--brand);color:#fff;text-decoration:none;padding:12px 16px;border-radius:8px;font-weight:600;margin-right:10px}
 ul{padding-left:1.2em}li{margin:6px 0}code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:0.92em}
 footer{margin-top:40px;padding-top:18px;border-top:1px solid var(--line);font-family:system-ui,sans-serif;font-size:13px;color:var(--muted)}
 </style>
 </head>
 <body>
 <div class="wrap">
-<nav><a href="/">Home</a><a href="/openapi.json">OpenAPI</a><a href="/llms.txt">llms.txt</a></nav>
+<nav><a href="/">Home</a><a href="/openapi.json">OpenAPI</a><a href="/llms.txt">llms.txt</a><a href="/sitemap.xml">Sitemap</a></nav>
 <h1>${h1}</h1>
 <p class="lead">${description}</p>
 ${body}
-<p style="margin-top:28px"><a class="cta" href="/#try">Try a live company check</a></p>
-<footer>Register and filing-compliance signals from Companies House (OGL v3.0). Not a credit score. Free during beta.</footer>
+<p style="margin-top:28px">
+<a class="cta" href="/#try">Try a live company check</a>
+<a class="cta" href="/openapi.json" style="background:#0b2a6b">OpenAPI</a>
+</p>
+<footer>Contains public sector information from Companies House licensed under the Open Government Licence v3.0. Not affiliated with Companies House. Register and filing-compliance signals only; not a credit score and not financial advice. Free during beta — no payment protocol is implemented yet.</footer>
 </div>
 </body>
 </html>`;
@@ -75,6 +78,30 @@ export const LANDERS: Record<string, string> = {
 <li>Monitoring tool: <code>/v1/company/changes</code> — ranked material changes since a date.</li>
 </ul>`,
   }),
+  "/use-cases/aml-kyb-checks": page({
+    path: "/use-cases/aml-kyb-checks",
+    title: "UK KYB register checks for agents | UK Company Intelligence",
+    description:
+      "Know-your-business style register checks: active status, insolvency, strike-off and filing overdue signals with evidence — not a full AML stack.",
+    h1: "KYB register checks (honest scope)",
+    body: `<ul>
+<li>Use risk for onboarding gates; use changes for ongoing monitoring polls.</li>
+<li>We do not claim sanctions, PEP, or adverse-media coverage.</li>
+<li>Corporate ownership networks are a future endpoint — not available yet.</li>
+</ul>`,
+  }),
+  "/use-cases/portfolio-monitoring": page({
+    path: "/use-cases/portfolio-monitoring",
+    title: "Monitor UK company portfolios via API | UK Company Intelligence",
+    description:
+      "Poll material Companies House changes across counterparties without webhooks: insolvency steps, Gazette notices, director and address churn.",
+    h1: "Portfolio monitoring by polling changes",
+    body: `<ul>
+<li><code>GET /v1/company/changes?number=…&amp;since=…</code> is the repeat-use engine.</li>
+<li>No webhooks — keep OpEx near zero and avoid missed deliveries.</li>
+<li>Batch screening of up to 20 numbers remains available on legacy <code>/bulk</code> for one-shot lists.</li>
+</ul>`,
+  }),
   "/guides/companies-house-risk-api": page({
     path: "/guides/companies-house-risk-api",
     title: "Companies House risk API guide | UK Company Intelligence",
@@ -87,6 +114,54 @@ export const LANDERS: Record<string, string> = {
 <li>Upstream Companies House 429/5xx are returned as errors, never empty “all clear” data.</li>
 </ul>`,
   }),
+  "/guides/uk-company-strike-off-check": page({
+    path: "/guides/uk-company-strike-off-check",
+    title: "Check UK company strike-off risk via API | UK Company Intelligence",
+    description:
+      "Detect proposal-to-strike-off status and Gazette compulsory/voluntary strike-off notices from Companies House filings.",
+    h1: "Strike-off and Gazette notice checks",
+    body: `<ul>
+<li>Profile <code>company_status_detail</code> surfaces active proposals to strike off.</li>
+<li>Filing slugs such as <code>gazette-notice-compulsory</code> raise critical flags when recent.</li>
+<li>Live strike-off companies should be re-verified with <code>npm run probes</code> after each deploy.</li>
+</ul>`,
+  }),
+  "/guides/companies-house-liquidation-api": page({
+    path: "/guides/companies-house-liquidation-api",
+    title: "Companies House liquidation signals API | UK Company Intelligence",
+    description:
+      "How agents should treat UK companies in liquidation or administration: severe concern, escalate, score not assessed.",
+    h1: "Liquidation and insolvency process signals",
+    body: `<ul>
+<li>Example: Global Airlines Ltd <code>13508008</code> → concern <code>severe</code>, action <code>escalate</code>.</li>
+<li>Compliance score is <code>null</code> — never a misleading Low/Proceed.</li>
+<li>Flags cite register status and insolvency cases with evidence links.</li>
+</ul>`,
+  }),
+  "/compare/companies-house-vs-ukci": page({
+    path: "/compare/companies-house-vs-ukci",
+    title: "Companies House API vs UK Company Intelligence",
+    description:
+      "Companies House gives raw register data. UK Company Intelligence returns a counterparty verdict, evidence-linked flags and explicit coverage gaps.",
+    h1: "Companies House raw API vs a verdict API",
+    body: `<ul>
+<li>Use Companies House when you want documents and fields.</li>
+<li>Use <code>/v1/company/risk</code> when an agent needs concern + action + evidence in one call.</li>
+<li>We are not affiliated with Companies House and do not replace the official register.</li>
+</ul>`,
+  }),
+  "/compare/endole-alternative": page({
+    path: "/compare/endole-alternative",
+    title: "API alternative to manual UK company lookup | UK Company Intelligence",
+    description:
+      "Agent-native UK counterparty checks with OpenAPI and llms.txt — free during beta, honest about what is not covered.",
+    h1: "Built for automation, not dashboards",
+    body: `<ul>
+<li>Primary surfaces are JSON endpoints and a thin demo — not a human BI suite.</li>
+<li>Monitoring is poll-based via <code>/v1/company/changes</code>.</li>
+<li>Payments are not implemented yet; do not send payment headers.</li>
+</ul>`,
+  }),
 };
 
 export const SITEMAP_XML = `<?xml version="1.0" encoding="UTF-8"?>
@@ -94,9 +169,9 @@ export const SITEMAP_XML = `<?xml version="1.0" encoding="UTF-8"?>
   <url><loc>/</loc></url>
   <url><loc>/llms.txt</loc></url>
   <url><loc>/openapi.json</loc></url>
-  <url><loc>/use-cases/supplier-vetting</loc></url>
-  <url><loc>/use-cases/invoice-risk</loc></url>
-  <url><loc>/use-cases/agent-tools</loc></url>
-  <url><loc>/guides/companies-house-risk-api</loc></url>
+${Object.keys(LANDERS)
+  .sort()
+  .map((p) => `  <url><loc>${p}</loc></url>`)
+  .join("\n")}
 </urlset>
 `;

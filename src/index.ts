@@ -3,8 +3,9 @@
 // routes are in src/routes, the single scoring function in src/lib/assess.ts.
 
 import { CompaniesHouse } from "./lib/companies-house";
-import { CORS_HEADERS, errorJson, withStandardHeaders } from "./lib/http";
+import { CORS_HEADERS, errorJson, json, withStandardHeaders } from "./lib/http";
 import { HttpError } from "./lib/load";
+import { metricsSnapshot, recordRoute } from "./lib/metrics";
 import { normaliseCompanyNumber } from "./lib/numbers";
 import { OPENAPI_SPEC } from "./openapi";
 import { APP_JS } from "./pages/app-js";
@@ -65,6 +66,7 @@ export const STATIC_ROUTES: Record<string, () => Response> = {
   "/llms.txt": () => text(LLMS_TXT, "text/plain; charset=utf-8"),
   "/robots.txt": () => text("User-agent: *\nAllow: /\nSitemap: /sitemap.xml\n", "text/plain; charset=utf-8"),
   "/sitemap.xml": () => text(SITEMAP_XML, "application/xml; charset=utf-8"),
+  "/metrics": () => json(metricsSnapshot(), 200, { "Cache-Control": "no-store" }),
   ...Object.fromEntries(
     Object.entries(LANDERS).map(([path, html]) => [path, () => text(html, "text/html; charset=utf-8", 600)])
   ),
@@ -105,6 +107,9 @@ async function route(request: Request, env: Env, ctx?: ExecutionContext): Promis
   if (method !== "GET") {
     return errorJson(405, "method_not_allowed", "Only GET is supported.", {}, { Allow: isStatic ? "GET, HEAD, OPTIONS" : "GET, OPTIONS" });
   }
+
+  // Pathname only — never record query strings (company numbers).
+  recordRoute(pathname);
 
   if (isStatic) return STATIC_ROUTES[pathname]();
 

@@ -110,7 +110,7 @@ footer{border-top:1px solid var(--line);background:#fff;padding:28px 0;color:var
 <body>
 <header class="nav"><div class="wrap">
   <a class="logo" href="/">UK Company <span>Intelligence</span></a>
-  <nav><a href="#try">Try it</a><a href="#api">API</a><a href="#verdict">How it decides</a><a href="/openapi.json">OpenAPI</a><a href="/llms.txt">llms.txt</a></nav>
+  <nav><a href="#try">Try it</a><a href="#api">API</a><a href="#verdict">How it decides</a><a href="/use-cases/agent-tools">Use cases</a><a href="/openapi.json">OpenAPI</a><a href="/llms.txt">llms.txt</a></nav>
 </div></header>
 
 <div class="hero"><div class="wrap">
@@ -186,7 +186,7 @@ footer{border-top:1px solid var(--line);background:#fff;padding:28px 0;color:var
 
 <section id="api"><div class="wrap">
   <h2>Call it</h2>
-  <p class="sub">No sign-up and no key. One GET request, about 2 to 4 Companies House lookups behind it.</p>
+  <p class="sub">No sign-up and no key. Product endpoints first — legacy register views remain for compatibility but are not the intelligence wedge.</p>
   <div class="grid2">
     <div>
       <pre>curl "https://company-api.ukcompanyintel.workers.dev/v1/company/risk?number=13508008"</pre>
@@ -195,16 +195,21 @@ footer{border-top:1px solid var(--line);background:#fff;padding:28px 0;color:var
     </div>
     <div>
       <div class="card">
-        <h3 style="margin-top:0">Endpoints</h3>
+        <h3 style="margin-top:0">Product endpoints</h3>
         <table>
           <tr><th>Endpoint</th><th>Use it for</th></tr>
-          <tr><td><code>/v1/company/risk</code></td><td>The verdict: concern, action, evidence-linked flags, coverage</td></tr>
-          <tr><td><code>/bulk</code>, <code>/compare</code></td><td>Screen up to 20 companies; invalid numbers are reported</td></tr>
-          <tr><td><code>/health</code>, <code>/decision</code></td><td>Compliance score, recommendation, red flags, strengths</td></tr>
-          <tr><td><code>/report</code></td><td>Everything in one response, including directors and PSCs</td></tr>
-          <tr><td><code>/search</code></td><td>Find a company number by name</td></tr>
+          <tr><td><code>/v1/company/risk</code></td><td><strong>Primary.</strong> Concern, action, evidence-linked flags, coverage</td></tr>
+          <tr><td><code>/v1/company/changes</code></td><td><strong>Monitoring.</strong> Ranked material changes since a date (poll; no webhooks)</td></tr>
+          <tr><td><code>/search</code></td><td>Resolve a name to a company number before risk/changes</td></tr>
         </table>
-        <p class="links" style="margin-top:14px"><a href="/openapi.json">OpenAPI 3.1</a><a href="/llms.txt">llms.txt</a><a href="/report?number=00445790">Example report</a></p>
+        <h3>Legacy / evidence (compatibility)</h3>
+        <table>
+          <tr><th>Endpoint</th><th>Note</th></tr>
+          <tr><td><code>/bulk</code>, <code>/compare</code></td><td>One-shot screen of up to 20 numbers — prefer risk+changes for agents</td></tr>
+          <tr><td><code>/health</code>, <code>/decision</code>, <code>/report</code></td><td>Same <code>assess()</code> brain; kept for existing callers</td></tr>
+          <tr><td><code>/summary</code>, <code>/filings</code>, <code>/officers</code>, <code>/psc</code></td><td>Closer to a Companies House proxy — use only when you need raw slices</td></tr>
+        </table>
+        <p class="links" style="margin-top:14px"><a href="/openapi.json">OpenAPI 3.1</a><a href="/llms.txt">llms.txt</a><a href="/sitemap.xml">Sitemap</a><a href="/metrics">Usage metrics</a></p>
       </div>
       <h3>Give it to your agent as a tool</h3>
       <pre>${esc(TOOL_DEF)}</pre>
