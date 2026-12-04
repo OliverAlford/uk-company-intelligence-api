@@ -1,9 +1,9 @@
 # Acquisition listing drafts
 
-Marketing drafts for directories and marketplaces. **Do not submit live** until Owner completes DNS bind for the preferred primary. Use the current workers.dev host only if a listing explicitly allows a temporary URL.
+Marketing drafts for directories and marketplaces. **Do not submit live** until Owner completes DNS bind for the owned primary. Use the current workers.dev host only if a listing explicitly allows a temporary URL.
 
 **Live base (temporary):** `https://company-api.ukcompanyintel.workers.dev`  
-**Planned brand (not live):** `https://ukcompanyintelligence.co.uk` · API `https://api.ukcompanyintelligence.co.uk`  
+**Owned brand (purchased, not bound):** `https://ukcompanyintelligence.com` · API `https://api.ukcompanyintelligence.com`  
 **Templates:** [`marketing/BRAND_URLS.md`](./marketing/BRAND_URLS.md) · cutover [`research/DOMAIN_CUTOVER.md`](./research/DOMAIN_CUTOVER.md)
 
 ## Positioning (one line)

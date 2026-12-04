@@ -1,9 +1,9 @@
-# Domain strategy assessment (no custom domain today)
+# Domain strategy assessment
 
 **Date:** 4 December 2026 (Europe/London)  
 **Department:** CEO + Marketing + Research + Engineering  
-**Status:** Preferred primary **approved for planning** — **Owner §3** still required to purchase / DNS / bind  
-**Planning primary:** `ukcompanyintelligence.co.uk`  
+**Status:** Primary **`ukcompanyintelligence.com` purchased** — **Owner §3** still required for DNS / bind / WA token  
+**Primary:** `ukcompanyintelligence.com`  
 **Live today:** `https://company-api.ukcompanyintel.workers.dev`  
 **Cutover pack:** [`DOMAIN_CUTOVER.md`](./DOMAIN_CUTOVER.md)  
 **Related:** [`DOMAIN_FORK_AB.md`](./DOMAIN_FORK_AB.md) · [`AUTONOMOUS_EXECUTION_POLICY.md`](../AUTONOMOUS_EXECUTION_POLICY.md)
@@ -12,7 +12,7 @@
 
 ## Context
 
-We ship product and SEO on **host-agnostic paths** (`/`, `/use-cases/*`, `/v1/...`). That was correct while pricing/domain were deferred. Lack of a **owned brand host** still caps trust, Search Console, Cache API, CF WAF/rate rules, and live directory publish.
+We ship product and SEO on **host-agnostic paths** (`/`, `/use-cases/*`, `/v1/...`). Owner has purchased the brand domain; until DNS/bind, the live host remains workers.dev, so Cache API, Search Console, and directory trust are still capped.
 
 **Non-authoritative DNS probes (4 Dec 2026):** `ukcompanyintel.co.uk` resolves (NS + A) — treat as **conflicted / do not claim** until Owner proves control. Several candidate names show no public NS (not proof of availability — verify at registrar).
 
@@ -38,7 +38,7 @@ Ranked **preferred shortlist** (Owner verifies availability/price; do not buy co
 
 | Rank | Candidate | Rationale | Risk |
 |---|---|---|---|
-| **1** | **`ukcompanyintelligence.co.uk`** | Matches product name; clear UK commercial signal; unlikely to confuse with Companies House | Longer to type; check .com/.uk defensive |
+| **1** | **`ukcompanyintelligence.com`** | **Purchased.** Matches product name; global agent-friendly TLD | Optional later: defensive `.co.uk` |
 | **2** | **`ukci.co.uk`** | Short, agent-friendly, good `api.ukci.co.uk` | Acronym collision (many “UKCI”); needs brand education |
 | **3** | **`ukcompanyrisk.co.uk`** | Outcome-led (risk/monitoring); SEO-adjacent | Narrower than full “intelligence” brand |
 | **4** | **`getukci.com`** | Global TLD; easy for international agent builders | Weaker UK trust signal alone |
@@ -58,27 +58,25 @@ Ranked **preferred shortlist** (Owner verifies availability/price; do not buy co
 
 ## 3. Primary domain recommendation
 
-**Primary brand + docs host (planning baseline):** `ukcompanyintelligence.co.uk`.  
-(`ukci.co.uk` remains a short-form alternative if Owner later prefers acronym marketing.)
+**Primary brand + docs host (Owner-confirmed):** `ukcompanyintelligence.com`.
 
-**API host:** `api.ukcompanyintelligence.co.uk` → Cloudflare Worker route for `company-api`  
-**WWW:** `www.ukcompanyintelligence.co.uk` → 301 to apex (apex canonical).
+**API host:** `api.ukcompanyintelligence.com` → Cloudflare Worker route for `company-api`  
+**WWW:** `www.ukcompanyintelligence.com` → 301 to apex (apex canonical).
 
 Keep Worker **name** `company-api` unchanged; only routes/custom domains change.
 
-**Cutover runbooks:** DNS · Cloudflare · Analytics · Search Console · Migration — see [`DOMAIN_CUTOVER.md`](./DOMAIN_CUTOVER.md).
+**Cutover runbooks + checklists:** see [`DOMAIN_CUTOVER.md`](./DOMAIN_CUTOVER.md).
 
 ---
 
-## 4. TLD recommendation: `.co.uk` vs `.com` vs other
+## 4. TLD decision: `.com` primary
 
 | TLD | Use |
 |---|---|
-| **`.co.uk` as primary** | **Recommended.** UK register product; peers (e.g. CompanyStack) use `.co.uk`; Nominet commercial zone; UK SERP/geo signal; buyer trust for KYB |
-| **`.uk`** | Register defensively; 301 → primary `.co.uk` |
-| **`.com`** | Register if cheap; 301 → primary; useful for overseas agent builders who type `.com` by habit — **not** required as primary while ICP is UK Companies House |
-| **`.dev` / `.io`** | Optional secondary for docs/playground only; weak for KYB trust as sole host |
-| **`.ai`** | Skip for v1 (cost + hype mismatch with brand voice) |
+| **`.com` as primary** | **Decided / purchased.** Global agent builders; clear brand string; Owner-owned |
+| **`.co.uk`** | Optional defensive; 301 → `.com` if purchased later (UK peer signal) |
+| **`.uk`** | Optional defensive; 301 → `.com` |
+| **`.dev` / `.io` / `.ai`** | Skip for v1 |
 
 **Rule:** One canonical hostname for humans + `api.` for the Worker. Everything else redirects.
 
@@ -86,11 +84,11 @@ Keep Worker **name** `company-api` unchanged; only routes/custom domains change.
 
 ## 5. Recommended Cloudflare DNS structure
 
-Assume primary = `ukcompanyintelligence.co.uk` (substitute if Owner picks short form).
+Assume primary = `ukcompanyintelligence.com` (substitute if Owner picks short form).
 
 | Record | Type | Target / notes |
 |---|---|---|
-| `ukcompanyintelligence.co.uk` | Proxied **A/AAAA** or **CNAME** flattening | Apex → Worker custom domain / route for marketing+docs **or** redirect-only to `www` |
+| `ukcompanyintelligence.com` | Proxied **A/AAAA** or **CNAME** flattening | Apex → Worker custom domain / route for marketing+docs **or** redirect-only to `www` |
 | `www` | CNAME (proxied) | → apex (or inverse) — single canonical |
 | `api` | CNAME (proxied) | → Worker `company-api` custom domain |
 | Optional `docs` | CNAME | Same Worker static docs **or** apex paths (`/llms.txt` stays on api or apex) |
@@ -132,7 +130,7 @@ Reasoning: monitoring + risk are already on git `main`; domain does not unblock 
 | Rank | Action | ROI / impact | Effort | Gate |
 |---|---|---|---|---|
 | **1** | Deploy current `main` (monitoring+risk live on workers.dev) | Critical product value | Low | Owner deploy |
-| **2** | **Register primary `.co.uk`** (`ukcompanyintelligence.co.uk` or `ukci.co.uk`) + defensive `.uk` | High — trust, SEO, listings | Low £ / Owner time | §3 DNS |
+| **2** | **DNS + bind** purchased `ukcompanyintelligence.com` (+ optional `.co.uk` defensive) | High — trust, SEO, listings | Low £ / Owner time | §3 DNS |
 | **3** | Bind `api.` (+ optional apex) on Cloudflare; cut marketing links | High — Cache API, WA, brand | Low–Medium | §3 |
 | **4** | Search Console + WA on brand host; update UTM base URL | High — traffic measurement | Low | After #3 |
 | **5** | Register cheap `.com` redirect if available | Medium — type-in / intl agents | Low | §3 |
@@ -144,16 +142,16 @@ Reasoning: monitoring + risk are already on git `main`; domain does not unblock 
 
 ## Answers (checklist)
 
-1. **Best names:** `ukcompanyintelligence.co.uk`, `ukci.co.uk`, `ukcompanyrisk.co.uk` (+ defensive `.uk`/`.com`).  
-2. **Primary:** `ukcompanyintelligence.co.uk` (clarity) **or** `ukci.co.uk` (brevity) — Owner pick; API on `api.<primary>`.  
-3. **TLD:** **`.co.uk` primary**; `.uk` + `.com` defensive redirects.  
+1. **Best names:** `ukcompanyintelligence.com` (owned), optional defensive `.co.uk` / `.uk`.  
+2. **Primary:** `ukcompanyintelligence.com`; API on `api.ukcompanyintelligence.com`.  
+3. **TLD:** **`.com` primary** (purchased); `.co.uk`/`.uk` defensive redirects if bought.  
 4. **CF DNS:** proxied apex/www + `api` → Worker; WA + certs on brand host.  
-5. **When:** **Soon after deploy** — not a coding blocker, but **yes before public acquisition / monetisation push**.
+5. **When:** **Bind soon after deploy** — purchase done; DNS/bind before public acquisition push.
 
 ---
 
 ## Explicit non-actions for agents
 
-- Do not purchase domains, change DNS, or claim `ukcompanyintel.co.uk`.  
-- Do not update live listing submissions to a final brand until Owner confirms.  
+- Do not change DNS, bind custom domains, or claim `ukcompanyintel.co.uk`.  
+- Do not update live listing submissions to the brand host until Owner confirms bind.  
 - Keep building host-agnostic paths until cutover day.

@@ -11,7 +11,7 @@
 | Merge open green PRs (#15–#22+) into `main` | Human/reviewer merge (agents cannot merge) |
 | Production `wrangler deploy` | Promote after merge |
 | Pricing, x402, DNS purchase/bind, secrets, billing, WA token value | Owner §3 |
-| Live brand directory submit | After DNS bind (`ukcompanyintelligence.co.uk`) |
+| Live brand directory submit | After DNS bind (`ukcompanyintelligence.com` purchased) |
 | Automerge token + Allow auto-merge | Owner settings (workflow no-ops without) |
 
 ## Active queue (Auto) — ordered by ROI then dept
@@ -68,9 +68,10 @@
 | 48 | T051 | QA | QA | XSS / CSV formula injection suites keep green | Done (PR #19) |
 | 49 | T094 | QA | QA | Visual regression screenshots refresh | Done (PR #19; live shots after deploy) |
 | 50 | T028 | Product | Engineering | WA beacon hook (token placeholder only) | Next / soft-block on Owner token |
-| 51 | DOM | Research+CEO | Research | Domain strategy + cutover pack (DNS/CF/WA/GSC/migration) | Done (this PR; §3 exec Owner) |
+| 51 | DOM | Research+CEO | Research | Domain strategy + cutover pack (DNS/CF/WA/GSC/migration) | Done; retargeted to `.com` purchased |
 | 52 | AUTO | Engineering | Engineering | Automerge policy + workflow (no-op without token) | Done (this PR) |
-| 53 | MKT | Marketing | Marketing | Brand URL templates for `ukcompanyintelligence.co.uk` | Done (this PR) |
+| 53 | MKT | Marketing | Marketing | Brand URL templates for `ukcompanyintelligence.com` | Done (purchased; bind pending) |
+| 53b | DOM | CEO | Research | CF / Analytics / GSC checklists + priority matrix | Done (this commit) |
 | 54 | SEO | Product | Engineering | Lander dual CTA (risk + changes) | Done (this PR) |
 | 55 | T095 | Product | Engineering | Absolute sitemap locs when brand host live | Blocked (§3 cutover) |
 | 56 | T096 | Marketing | Marketing | Switch live UTM base post-cutover | Blocked (§3) |

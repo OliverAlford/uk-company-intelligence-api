@@ -4,7 +4,7 @@
 **Updated:** 4 December 2026 (Europe/London) — domain cutover planning  
 **Rule:** Every task has an owning department: Engineering, Marketing, Quality, or Research.  
 **Detail backlog:** [`BACKLOG_100.md`](./BACKLOG_100.md) · **Queue:** [`CONTINUOUS_EXECUTION_QUEUE.md`](./CONTINUOUS_EXECUTION_QUEUE.md)  
-**CEO priority lock:** Product quality → traffic/SEO → analytics → automation (pricing/x402 still deferred; domain **planning** primary = `ukcompanyintelligence.co.uk`, bind still Owner §3).
+**CEO priority lock:** Product quality → traffic/SEO → analytics → automation (pricing/x402 still deferred; primary **`ukcompanyintelligence.com` purchased**, DNS/bind still Owner §3).
 
 Status legend: `Done` · `In PR` · `Next` · `Blocked (Owner)` · `Later`
 
@@ -52,7 +52,7 @@ Ship without Owner pricing/x402/domain decisions.
 
 | ID | Task | Owner | Status |
 |---|---|---|---|
-| W2-01 | Custom-domain Worker route + Cache API (`ukcompanyintelligence.co.uk`) | Engineering | Blocked (Owner DNS) — cutover pack ready |
+| W2-01 | Custom-domain Worker route + Cache API (`ukcompanyintelligence.com`) | Engineering | Blocked (Owner DNS/bind) — domain purchased; checklists ready |
 | W2-02 | Per-client rate limiting | Engineering | Later → after domain/auth |
 | W2-03 | x402 preview on risk + changes | Engineering | Blocked (price/wallet/facilitator) |
 | W2-04 | Full payment E2E pack (success/fail/replay) | Quality | Blocked (payments) |

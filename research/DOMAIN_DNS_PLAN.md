@@ -1,22 +1,22 @@
-# DNS implementation plan — `ukcompanyintelligence.co.uk`
+# DNS implementation plan — `ukcompanyintelligence.com`
 
 **Dept:** Engineering + Research · **Date:** 4 December 2026 (Europe/London)  
-**Gate:** Owner §3 (registrar, nameservers, DNS records)  
-**Primary:** `ukcompanyintelligence.co.uk`  
+**Gate:** Owner §3 (nameservers, DNS records) — **purchase complete**  
+**Primary:** `ukcompanyintelligence.com` (Owner-owned)  
 **Index:** [`DOMAIN_CUTOVER.md`](./DOMAIN_CUTOVER.md)
 
 ---
 
 ## Goal
 
-Point the brand zone at Cloudflare so `api.` (and apex/`www`) terminate on Worker `company-api` with CF-managed TLS.
+Point the owned `.com` zone at Cloudflare so `api.` and apex/`www` terminate on Worker `company-api` with CF-managed TLS.
 
 ## Pre-conditions
 
-| Check | Owner |
+| Check | Status |
 |---|---|
-| Domain available / purchased at Nominet-accredited registrar | §3 |
-| Cloudflare account that already owns Worker `company-api` | Existing |
+| `ukcompanyintelligence.com` purchased | **Done (Owner)** |
+| Cloudflare account owns Worker `company-api` | Existing |
 | Do **not** touch or claim `ukcompanyintel.co.uk` | Hard rule |
 
 ## Recommended zone layout
@@ -26,46 +26,42 @@ Use **Cloudflare as authoritative DNS** (change NS at registrar to CF-assigned n
 | Name | Type | Proxy | Target / value | Purpose |
 |---|---|---|---|---|
 | `@` (apex) | AAAA/A or CNAME flatten | Proxied (orange) | Worker custom domain / CF Worker route | Canonical HTML + docs |
-| `www` | CNAME | Proxied | `ukcompanyintelligence.co.uk` | Redirect source → apex |
+| `www` | CNAME | Proxied | `ukcompanyintelligence.com` | Redirect source → apex |
 | `api` | CNAME | Proxied | Worker custom hostname for `company-api` | API + landers on brand host |
-| Optional `docs` | CNAME | Proxied | Same as apex or `api` | Only if split docs later — prefer paths on apex/`api` for v1 |
+| Optional `docs` | CNAME | Proxied | Same as apex or `api` | Prefer paths on apex/`api` for v1 |
 
-**Canonical choice:** apex is canonical; `www` → 301 apex. Do not run two competing content hosts.
+**Canonical:** apex; `www` → 301 apex.
 
 ### Email (optional, later)
 
-| Name | Type | Notes |
-|---|---|---|
-| MX / SPF / DKIM | As provider requires | Cloudflare Email Routing **or** Google Workspace — not required for API launch |
-| TXT `_dmarc` | Later | After mailbox decision |
+MX / SPF / DKIM only after mailbox decision. Never put `CH_API_KEY` in TXT.
 
-Do **not** put `CH_API_KEY` or any secret in TXT records.
+## Registrar / DNS steps (Owner) — purchase already done
 
-## Registrar steps (Owner)
-
-1. Buy `ukcompanyintelligence.co.uk` (and cheap `.uk` / `.com` defensives if available at retail).  
+1. ~~Buy domain~~ **Done.**  
 2. Add zone in Cloudflare → copy assigned NS.  
 3. At registrar, set NS to Cloudflare; wait for delegation.  
-4. Create records in table above **after** Worker custom domains exist (or add CF custom domains first so certs issue cleanly — see Cloudflare plan).  
-5. Enable DNSSEC in Cloudflare once records stable (~24–48h after cutover).
+4. Attach Worker custom domains (CF checklist) so records/certs issue cleanly.  
+5. Optional: buy `ukcompanyintelligence.co.uk` / `.uk` at retail → 301 to `.com`.  
+6. Enable DNSSEC once records stable (~24–48h after bind).
 
-## Validation checklist (post-NS)
+## Validation
 
 ```text
-dig NS ukcompanyintelligence.co.uk +short          # CF nameservers
-dig A api.ukcompanyintelligence.co.uk +short       # CF anycast (proxied)
-dig AAAA api.ukcompanyintelligence.co.uk +short
-curl -sSI https://api.ukcompanyintelligence.co.uk/status
-curl -sSI https://ukcompanyintelligence.co.uk/
-curl -sSI https://www.ukcompanyintelligence.co.uk/  # expect 301 → apex
+dig NS ukcompanyintelligence.com +short
+dig A api.ukcompanyintelligence.com +short
+dig AAAA api.ukcompanyintelligence.com +short
+curl -sSI https://api.ukcompanyintelligence.com/status
+curl -sSI https://ukcompanyintelligence.com/
+curl -sSI https://www.ukcompanyintelligence.com/  # expect 301 → apex
 ```
 
-## Agent-safe prep (no §3)
+## Agent-safe prep
 
-- Keep paths host-agnostic (`/`, `/use-cases/*`, `/v1/...`).  
-- Document future base URLs in Marketing templates as **planned**, not live.  
-- Do not change live OpenAPI `servers` URL until migration day (see migration plan).
+- Paths stay host-agnostic until migration day.  
+- Marketing templates use **planned** `.com` URLs — not live submits.  
+- Do not change OpenAPI `servers` until bind validated.
 
 ## Rollback
 
-Revert NS to registrar parking **or** delete CF custom domain and leave workers.dev as sole public host. Keep workers.dev route always available as emergency fallback.
+Leave or remove CF custom domains; keep workers.dev as sole public host.

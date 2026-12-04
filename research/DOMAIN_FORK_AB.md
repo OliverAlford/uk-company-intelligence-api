@@ -1,27 +1,29 @@
 # Domain fork A/B recommendation (advice only)
 
 **Department:** Research · **Date:** 3 December 2026 (Europe/London)  
-**Updated:** 4 December 2026 — see full strategy [`DOMAIN_STRATEGY_ASSESSMENT.md`](./DOMAIN_STRATEGY_ASSESSMENT.md)  
-**Owner decision:** DNS / domain finalisation — **do not execute**
+**Updated:** 4 December 2026 — primary **`ukcompanyintelligence.com` purchased**  
+**Owner remaining:** DNS / bind — **do not execute from agents**  
+**Cutover:** [`DOMAIN_CUTOVER.md`](./DOMAIN_CUTOVER.md)
 
 ## Fork A — if brand domain is controlled
 
 Use `api.` (or apex) on the owned brand host so Cache API + CF rate rules work. Prefer pattern peers use (`api.*`).
 
-## Fork B — if `ukcompanyintel.co.uk` is conflicted / unavailable (**active planning baseline**)
+**Status:** Owner owns `ukcompanyintelligence.com` → proceed Fork A on that host (NS + Worker bind still outstanding).
 
-`ukcompanyintel.co.uk` still resolves publicly (NS + A as of 4 Dec 2026). Unless Owner proves control → **Fork B**: register **`ukcompanyintelligence.co.uk`** (CEO preferred primary), keep Worker name `company-api`, redirect marketing later. Do not fight a colliding registrant. Full cutover pack: [`DOMAIN_CUTOVER.md`](./DOMAIN_CUTOVER.md).
+## Fork B — `ukcompanyintel.co.uk` conflicted / unavailable
+
+`ukcompanyintel.co.uk` still resolves publicly (NS + A as of 4 Dec 2026). Do not fight that registrant. Fork B outcome **achieved** via owned **`ukcompanyintelligence.com`**.
 
 ## Research note
 
-Historical brand-collision finding on `ukcompanyintel.co.uk` (Rapid Agentic Development Ltd) should be re-verified by Owner in registrar/WHOIS before purchase or claim.
+Historical brand-collision finding on `ukcompanyintel.co.uk` (Rapid Agentic Development Ltd) remains: do not claim it.
 
-## Recommendation to Owner
+## Recommendation to Owner (next)
 
-1. Confirm control of any `ukcompanyintel*` domain  
-2. Proceed Fork B: purchase **`ukcompanyintelligence.co.uk`** (see DNS plan)  
-3. Prioritise registration **soon after** Worker deploy — before directory/PH submit  
-4. Follow [`DOMAIN_CUTOVER.md`](./DOMAIN_CUTOVER.md) (CF bind → WA → Search Console → migration)  
-5. Only then publish live directory listings  
+1. Deploy latest `main` to `company-api`  
+2. Point `ukcompanyintelligence.com` NS to Cloudflare; attach `api.` + apex  
+3. Follow Cloudflare / Analytics / GSC checklists in the cutover pack  
+4. Then publish live directory listings  
 
-Until then: host-agnostic SEO paths on workers.dev are correct.
+Until bind: host-agnostic SEO paths on workers.dev remain correct.

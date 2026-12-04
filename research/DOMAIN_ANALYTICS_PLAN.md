@@ -2,8 +2,8 @@
 
 **Dept:** Marketing + Engineering + QA · **Date:** 4 December 2026 (Europe/London)  
 **Gate:** Owner §3 for Web Analytics **token value**; measurement design is Auto  
-**Primary host:** `ukcompanyintelligence.co.uk` (+ `api.` for API traffic)  
-**Index:** [`DOMAIN_CUTOVER.md`](./DOMAIN_CUTOVER.md) · store traffic plans
+**Primary host (purchased):** `ukcompanyintelligence.com` (+ `api.` for API traffic)  
+**Checklist:** [`DOMAIN_ANALYTICS_CHECKLIST.md`](./DOMAIN_ANALYTICS_CHECKLIST.md) · **Index:** [`DOMAIN_CUTOVER.md`](./DOMAIN_CUTOVER.md)
 
 ---
 
@@ -20,7 +20,7 @@
 ## Owner steps (Web Analytics)
 
 1. Cloudflare → **Web Analytics** → Add site.  
-2. Hostname: **`ukcompanyintelligence.co.uk`** (and optionally `api.ukcompanyintelligence.co.uk` if WA allows multi-host / second site).  
+2. Hostname: **`ukcompanyintelligence.com`** (and optionally `api.ukcompanyintelligence.com` if WA allows multi-host / second site).  
 3. Copy site token / beacon snippet to Engineering via Owner-approved secret channel (not chat paste into public PR).  
 4. Engineering wires beacon **only** into HTML (`home.ts`, `landers.ts`) behind env/placeholder — never into JSON bodies.  
 5. CSP: allow WA script host (`static.cloudflareinsights.com` or current CF docs) on HTML responses only; keep JSON `default-src 'none'`.  

@@ -1,9 +1,9 @@
-# Domain migration plan — workers.dev → `ukcompanyintelligence.co.uk`
+# Domain migration plan — workers.dev → `ukcompanyintelligence.com`
 
 **Dept:** CEO + Engineering + Marketing + QA · **Date:** 4 December 2026 (Europe/London)  
 **Gate:** Owner §3 cutover; agents prepare only  
 **From:** `https://company-api.ukcompanyintel.workers.dev`  
-**To:** `https://ukcompanyintelligence.co.uk` (humans) + `https://api.ukcompanyintelligence.co.uk` (agents)  
+**To:** `https://ukcompanyintelligence.com` (humans) + `https://api.ukcompanyintelligence.com` (agents)  
 **Index:** [`DOMAIN_CUTOVER.md`](./DOMAIN_CUTOVER.md)
 
 ---
@@ -28,8 +28,8 @@
 
 ### Phase 1 — Domain live (Owner §3)
 
-1. Register primary (+ defensives).  
-2. Cloudflare DNS + custom domains (DNS + CF plans).  
+1. ~~Register primary~~ **`ukcompanyintelligence.com` purchased.** Optional: defensive `.co.uk` / `.uk`.  
+2. Cloudflare DNS + custom domains (DNS plan + Cloudflare checklist).  
 3. Validate `/status`, risk, changes, landers on `api.` and apex.  
 4. Quality Go for “brand host serving production Worker”.
 
@@ -43,7 +43,7 @@
 
 | Surface | Change |
 |---|---|
-| `src/openapi.ts` `servers` | `https://api.ukcompanyintelligence.co.uk` |
+| `src/openapi.ts` `servers` | `https://api.ukcompanyintelligence.com` |
 | `src/pages/llms.ts` | Brand API base |
 | Homepage curl examples | Brand API base |
 | Sitemap `<loc>` | Absolute brand URLs |
@@ -73,7 +73,7 @@ Owner-approved live submits (RapidAPI, MCP dirs, Show HN, PH) using UTM’d bran
 [ ] GET /status on api + apex
 [ ] GET /v1/company/risk?number=13508008 → severe / escalate
 [ ] GET /v1/company/changes?number=13508008&since=2020-01-01
-[ ] npm run probes -- --base https://api.ukcompanyintelligence.co.uk --strict
+[ ] npm run probes -- --base https://api.ukcompanyintelligence.com --strict
 [ ] Sitemap + robots reachable
 [ ] WA receiving hits (if token live)
 [ ] GSC property verified + sitemap submitted

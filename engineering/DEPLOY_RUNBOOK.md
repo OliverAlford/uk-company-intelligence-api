@@ -17,13 +17,13 @@
 
 ## Brand domain (Owner §3 — after bind)
 
-Planning primary: `ukcompanyintelligence.co.uk` · API: `api.ukcompanyintelligence.co.uk`  
-Full runbooks: [`../research/DOMAIN_CUTOVER.md`](../research/DOMAIN_CUTOVER.md)
+Owned primary: `ukcompanyintelligence.com` (purchased) · API: `api.ukcompanyintelligence.com`  
+Bind still Owner §3. Full runbooks: [`../research/DOMAIN_CUTOVER.md`](../research/DOMAIN_CUTOVER.md) · checklist [`../research/DOMAIN_CLOUDFLARE_CHECKLIST.md`](../research/DOMAIN_CLOUDFLARE_CHECKLIST.md)
 
 After custom domains are attached:
 
 ```text
-npm run probes -- --base https://api.ukcompanyintelligence.co.uk --strict
+npm run probes -- --base https://api.ukcompanyintelligence.com --strict
 ```
 
 Keep `workers.dev` as fallback until migration Phase 4.

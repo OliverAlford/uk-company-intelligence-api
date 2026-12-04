@@ -3,8 +3,8 @@
 **Dept:** Engineering · **Date:** 4 December 2026 (Europe/London)  
 **Gate:** Owner §3 (custom domains, DNS, optional paid WAF features)  
 **Worker name:** `company-api` (unchanged)  
-**Primary:** `ukcompanyintelligence.co.uk` · **API host:** `api.ukcompanyintelligence.co.uk`  
-**Index:** [`DOMAIN_CUTOVER.md`](./DOMAIN_CUTOVER.md)
+**Primary (purchased):** `ukcompanyintelligence.com` · **API host:** `api.ukcompanyintelligence.com`  
+**Checklist:** [`DOMAIN_CLOUDFLARE_CHECKLIST.md`](./DOMAIN_CLOUDFLARE_CHECKLIST.md) · **Index:** [`DOMAIN_CUTOVER.md`](./DOMAIN_CUTOVER.md)
 
 ---
 
@@ -16,26 +16,26 @@ Bind brand hostnames to the existing Worker so Cache API, TLS, optional rate rul
 
 ```
 Browser / agent
-  → https://api.ukcompanyintelligence.co.uk/*     → Worker company-api
-  → https://ukcompanyintelligence.co.uk/*         → Worker company-api (same)
-  → https://www.ukcompanyintelligence.co.uk/*     → 301 → apex
+  → https://api.ukcompanyintelligence.com/*     → Worker company-api
+  → https://ukcompanyintelligence.com/*         → Worker company-api (same)
+  → https://www.ukcompanyintelligence.com/*     → 301 → apex
   → https://company-api.ukcompanyintel.workers.dev → keep as preview/fallback
 ```
 
 Serving HTML landers and JSON API from the **same Worker** on both apex and `api.` is fine for v1 (host-agnostic routes). Prefer advertising:
 
-- Humans / SEO: `https://ukcompanyintelligence.co.uk`
-- Agents / curl / OpenAPI server URL: `https://api.ukcompanyintelligence.co.uk`
+- Humans / SEO: `https://ukcompanyintelligence.com`
+- Agents / curl / OpenAPI server URL: `https://api.ukcompanyintelligence.com`
 
 ## Owner steps (Cloudflare dashboard)
 
 1. **Workers & Pages → `company-api` → Settings → Domains & Routes**  
-   - Add custom domain: `api.ukcompanyintelligence.co.uk`  
-   - Add custom domain: `ukcompanyintelligence.co.uk` (apex)  
+   - Add custom domain: `api.ukcompanyintelligence.com`  
+   - Add custom domain: `ukcompanyintelligence.com` (apex)  
 2. Confirm CF creates proxied DNS records (or add manually per DNS plan).  
 3. **SSL/TLS:** Full (strict); Universal SSL / managed certs on custom hostnames.  
 4. **Redirect Rules** (or Workers route helper):  
-   - `www.ukcompanyintelligence.co.uk/*` → `301` `https://ukcompanyintelligence.co.uk/$1`  
+   - `www.ukcompanyintelligence.com/*` → `301` `https://ukcompanyintelligence.com/$1`  
 5. **Cache:** HTML landers already send Cache-Control; Cache API becomes meaningful off workers.dev.  
 6. **Optional free/cheap:** Bot Fight Mode careful with API clients; prefer path-based rate limiting on `/v1/*` only after measurement.  
 7. **Never:** delete Worker, change account ownership, rotate `CH_API_KEY` without §3 rotation plan, touch `wild-glade-df70`.
@@ -63,9 +63,9 @@ Optional later (Owner): `routes` in wrangler for zone — dashboard custom domai
 
 ```text
 npx wrangler deployments list   # Owner laptop with auth
-curl -sS https://api.ukcompanyintelligence.co.uk/v1/company/risk?number=13508008 | head
-curl -sS https://api.ukcompanyintelligence.co.uk/metrics
-npm run probes -- --base https://api.ukcompanyintelligence.co.uk --strict
+curl -sS https://api.ukcompanyintelligence.com/v1/company/risk?number=13508008 | head
+curl -sS https://api.ukcompanyintelligence.com/metrics
+npm run probes -- --base https://api.ukcompanyintelligence.com --strict
 ```
 
 ## Explicit non-actions for agents

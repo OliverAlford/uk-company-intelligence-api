@@ -81,7 +81,7 @@ These are **process** requirements, not Owner approval:
 
 ## 5. Deferred Owner product decisions (prep OK, ship gated)
 
-Pricing and x402 enablement remain **Owner decisions**. Domain **planning primary** is `ukcompanyintelligence.co.uk` (cutover pack in `research/DOMAIN_CUTOVER.md`); **purchase / DNS / bind** remain §3.
+Pricing and x402 enablement remain **Owner decisions**. Domain primary **`ukcompanyintelligence.com` is purchased** (cutover pack in `research/DOMAIN_CUTOVER.md`); **DNS / bind / WA token** remain §3.
 
 Departments MAY:
 

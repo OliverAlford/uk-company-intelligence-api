@@ -21,9 +21,10 @@ Optional: `utm_content` for A/B creatives (`cta_try`, `cta_openapi`, `cta_change
 
 `https://company-api.ukcompanyintel.workers.dev`
 
-**Planned (after Owner DNS bind) — do not use in live submits yet:**
+**Owned primary (after Owner DNS bind) — do not use in live submits yet:**
 
-`https://ukcompanyintelligence.co.uk` (landers) · `https://api.ukcompanyintelligence.co.uk` (API / llms / OpenAPI)
+`https://ukcompanyintelligence.com` (landers) · `https://api.ukcompanyintelligence.com` (API / llms / OpenAPI)  
+Domain purchased; bind still Owner §3.
 
 See [`BRAND_URLS.md`](./BRAND_URLS.md) for full templates.
 
