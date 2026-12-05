@@ -918,6 +918,20 @@ export const LANDERS: Record<string, string> = {
 <li>Not affiliated with Companies House. Free during beta.</li>
 </ul>`,
   }),
+  "/guides/uk-company-health-api": page({
+    path: "/guides/uk-company-health-api",
+    title: "UK company health API | UK Company Intelligence",
+    description:
+      "Filing-compliance health for UK companies: score (or null when not active), risk, recommendation, and per-check explanations — same assess() as risk.",
+    h1: "Company health and filing compliance",
+    body: `<ul>
+<li><code>GET /health?number=…</code> returns score (0–100, or <code>null</code> when not active), risk, recommendation, and per-check explanations.</li>
+<li>Same scoring brain as <code>/v1/company/risk</code> — liquidation and other not-active statuses are never Low or Proceed.</li>
+<li>Prefer risk for concern/action + coverage; use health when your agent expects the legacy score/recommendation shape.</li>
+<li>Related: <a href="/guides/uk-company-decision-api">decision</a>, <a href="/guides/liquidation-never-low-risk">never Low</a>, <a href="/guides/uk-company-overdue-accounts-api">overdue accounts</a>.</li>
+<li>Not a credit score. Not affiliated with Companies House. Free during beta.</li>
+</ul>`,
+  }),
 };
 
 export const SITEMAP_XML = `<?xml version="1.0" encoding="UTF-8"?>

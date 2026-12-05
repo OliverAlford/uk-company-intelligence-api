@@ -46,6 +46,7 @@
 | `/guides/uk-company-decision-api` | decision + strengths/red-flags shape |
 | `/guides/uk-company-alerts-api` | current alerts / strike-off + insolvency filings |
 | `/guides/uk-company-filing-history-api` | recent filing-history items (/filings) |
+| `/guides/uk-company-health-api` | filing-compliance health (/health) |
 
 ## Owner verify after redeploy
 

@@ -60,6 +60,7 @@
 | 52 | uk company decision api | product | Transactional | `/guides/uk-company-decision-api` |
 | 53 | uk company alerts api | product | Transactional | `/guides/uk-company-alerts-api` |
 | 54 | uk company filing history api | product | Transactional | `/guides/uk-company-filing-history-api` |
+| 55 | uk company health api | product | Transactional | `/guides/uk-company-health-api` |
 
 ## Next Research actions
 1. Manual SERP spot-check wave-3 keywords after GSC impressions appear  
