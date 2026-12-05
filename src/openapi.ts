@@ -235,6 +235,7 @@ export const OPENAPI_SPEC = {
     "/guides/uk-company-search-api": { get: { tags: ["Meta"], operationId: "getGuideUkCompanySearchApi", summary: "SEO guide: UK company search API for agents", responses: { "200": ok("HTML", { type: "string" }, "text/html") } } },
     "/guides/uk-psc-change-monitoring": { get: { tags: ["Meta"], operationId: "getGuidePscChangeMonitoring", summary: "SEO guide: UK PSC change monitoring", responses: { "200": ok("HTML", { type: "string" }, "text/html") } } },
     "/guides/uk-officer-appointment-api": { get: { tags: ["Meta"], operationId: "getGuideOfficerAppointmentApi", summary: "SEO guide: UK officer appointment API", responses: { "200": ok("HTML", { type: "string" }, "text/html") } } },
+    "/guides/liquidation-never-low-risk": { get: { tags: ["Meta"], operationId: "getGuideLiquidationNeverLow", summary: "SEO guide: liquidation is never Low risk", responses: { "200": ok("HTML", { type: "string" }, "text/html") } } },
   },
   components: {
     parameters: {

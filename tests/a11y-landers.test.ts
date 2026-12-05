@@ -61,6 +61,7 @@ describe("lander accessibility smoke", () => {
     expect(LANDERS["/guides/uk-company-search-api"]).toBeTruthy();
     expect(LANDERS["/guides/uk-psc-change-monitoring"]).toBeTruthy();
     expect(LANDERS["/guides/uk-officer-appointment-api"]).toBeTruthy();
+    expect(LANDERS["/guides/liquidation-never-low-risk"]).toBeTruthy();
     expect(LANDERS["/guides/uk-company-filing-changes-api"]).toContain("filing changes");
     expect(LANDERS["/guides/uk-company-receivership-check"]).toContain("receivership");
     expect(LANDERS["/guides/uk-voluntary-strike-off-check"]).toContain("strike-off");
@@ -77,6 +78,7 @@ describe("lander accessibility smoke", () => {
     expect(LANDERS["/guides/uk-company-search-api"]).toContain("/search");
     expect(LANDERS["/guides/uk-psc-change-monitoring"]).toContain("PSC");
     expect(LANDERS["/guides/uk-officer-appointment-api"]).toContain("officer");
+    expect(LANDERS["/guides/liquidation-never-low-risk"]).toContain("never");
     expect(LANDERS["/guides/uk-company-intelligence-api"]).toContain("/v1/company/risk");
     expect(LANDERS["/guides/uk-counterparty-risk-api"]).toContain("counterparty");
     expect(LANDERS["/guides/uk-company-dissolved-check"]).toContain("dissolved");

@@ -23,22 +23,22 @@
 | T001 | 1 | Marketing | Maintain payment-honest ICP freeze | Marketing | Yes | Done | Done POSITIONING_ICP |
 | T002 | 1 | Marketing | Ship host-agnostic SEO landers to production (CTA to risk/changes) | Marketing | Yes | Done | Tip live; PR #26 adds more landers pending merge+redeploy |
 | T003 | 1 | Product | Keep /v1/company/risk liquidation invariant rock-solid | Engineering | Yes | Done | Live |
-| T004 | 1 | Product | Merge & deploy Wave 1 changes + metrics + SEO landers | Engineering | Yes | In PR | In PR #7/#9 |
+| T004 | 1 | Product | Merge & deploy Wave 1 changes + metrics + SEO landers | Engineering | Yes | Done | Tip live; #26 expands landers |
 | T005 | 1 | QA | CI green gate on every PR | QA | Yes | In PR | In PR #5/#7/#9 |
-| T006 | 1 | QA | Honesty lint in CI | QA | Yes | In PR | In PR #9 |
+| T006 | 1 | QA | Honesty lint in CI | QA | Yes | Done | CI honesty job |
 | T007 | 1 | QA | Liquidation never Proceed regression pack | QA | Yes | Done | Live tests |
 | T008 | 1 | Research | Weekly CompanyStack competitor delta | Research | Yes | Done | Done week-0 |
 | T009 | 2 | Marketing | Comparison pages: CH vs UKCI, Endole / Creditsafe / D&B alternatives | Marketing | Yes | In PR | Tip + #26 compare set |
 | T010 | 2 | Marketing | Directory listing paste-packs (RapidAPI, awesome-lists, MCP indexes) | Marketing | Yes | Done | marketing/ACQUISITION_PASTE_PACKS.md |
 | T011 | 2 | Marketing | Live directory submit — wait for domain | Marketing | No | Blocked | Owner domain |
 | T012 | 2 | Marketing | UTM conventions for all listing/outbound links | Marketing | Yes | Done | marketing/UTM_CONVENTIONS.md |
-| T013 | 2 | Product | Demote raw CH-proxy routes in homepage/docs | Engineering | Yes | In PR | In PR #9 |
+| T013 | 2 | Product | Demote raw CH-proxy routes in homepage/docs | Engineering | Yes | Done | Tip homepage |
 | T014 | 2 | Product | Deploy runbook one-pager for Owner promote | Engineering | Yes | Done | engineering/DEPLOY_RUNBOOK.md |
 | T015 | 2 | Product | OpenAPI + llms.txt always match router | Engineering | Yes | Done | CI sync tests  |
-| T016 | 2 | Product | Production /metrics path counters live + documented | Engineering | Yes | In PR | In PR #9 |
+| T016 | 2 | Product | Production /metrics path counters live + documented | Engineering | Yes | Done | Tip /metrics live |
 | T017 | 2 | QA | Add /metrics to live probes | QA | Yes | Done | scripts/live-probes.mjs |
-| T018 | 2 | QA | Block merge on honesty lint failure | QA | Yes | In PR | In PR #9 |
-| T019 | 2 | QA | Live probes + --strict post-deploy | QA | Yes | In PR | In PR #7 |
+| T018 | 2 | QA | Block merge on honesty lint failure | QA | Yes | Done | CI honesty job |
+| T019 | 2 | QA | Live probes + --strict post-deploy | QA | Yes | Done | scripts/live-probes.mjs |
 | T020 | 2 | QA | Release checklist Go/No-Go discipline | QA | Yes | Done | Done doc |
 | T021 | 2 | Research | Facilitator options memo refresh | Research | Yes | Done | Done v0 |
 | T022 | 2 | Research | GDPR network checklist maintain Pass/Fail | Research | Yes | Done | research/GDPR_NETWORK_CHECKLIST.md (Fail until Owner) |
@@ -51,9 +51,9 @@
 | T029 | 3 | Product | Feature-flag scaffold for future payments (off by default) | Engineering | Yes | Done | engineering/PAYMENTS_FLAG.md |
 | T030 | 3 | Product | Per-request upstream call budget dashboards via /metrics | Engineering | Yes | Done | /metrics upstream.* by pathname |
 | T031 | 3 | Product | Usage analytics: durable counters design (no PII) | Engineering | Yes | Done | engineering/DURABLE_COUNTERS_DESIGN.md |
-| T032 | 3 | QA | Changes endpoint contract tests maintain | QA | Yes | In PR | In PR #7 |
+| T032 | 3 | QA | Changes endpoint contract tests maintain | QA | Yes | Done | Tip + tests |
 | T033 | 3 | QA | Document known unverified live cases from handover | QA | Yes | Done | qa/UNVERIFIED_LIVE_CASES.md |
-| T034 | 3 | QA | Flag coverage: churn, charges, name change | QA | Yes | In PR | In PR #7 |
+| T034 | 3 | QA | Flag coverage: churn, charges, name change | QA | Yes | Done | Tip + tests |
 | T035 | 3 | QA | Strike-off / Gazette live verification pack | QA | Yes | Done | qa/STRIKE_OFF_VERIFICATION.md |
 | T036 | 3 | Research | Domain fork A/B recommendation pack | Research | Yes | Done | research/DOMAIN_FORK_AB.md  |
 | T037 | 3 | Research | MCP marketplace landscape note | Research | Yes | Done | research/MCP_MARKETPLACE.md  |
@@ -66,7 +66,7 @@
 | T044 | 4 | Product | Cache-Control tuning for HTML landers vs API JSON | Engineering | Yes | Done | landers max-age 3600  |
 | T045 | 4 | Product | MCP server wrapper for risk + changes | Engineering | Yes | Done | mcp/server.mjs + README + test |
 | T046 | 4 | Product | Rate-limit design doc + stub headers (implement after domain) | Engineering | Yes | Done | design + X-UKCI-Client-RateLimit stub |
-| T047 | 4 | Product | Robots/sitemap keep host-agnostic as landers grow | Engineering | Yes | In PR | In PR #9 |
+| T047 | 4 | Product | Robots/sitemap keep host-agnostic as landers grow | Engineering | Yes | Done | Tip; grows with #26 |
 | T048 | 4 | QA | Metrics disclaimer test (no PII in /metrics) | QA | Yes | Done | tests/metrics.test.ts  |
 | T049 | 4 | QA | OpenAPI↔router drift test keep failing closed | QA | Yes | Done | qa/OPENAPI_ROUTER_DRIFT.md |
 | T050 | 4 | QA | Upstream 429/502/504 mapping tests | QA | Yes | Done | qa/UPSTREAM_ERROR_MAPPING.md |
@@ -105,7 +105,7 @@
 | T083 | 7 | Product | /v1/company/network design after GDPR pass | Engineering | Yes | Todo | Blocked — checklist Fail until Owner Pass |
 | T084 | 7 | Product | /v1/company/ownership PSC chain spike plan | Engineering | Yes | Done | engineering/OWNERSHIP_SPIKE_PLAN.md |
 | T085 | 7 | QA | Accessibility smoke on homepage | QA | Yes | Done | tests/a11y-home.test.ts + home fixes |
-| T086 | 7 | QA | PR template requires Quality evidence | QA | Yes | In PR | In PR #9 |
+| T086 | 7 | QA | PR template requires Quality evidence | QA | Yes | Done | .github PR template |
 | T087 | 7 | Research | Academic/open datasets for distress signals | Research | Yes | Done | research/DISTRESS_DATASETS.md |
 | T088 | 7 | Research | Browser vs agent traffic hypothesis note | Research | Yes | Done | research/BROWSER_VS_AGENT_TRAFFIC.md |
 | T089 | 8 | Marketing | 404/pricing honest microcopy review | Marketing | Yes | Done | payments_not_available code |

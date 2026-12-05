@@ -49,6 +49,7 @@
 | 41 | uk company search api | product | Transactional | `/guides/uk-company-search-api` |
 | 42 | uk psc change monitoring api | product | Transactional | `/guides/uk-psc-change-monitoring` |
 | 43 | uk officer appointment api | product | Transactional | `/guides/uk-officer-appointment-api` |
+| 44 | liquidation never low risk api | product | Informational | `/guides/liquidation-never-low-risk` |
 
 ## Next Research actions
 1. Manual SERP spot-check wave-3 keywords after GSC impressions appear  

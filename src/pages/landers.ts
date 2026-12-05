@@ -764,6 +764,20 @@ export const LANDERS: Record<string, string> = {
 <li>Not affiliated with Companies House. Free during beta.</li>
 </ul>`,
   }),
+  "/guides/liquidation-never-low-risk": page({
+    path: "/guides/liquidation-never-low-risk",
+    title: "Liquidation is never Low risk | UK Company Intelligence",
+    description:
+      "One assessment rule for agents: UK companies in liquidation, administration, or other not-active statuses are never scored Low or Proceed.",
+    h1: "Liquidation is never Low",
+    body: `<ul>
+<li>Every verdict route shares one <code>assess()</code> brain — <code>/v1/company/risk</code>, <code>/health</code>, <code>/bulk</code>, <code>/compare</code> never disagree.</li>
+<li>Not-active statuses (liquidation, administration, dissolved, receivership, …) set score to <code>null</code> and concern to a non-Low verdict.</li>
+<li>Try the live demo with company <code>13508008</code> (liquidation) — expect escalate, never Proceed.</li>
+<li>See also insolvency, administration, receivership, and dissolved guides.</li>
+<li>Not a credit score. Not affiliated with Companies House. Free during beta.</li>
+</ul>`,
+  }),
 };
 
 export const SITEMAP_XML = `<?xml version="1.0" encoding="UTF-8"?>

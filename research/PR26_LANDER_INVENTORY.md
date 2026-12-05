@@ -35,6 +35,7 @@
 | `/guides/uk-company-search-api` | search → risk funnel |
 | `/guides/uk-psc-change-monitoring` | PSC / control change polling |
 | `/guides/uk-officer-appointment-api` | officer appointment / resignation |
+| `/guides/liquidation-never-low-risk` | honesty: not-active never Low |
 
 ## Owner verify after redeploy
 

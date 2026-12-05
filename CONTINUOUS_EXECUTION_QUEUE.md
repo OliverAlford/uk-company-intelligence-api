@@ -159,7 +159,10 @@
 | 139 | Product | Eng+Mkt | Engineering | Homepage hero monitoring/free-API microcopy | Done (this wake) |
 | 140 | Mkt | Marketing | Marketing | Dev.to + Show HN drafts tip-ready refresh | Done (this wake) |
 | 141 | Research | Research | Research | Immediate vs Owner top-10 post-launch rewrite | Done (this wake) |
-| 142 | SEO | Marketing+Eng | Engineering | Next organic/conversion while Owner on GSC/WA/publish | Next |
+| 142 | SEO | Marketing+Eng | Engineering | Next organic/conversion while Owner on GSC/WA/publish | Done (liquidation-never-low lander) |
+| 143 | Eng | Engineering | Engineering | Deploy runbook post-launch refresh | Done (this wake) |
+| 144 | Product | Eng+QA | Engineering | Backlog tip-Done status sync (T004/T013/T016/…) | Done (this wake) |
+| 145 | SEO | Marketing+Eng | Engineering | Next organic/conversion while Owner on GSC/WA/publish | Next |
 
 ## Loop
 
