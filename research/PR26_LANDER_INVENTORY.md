@@ -43,6 +43,7 @@
 | `/guides/uk-company-compare-api` | side-by-side compare (2–20) |
 | `/guides/uk-company-red-flags-api` | adverse findings / redflags endpoint |
 | `/guides/uk-company-dormant-check` | dormant register status + filing signals |
+| `/guides/uk-company-decision-api` | decision + strengths/red-flags shape |
 
 ## Owner verify after redeploy
 

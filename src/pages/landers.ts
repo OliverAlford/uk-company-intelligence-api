@@ -876,6 +876,20 @@ export const LANDERS: Record<string, string> = {
 <li>Not affiliated with Companies House. Free during beta.</li>
 </ul>`,
   }),
+  "/guides/uk-company-decision-api": page({
+    path: "/guides/uk-company-decision-api",
+    title: "UK company decision API | UK Company Intelligence",
+    description:
+      "Get a Companies House register decision with confidence, strengths, and red flags — same assess() as /v1/company/risk, free during beta.",
+    h1: "Decision-ready UK company checks",
+    body: `<ul>
+<li><code>GET /decision?number=…</code> returns the assessment recommendation as <code>decision</code>, plus confidence, strengths, and red flags.</li>
+<li>Same scoring brain as <code>/v1/company/risk</code> — not-active companies are never Low or Proceed.</li>
+<li>Prefer risk when you want concern/action + coverage; use decision when your agent expects strengths/red-flags shape.</li>
+<li>Related: <a href="/guides/uk-company-red-flags-api">red flags</a>, <a href="/compare/companies-house-raw-vs-verdict">raw vs verdict</a>.</li>
+<li>Not a credit score. Not affiliated with Companies House. Free during beta.</li>
+</ul>`,
+  }),
 };
 
 export const SITEMAP_XML = `<?xml version="1.0" encoding="UTF-8"?>

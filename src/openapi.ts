@@ -243,6 +243,7 @@ export const OPENAPI_SPEC = {
     "/guides/uk-company-compare-api": { get: { tags: ["Meta"], operationId: "getGuideUkCompanyCompareApi", summary: "SEO guide: UK company compare API", responses: { "200": ok("HTML", { type: "string" }, "text/html") } } },
     "/guides/uk-company-red-flags-api": { get: { tags: ["Meta"], operationId: "getGuideUkCompanyRedFlagsApi", summary: "SEO guide: UK company red flags API", responses: { "200": ok("HTML", { type: "string" }, "text/html") } } },
     "/guides/uk-company-dormant-check": { get: { tags: ["Meta"], operationId: "getGuideUkCompanyDormantCheck", summary: "SEO guide: UK company dormant check", responses: { "200": ok("HTML", { type: "string" }, "text/html") } } },
+    "/guides/uk-company-decision-api": { get: { tags: ["Meta"], operationId: "getGuideUkCompanyDecisionApi", summary: "SEO guide: UK company decision API", responses: { "200": ok("HTML", { type: "string" }, "text/html") } } },
   },
   components: {
     parameters: {
