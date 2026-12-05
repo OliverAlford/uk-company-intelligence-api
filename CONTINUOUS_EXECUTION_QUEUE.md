@@ -150,7 +150,10 @@
 | 130 | Eng | Engineering | Engineering | README: apex live + changes/metrics quickstart | Done (this wake) |
 | 131 | SEO | Marketing+Eng | Engineering | PSC change monitoring lander | Done (this wake) |
 | 132 | Research | Research | Research | PR #26 inventory merge-ready note | Done (this wake) |
-| 133 | SEO | Marketing+Eng | Engineering | Next organic/conversion while Owner on GSC/WA/publish | Next |
+| 133 | Eng | Engineering | Engineering | MCP default base → live api. host | Done (this wake) |
+| 134 | Mkt | Marketing | Marketing | Agent tool snippets + growth funnel refresh | Done (this wake) |
+| 135 | Eng | Engineering | Engineering | WA weekly read: #26 + apex beacon checks | Done (this wake) |
+| 136 | SEO | Marketing+Eng | Engineering | Next organic/conversion while Owner on GSC/WA/publish | Next |
 
 ## Loop
 

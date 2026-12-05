@@ -1,8 +1,9 @@
 # Growth funnel (WA era)
 
-**Dept:** Marketing + Engineering + Research · **Date:** 4 December 2026 (Europe/London) · **Updated:** 20:00 UTC  
+**Dept:** Marketing + Engineering + Research · **Date:** 5 December 2026 (Europe/London) · **Updated:** 09:00 UTC  
 **Objective:** Growth — traffic → measurement → search → acquisition → conversion  
-**WA:** Zone collecting for `ukcompanyintelligence.com`; HTML beacon still needs Owner `CF_WEB_ANALYTICS_TOKEN` + redeploy
+**WA:** Zone collecting for `ukcompanyintelligence.com`; HTML beacon still needs Owner `CF_WEB_ANALYTICS_TOKEN` + redeploy  
+**API tip:** apex + `api.` live (OpenAPI 1.2.0); PR #26 landers wait on merge+redeploy
 
 ---
 
@@ -38,8 +39,10 @@ Do **not** log company numbers in analytics.
 
 ## Conversion improvements shipped
 
-- Homepage Workflows (expanded through wave-3b / due-diligence)  
+- Homepage Workflows (9 curated cards) + hero Free API CTA  
 - Dual CTAs on every lander (risk + monitoring + OpenAPI)  
-- Related-nav internal links  
-- Demo verdict: Changes + OpenAPI + Monitor next + Agent guide  
-- MCP vs risk, webhook alternative, dissolved/charges/office/name landers  
+- Related-nav internal links (Free API / Insolvency / CH-for-agents / AI agents)  
+- Demo verdict: Changes + OpenAPI + Monitor + Agent + Free API + Insolvency + Search  
+- Wave-3/4 landers on PR #26 (bureau alts, insolvency, free API, bulk, OC, search, PSC change, …)  
+- MCP default base → `api.ukcompanyintelligence.com`  
+
