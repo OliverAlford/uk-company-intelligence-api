@@ -151,6 +151,7 @@ async function main() {
       "/guides/uk-company-watchlist-api",
       "/guides/uk-company-compare-api",
       "/guides/uk-company-red-flags-api",
+      "/guides/uk-company-dormant-check",
     ];
     for (const sample of samples) {
       const { res } = await get(sample);

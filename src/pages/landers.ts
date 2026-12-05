@@ -862,6 +862,20 @@ export const LANDERS: Record<string, string> = {
 <li>Not a credit score. Not affiliated with Companies House. Free during beta.</li>
 </ul>`,
   }),
+  "/guides/uk-company-dormant-check": page({
+    path: "/guides/uk-company-dormant-check",
+    title: "UK company dormant check API | UK Company Intelligence",
+    description:
+      "Check whether a UK company is dormant on the Companies House register and combine status with filing-compliance signals for agent gates.",
+    h1: "Dormant company checks for agents",
+    body: `<ul>
+<li>Call <code>GET /v1/company/risk?number=…</code> — company profile status (including dormant) feeds the verdict with evidence.</li>
+<li>Dormant is not the same as dissolved or liquidation; pair with <a href="/guides/uk-company-not-active-check">not-active</a> and <a href="/guides/uk-company-status-check-api">status check</a> guides.</li>
+<li>Overdue accounts or confirmation statements still raise concern even when the company is marked dormant.</li>
+<li>Poll <code>/v1/company/changes</code> after onboarding for status and filing changes.</li>
+<li>Not affiliated with Companies House. Free during beta.</li>
+</ul>`,
+  }),
 };
 
 export const SITEMAP_XML = `<?xml version="1.0" encoding="UTF-8"?>

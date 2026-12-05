@@ -67,3 +67,4 @@ Each page: one H1, one promise, CTA to risk/changes, honesty footer, host-agnost
 | 48 | Watchlist screening API | `/guides/uk-company-watchlist-api` | uk company watchlist api | Shipped (this PR) |
 | 49 | Compare companies API | `/guides/uk-company-compare-api` | uk company compare api | Shipped (this PR) |
 | 50 | Red flags API | `/guides/uk-company-red-flags-api` | uk company red flags api | Shipped (this PR) |
+| 51 | Dormant company check | `/guides/uk-company-dormant-check` | uk company dormant check api | Shipped (this PR) |

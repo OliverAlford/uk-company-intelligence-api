@@ -179,7 +179,10 @@
 | 159 | SEO | Marketing+Eng | Engineering | Next organic/conversion while Owner on GSC/WA/publish | Done (red-flags lander + homepage link) |
 | 160 | QA | QA | QA | a11y + live-probe sample for red-flags lander | Done (this wake) |
 | 161 | Research | Research | Research | Keywords + SEO briefs + inventory for red-flags | Done (this wake) |
-| 162 | SEO | Marketing+Eng | Engineering | Next organic/conversion while Owner on GSC/WA/publish | Next |
+| 162 | SEO | Marketing+Eng | Engineering | Next organic/conversion while Owner on GSC/WA/publish | Done (dormant lander + llms) |
+| 163 | QA | QA | QA | a11y + live-probe sample for dormant lander | Done (this wake) |
+| 164 | Research | Research | Research | Keywords + SEO briefs + inventory for dormant | Done (this wake) |
+| 165 | SEO | Marketing+Eng | Engineering | Next organic/conversion while Owner on GSC/WA/publish | Next |
 
 ## Loop
 
