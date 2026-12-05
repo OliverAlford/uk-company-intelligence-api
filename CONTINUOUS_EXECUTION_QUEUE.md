@@ -125,7 +125,10 @@
 | 105 | SEO | Marketing+Eng | Engineering | Next organic/conversion after Owner GSC/WA/publish | Done (homepage curated + voluntary strike-off) |
 | 106 | Mkt | Marketing | Marketing | Social threads apex UTM refresh | Done (this wake) |
 | 107 | QA | QA | QA | Strict probes: receivership sitemap + samples | Done (this wake) |
-| 108 | SEO | Marketing+Eng | Engineering | Next organic/conversion while Owner on GSC/WA/publish | Next |
+| 108 | SEO | Marketing+Eng | Engineering | Next organic/conversion while Owner on GSC/WA/publish | Done (status lander + hero agent CTA) |
+| 109 | Research | Research | Research | GDPR network checklist file (Fail until Owner) | Done (this wake) |
+| 110 | QA | QA | QA | Homepage curated-workflow a11y assertion | Done (this wake) |
+| 111 | SEO | Marketing+Eng | Engineering | Next organic/conversion after Owner GSC/WA/publish | Next |
 
 ## Loop
 

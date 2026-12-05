@@ -222,6 +222,7 @@ export const OPENAPI_SPEC = {
     "/guides/uk-company-administration-check": { get: { tags: ["Meta"], operationId: "getGuideAdministrationCheck", summary: "SEO guide: UK company administration check", responses: { "200": ok("HTML", { type: "string" }, "text/html") } } },
     "/guides/uk-company-receivership-check": { get: { tags: ["Meta"], operationId: "getGuideReceivershipCheck", summary: "SEO guide: UK company receivership check", responses: { "200": ok("HTML", { type: "string" }, "text/html") } } },
     "/guides/uk-voluntary-strike-off-check": { get: { tags: ["Meta"], operationId: "getGuideVoluntaryStrikeOff", summary: "SEO guide: UK voluntary strike-off check", responses: { "200": ok("HTML", { type: "string" }, "text/html") } } },
+    "/guides/uk-company-status-check-api": { get: { tags: ["Meta"], operationId: "getGuideCompanyStatusCheck", summary: "SEO guide: UK company status check API", responses: { "200": ok("HTML", { type: "string" }, "text/html") } } },
   },
   components: {
     parameters: {

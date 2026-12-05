@@ -582,6 +582,20 @@ export const LANDERS: Record<string, string> = {
 <li>Not a credit score. Register signals only. Free during beta.</li>
 </ul>`,
   }),
+  "/guides/uk-company-status-check-api": page({
+    path: "/guides/uk-company-status-check-api",
+    title: "UK company status check API | UK Company Intelligence",
+    description:
+      "Turn Companies House company status into an agent-ready concern and action — active, dissolved, liquidation, administration — with evidence.",
+    h1: "UK company status checks for agents",
+    body: `<ul>
+<li><code>GET /v1/company/risk?number=…</code> maps register status into concern + action (not a raw status string alone).</li>
+<li>Not-active statuses (dissolved, liquidation, administration, receivership) are never Low or Proceed.</li>
+<li>Evidence cites the Companies House profile field that drove the flag.</li>
+<li>See also dissolved, administration, receivership, and liquidation guides.</li>
+<li>Not affiliated with Companies House. Free during beta.</li>
+</ul>`,
+  }),
 };
 
 export const SITEMAP_XML = `<?xml version="1.0" encoding="UTF-8"?>

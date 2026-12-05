@@ -41,7 +41,7 @@
 | T019 | 2 | QA | Live probes + --strict post-deploy | QA | Yes | In PR | In PR #7 |
 | T020 | 2 | QA | Release checklist Go/No-Go discipline | QA | Yes | Done | Done doc |
 | T021 | 2 | Research | Facilitator options memo refresh | Research | Yes | Done | Done v0 |
-| T022 | 2 | Research | GDPR network checklist maintain Pass/Fail | Research | Yes | Done | Done draft |
+| T022 | 2 | Research | GDPR network checklist maintain Pass/Fail | Research | Yes | Done | research/GDPR_NETWORK_CHECKLIST.md (Fail until Owner) |
 | T023 | 2 | Research | P0 keyword list with clusters for SEO | Research | Yes | Done | research/KEYWORDS_P0.md |
 | T024 | 3 | Marketing | Acquisition listings UTM-tagged URL examples | Marketing | Yes | Done | marketing/ACQUISITION_LISTINGS.md |
 | T025 | 3 | Marketing | Agent tool-definition snippet pack for READMEs | Marketing | Yes | Done | marketing/AGENT_TOOL_SNIPPETS.md  |
@@ -102,7 +102,7 @@
 | T080 | 7 | Marketing | Case-study template (synthetic) | Marketing | Yes | Done | marketing/CASE_STUDY_TEMPLATE.md |
 | T081 | 7 | Marketing | Social thread drafts (X/LinkedIn) without payment claims | Marketing | Yes | Done | marketing/SOCIAL_THREAD_DRAFTS.md |
 | T082 | 7 | Product | /v1/company/financials accounts-distress spike plan | Engineering | Yes | Done | engineering/FINANCIALS_SPIKE_PLAN.md |
-| T083 | 7 | Product | /v1/company/network design after GDPR pass | Engineering | Yes | Todo | Blocked on Research checklist pass |
+| T083 | 7 | Product | /v1/company/network design after GDPR pass | Engineering | Yes | Todo | Blocked — checklist Fail until Owner Pass |
 | T084 | 7 | Product | /v1/company/ownership PSC chain spike plan | Engineering | Yes | Done | engineering/OWNERSHIP_SPIKE_PLAN.md |
 | T085 | 7 | QA | Accessibility smoke on homepage | QA | Yes | Done | tests/a11y-home.test.ts + home fixes |
 | T086 | 7 | QA | PR template requires Quality evidence | QA | Yes | In PR | In PR #9 |

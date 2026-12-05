@@ -37,6 +37,7 @@
 | 29 | uk company insolvency check api | product | Transactional | `/guides/uk-company-administration-check` |
 | 30 | uk company receivership check api | product | Transactional | `/guides/uk-company-receivership-check` |
 | 31 | uk voluntary strike off check api | product | Transactional | `/guides/uk-voluntary-strike-off-check` |
+| 32 | uk company status check api | product | Transactional | `/guides/uk-company-status-check-api` |
 
 ## Next Research actions
 1. Manual SERP spot-check wave-3 keywords after GSC impressions appear  

@@ -122,7 +122,7 @@ footer{border-top:1px solid var(--line);background:#fff;padding:28px 0;color:var
 <div class="hero"><div class="wrap">
   <h1>Check a UK counterparty in one API call before your agent commits.</h1>
   <p class="lead">UK Company Intelligence turns the Companies House register into a decision-ready verdict: a concern level, a recommended action, flags linked to the exact filing or field they came from, and an honest list of what was not checked.</p>
-  <a class="btn primary" href="#try">Try a company</a><a class="btn ghost" href="#api">Read the API</a>
+  <a class="btn primary" href="#try">Try a company</a><a class="btn ghost" href="#api">Read the API</a><a class="btn ghost" href="/use-cases/agent-tools">Agent tools</a>
   <div class="chips" aria-label="Product facts"><span class="chip">No API key</span><span class="chip">Free during beta</span><span class="chip">JSON + OpenAPI 3.1</span><span class="chip">Companies House data, OGL v3.0</span></div>
 </div></div>
 
