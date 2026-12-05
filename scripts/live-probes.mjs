@@ -121,12 +121,17 @@ async function main() {
         check("sitemap lists wave-3 dissolved", body.includes("/guides/uk-company-dissolved-check"));
         check("sitemap lists charges guide", body.includes("/guides/uk-company-charges-api"));
         check("sitemap lists administration guide", body.includes("/guides/uk-company-administration-check"));
+        check("sitemap lists receivership guide", body.includes("/guides/uk-company-receivership-check"));
       }
     }
   }
 
   {
-    const samples = ["/use-cases/agent-tools", "/guides/uk-company-administration-check"];
+    const samples = [
+      "/use-cases/agent-tools",
+      "/guides/uk-company-administration-check",
+      "/guides/uk-company-receivership-check",
+    ];
     for (const sample of samples) {
       const { res } = await get(sample);
       check(`lander ${sample} is 200`, res.status === 200);

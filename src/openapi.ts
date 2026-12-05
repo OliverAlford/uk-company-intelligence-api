@@ -221,6 +221,7 @@ export const OPENAPI_SPEC = {
     "/use-cases/uk-due-diligence-api": { get: { tags: ["Meta"], operationId: "getUseCaseDueDiligenceApi", summary: "SEO use-case: UK due diligence register layer", responses: { "200": ok("HTML", { type: "string" }, "text/html") } } },
     "/guides/uk-company-administration-check": { get: { tags: ["Meta"], operationId: "getGuideAdministrationCheck", summary: "SEO guide: UK company administration check", responses: { "200": ok("HTML", { type: "string" }, "text/html") } } },
     "/guides/uk-company-receivership-check": { get: { tags: ["Meta"], operationId: "getGuideReceivershipCheck", summary: "SEO guide: UK company receivership check", responses: { "200": ok("HTML", { type: "string" }, "text/html") } } },
+    "/guides/uk-voluntary-strike-off-check": { get: { tags: ["Meta"], operationId: "getGuideVoluntaryStrikeOff", summary: "SEO guide: UK voluntary strike-off check", responses: { "200": ok("HTML", { type: "string" }, "text/html") } } },
   },
   components: {
     parameters: {

@@ -46,8 +46,10 @@ describe("lander accessibility smoke", () => {
     expect(LANDERS["/use-cases/uk-due-diligence-api"]).toBeTruthy();
     expect(LANDERS["/guides/uk-company-administration-check"]).toBeTruthy();
     expect(LANDERS["/guides/uk-company-receivership-check"]).toBeTruthy();
+    expect(LANDERS["/guides/uk-voluntary-strike-off-check"]).toBeTruthy();
     expect(LANDERS["/guides/uk-company-filing-changes-api"]).toContain("filing changes");
     expect(LANDERS["/guides/uk-company-receivership-check"]).toContain("receivership");
+    expect(LANDERS["/guides/uk-voluntary-strike-off-check"]).toContain("strike-off");
     expect(LANDERS["/guides/uk-company-intelligence-api"]).toContain("/v1/company/risk");
     expect(LANDERS["/guides/uk-counterparty-risk-api"]).toContain("counterparty");
     expect(LANDERS["/guides/uk-company-dissolved-check"]).toContain("dissolved");

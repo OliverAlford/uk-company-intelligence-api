@@ -569,6 +569,19 @@ export const LANDERS: Record<string, string> = {
 <li>Not a credit score. Free during beta. Not affiliated with Companies House.</li>
 </ul>`,
   }),
+  "/guides/uk-voluntary-strike-off-check": page({
+    path: "/guides/uk-voluntary-strike-off-check",
+    title: "UK voluntary strike-off check API | UK Company Intelligence",
+    description:
+      "Catch UK companies applying for voluntary strike-off before your agent commits — evidence-linked flags from Companies House filings.",
+    h1: "Voluntary strike-off application checks",
+    body: `<ul>
+<li><code>GET /v1/company/risk</code> surfaces voluntary strike-off applications as high/severe concern with filing evidence.</li>
+<li>Pair with <code>/guides/uk-company-strike-off-check</code> and Gazette notice guide for compulsory strike-off paths.</li>
+<li>After accept, poll <code>/v1/company/changes</code> for later strike-off steps.</li>
+<li>Not a credit score. Register signals only. Free during beta.</li>
+</ul>`,
+  }),
 };
 
 export const SITEMAP_XML = `<?xml version="1.0" encoding="UTF-8"?>

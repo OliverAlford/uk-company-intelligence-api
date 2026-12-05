@@ -1,7 +1,7 @@
 # Social thread drafts (X / LinkedIn)
 
-**Dept:** Marketing · **Backlog:** T081 · **Auto:** Yes · **Status:** Drafts only — hold publish  
-**Voice:** [`BRAND_VOICE.md`](./BRAND_VOICE.md)
+**Dept:** Marketing · **Backlog:** T081 · **Auto:** Yes · **Status:** Drafts only — Owner publish  
+**Voice:** [`BRAND_VOICE.md`](./BRAND_VOICE.md) · Prefer apex CTAs
 
 ## Hard bans
 
@@ -19,7 +19,7 @@ No payment / x402 / “buy” / credit score / “official Companies House” / 
 Monitoring: poll `GET /v1/company/changes` (no webhooks).
 
 4/ Free during beta. OGL v3.0 data. Not a credit score. Not affiliated with Companies House.  
-Demo + OpenAPI: https://api.ukcompanyintelligence.com
+Demo: https://ukcompanyintelligence.com/?utm_source=x&utm_medium=social&utm_campaign=growth_wa&utm_content=cta_try
 
 ---
 
@@ -33,12 +33,10 @@ Built for automated onboarding and agent tools — not a human BI suite. Liquida
 
 Free beta · OpenAPI · llms.txt · poll-based monitoring · no payment protocol yet.
 
+Try: https://ukcompanyintelligence.com/?utm_source=linkedin&utm_medium=social&utm_campaign=growth_wa&utm_content=cta_try
+
 ---
 
 ## Thread C — single post (Show HN echo)
 
-“Show HN-style: UK counterparty risk API for agents — evidence-linked flags, honest coverage, liquidation never Low. Free beta, no payments. https://api.ukcompanyintelligence.com”
-
-## UTM
-
-Append listing UTMs per [`UTM_CONVENTIONS.md`](./UTM_CONVENTIONS.md) when publishing.
+“Show HN-style: UK counterparty risk API for agents — evidence-linked flags, honest coverage, liquidation never Low. Free beta, no payments. https://ukcompanyintelligence.com/?utm_source=hn&utm_medium=social&utm_campaign=growth_wa”

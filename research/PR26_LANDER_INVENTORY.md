@@ -20,6 +20,7 @@
 | `/use-cases/uk-due-diligence-api` | register DD layer |
 | `/guides/uk-company-administration-check` | administration |
 | `/guides/uk-company-receivership-check` | receivership |
+| `/guides/uk-voluntary-strike-off-check` | voluntary strike-off |
 
 ## Owner verify after redeploy
 

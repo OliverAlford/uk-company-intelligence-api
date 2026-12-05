@@ -46,3 +46,4 @@ Each page: one H1, one promise, CTA to risk/changes, honesty footer, host-agnost
 | 27 | Administration check | `/guides/uk-company-administration-check` | uk company administration check api | Shipped (this PR) |
 | 28 | Insolvency history check | `/guides/uk-company-administration-check` | uk company insolvency check api | Shipped (this PR) |
 | 29 | Receivership check | `/guides/uk-company-receivership-check` | uk company receivership check api | Shipped (this PR) |
+| 30 | Voluntary strike-off check | `/guides/uk-voluntary-strike-off-check` | uk voluntary strike off check api | Shipped (this PR) |

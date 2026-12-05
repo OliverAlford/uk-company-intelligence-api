@@ -122,7 +122,10 @@
 | 102 | SEO | Marketing+Eng | Engineering | Next organic/conversion while Owner on GSC/WA/publish | Done (receivership + related-nav refresh) |
 | 103 | Research | Research | Research | PR #26 lander inventory for Owner merge | Done (this wake) |
 | 104 | QA | QA | QA | Backlog T051/T094 status sync | Done (this wake) |
-| 105 | SEO | Marketing+Eng | Engineering | Next organic/conversion after Owner GSC/WA/publish | Next |
+| 105 | SEO | Marketing+Eng | Engineering | Next organic/conversion after Owner GSC/WA/publish | Done (homepage curated + voluntary strike-off) |
+| 106 | Mkt | Marketing | Marketing | Social threads apex UTM refresh | Done (this wake) |
+| 107 | QA | QA | QA | Strict probes: receivership sitemap + samples | Done (this wake) |
+| 108 | SEO | Marketing+Eng | Engineering | Next organic/conversion while Owner on GSC/WA/publish | Next |
 
 ## Loop
 
