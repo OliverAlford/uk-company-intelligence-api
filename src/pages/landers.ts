@@ -43,8 +43,8 @@ ${body}
 <a href="/guides/companies-house-risk-api" style="margin-left:10px;color:var(--brand);text-decoration:none">Risk API guide</a>
 <a href="/guides/uk-company-filing-changes-api" style="margin-left:10px;color:var(--brand);text-decoration:none">Filing changes</a>
 <a href="/guides/free-uk-company-api" style="margin-left:10px;color:var(--brand);text-decoration:none">Free API</a>
-<a href="/guides/uk-company-insolvency-check" style="margin-left:10px;color:var(--brand);text-decoration:none">Insolvency</a>
-<a href="/guides/companies-house-api-for-agents" style="margin-left:10px;color:var(--brand);text-decoration:none">CH for agents</a>
+<a href="/guides/liquidation-never-low-risk" style="margin-left:10px;color:var(--brand);text-decoration:none">Never Low</a>
+<a href="/compare/companies-house-raw-vs-verdict" style="margin-left:10px;color:var(--brand);text-decoration:none">Raw vs verdict</a>
 <a href="/guides/ai-agent-uk-company-check" style="margin-left:10px;color:var(--brand);text-decoration:none">AI agents</a>
 </nav>
 <footer>Contains public sector information from Companies House licensed under the <a href="https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/">Open Government Licence v3.0</a>. Not affiliated with Companies House. Register and filing-compliance signals only; not a credit score and not financial advice. Free during beta — no payment protocol is implemented yet.</footer>
@@ -790,6 +790,20 @@ export const LANDERS: Record<string, string> = {
 <li>Same <code>assess()</code> across routes so bulk/compare never disagree with risk.</li>
 <li>Monitoring: poll <code>/v1/company/changes</code> (no webhooks).</li>
 <li>Not a substitute for CH when you need raw slices — use legacy evidence routes only then. Free during beta. Not affiliated with Companies House.</li>
+</ul>`,
+  }),
+  "/guides/uk-company-incorporation-check": page({
+    path: "/guides/uk-company-incorporation-check",
+    title: "UK company incorporation check API | UK Company Intelligence",
+    description:
+      "Confirm a UK company exists on the Companies House register and gate on status before onboarding — agent-ready concern and action, free during beta.",
+    h1: "Incorporation and register existence checks",
+    body: `<ul>
+<li>Resolve identity with <code>GET /search?q=…</code>, then gate with <code>GET /v1/company/risk?number=…</code>.</li>
+<li>Risk returns company profile facts (name, status, incorporation date) plus verdict and evidence-linked flags.</li>
+<li>Newly incorporated companies can still be High/Severe if strike-off or insolvency signals appear — status wins over age.</li>
+<li>Honest limits: register/filing signals only — not credit, CCJs, or sanctions.</li>
+<li>Not affiliated with Companies House. Free during beta.</li>
 </ul>`,
   }),
 };

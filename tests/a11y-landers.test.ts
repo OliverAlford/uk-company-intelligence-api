@@ -7,7 +7,7 @@ describe("lander accessibility smoke", () => {
   const paths = Object.keys(LANDERS);
 
   it("ships a non-empty lander set", () => {
-    expect(paths.length).toBeGreaterThanOrEqual(20);
+    expect(paths.length).toBeGreaterThanOrEqual(50);
   });
 
   it("every lander has lang, viewport, nav, dual CTAs, related links, honesty", () => {
@@ -63,6 +63,7 @@ describe("lander accessibility smoke", () => {
     expect(LANDERS["/guides/uk-officer-appointment-api"]).toBeTruthy();
     expect(LANDERS["/guides/liquidation-never-low-risk"]).toBeTruthy();
     expect(LANDERS["/compare/companies-house-raw-vs-verdict"]).toBeTruthy();
+    expect(LANDERS["/guides/uk-company-incorporation-check"]).toBeTruthy();
     expect(LANDERS["/guides/uk-company-filing-changes-api"]).toContain("filing changes");
     expect(LANDERS["/guides/uk-company-receivership-check"]).toContain("receivership");
     expect(LANDERS["/guides/uk-voluntary-strike-off-check"]).toContain("strike-off");
@@ -81,6 +82,7 @@ describe("lander accessibility smoke", () => {
     expect(LANDERS["/guides/uk-officer-appointment-api"]).toContain("officer");
     expect(LANDERS["/guides/liquidation-never-low-risk"]).toContain("never");
     expect(LANDERS["/compare/companies-house-raw-vs-verdict"]).toContain("verdict");
+    expect(LANDERS["/guides/uk-company-incorporation-check"]).toContain("incorporation");
     expect(LANDERS["/guides/uk-company-intelligence-api"]).toContain("/v1/company/risk");
     expect(LANDERS["/guides/uk-counterparty-risk-api"]).toContain("counterparty");
     expect(LANDERS["/guides/uk-company-dissolved-check"]).toContain("dissolved");

@@ -165,7 +165,9 @@
 | 145 | SEO | Marketing+Eng | Engineering | Next organic/conversion while Owner on GSC/WA/publish | Done (CH raw vs verdict + demo Never Low link) |
 | 146 | Product | Eng+QA | Engineering | Backlog secondary tables tip-Done sync | Done (this wake) |
 | 147 | QA | QA | QA | Strict probes: CH raw-vs-verdict sample | Done (this wake) |
-| 148 | SEO | Marketing+Eng | Engineering | Next organic/conversion while Owner on GSC/WA/publish | Next |
+| 148 | SEO | Marketing+Eng | Engineering | Next organic/conversion while Owner on GSC/WA/publish | Done (incorporation lander + related-nav) |
+| 149 | QA | QA | QA | Release checklist post-#26 verify + lander floor ≥50 | Done (this wake) |
+| 150 | SEO | Marketing+Eng | Engineering | Next organic/conversion while Owner on GSC/WA/publish | Next |
 
 ## Loop
 

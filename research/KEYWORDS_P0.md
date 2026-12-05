@@ -51,6 +51,7 @@
 | 43 | uk officer appointment api | product | Transactional | `/guides/uk-officer-appointment-api` |
 | 44 | liquidation never low risk api | product | Informational | `/guides/liquidation-never-low-risk` |
 | 45 | companies house api vs risk verdict | compare | Commercial | `/compare/companies-house-raw-vs-verdict` |
+| 46 | uk company incorporation check api | product | Transactional | `/guides/uk-company-incorporation-check` |
 
 ## Next Research actions
 1. Manual SERP spot-check wave-3 keywords after GSC impressions appear  

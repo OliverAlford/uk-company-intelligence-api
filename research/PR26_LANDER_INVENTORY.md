@@ -37,6 +37,7 @@
 | `/guides/uk-officer-appointment-api` | officer appointment / resignation |
 | `/guides/liquidation-never-low-risk` | honesty: not-active never Low |
 | `/compare/companies-house-raw-vs-verdict` | raw CH JSON vs agent verdict |
+| `/guides/uk-company-incorporation-check` | incorporation / register existence |
 
 ## Owner verify after redeploy
 

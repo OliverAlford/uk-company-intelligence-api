@@ -237,6 +237,7 @@ export const OPENAPI_SPEC = {
     "/guides/uk-officer-appointment-api": { get: { tags: ["Meta"], operationId: "getGuideOfficerAppointmentApi", summary: "SEO guide: UK officer appointment API", responses: { "200": ok("HTML", { type: "string" }, "text/html") } } },
     "/guides/liquidation-never-low-risk": { get: { tags: ["Meta"], operationId: "getGuideLiquidationNeverLow", summary: "SEO guide: liquidation is never Low risk", responses: { "200": ok("HTML", { type: "string" }, "text/html") } } },
     "/compare/companies-house-raw-vs-verdict": { get: { tags: ["Meta"], operationId: "getCompareChRawVsVerdict", summary: "SEO compare: Companies House raw API vs risk verdict", responses: { "200": ok("HTML", { type: "string" }, "text/html") } } },
+    "/guides/uk-company-incorporation-check": { get: { tags: ["Meta"], operationId: "getGuideIncorporationCheck", summary: "SEO guide: UK company incorporation check", responses: { "200": ok("HTML", { type: "string" }, "text/html") } } },
   },
   components: {
     parameters: {

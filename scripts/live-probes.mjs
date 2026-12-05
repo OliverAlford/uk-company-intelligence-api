@@ -146,6 +146,7 @@ async function main() {
       "/guides/uk-officer-appointment-api",
       "/guides/liquidation-never-low-risk",
       "/compare/companies-house-raw-vs-verdict",
+      "/guides/uk-company-incorporation-check",
     ];
     for (const sample of samples) {
       const { res } = await get(sample);

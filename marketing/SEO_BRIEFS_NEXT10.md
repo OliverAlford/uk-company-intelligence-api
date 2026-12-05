@@ -62,3 +62,4 @@ Each page: one H1, one promise, CTA to risk/changes, honesty footer, host-agnost
 | 43 | Officer appointment API | `/guides/uk-officer-appointment-api` | uk officer appointment api | Shipped (this PR) |
 | 44 | Liquidation never Low | `/guides/liquidation-never-low-risk` | liquidation never low risk | Shipped (this PR) |
 | 45 | CH raw vs verdict | `/compare/companies-house-raw-vs-verdict` | companies house api vs risk verdict | Shipped (this PR) |
+| 46 | Incorporation check | `/guides/uk-company-incorporation-check` | uk company incorporation check api | Shipped (this PR) |
