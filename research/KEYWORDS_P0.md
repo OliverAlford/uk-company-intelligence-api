@@ -55,6 +55,7 @@
 | 47 | uk company not active check api | product | Transactional | `/guides/uk-company-not-active-check` |
 | 48 | uk company watchlist api | product | Transactional | `/guides/uk-company-watchlist-api` |
 | 49 | uk company compare api | product | Transactional | `/guides/uk-company-compare-api` |
+| 50 | uk company red flags api | product | Transactional | `/guides/uk-company-red-flags-api` |
 
 ## Next Research actions
 1. Manual SERP spot-check wave-3 keywords after GSC impressions appear  

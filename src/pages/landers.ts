@@ -848,6 +848,20 @@ export const LANDERS: Record<string, string> = {
 <li>Not affiliated with Companies House. Free during beta.</li>
 </ul>`,
   }),
+  "/guides/uk-company-red-flags-api": page({
+    path: "/guides/uk-company-red-flags-api",
+    title: "UK company red flags API | UK Company Intelligence",
+    description:
+      "Pull evidence-linked UK Companies House red flags for agent gates — register status, insolvency, strike-off, and filing-history signals.",
+    h1: "Red flags from the UK company register",
+    body: `<ul>
+<li>Prefer <code>GET /v1/company/risk?number=…</code> for a full verdict; use <code>GET /redflags?number=…</code> when you only need adverse findings.</li>
+<li>Flags cite the Companies House field or filing they came from — same honesty rules as risk.</li>
+<li>Not-active statuses surface as red flags and are never scored Low on risk/decision endpoints.</li>
+<li>Related: <a href="/guides/liquidation-never-low-risk">never Low</a>, <a href="/guides/uk-company-insolvency-check">insolvency</a>, <a href="/compare/companies-house-raw-vs-verdict">raw vs verdict</a>.</li>
+<li>Not a credit score. Not affiliated with Companies House. Free during beta.</li>
+</ul>`,
+  }),
 };
 
 export const SITEMAP_XML = `<?xml version="1.0" encoding="UTF-8"?>
