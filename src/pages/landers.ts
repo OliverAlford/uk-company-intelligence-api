@@ -834,6 +834,20 @@ export const LANDERS: Record<string, string> = {
 <li>Nothing is stored server-side. Not affiliated with Companies House. Free during beta.</li>
 </ul>`,
   }),
+  "/guides/uk-company-compare-api": page({
+    path: "/guides/uk-company-compare-api",
+    title: "UK company compare API | UK Company Intelligence",
+    description:
+      "Side-by-side UK company risk comparison for 2–20 numbers — one assess() per row so compare never disagrees with /v1/company/risk.",
+    h1: "Compare UK companies side by side",
+    body: `<ul>
+<li>Call <code>GET /compare?numbers=…</code> (2–20) for ranked concern/action rows with evidence-linked flags.</li>
+<li>Same scoring brain as risk, bulk, and watchlist — not-active companies are never Low or Proceed.</li>
+<li>Use compare for shortlists; use <a href="/guides/uk-company-watchlist-api">watchlist</a> or <a href="/use-cases/uk-bulk-company-screening">bulk</a> for named/portfolio screens.</li>
+<li>Follow with <code>/v1/company/changes</code> polls on the winners you keep.</li>
+<li>Not affiliated with Companies House. Free during beta.</li>
+</ul>`,
+  }),
 };
 
 export const SITEMAP_XML = `<?xml version="1.0" encoding="UTF-8"?>

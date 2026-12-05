@@ -40,6 +40,7 @@
 | `/guides/uk-company-incorporation-check` | incorporation / register existence |
 | `/guides/uk-company-not-active-check` | not-active status umbrella |
 | `/guides/uk-company-watchlist-api` | named watchlist screening (no server storage) |
+| `/guides/uk-company-compare-api` | side-by-side compare (2–20) |
 
 ## Owner verify after redeploy
 

@@ -65,3 +65,4 @@ Each page: one H1, one promise, CTA to risk/changes, honesty footer, host-agnost
 | 46 | Incorporation check | `/guides/uk-company-incorporation-check` | uk company incorporation check api | Shipped (this PR) |
 | 47 | Not-active check | `/guides/uk-company-not-active-check` | uk company not active check api | Shipped (this PR) |
 | 48 | Watchlist screening API | `/guides/uk-company-watchlist-api` | uk company watchlist api | Shipped (this PR) |
+| 49 | Compare companies API | `/guides/uk-company-compare-api` | uk company compare api | Shipped (this PR) |

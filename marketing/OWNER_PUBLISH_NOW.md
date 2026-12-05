@@ -41,6 +41,7 @@ curl -sS -o /dev/null -w "%{http_code}\n" https://api.ukcompanyintelligence.com/
 curl -sS -o /dev/null -w "%{http_code}\n" https://api.ukcompanyintelligence.com/use-cases/uk-bulk-company-screening
 curl -sS -o /dev/null -w "%{http_code}\n" https://api.ukcompanyintelligence.com/compare/creditsafe-alternative
 curl -sS -o /dev/null -w "%{http_code}\n" https://api.ukcompanyintelligence.com/guides/uk-company-watchlist-api
+curl -sS -o /dev/null -w "%{http_code}\n" https://api.ukcompanyintelligence.com/guides/uk-company-compare-api
 ```
 
-Expect `200` on all six.
+Expect `200` on all seven.
