@@ -42,9 +42,10 @@ ${body}
 <strong style="color:var(--ink)">Related</strong>
 <a href="/guides/companies-house-risk-api" style="margin-left:10px;color:var(--brand);text-decoration:none">Risk API guide</a>
 <a href="/guides/uk-company-filing-changes-api" style="margin-left:10px;color:var(--brand);text-decoration:none">Filing changes</a>
-<a href="/compare/uk-company-risk-api" style="margin-left:10px;color:var(--brand);text-decoration:none">Risk API compare</a>
-<a href="/compare/companies-house-mcp-vs-risk-api" style="margin-left:10px;color:var(--brand);text-decoration:none">MCP vs risk</a>
-<a href="/guides/uk-company-intelligence-api" style="margin-left:10px;color:var(--brand);text-decoration:none">Product overview</a>
+<a href="/guides/free-uk-company-api" style="margin-left:10px;color:var(--brand);text-decoration:none">Free API</a>
+<a href="/guides/liquidation-never-low-risk" style="margin-left:10px;color:var(--brand);text-decoration:none">Never Low</a>
+<a href="/compare/companies-house-raw-vs-verdict" style="margin-left:10px;color:var(--brand);text-decoration:none">Raw vs verdict</a>
+<a href="/guides/ai-agent-uk-company-check" style="margin-left:10px;color:var(--brand);text-decoration:none">AI agents</a>
 </nav>
 <footer>Contains public sector information from Companies House licensed under the <a href="https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/">Open Government Licence v3.0</a>. Not affiliated with Companies House. Register and filing-compliance signals only; not a credit score and not financial advice. Free during beta — no payment protocol is implemented yet.</footer>
 </div>
@@ -370,6 +371,453 @@ export const LANDERS: Record<string, string> = {
 <li><strong>Discovery:</strong> <code>/openapi.json</code> and <code>/llms.txt</code> on <code>https://api.ukcompanyintelligence.com</code>.</li>
 <li>Invariant: liquidation / insolvency is never Low or Proceed.</li>
 <li>Not affiliated with Companies House. Not a credit score. Free during beta; no payment protocol.</li>
+</ul>`,
+  }),
+  "/guides/uk-counterparty-risk-api": page({
+    path: "/guides/uk-counterparty-risk-api",
+    title: "UK counterparty risk API for agents | UK Company Intelligence",
+    description:
+      "Gate UK counterparties with a free-beta risk API: concern, action, evidence-linked Companies House flags, and honest coverage — then poll for material changes.",
+    h1: "UK counterparty risk API",
+    body: `<ul>
+<li>Before an agent commits to a UK counterparty, call <code>GET /v1/company/risk?number=…</code>.</li>
+<li>You get concern, action, evidence-linked flags, and <code>coverage.not_covered</code> so silence is never a pass.</li>
+<li>Liquidation / insolvency is never Low or Proceed.</li>
+<li>After accept, poll <code>/v1/company/changes</code> for filing and register drift.</li>
+<li>Not a credit score. Not KYB/AML clearance. Not affiliated with Companies House. Free during beta.</li>
+</ul>`,
+  }),
+  "/guides/uk-kyb-register-checks-api": page({
+    path: "/guides/uk-kyb-register-checks-api",
+    title: "UK KYB register-check API (honest scope) | UK Company Intelligence",
+    description:
+      "Use Companies House register signals as a KYB-adjacent gate for UK companies — status, insolvency, overdue filings — with explicit limits versus full KYB suites.",
+    h1: "UK KYB-style register checks via API",
+    body: `<ul>
+<li>Full KYB products cover identity, sanctions, and ownership investigation. We cover <strong>register and filing-compliance signals</strong> only.</li>
+<li>Start with <code>GET /v1/company/risk</code> for a decision-ready verdict; use <code>/use-cases/aml-kyb-checks</code> for workflow framing.</li>
+<li>Read <code>coverage.not_covered</code>: CCJs, sanctions, adverse media, and accounts figures are out of scope in v1.</li>
+<li>Monitor accepted counterparties with <code>/v1/company/changes</code> (poll; no webhooks).</li>
+<li>Not affiliated with Companies House. Not a credit score. Free during beta.</li>
+</ul>`,
+  }),
+  "/guides/uk-counterparty-monitoring-api": page({
+    path: "/guides/uk-counterparty-monitoring-api",
+    title: "UK counterparty monitoring API | UK Company Intelligence",
+    description:
+      "Poll material Companies House changes for accepted UK counterparties — insolvency steps, strike-off, overdue filings, director churn — with GET /v1/company/changes.",
+    h1: "Counterparty monitoring API for UK companies",
+    body: `<ul>
+<li>After a risk gate passes, keep watching: <code>GET /v1/company/changes?number=…&amp;since=YYYY-MM-DD</code>.</li>
+<li>Poll on a schedule (no webhooks yet). Events are ranked material register/filing changes.</li>
+<li>Pair with <code>/v1/company/risk</code> for onboarding; use monitoring for retain.</li>
+<li>Also see <code>/use-cases/uk-company-monitoring-api</code> and <code>/use-cases/portfolio-monitoring</code>.</li>
+<li>Not a credit score. Not affiliated with Companies House. Free during beta.</li>
+</ul>`,
+  }),
+  "/guides/uk-invoice-risk-check-api": page({
+    path: "/guides/uk-invoice-risk-check-api",
+    title: "UK invoice risk check via company API | UK Company Intelligence",
+    description:
+      "Before paying a UK invoice, gate the supplier with a register-based risk verdict — liquidation, strike-off, overdue filings — then monitor with /v1/company/changes.",
+    h1: "Invoice risk check for UK companies",
+    body: `<ul>
+<li>Resolve the supplier’s company number, then call <code>GET /v1/company/risk?number=…</code> before payment workflows commit.</li>
+<li>Liquidation / insolvency is never Low or Proceed.</li>
+<li>This is filing-compliance intelligence — not invoice fraud detection, credit limits, or bank verification.</li>
+<li>Workflow framing: <code>/use-cases/invoice-risk</code>. Monitor afterwards with <code>/v1/company/changes</code>.</li>
+<li>Not affiliated with Companies House. Free during beta.</li>
+</ul>`,
+  }),
+  "/guides/ai-agent-uk-company-check": page({
+    path: "/guides/ai-agent-uk-company-check",
+    title: "AI agent UK company check API | UK Company Intelligence",
+    description:
+      "Give AI agents a free UK company check: concern, action, evidence-linked Companies House flags, coverage honesty, and pollable monitoring — via OpenAPI and llms.txt.",
+    h1: "UK company checks for AI agents",
+    body: `<ul>
+<li>Wire <code>GET /v1/company/risk?number=…</code> as the gate tool — concern, action, evidence-linked flags.</li>
+<li>Discover the contract with <code>/openapi.json</code> and <code>/llms.txt</code> (no API key in beta).</li>
+<li>After accept, poll <code>/v1/company/changes?since=…</code> (no webhooks).</li>
+<li>See also <code>/use-cases/agent-tools</code> and <code>/guides/agent-uk-company-onboarding</code>.</li>
+<li>Not a credit score. Not affiliated with Companies House. Free during beta.</li>
+</ul>`,
+  }),
+  "/guides/uk-company-dissolved-check": page({
+    path: "/guides/uk-company-dissolved-check",
+    title: "UK company dissolved check API | UK Company Intelligence",
+    description:
+      "Check whether a UK company is dissolved or not trading before your agent onboards or pays — concern, action, and evidence from Companies House register status.",
+    h1: "Dissolved and not-trading checks for UK companies",
+    body: `<ul>
+<li><code>GET /v1/company/risk?number=…</code> surfaces dissolved / not-trading status as a verdict, not a raw status string.</li>
+<li>Evidence points at the Companies House profile field that drove the flag.</li>
+<li>After you accept a live counterparty, poll <code>/v1/company/changes</code> for later status drift.</li>
+<li>Related: strike-off guide <code>/guides/uk-company-strike-off-check</code> and liquidation <code>/guides/companies-house-liquidation-api</code>.</li>
+<li>Not a credit score. Register signals only. Free during beta.</li>
+</ul>`,
+  }),
+  "/guides/uk-company-director-changes-api": page({
+    path: "/guides/uk-company-director-changes-api",
+    title: "UK company director changes API | UK Company Intelligence",
+    description:
+      "Monitor UK company director and officer churn via pollable material-change detection — no webhooks required during beta.",
+    h1: "Director and officer change monitoring",
+    body: `<ul>
+<li>Gate first with <code>/v1/company/risk</code>; then poll <code>/v1/company/changes?since=…</code> for ranked material changes including officer churn.</li>
+<li>Changes are ranked for operators and agents — not a raw filing dump.</li>
+<li>No Companies House webhooks here: intentional poll contract (see webhook alternative compare page).</li>
+<li>Workflow framing: <code>/use-cases/portfolio-monitoring</code> and <code>/guides/uk-company-filing-changes-api</code>.</li>
+<li>Not affiliated with Companies House. Free during beta.</li>
+</ul>`,
+  }),
+  "/compare/companies-house-webhook-alternative": page({
+    path: "/compare/companies-house-webhook-alternative",
+    title: "Companies House webhook alternative (poll) | UK Company Intelligence",
+    description:
+      "Need UK company change alerts without waiting on Companies House webhooks? Poll ranked material changes with an honest coverage model — free during beta.",
+    h1: "Webhook alternative: poll material company changes",
+    body: `<ul>
+<li>Companies House does not offer a simple public webhook for every agent use-case; many teams poll instead.</li>
+<li>Use <code>GET /v1/company/changes?number=…&amp;since=…</code> for ranked material changes (status, officers, filings, charges, office moves).</li>
+<li>Pair with <code>/v1/company/risk</code> as the accept gate before you start polling.</li>
+<li>Honest limits: no push delivery, no credit scores, no adverse-media feed.</li>
+<li>Also see <code>/guides/uk-counterparty-monitoring-api</code> and <code>/use-cases/uk-company-monitoring-api</code>.</li>
+</ul>`,
+  }),
+  "/guides/uk-company-charges-api": page({
+    path: "/guides/uk-company-charges-api",
+    title: "UK company charges API | UK Company Intelligence",
+    description:
+      "Detect new UK company charges and material register drift with a pollable changes API — gate first with a risk verdict, free during beta.",
+    h1: "UK company charges and security monitoring",
+    body: `<ul>
+<li>Gate with <code>GET /v1/company/risk</code> before you accept the counterparty.</li>
+<li>Poll <code>/v1/company/changes?since=…</code> for ranked material changes, including new charges when present on the register feed.</li>
+<li>Not a full charges register dump — decision-oriented change ranking for agents and operators.</li>
+<li>Related: <code>/guides/uk-company-filing-changes-api</code>, <code>/compare/companies-house-webhook-alternative</code>.</li>
+<li>Not a credit score. Not affiliated with Companies House. Free during beta.</li>
+</ul>`,
+  }),
+  "/guides/uk-registered-office-change-api": page({
+    path: "/guides/uk-registered-office-change-api",
+    title: "UK registered office change API | UK Company Intelligence",
+    description:
+      "Monitor UK company registered office moves after onboarding — poll material changes without webhooks, free during beta.",
+    h1: "Registered office change monitoring",
+    body: `<ul>
+<li>Accept gate: <code>/v1/company/risk</code> (status, insolvency, overdue filings, strike-off).</li>
+<li>Afterwards poll <code>/v1/company/changes</code> for ranked material changes including registered office moves.</li>
+<li>Useful for supplier portfolios and agent watch loops that cannot wait on push webhooks.</li>
+<li>Also see <code>/guides/uk-company-director-changes-api</code> and <code>/use-cases/portfolio-monitoring</code>.</li>
+<li>Register signals only — not KYB completeness. Free during beta.</li>
+</ul>`,
+  }),
+  "/guides/uk-company-name-change-api": page({
+    path: "/guides/uk-company-name-change-api",
+    title: "UK company name change API | UK Company Intelligence",
+    description:
+      "Detect UK company name changes after you accept a counterparty — poll ranked material changes; gate first with a risk verdict.",
+    h1: "UK company name-change monitoring",
+    body: `<ul>
+<li>Gate with <code>GET /v1/company/risk</code> so liquidation/dissolved status is never missed.</li>
+<li>Poll <code>/v1/company/changes?since=…</code> for ranked material changes including name changes.</li>
+<li>Pair with director and office-change guides for a fuller watch loop.</li>
+<li>Related: <code>/guides/uk-company-director-changes-api</code>, <code>/guides/uk-registered-office-change-api</code>.</li>
+<li>Not a credit score. Free during beta. Not affiliated with Companies House.</li>
+</ul>`,
+  }),
+  "/use-cases/uk-due-diligence-api": page({
+    path: "/use-cases/uk-due-diligence-api",
+    title: "UK due diligence API (register layer) | UK Company Intelligence",
+    description:
+      "Add a Companies House register due-diligence layer to UK supplier and counterparty workflows — concern, action, evidence, honest coverage.",
+    h1: "UK due diligence: register layer for agents",
+    body: `<ul>
+<li>Use <code>/v1/company/risk</code> as the register DD gate before contracts or payments.</li>
+<li>Evidence-linked flags for insolvency, strike-off, overdue filings — plus what was not checked.</li>
+<li>After accept, poll <code>/v1/company/changes</code> (no webhooks).</li>
+<li>Workflow cousins: <code>/use-cases/supplier-vetting</code>, <code>/guides/uk-kyb-register-checks-api</code>.</li>
+<li>Honest scope: not full KYB, not credit, not adverse media. Free during beta.</li>
+</ul>`,
+  }),
+  "/guides/uk-company-administration-check": page({
+    path: "/guides/uk-company-administration-check",
+    title: "UK company administration check API | UK Company Intelligence",
+    description:
+      "Check whether a UK company is in administration or another insolvency process before your agent commits — severe concern, never Low.",
+    h1: "Administration and insolvency-process checks",
+    body: `<ul>
+<li><code>GET /v1/company/risk</code> maps administration / liquidation / receivership into <code>severe</code> concern with evidence.</li>
+<li>Invariant: not-active insolvency statuses are never scored Low or Proceed.</li>
+<li>Afterwards poll <code>/v1/company/changes</code> for further insolvency steps.</li>
+<li>Related: <code>/guides/companies-house-liquidation-api</code>, <code>/guides/uk-company-dissolved-check</code>, <code>/guides/uk-company-receivership-check</code>.</li>
+<li>Not a credit score. Not affiliated with Companies House. Free during beta.</li>
+</ul>`,
+  }),
+  "/guides/uk-company-receivership-check": page({
+    path: "/guides/uk-company-receivership-check",
+    title: "UK company receivership check API | UK Company Intelligence",
+    description:
+      "Detect UK company receivership before an agent onboards or pays — register-status verdict with evidence, never a false Low score.",
+    h1: "Receivership checks for UK counterparties",
+    body: `<ul>
+<li>Gate with <code>GET /v1/company/risk?number=…</code> — receivership maps to severe concern with evidence-linked flags.</li>
+<li>Same invariant as liquidation/administration: never Low or Proceed while not active.</li>
+<li>After accept on a live company, poll <code>/v1/company/changes</code> for later insolvency steps.</li>
+<li>Cousins: <code>/guides/uk-company-administration-check</code>, <code>/guides/companies-house-liquidation-api</code>.</li>
+<li>Not a credit score. Free during beta. Not affiliated with Companies House.</li>
+</ul>`,
+  }),
+  "/guides/uk-voluntary-strike-off-check": page({
+    path: "/guides/uk-voluntary-strike-off-check",
+    title: "UK voluntary strike-off check API | UK Company Intelligence",
+    description:
+      "Catch UK companies applying for voluntary strike-off before your agent commits — evidence-linked flags from Companies House filings.",
+    h1: "Voluntary strike-off application checks",
+    body: `<ul>
+<li><code>GET /v1/company/risk</code> surfaces voluntary strike-off applications as high/severe concern with filing evidence.</li>
+<li>Pair with <code>/guides/uk-company-strike-off-check</code> and Gazette notice guide for compulsory strike-off paths.</li>
+<li>After accept, poll <code>/v1/company/changes</code> for later strike-off steps.</li>
+<li>Not a credit score. Register signals only. Free during beta.</li>
+</ul>`,
+  }),
+  "/guides/uk-company-status-check-api": page({
+    path: "/guides/uk-company-status-check-api",
+    title: "UK company status check API | UK Company Intelligence",
+    description:
+      "Turn Companies House company status into an agent-ready concern and action — active, dissolved, liquidation, administration — with evidence.",
+    h1: "UK company status checks for agents",
+    body: `<ul>
+<li><code>GET /v1/company/risk?number=…</code> maps register status into concern + action (not a raw status string alone).</li>
+<li>Not-active statuses (dissolved, liquidation, administration, receivership) are never Low or Proceed.</li>
+<li>Evidence cites the Companies House profile field that drove the flag.</li>
+<li>See also dissolved, administration, receivership, and liquidation guides.</li>
+<li>Not affiliated with Companies House. Free during beta.</li>
+</ul>`,
+  }),
+  "/compare/creditsafe-alternative": page({
+    path: "/compare/creditsafe-alternative",
+    title: "Creditsafe alternative for agent register checks | UK Company Intelligence",
+    description:
+      "Need an agent-ready UK Companies House register layer without a credit-score product? Concern, action, evidence-linked flags, honest coverage — free during beta.",
+    h1: "Register verdicts, not credit scores",
+    body: `<ul>
+<li>UKCI is a <strong>register + filing compliance</strong> layer for agents — not a Creditsafe-style credit report or limit.</li>
+<li>One call: <code>/v1/company/risk</code> → concern, action, evidence-linked flags, coverage of what was not checked.</li>
+<li>Monitoring: poll <code>/v1/company/changes</code> (no webhooks).</li>
+<li>Honest gaps: no credit scores, CCJs, sanctions, adverse media, or filed-accounts analysis.</li>
+<li>Free during beta. Not affiliated with Companies House or Creditsafe.</li>
+</ul>`,
+  }),
+  "/guides/uk-company-insolvency-check": page({
+    path: "/guides/uk-company-insolvency-check",
+    title: "UK company insolvency check API | UK Company Intelligence",
+    description:
+      "Agent-ready insolvency signals from Companies House — liquidation, administration, receivership cases and filing evidence — with concern, action, and coverage.",
+    h1: "UK company insolvency checks for agents",
+    body: `<ul>
+<li><code>GET /v1/company/risk?number=…</code> surfaces insolvency process, liquidation, administration, and receivership as evidence-linked flags.</li>
+<li>Not-active / insolvency-process companies are never Low or Proceed — score is null and the verdict says why.</li>
+<li>Related deep-dives: administration, receivership, liquidation, and dissolved guides.</li>
+<li>Poll <code>/v1/company/changes</code> for new insolvency steps after you accept a counterparty.</li>
+<li>Not a credit score. Not affiliated with Companies House. Free during beta.</li>
+</ul>`,
+  }),
+  "/compare/dun-bradstreet-alternative": page({
+    path: "/compare/dun-bradstreet-alternative",
+    title: "Dun & Bradstreet alternative for agent register checks | UK Company Intelligence",
+    description:
+      "Need UK Companies House register verdicts for agents without a Dun & Bradstreet credit-data stack? Evidence-linked concern and action — free during beta.",
+    h1: "Register layer, not a D&B credit stack",
+    body: `<ul>
+<li>UKCI is a <strong>Companies House register + filing compliance</strong> API for agents — not a Dun & Bradstreet (D&B) credit, trade, or limit product.</li>
+<li>One call: <code>/v1/company/risk</code> → concern, action, evidence-linked flags, explicit coverage gaps.</li>
+<li>Monitoring: poll <code>/v1/company/changes</code> (no webhooks).</li>
+<li>Honest gaps: no DUNS mapping, no credit scores, no trade payment behaviour, no CCJs/sanctions/adverse media.</li>
+<li>Free during beta. Not affiliated with Companies House or Dun & Bradstreet.</li>
+</ul>`,
+  }),
+  "/compare/experian-alternative": page({
+    path: "/compare/experian-alternative",
+    title: "Experian alternative for agent register checks | UK Company Intelligence",
+    description:
+      "Need an agent-ready UK Companies House register layer without an Experian credit or identity product? Concern, action, evidence-linked flags — free during beta.",
+    h1: "Register verdicts, not Experian credit data",
+    body: `<ul>
+<li>UKCI is a <strong>register + filing compliance</strong> layer for agents — not an Experian credit report, score, or identity product.</li>
+<li>One call: <code>/v1/company/risk</code> → concern, action, evidence-linked flags, coverage of what was not checked.</li>
+<li>Monitoring: poll <code>/v1/company/changes</code> (no webhooks).</li>
+<li>Honest gaps: no credit scores, no consumer/business bureau files, no CCJs/sanctions/adverse media, no filed-accounts analysis.</li>
+<li>Free during beta. Not affiliated with Companies House or Experian.</li>
+</ul>`,
+  }),
+  "/guides/free-uk-company-api": page({
+    path: "/guides/free-uk-company-api",
+    title: "Free UK company API for agents | UK Company Intelligence",
+    description:
+      "Free during beta: OpenAPI UK Companies House register verdicts for agents — concern, action, evidence-linked flags, and honest coverage.",
+    h1: "A free UK company API built for agents",
+    body: `<ul>
+<li>Start with <code>GET /v1/company/risk?number=…</code> — one verdict with evidence-linked flags.</li>
+<li>Monitor with <code>GET /v1/company/changes</code> (poll; no webhooks).</li>
+<li>Discover via <code>/openapi.json</code> and <code>/llms.txt</code>. No auth during beta.</li>
+<li>Built on public Companies House data (OGL). Not a credit score. Not affiliated with Companies House.</li>
+<li>Free during beta — no payment protocol is implemented yet.</li>
+</ul>`,
+  }),
+  "/use-cases/uk-bulk-company-screening": page({
+    path: "/use-cases/uk-bulk-company-screening",
+    title: "UK bulk company screening API | UK Company Intelligence",
+    description:
+      "Screen up to 20 UK company numbers in one call, then deepen with risk verdicts and changes polling — agent-ready, free during beta.",
+    h1: "Bulk screen, then verdict",
+    body: `<ul>
+<li>Use <code>GET /bulk?numbers=…</code> (max 20) for a one-shot portfolio screen; not-active companies sort first and are not scored Low.</li>
+<li>Prefer <code>/v1/company/risk</code> for the primary agent gate, then poll <code>/v1/company/changes</code> for monitoring.</li>
+<li>See also <a href="/compare/bulk-screening-vs-verdict">bulk vs verdict</a> for when each shape fits.</li>
+<li>Honest limits: register/filing signals only — not credit, CCJs, or sanctions.</li>
+<li>Free during beta. Not affiliated with Companies House.</li>
+</ul>`,
+  }),
+  "/compare/opencorporates-alternative": page({
+    path: "/compare/opencorporates-alternative",
+    title: "OpenCorporates alternative for UK agent checks | UK Company Intelligence",
+    description:
+      "Need UK Companies House register verdicts for agents without an OpenCorporates reconciliation stack? Concern, action, evidence-linked flags — free during beta.",
+    h1: "UK register verdicts for agents",
+    body: `<ul>
+<li>UKCI focuses on <strong>UK Companies House</strong> register + filing compliance for agent gates — not a multi-jurisdiction OpenCorporates-style entity graph.</li>
+<li>One call: <code>/v1/company/risk</code> → concern, action, evidence-linked flags, explicit coverage.</li>
+<li>Monitoring: poll <code>/v1/company/changes</code> (no webhooks).</li>
+<li>Honest gaps: UK-only; no global entity matching, no credit scores, no CCJs/sanctions/adverse media.</li>
+<li>Free during beta. Not affiliated with Companies House or OpenCorporates.</li>
+</ul>`,
+  }),
+  "/guides/uk-compulsory-strike-off-check": page({
+    path: "/guides/uk-compulsory-strike-off-check",
+    title: "UK compulsory strike-off check API | UK Company Intelligence",
+    description:
+      "Detect compulsory strike-off / Gazette notice signals on the Companies House register for agents — evidence-linked flags with honest coverage.",
+    h1: "Compulsory strike-off checks for agents",
+    body: `<ul>
+<li><code>GET /v1/company/risk?number=…</code> surfaces compulsory strike-off and Gazette notice signals as evidence-linked flags.</li>
+<li>Distinct from <a href="/guides/uk-voluntary-strike-off-check">voluntary strike-off</a> — both matter for counterparty gates.</li>
+<li>Not-active / strike-off statuses are never Low or Proceed.</li>
+<li>Poll <code>/v1/company/changes</code> for new Gazette / strike-off steps after onboarding.</li>
+<li>Not affiliated with Companies House. Free during beta.</li>
+</ul>`,
+  }),
+  "/guides/companies-house-api-for-agents": page({
+    path: "/guides/companies-house-api-for-agents",
+    title: "Companies House API for AI agents | UK Company Intelligence",
+    description:
+      "Wrap Companies House public data into agent-ready concern and action — OpenAPI, llms.txt, evidence-linked flags — free during beta.",
+    h1: "Companies House data shaped for agents",
+    body: `<ul>
+<li>Raw Companies House APIs return profiles and filings; agents need a <strong>verdict</strong>.</li>
+<li>UKCI: <code>/v1/company/risk</code> → concern, action, flags with evidence, coverage of gaps.</li>
+<li>Discover: <code>/openapi.json</code>, <code>/llms.txt</code>, MCP scaffold in-repo (<code>uk_company_risk</code> + <code>uk_company_changes</code>).</li>
+<li>Monitoring via poll on <code>/v1/company/changes</code> — no webhooks.</li>
+<li>Contains CH data under OGL. Not affiliated with Companies House. Free during beta.</li>
+</ul>`,
+  }),
+  "/guides/uk-company-search-api": page({
+    path: "/guides/uk-company-search-api",
+    title: "UK company search API for agents | UK Company Intelligence",
+    description:
+      "Resolve a UK company name to a Companies House number, then run a risk verdict — OpenAPI search + evidence-linked flags, free during beta.",
+    h1: "Search, then verdict",
+    body: `<ul>
+<li><code>GET /search?q=…</code> resolves a name to company numbers (Companies House search).</li>
+<li>Then gate with <code>GET /v1/company/risk?number=…</code> for concern, action, and evidence-linked flags.</li>
+<li>Demo flow on the homepage: type a name → pick a match → see the verdict.</li>
+<li>Honest limits: search is identity resolution only — not a credit or sanctions screen.</li>
+<li>Not affiliated with Companies House. Free during beta.</li>
+</ul>`,
+  }),
+  "/guides/uk-psc-change-monitoring": page({
+    path: "/guides/uk-psc-change-monitoring",
+    title: "UK PSC change monitoring API | UK Company Intelligence",
+    description:
+      "Poll for Persons with Significant Control changes on UK companies — evidence-linked change digests for agents, free during beta.",
+    h1: "Monitor PSC / control changes",
+    body: `<ul>
+<li><code>GET /v1/company/changes?number=…&amp;since=…</code> ranks material control / PSC-related filings in the lookback window.</li>
+<li>Pair with <code>/v1/company/risk</code> for a one-shot gate, then poll changes for ongoing monitoring (no webhooks).</li>
+<li>See also <a href="/guides/uk-psc-check-limits">PSC check honest limits</a> — UKCI is not a beneficial-ownership graph across companies.</li>
+<li>Honest gaps: no director networks across other companies; no credit or sanctions screens.</li>
+<li>Not affiliated with Companies House. Free during beta.</li>
+</ul>`,
+  }),
+  "/guides/uk-officer-appointment-api": page({
+    path: "/guides/uk-officer-appointment-api",
+    title: "UK officer appointment API | UK Company Intelligence",
+    description:
+      "Detect UK company officer appointments and resignations for agent gates — risk flags plus pollable change digests, free during beta.",
+    h1: "Officer appointments for agent gates",
+    body: `<ul>
+<li><code>GET /v1/company/risk?number=…</code> can surface recent director / officer churn as evidence-linked flags.</li>
+<li><code>GET /v1/company/changes</code> ranks appointment and resignation activity in the lookback window for monitoring agents.</li>
+<li>See also <a href="/guides/uk-company-director-changes-api">director changes</a> for the monitoring-focused guide.</li>
+<li>Honest limits: first-page officer slices and filing evidence — not a full historical officer graph.</li>
+<li>Not affiliated with Companies House. Free during beta.</li>
+</ul>`,
+  }),
+  "/guides/liquidation-never-low-risk": page({
+    path: "/guides/liquidation-never-low-risk",
+    title: "Liquidation is never Low risk | UK Company Intelligence",
+    description:
+      "One assessment rule for agents: UK companies in liquidation, administration, or other not-active statuses are never scored Low or Proceed.",
+    h1: "Liquidation is never Low",
+    body: `<ul>
+<li>Every verdict route shares one <code>assess()</code> brain — <code>/v1/company/risk</code>, <code>/health</code>, <code>/bulk</code>, <code>/compare</code> never disagree.</li>
+<li>Not-active statuses (liquidation, administration, dissolved, receivership, …) set score to <code>null</code> and concern to a non-Low verdict.</li>
+<li>Try the live demo with company <code>13508008</code> (liquidation) — expect escalate, never Proceed.</li>
+<li>See also insolvency, administration, receivership, and dissolved guides.</li>
+<li>Not a credit score. Not affiliated with Companies House. Free during beta.</li>
+</ul>`,
+  }),
+  "/compare/companies-house-raw-vs-verdict": page({
+    path: "/compare/companies-house-raw-vs-verdict",
+    title: "Companies House raw API vs risk verdict | UK Company Intelligence",
+    description:
+      "Raw Companies House JSON is evidence; agents need a verdict. UKCI maps register + filings into concern, action, flags, and coverage — free during beta.",
+    h1: "Evidence in, verdict out",
+    body: `<ul>
+<li>Companies House APIs return profiles, officers, and filing history — powerful, but agents still have to interpret status and adverse filings.</li>
+<li>UKCI: <code>/v1/company/risk</code> returns concern, action, evidence-linked flags, and explicit coverage of gaps.</li>
+<li>Same <code>assess()</code> across routes so bulk/compare never disagree with risk.</li>
+<li>Monitoring: poll <code>/v1/company/changes</code> (no webhooks).</li>
+<li>Not a substitute for CH when you need raw slices — use legacy evidence routes only then. Free during beta. Not affiliated with Companies House.</li>
+</ul>`,
+  }),
+  "/guides/uk-company-incorporation-check": page({
+    path: "/guides/uk-company-incorporation-check",
+    title: "UK company incorporation check API | UK Company Intelligence",
+    description:
+      "Confirm a UK company exists on the Companies House register and gate on status before onboarding — agent-ready concern and action, free during beta.",
+    h1: "Incorporation and register existence checks",
+    body: `<ul>
+<li>Resolve identity with <code>GET /search?q=…</code>, then gate with <code>GET /v1/company/risk?number=…</code>.</li>
+<li>Risk returns company profile facts (name, status, incorporation date) plus verdict and evidence-linked flags.</li>
+<li>Newly incorporated companies can still be High/Severe if strike-off or insolvency signals appear — status wins over age.</li>
+<li>Honest limits: register/filing signals only — not credit, CCJs, or sanctions.</li>
+<li>Not affiliated with Companies House. Free during beta.</li>
+</ul>`,
+  }),
+  "/guides/uk-company-not-active-check": page({
+    path: "/guides/uk-company-not-active-check",
+    title: "UK company not-active check API | UK Company Intelligence",
+    description:
+      "Detect not-active UK Companies House statuses for agent gates — dissolved, liquidation, administration, and more — never scored Low or Proceed.",
+    h1: "Not-active register statuses for agents",
+    body: `<ul>
+<li><code>GET /v1/company/risk?number=…</code> maps not-active statuses into concern + action with evidence.</li>
+<li>Score is <code>null</code> (not assessed) when the company is not active — never Low or Proceed.</li>
+<li>Deep-dives: <a href="/guides/liquidation-never-low-risk">never Low</a>, dissolved, insolvency, administration, receivership, status check.</li>
+<li>Poll <code>/v1/company/changes</code> after onboarding for new status-changing filings.</li>
+<li>Not affiliated with Companies House. Free during beta.</li>
 </ul>`,
   }),
 };

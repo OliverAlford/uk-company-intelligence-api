@@ -26,3 +26,41 @@ Each page: one H1, one promise, CTA to risk/changes, honesty footer, host-agnost
 | 12 | Companies House MCP vs risk API | `/compare/companies-house-mcp-vs-risk-api` | companies house mcp server | Shipped (landers) |
 | 13 | Filing changes monitoring API | `/guides/uk-company-filing-changes-api` | monitor uk company filing changes api | Shipped (landers) |
 | 14 | UK Company Intelligence API overview | `/guides/uk-company-intelligence-api` | uk company intelligence api | Shipped (landers) |
+| 15 | UK counterparty risk API | `/guides/uk-counterparty-risk-api` | uk counterparty risk api | Shipped (landers) |
+| 16 | UK KYB register checks (honest) | `/guides/uk-kyb-register-checks-api` | uk kyb api | Shipped (landers) |
+| 17 | Counterparty monitoring API | `/guides/uk-counterparty-monitoring-api` | counterparty monitoring api uk | Shipped (landers) |
+| 18 | Invoice risk check API | `/guides/uk-invoice-risk-check-api` | invoice risk check uk company | Shipped (landers) |
+| 19 | AI agent UK company check | `/guides/ai-agent-uk-company-check` | ai agent company check uk | Shipped (landers) |
+
+## Wave 3 (post-launch organic, 4 Dec 2026)
+
+| # | Working title | Path | Primary keyword | Status |
+|---|---|---|---|---|
+| 20 | Dissolved company check | `/guides/uk-company-dissolved-check` | uk company dissolved check api | Shipped (this PR) |
+| 21 | Director changes monitoring | `/guides/uk-company-director-changes-api` | uk company director changes api | Shipped (this PR) |
+| 22 | CH webhook alternative (poll) | `/compare/companies-house-webhook-alternative` | companies house webhook alternative | Shipped (this PR) |
+| 23 | Company charges monitoring | `/guides/uk-company-charges-api` | uk company charges api | Shipped (this PR) |
+| 24 | Registered office change | `/guides/uk-registered-office-change-api` | uk registered office change api | Shipped (this PR) |
+| 25 | Company name change | `/guides/uk-company-name-change-api` | uk company name change api | Shipped (this PR) |
+| 26 | UK due diligence register layer | `/use-cases/uk-due-diligence-api` | uk due diligence api | Shipped (this PR) |
+| 27 | Administration check | `/guides/uk-company-administration-check` | uk company administration check api | Shipped (this PR) |
+| 28 | Insolvency history check | `/guides/uk-company-administration-check` | uk company insolvency check api | Shipped (this PR) |
+| 29 | Receivership check | `/guides/uk-company-receivership-check` | uk company receivership check api | Shipped (this PR) |
+| 30 | Voluntary strike-off check | `/guides/uk-voluntary-strike-off-check` | uk voluntary strike off check api | Shipped (this PR) |
+| 31 | Company status check API | `/guides/uk-company-status-check-api` | uk company status check api | Shipped (this PR) |
+| 32 | Creditsafe alternative (honest) | `/compare/creditsafe-alternative` | creditsafe alternative api | Shipped (this PR) |
+| 33 | Insolvency check API | `/guides/uk-company-insolvency-check` | uk company insolvency check api | Shipped (this PR) |
+| 34 | Dun & Bradstreet alternative | `/compare/dun-bradstreet-alternative` | dun and bradstreet alternative api | Shipped (this PR) |
+| 35 | Experian alternative | `/compare/experian-alternative` | experian alternative api | Shipped (this PR) |
+| 36 | Free UK company API | `/guides/free-uk-company-api` | free uk company api | Shipped (this PR) |
+| 37 | Bulk company screening | `/use-cases/uk-bulk-company-screening` | uk bulk company screening api | Shipped (this PR) |
+| 38 | OpenCorporates alternative | `/compare/opencorporates-alternative` | opencorporates alternative | Shipped (this PR) |
+| 39 | Compulsory strike-off check | `/guides/uk-compulsory-strike-off-check` | uk compulsory strike off check api | Shipped (this PR) |
+| 40 | Companies House API for agents | `/guides/companies-house-api-for-agents` | companies house api for agents | Shipped (this PR) |
+| 41 | UK company search API | `/guides/uk-company-search-api` | uk company search api | Shipped (this PR) |
+| 42 | PSC change monitoring | `/guides/uk-psc-change-monitoring` | uk psc change monitoring api | Shipped (this PR) |
+| 43 | Officer appointment API | `/guides/uk-officer-appointment-api` | uk officer appointment api | Shipped (this PR) |
+| 44 | Liquidation never Low | `/guides/liquidation-never-low-risk` | liquidation never low risk | Shipped (this PR) |
+| 45 | CH raw vs verdict | `/compare/companies-house-raw-vs-verdict` | companies house api vs risk verdict | Shipped (this PR) |
+| 46 | Incorporation check | `/guides/uk-company-incorporation-check` | uk company incorporation check api | Shipped (this PR) |
+| 47 | Not-active check | `/guides/uk-company-not-active-check` | uk company not active check api | Shipped (this PR) |

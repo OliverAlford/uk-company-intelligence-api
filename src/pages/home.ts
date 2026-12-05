@@ -122,8 +122,9 @@ footer{border-top:1px solid var(--line);background:#fff;padding:28px 0;color:var
 <div class="hero"><div class="wrap">
   <h1>Check a UK counterparty in one API call before your agent commits.</h1>
   <p class="lead">UK Company Intelligence turns the Companies House register into a decision-ready verdict: a concern level, a recommended action, flags linked to the exact filing or field they came from, and an honest list of what was not checked.</p>
-  <a class="btn primary" href="#try">Try a company</a><a class="btn ghost" href="#api">Read the API</a>
+  <a class="btn primary" href="#try">Try a company</a><a class="btn ghost" href="/guides/free-uk-company-api">Free API guide</a><a class="btn ghost" href="/use-cases/agent-tools">Agent tools</a>
   <div class="chips" aria-label="Product facts"><span class="chip">No API key</span><span class="chip">Free during beta</span><span class="chip">JSON + OpenAPI 3.1</span><span class="chip">Companies House data, OGL v3.0</span></div>
+  <p class="lead" style="margin:18px 0 0;font-size:15px;opacity:.9">After a pass, poll <a href="/guides/uk-company-filing-changes-api" style="color:#fff;text-decoration:underline">filing changes</a> — no webhooks. Agents: start with <a href="/guides/free-uk-company-api" style="color:#fff;text-decoration:underline">free API guide</a>.</p>
 </div></div>
 
 <section id="try" aria-labelledby="try-heading"><div class="wrap">
@@ -226,18 +227,19 @@ footer{border-top:1px solid var(--line);background:#fff;padding:28px 0;color:var
 
 <section id="use-cases" style="border-top:1px solid var(--line)"><div class="wrap">
   <h2>Start with a workflow</h2>
-  <p class="sub">Short pages for the jobs agents and operators actually run — each links back to the live demo and OpenAPI.</p>
+  <p class="sub">Nine high-intent entry points — each links back to the live demo and OpenAPI. Full set is on the sitemap.</p>
   <div class="grid3">
-    <div class="card"><h3 style="margin-top:0"><a href="/use-cases/supplier-vetting">Supplier vetting</a></h3><p class="sub" style="margin:0">Gate a new UK supplier before onboarding.</p></div>
     <div class="card"><h3 style="margin-top:0"><a href="/use-cases/agent-tools">Agent tools</a></h3><p class="sub" style="margin:0">Wire risk + changes into an agent loop.</p></div>
+    <div class="card"><h3 style="margin-top:0"><a href="/use-cases/supplier-vetting">Supplier vetting</a></h3><p class="sub" style="margin:0">Gate a new UK supplier before onboarding.</p></div>
+    <div class="card"><h3 style="margin-top:0"><a href="/use-cases/uk-due-diligence-api">Due diligence layer</a></h3><p class="sub" style="margin:0">Register DD gate with honest coverage limits.</p></div>
     <div class="card"><h3 style="margin-top:0"><a href="/use-cases/uk-company-monitoring-api">Monitoring</a></h3><p class="sub" style="margin:0">Poll material changes after you accept a counterparty.</p></div>
-    <div class="card"><h3 style="margin-top:0"><a href="/guides/companies-house-risk-api">Companies House risk API</a></h3><p class="sub" style="margin:0">Register data → decision-ready verdict.</p></div>
-    <div class="card"><h3 style="margin-top:0"><a href="/compare/uk-company-risk-api">UK company risk API</a></h3><p class="sub" style="margin:0">Free register verdict vs paid score products.</p></div>
+    <div class="card"><h3 style="margin-top:0"><a href="/guides/ai-agent-uk-company-check">AI agent company check</a></h3><p class="sub" style="margin:0">OpenAPI + llms.txt wiring for agent gates.</p></div>
+    <div class="card"><h3 style="margin-top:0"><a href="/guides/uk-company-administration-check">Administration check</a></h3><p class="sub" style="margin:0">Catch administration before the agent commits.</p></div>
+    <div class="card"><h3 style="margin-top:0"><a href="/guides/uk-company-dissolved-check">Dissolved company check</a></h3><p class="sub" style="margin:0">Catch dissolved / not-trading before onboarding.</p></div>
     <div class="card"><h3 style="margin-top:0"><a href="/compare/companies-house-mcp-vs-risk-api">MCP vs risk API</a></h3><p class="sub" style="margin:0">When MCP register tools are enough — and when they are not.</p></div>
-    <div class="card"><h3 style="margin-top:0"><a href="/guides/uk-company-filing-changes-api">Filing changes API</a></h3><p class="sub" style="margin:0">Poll material register and filing drift after accept.</p></div>
-    <div class="card"><h3 style="margin-top:0"><a href="/guides/uk-company-intelligence-api">Product overview</a></h3><p class="sub" style="margin:0">Risk + monitoring in one agent-ready surface.</p></div>
+    <div class="card"><h3 style="margin-top:0"><a href="/compare/companies-house-webhook-alternative">Webhook alternative</a></h3><p class="sub" style="margin:0">Poll ranked changes when you cannot wait on webhooks.</p></div>
   </div>
-  <p class="links" style="margin-top:18px"><a href="/sitemap.xml">All pages</a><a href="/guides/openapi-uk-company-intelligence">OpenAPI guide</a><a href="#try">Try the demo</a></p>
+  <p class="links" style="margin-top:18px"><a href="/sitemap.xml">All pages</a><a href="/guides/free-uk-company-api">Free UK company API</a><a href="/guides/uk-company-insolvency-check">Insolvency</a><a href="/compare/experian-alternative">Experian alt</a><a href="/use-cases/uk-bulk-company-screening">Bulk screening</a><a href="#try">Try the demo</a></p>
 </div></section>
 
 <section id="verdict" style="background:#fff;border-top:1px solid var(--line)"><div class="wrap">

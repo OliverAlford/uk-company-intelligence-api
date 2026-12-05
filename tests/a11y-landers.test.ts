@@ -1,12 +1,13 @@
 // Lander accessibility + conversion invariants (all SEO pages).
 import { describe, expect, it } from "vitest";
 import { LANDERS } from "../src/pages/landers";
+import { OPENAPI_SPEC } from "../src/openapi";
 
 describe("lander accessibility smoke", () => {
   const paths = Object.keys(LANDERS);
 
   it("ships a non-empty lander set", () => {
-    expect(paths.length).toBeGreaterThanOrEqual(20);
+    expect(paths.length).toBeGreaterThanOrEqual(50);
   });
 
   it("every lander has lang, viewport, nav, dual CTAs, related links, honesty", () => {
@@ -28,11 +29,73 @@ describe("lander accessibility smoke", () => {
     }
   });
 
-  it("growth landers exist for filing changes, product overview, MCP compare", () => {
+  it("growth landers exist for filing changes, product overview, MCP, counterparty, KYB", () => {
     expect(LANDERS["/guides/uk-company-filing-changes-api"]).toBeTruthy();
     expect(LANDERS["/guides/uk-company-intelligence-api"]).toBeTruthy();
     expect(LANDERS["/compare/companies-house-mcp-vs-risk-api"]).toBeTruthy();
+    expect(LANDERS["/guides/uk-counterparty-risk-api"]).toBeTruthy();
+    expect(LANDERS["/guides/uk-kyb-register-checks-api"]).toBeTruthy();
+    expect(LANDERS["/guides/uk-counterparty-monitoring-api"]).toBeTruthy();
+    expect(LANDERS["/guides/uk-invoice-risk-check-api"]).toBeTruthy();
+    expect(LANDERS["/guides/ai-agent-uk-company-check"]).toBeTruthy();
+    expect(LANDERS["/guides/uk-company-dissolved-check"]).toBeTruthy();
+    expect(LANDERS["/guides/uk-company-director-changes-api"]).toBeTruthy();
+    expect(LANDERS["/compare/companies-house-webhook-alternative"]).toBeTruthy();
+    expect(LANDERS["/guides/uk-company-charges-api"]).toBeTruthy();
+    expect(LANDERS["/guides/uk-registered-office-change-api"]).toBeTruthy();
+    expect(LANDERS["/guides/uk-company-name-change-api"]).toBeTruthy();
+    expect(LANDERS["/use-cases/uk-due-diligence-api"]).toBeTruthy();
+    expect(LANDERS["/guides/uk-company-administration-check"]).toBeTruthy();
+    expect(LANDERS["/guides/uk-company-receivership-check"]).toBeTruthy();
+    expect(LANDERS["/guides/uk-voluntary-strike-off-check"]).toBeTruthy();
+    expect(LANDERS["/guides/uk-company-status-check-api"]).toBeTruthy();
+    expect(LANDERS["/compare/creditsafe-alternative"]).toBeTruthy();
+    expect(LANDERS["/guides/uk-company-insolvency-check"]).toBeTruthy();
+    expect(LANDERS["/compare/dun-bradstreet-alternative"]).toBeTruthy();
+    expect(LANDERS["/compare/experian-alternative"]).toBeTruthy();
+    expect(LANDERS["/guides/free-uk-company-api"]).toBeTruthy();
+    expect(LANDERS["/use-cases/uk-bulk-company-screening"]).toBeTruthy();
+    expect(LANDERS["/compare/opencorporates-alternative"]).toBeTruthy();
+    expect(LANDERS["/guides/uk-compulsory-strike-off-check"]).toBeTruthy();
+    expect(LANDERS["/guides/companies-house-api-for-agents"]).toBeTruthy();
+    expect(LANDERS["/guides/uk-company-search-api"]).toBeTruthy();
+    expect(LANDERS["/guides/uk-psc-change-monitoring"]).toBeTruthy();
+    expect(LANDERS["/guides/uk-officer-appointment-api"]).toBeTruthy();
+    expect(LANDERS["/guides/liquidation-never-low-risk"]).toBeTruthy();
+    expect(LANDERS["/compare/companies-house-raw-vs-verdict"]).toBeTruthy();
+    expect(LANDERS["/guides/uk-company-incorporation-check"]).toBeTruthy();
+    expect(LANDERS["/guides/uk-company-not-active-check"]).toBeTruthy();
     expect(LANDERS["/guides/uk-company-filing-changes-api"]).toContain("filing changes");
+    expect(LANDERS["/guides/uk-company-receivership-check"]).toContain("receivership");
+    expect(LANDERS["/guides/uk-voluntary-strike-off-check"]).toContain("strike-off");
+    expect(LANDERS["/guides/uk-company-status-check-api"]).toContain("status");
+    expect(LANDERS["/compare/creditsafe-alternative"]).toContain("credit");
+    expect(LANDERS["/guides/uk-company-insolvency-check"]).toContain("insolvency");
+    expect(LANDERS["/compare/dun-bradstreet-alternative"]).toContain("Dun");
+    expect(LANDERS["/compare/experian-alternative"]).toContain("Experian");
+    expect(LANDERS["/guides/free-uk-company-api"]).toContain("free");
+    expect(LANDERS["/use-cases/uk-bulk-company-screening"]).toContain("/bulk");
+    expect(LANDERS["/compare/opencorporates-alternative"]).toContain("OpenCorporates");
+    expect(LANDERS["/guides/uk-compulsory-strike-off-check"]).toContain("compulsory");
+    expect(LANDERS["/guides/companies-house-api-for-agents"]).toContain("agents");
+    expect(LANDERS["/guides/uk-company-search-api"]).toContain("/search");
+    expect(LANDERS["/guides/uk-psc-change-monitoring"]).toContain("PSC");
+    expect(LANDERS["/guides/uk-officer-appointment-api"]).toContain("officer");
+    expect(LANDERS["/guides/liquidation-never-low-risk"]).toContain("never");
+    expect(LANDERS["/compare/companies-house-raw-vs-verdict"]).toContain("verdict");
+    expect(LANDERS["/guides/uk-company-incorporation-check"]).toContain("incorporation");
+    expect(LANDERS["/guides/uk-company-not-active-check"]).toContain("not-active");
     expect(LANDERS["/guides/uk-company-intelligence-api"]).toContain("/v1/company/risk");
+    expect(LANDERS["/guides/uk-counterparty-risk-api"]).toContain("counterparty");
+    expect(LANDERS["/guides/uk-company-dissolved-check"]).toContain("dissolved");
+    expect(LANDERS["/compare/companies-house-webhook-alternative"]).toContain("/v1/company/changes");
+    expect(LANDERS["/guides/uk-company-charges-api"]).toContain("charges");
+  });
+
+  it("every lander path is documented in OpenAPI", () => {
+    const openapiPaths = new Set(Object.keys(OPENAPI_SPEC.paths));
+    for (const path of paths) {
+      expect(openapiPaths.has(path), `missing OpenAPI path for ${path}`).toBe(true);
+    }
   });
 });

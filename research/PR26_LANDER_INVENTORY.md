@@ -1,0 +1,45 @@
+# PR #26 lander inventory (pre-merge)
+
+**Dept:** Research / Eng · **Date:** 5 December 2026 (Europe/London) · **Tip SHA:** see PR #26  
+**Live tip:** many first-wave landers 200; wave-3/4 still **404** until merge+redeploy  
+**Merge-ready:** CI green; Owner soft-gate only (merge + redeploy Worker `company-api`)
+
+## Already useful on live tip (examples)
+
+- `/use-cases/agent-tools`, supplier-vetting, monitoring, risk/compare pages from #25 deploy
+
+## Added on PR #26 (need merge + redeploy)
+
+| Path | Intent |
+|---|---|
+| `/guides/uk-company-dissolved-check` | dissolved / not-trading |
+| `/guides/uk-company-director-changes-api` | officer churn monitoring |
+| `/compare/companies-house-webhook-alternative` | poll vs webhook |
+| `/guides/uk-company-charges-api` | charges monitoring |
+| `/guides/uk-registered-office-change-api` | office moves |
+| `/guides/uk-company-name-change-api` | name changes |
+| `/use-cases/uk-due-diligence-api` | register DD layer |
+| `/guides/uk-company-administration-check` | administration |
+| `/guides/uk-company-receivership-check` | receivership |
+| `/guides/uk-voluntary-strike-off-check` | voluntary strike-off |
+| `/guides/uk-company-status-check-api` | company status → verdict |
+| `/compare/creditsafe-alternative` | credit-product alternative positioning |
+| `/guides/uk-company-insolvency-check` | insolvency umbrella (liq/admin/receivership) |
+| `/compare/dun-bradstreet-alternative` | D&B alternative positioning |
+| `/compare/experian-alternative` | Experian alternative positioning |
+| `/guides/free-uk-company-api` | free-during-beta agent API |
+| `/use-cases/uk-bulk-company-screening` | bulk screen → verdict funnel |
+| `/compare/opencorporates-alternative` | OpenCorporates alternative positioning |
+| `/guides/uk-compulsory-strike-off-check` | compulsory strike-off / Gazette |
+| `/guides/companies-house-api-for-agents` | CH data shaped for agents |
+| `/guides/uk-company-search-api` | search → risk funnel |
+| `/guides/uk-psc-change-monitoring` | PSC / control change polling |
+| `/guides/uk-officer-appointment-api` | officer appointment / resignation |
+| `/guides/liquidation-never-low-risk` | honesty: not-active never Low |
+| `/compare/companies-house-raw-vs-verdict` | raw CH JSON vs agent verdict |
+| `/guides/uk-company-incorporation-check` | incorporation / register existence |
+| `/guides/uk-company-not-active-check` | not-active status umbrella |
+
+## Owner verify after redeploy
+
+See curl block in [`../marketing/OWNER_PUBLISH_NOW.md`](../marketing/OWNER_PUBLISH_NOW.md).

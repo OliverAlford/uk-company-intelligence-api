@@ -61,8 +61,17 @@ async function check(n){
     (cov.not_covered||[]).forEach(function(x){nc.appendChild(el("li","",x))});
     var links=document.getElementById("v-links");clr(links);
     links.appendChild(link("/v1/company/risk?number="+encodeURIComponent(c.company_number),"Raw JSON"));
+    var since=new Date();since.setFullYear(since.getFullYear()-1);
+    var sinceStr=since.toISOString().slice(0,10);
+    links.appendChild(link("/v1/company/changes?number="+encodeURIComponent(c.company_number)+"&since="+sinceStr,"Changes (1y)"));
+    links.appendChild(link("/openapi.json","OpenAPI"));
+    links.appendChild(link("/guides/uk-company-filing-changes-api","Monitor next"));
+    links.appendChild(link("/guides/ai-agent-uk-company-check","Agent guide"));
+    links.appendChild(link("/guides/free-uk-company-api","Free API guide"));
+    links.appendChild(link("/guides/uk-company-insolvency-check","Insolvency guide"));
+    links.appendChild(link("/guides/liquidation-never-low-risk","Never Low rule"));
+    links.appendChild(link("/guides/uk-company-search-api","Search guide"));
     links.appendChild(link("/company/"+encodeURIComponent(c.company_number),"Company page"));
-    links.appendChild(link("/report?number="+encodeURIComponent(c.company_number),"Full report"));
     if(d.sources&&/^https:\/\/find-and-update\.company-information\.service\.gov\.uk\//.test(d.sources.register_page))
       links.appendChild(link(d.sources.register_page,"Companies House register"));
     V.classList.add("show");say("Checked "+(c.company_name||n)+".");
