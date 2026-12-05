@@ -26,6 +26,7 @@ describe("homepage accessibility smoke", () => {
     expect(section.match(/class="card"/g)?.length).toBe(9);
     expect(HOME_HTML).toContain('href="/guides/free-uk-company-api">Free API guide</a>');
     expect(HOME_HTML).toContain('href="/use-cases/agent-tools">Agent tools</a>');
+    expect(HOME_HTML).toContain('href="/guides/uk-company-filing-changes-api"');
     expect(HOME_HTML).toContain('href="/sitemap.xml">All pages</a>');
   });
 });

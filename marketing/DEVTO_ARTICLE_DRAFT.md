@@ -1,6 +1,7 @@
 # Dev.to draft — UK company risk API for agents
 
-**Status:** Ready to publish — tip live on api. (Owner publishes)  
+**Status:** Ready to publish — tip + apex live (Owner publishes)  
+**Prefer after:** GSC started; ideally after PR #26 merge so newest guides resolve on prod  
 **UTM CTA:** `https://ukcompanyintelligence.com/?utm_source=devto&utm_medium=article&utm_campaign=growth_wa&utm_content=cta_try`
 
 ---
@@ -33,8 +34,6 @@ After you accept a counterparty, poll:
 curl -sS "https://api.ukcompanyintelligence.com/v1/company/changes?number=00445790&since=2024-01-01"
 ```
 
-(Requires the current production tip; if you get 404, the monitoring route is not deployed yet.)
-
 ## Honest limits
 
 Not a credit score. Not affiliated with Companies House. Filed accounts figures, CCJs, sanctions and adverse media are out of scope in v1. Free during beta — no payment protocol.
@@ -42,6 +41,8 @@ Not a credit score. Not affiliated with Companies House. Filed accounts figures,
 ## Links
 
 - Live demo: https://ukcompanyintelligence.com/?utm_source=devto&utm_medium=article&utm_campaign=growth_wa&utm_content=cta_try  
-- API: https://api.ukcompanyintelligence.com/
-- Guide: `/guides/companies-house-risk-api` (on the tip)  
-- MCP vs risk: `/compare/companies-house-mcp-vs-risk-api`
+- Free API guide: https://ukcompanyintelligence.com/guides/free-uk-company-api?utm_source=devto&utm_medium=article&utm_campaign=growth_wa  
+- API: https://api.ukcompanyintelligence.com/  
+- Guide: `/guides/companies-house-risk-api`  
+- MCP vs risk: `/compare/companies-house-mcp-vs-risk-api`  
+- Search → verdict: `/guides/uk-company-search-api`

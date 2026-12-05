@@ -156,7 +156,10 @@
 | 136 | SEO | Marketing+Eng | Engineering | Next organic/conversion while Owner on GSC/WA/publish | Done (officer appointment lander) |
 | 137 | Research | Research | Research | Refresh GROWTH/DOMAIN/EXEC briefings (apex live) | Done (this wake) |
 | 138 | QA | QA | QA | Strict probes: officer appointment sample | Done (this wake) |
-| 139 | SEO | Marketing+Eng | Engineering | Next organic/conversion while Owner on GSC/WA/publish | Next |
+| 139 | Product | Eng+Mkt | Engineering | Homepage hero monitoring/free-API microcopy | Done (this wake) |
+| 140 | Mkt | Marketing | Marketing | Dev.to + Show HN drafts tip-ready refresh | Done (this wake) |
+| 141 | Research | Research | Research | Immediate vs Owner top-10 post-launch rewrite | Done (this wake) |
+| 142 | SEO | Marketing+Eng | Engineering | Next organic/conversion while Owner on GSC/WA/publish | Next |
 
 ## Loop
 
