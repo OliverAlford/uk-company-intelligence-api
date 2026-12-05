@@ -43,6 +43,9 @@
 | 35 | experian alternative api | compare | Commercial | `/compare/experian-alternative` |
 | 36 | free uk company api | product | Transactional | `/guides/free-uk-company-api` |
 | 37 | uk bulk company screening api | product | Transactional | `/use-cases/uk-bulk-company-screening` |
+| 38 | opencorporates alternative | compare | Commercial | `/compare/opencorporates-alternative` |
+| 39 | uk compulsory strike off check api | product | Transactional | `/guides/uk-compulsory-strike-off-check` |
+| 40 | companies house api for agents | agents | Commercial | `/guides/companies-house-api-for-agents` |
 
 ## Next Research actions
 1. Manual SERP spot-check wave-3 keywords after GSC impressions appear  

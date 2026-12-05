@@ -125,6 +125,7 @@ async function main() {
         check("sitemap lists status guide", body.includes("/guides/uk-company-status-check-api"));
         check("sitemap lists insolvency guide", body.includes("/guides/uk-company-insolvency-check"));
         check("sitemap lists free UK company API guide", body.includes("/guides/free-uk-company-api"));
+        check("sitemap lists compulsory strike-off guide", body.includes("/guides/uk-compulsory-strike-off-check"));
       }
     }
   }
@@ -138,6 +139,8 @@ async function main() {
       "/guides/uk-company-insolvency-check",
       "/guides/free-uk-company-api",
       "/compare/experian-alternative",
+      "/guides/uk-compulsory-strike-off-check",
+      "/guides/companies-house-api-for-agents",
     ];
     for (const sample of samples) {
       const { res } = await get(sample);

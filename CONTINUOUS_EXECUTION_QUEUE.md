@@ -137,7 +137,10 @@
 | 117 | SEO | Marketing+Eng | Engineering | Next organic/conversion while Owner on GSC/WA/publish | Done (Experian + free API + bulk screening) |
 | 118 | Mkt | Marketing | Marketing | Owner publish verify curls for newest landers | Done (this wake) |
 | 119 | QA | QA | QA | Strict probes: free API + Experian samples | Done (this wake) |
-| 120 | SEO | Marketing+Eng | Engineering | Next organic/conversion while Owner on GSC/WA/publish | Next |
+| 120 | SEO | Marketing+Eng | Engineering | Next organic/conversion while Owner on GSC/WA/publish | Done (OC + compulsory SO + CH-for-agents) |
+| 121 | Research | Research | Research | SERP post-cutover inventory refresh (wave-4) | Done (this wake) |
+| 122 | QA | QA | QA | Strict probes: compulsory SO + CH-for-agents samples | Done (this wake) |
+| 123 | SEO | Marketing+Eng | Engineering | Next organic/conversion while Owner on GSC/WA/publish | Next |
 
 ## Loop
 

@@ -680,6 +680,48 @@ export const LANDERS: Record<string, string> = {
 <li>Free during beta. Not affiliated with Companies House.</li>
 </ul>`,
   }),
+  "/compare/opencorporates-alternative": page({
+    path: "/compare/opencorporates-alternative",
+    title: "OpenCorporates alternative for UK agent checks | UK Company Intelligence",
+    description:
+      "Need UK Companies House register verdicts for agents without an OpenCorporates reconciliation stack? Concern, action, evidence-linked flags — free during beta.",
+    h1: "UK register verdicts for agents",
+    body: `<ul>
+<li>UKCI focuses on <strong>UK Companies House</strong> register + filing compliance for agent gates — not a multi-jurisdiction OpenCorporates-style entity graph.</li>
+<li>One call: <code>/v1/company/risk</code> → concern, action, evidence-linked flags, explicit coverage.</li>
+<li>Monitoring: poll <code>/v1/company/changes</code> (no webhooks).</li>
+<li>Honest gaps: UK-only; no global entity matching, no credit scores, no CCJs/sanctions/adverse media.</li>
+<li>Free during beta. Not affiliated with Companies House or OpenCorporates.</li>
+</ul>`,
+  }),
+  "/guides/uk-compulsory-strike-off-check": page({
+    path: "/guides/uk-compulsory-strike-off-check",
+    title: "UK compulsory strike-off check API | UK Company Intelligence",
+    description:
+      "Detect compulsory strike-off / Gazette notice signals on the Companies House register for agents — evidence-linked flags with honest coverage.",
+    h1: "Compulsory strike-off checks for agents",
+    body: `<ul>
+<li><code>GET /v1/company/risk?number=…</code> surfaces compulsory strike-off and Gazette notice signals as evidence-linked flags.</li>
+<li>Distinct from <a href="/guides/uk-voluntary-strike-off-check">voluntary strike-off</a> — both matter for counterparty gates.</li>
+<li>Not-active / strike-off statuses are never Low or Proceed.</li>
+<li>Poll <code>/v1/company/changes</code> for new Gazette / strike-off steps after onboarding.</li>
+<li>Not affiliated with Companies House. Free during beta.</li>
+</ul>`,
+  }),
+  "/guides/companies-house-api-for-agents": page({
+    path: "/guides/companies-house-api-for-agents",
+    title: "Companies House API for AI agents | UK Company Intelligence",
+    description:
+      "Wrap Companies House public data into agent-ready concern and action — OpenAPI, llms.txt, evidence-linked flags — free during beta.",
+    h1: "Companies House data shaped for agents",
+    body: `<ul>
+<li>Raw Companies House APIs return profiles and filings; agents need a <strong>verdict</strong>.</li>
+<li>UKCI: <code>/v1/company/risk</code> → concern, action, flags with evidence, coverage of gaps.</li>
+<li>Discover: <code>/openapi.json</code>, <code>/llms.txt</code>, MCP scaffold in-repo (<code>uk_company_risk</code> + <code>uk_company_changes</code>).</li>
+<li>Monitoring via poll on <code>/v1/company/changes</code> — no webhooks.</li>
+<li>Contains CH data under OGL. Not affiliated with Companies House. Free during beta.</li>
+</ul>`,
+  }),
 };
 
 export const SITEMAP_XML = `<?xml version="1.0" encoding="UTF-8"?>

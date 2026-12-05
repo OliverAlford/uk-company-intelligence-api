@@ -54,3 +54,6 @@ Each page: one H1, one promise, CTA to risk/changes, honesty footer, host-agnost
 | 35 | Experian alternative | `/compare/experian-alternative` | experian alternative api | Shipped (this PR) |
 | 36 | Free UK company API | `/guides/free-uk-company-api` | free uk company api | Shipped (this PR) |
 | 37 | Bulk company screening | `/use-cases/uk-bulk-company-screening` | uk bulk company screening api | Shipped (this PR) |
+| 38 | OpenCorporates alternative | `/compare/opencorporates-alternative` | opencorporates alternative | Shipped (this PR) |
+| 39 | Compulsory strike-off check | `/guides/uk-compulsory-strike-off-check` | uk compulsory strike off check api | Shipped (this PR) |
+| 40 | Companies House API for agents | `/guides/companies-house-api-for-agents` | companies house api for agents | Shipped (this PR) |

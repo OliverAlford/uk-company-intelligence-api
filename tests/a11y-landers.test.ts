@@ -54,6 +54,9 @@ describe("lander accessibility smoke", () => {
     expect(LANDERS["/compare/experian-alternative"]).toBeTruthy();
     expect(LANDERS["/guides/free-uk-company-api"]).toBeTruthy();
     expect(LANDERS["/use-cases/uk-bulk-company-screening"]).toBeTruthy();
+    expect(LANDERS["/compare/opencorporates-alternative"]).toBeTruthy();
+    expect(LANDERS["/guides/uk-compulsory-strike-off-check"]).toBeTruthy();
+    expect(LANDERS["/guides/companies-house-api-for-agents"]).toBeTruthy();
     expect(LANDERS["/guides/uk-company-filing-changes-api"]).toContain("filing changes");
     expect(LANDERS["/guides/uk-company-receivership-check"]).toContain("receivership");
     expect(LANDERS["/guides/uk-voluntary-strike-off-check"]).toContain("strike-off");
@@ -64,6 +67,9 @@ describe("lander accessibility smoke", () => {
     expect(LANDERS["/compare/experian-alternative"]).toContain("Experian");
     expect(LANDERS["/guides/free-uk-company-api"]).toContain("free");
     expect(LANDERS["/use-cases/uk-bulk-company-screening"]).toContain("/bulk");
+    expect(LANDERS["/compare/opencorporates-alternative"]).toContain("OpenCorporates");
+    expect(LANDERS["/guides/uk-compulsory-strike-off-check"]).toContain("compulsory");
+    expect(LANDERS["/guides/companies-house-api-for-agents"]).toContain("agents");
     expect(LANDERS["/guides/uk-company-intelligence-api"]).toContain("/v1/company/risk");
     expect(LANDERS["/guides/uk-counterparty-risk-api"]).toContain("counterparty");
     expect(LANDERS["/guides/uk-company-dissolved-check"]).toContain("dissolved");

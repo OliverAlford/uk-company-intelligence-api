@@ -28,6 +28,9 @@
 | `/compare/experian-alternative` | Experian alternative positioning |
 | `/guides/free-uk-company-api` | free-during-beta agent API |
 | `/use-cases/uk-bulk-company-screening` | bulk screen → verdict funnel |
+| `/compare/opencorporates-alternative` | OpenCorporates alternative positioning |
+| `/guides/uk-compulsory-strike-off-check` | compulsory strike-off / Gazette |
+| `/guides/companies-house-api-for-agents` | CH data shaped for agents |
 
 ## Owner verify after redeploy
 

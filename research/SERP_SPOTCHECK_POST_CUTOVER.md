@@ -1,15 +1,15 @@
 # SERP spot-check plan — post brand-host cutover
 
-**Dept:** Research · **Date:** 4 December 2026 (Europe/London) · **Updated:** 19:00 UTC wake  
+**Dept:** Research · **Date:** 4 December 2026 (Europe/London) · **Updated:** 5 December 2026 05:00 UTC  
 **Live API:** `https://api.ukcompanyintelligence.com`  
 **Apex:** `https://ukcompanyintelligence.com` **200** (www → 301 apex)  
-**Related:** [`KEYWORDS_P0.md`](./KEYWORDS_P0.md) · [`SERP_SPOTCHECK.md`](./SERP_SPOTCHECK.md)
+**Related:** [`KEYWORDS_P0.md`](./KEYWORDS_P0.md) · [`SERP_SPOTCHECK.md`](./SERP_SPOTCHECK.md) · [`PR26_LANDER_INVENTORY.md`](./PR26_LANDER_INVENTORY.md)
 
 ---
 
 ## Goal
 
-Measure competitor landscape for P0 + wave-3 queries. Brand-host rank bands for *our* landers wait on Owner **GSC** (+ optional merge/redeploy of PR #26 for newest paths).
+Measure competitor landscape for P0 + wave-3/4 queries. Brand-host rank bands for *our* landers wait on Owner **GSC** (+ merge/redeploy of PR #26 for newest paths).
 
 ## When to run
 
@@ -29,29 +29,28 @@ Measure competitor landscape for P0 + wave-3 queries. Brand-host rank bands for 
 4. Prefer apex URLs over `api.` for human SERP; agents may still hit `api.`.  
 5. File gaps → Marketing SEO briefs → Eng landers.
 
-## Live inventory (4 Dec evening)
+## Live inventory (5 Dec morning)
 
 | Cluster | On tip (PR #26) | On production Worker |
 |---|---|---|
-| First-wave use-cases / guides | Yes | Yes (partial — agent-tools etc.) |
+| First-wave use-cases / guides | Yes | Yes (partial) |
 | Wave-2 (counterparty, KYB, AI agent, invoice, monitoring) | Yes | **No** until #26 merge+redeploy |
-| Wave-3 (dissolved, directors, webhook alt) | Yes | **No** |
-| Wave-3b (charges, registered office) | Yes (this wake) | **No** |
+| Wave-3 (dissolved, directors, webhook alt, charges, office, name, DD, admin, receivership, voluntary SO, status) | Yes | **No** |
+| Wave-4 (Creditsafe/D&B/Experian, insolvency, free API, bulk, OpenCorporates, compulsory SO, CH-for-agents) | Yes | **No** |
 
 ## Auto fill — competitor flavour (stable)
 
-Paid score / KYB vendors dominate “risk api” / “kyb” queries. MCP wrappers compete on “companies house mcp”. Opportunity remains on honest register-verdict + poll monitoring (no webhook / no credit-score claims).
+Paid score / KYB vendors dominate “risk api” / “kyb” / bureau-alternative queries. MCP wrappers compete on “companies house mcp”. OpenCorporates owns multi-jurisdiction graph queries. Opportunity remains on honest UK register-verdict + poll monitoring (no webhook / no credit-score claims).
 
-## Wave-3 keywords to score after GSC
+## Keywords to score after GSC (priority)
 
 | # | Query | Lander path |
 |---|---|---|
-| 21 | uk company dissolved check api | `/guides/uk-company-dissolved-check` |
-| 22 | uk company director changes api | `/guides/uk-company-director-changes-api` |
-| 23 | companies house webhook alternative | `/compare/companies-house-webhook-alternative` |
-| 24 | uk company charges api | `/guides/uk-company-charges-api` |
-| 25 | uk registered office change api | `/guides/uk-registered-office-change-api` |
+| 21–32 | wave-3 status/insolvency set | see KEYWORDS_P0 |
+| 33–35 | creditsafe / d&b / experian alternative | `/compare/*-alternative` |
+| 36–37 | free uk company api · bulk screening | free API + bulk use-case |
+| 38–40 | opencorporates · compulsory SO · CH for agents | newest wave-4 |
 
 ## Owner dependency
 
-GSC verify + sitemap submit unlocks trustworthy “Ours?” ranks. Until then Auto ships landers/docs only.
+GSC verify + sitemap submit unlocks trustworthy “Ours?” ranks. Until then Auto ships landers/docs only. Merge #26 + redeploy before expecting newest paths to rank.
