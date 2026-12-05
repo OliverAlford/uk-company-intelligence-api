@@ -36,6 +36,7 @@
 | `/guides/uk-psc-change-monitoring` | PSC / control change polling |
 | `/guides/uk-officer-appointment-api` | officer appointment / resignation |
 | `/guides/liquidation-never-low-risk` | honesty: not-active never Low |
+| `/compare/companies-house-raw-vs-verdict` | raw CH JSON vs agent verdict |
 
 ## Owner verify after redeploy
 

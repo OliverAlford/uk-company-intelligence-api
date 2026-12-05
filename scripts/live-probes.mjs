@@ -145,6 +145,7 @@ async function main() {
       "/guides/uk-psc-change-monitoring",
       "/guides/uk-officer-appointment-api",
       "/guides/liquidation-never-low-risk",
+      "/compare/companies-house-raw-vs-verdict",
     ];
     for (const sample of samples) {
       const { res } = await get(sample);

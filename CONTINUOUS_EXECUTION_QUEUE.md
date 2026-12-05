@@ -162,7 +162,10 @@
 | 142 | SEO | Marketing+Eng | Engineering | Next organic/conversion while Owner on GSC/WA/publish | Done (liquidation-never-low lander) |
 | 143 | Eng | Engineering | Engineering | Deploy runbook post-launch refresh | Done (this wake) |
 | 144 | Product | Eng+QA | Engineering | Backlog tip-Done status sync (T004/T013/T016/…) | Done (this wake) |
-| 145 | SEO | Marketing+Eng | Engineering | Next organic/conversion while Owner on GSC/WA/publish | Next |
+| 145 | SEO | Marketing+Eng | Engineering | Next organic/conversion while Owner on GSC/WA/publish | Done (CH raw vs verdict + demo Never Low link) |
+| 146 | Product | Eng+QA | Engineering | Backlog secondary tables tip-Done sync | Done (this wake) |
+| 147 | QA | QA | QA | Strict probes: CH raw-vs-verdict sample | Done (this wake) |
+| 148 | SEO | Marketing+Eng | Engineering | Next organic/conversion while Owner on GSC/WA/publish | Next |
 
 ## Loop
 

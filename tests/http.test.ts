@@ -231,6 +231,7 @@ describe("HTML never executes company data", () => {
     expect(APP_JS).toContain("/guides/uk-company-insolvency-check");
     expect(APP_JS).toContain("/guides/free-uk-company-api");
     expect(APP_JS).toContain("/guides/uk-company-search-api");
+    expect(APP_JS).toContain("/guides/liquidation-never-low-risk");
     expect(APP_JS).toContain("Agent guide");
     expect(APP_JS).toContain("Insolvency guide");
   });

@@ -24,7 +24,7 @@
 | T002 | 1 | Marketing | Ship host-agnostic SEO landers to production (CTA to risk/changes) | Marketing | Yes | Done | Tip live; PR #26 adds more landers pending merge+redeploy |
 | T003 | 1 | Product | Keep /v1/company/risk liquidation invariant rock-solid | Engineering | Yes | Done | Live |
 | T004 | 1 | Product | Merge & deploy Wave 1 changes + metrics + SEO landers | Engineering | Yes | Done | Tip live; #26 expands landers |
-| T005 | 1 | QA | CI green gate on every PR | QA | Yes | In PR | In PR #5/#7/#9 |
+| T005 | 1 | QA | CI green gate on every PR | QA | Yes | Done | CI Test job |
 | T006 | 1 | QA | Honesty lint in CI | QA | Yes | Done | CI honesty job |
 | T007 | 1 | QA | Liquidation never Proceed regression pack | QA | Yes | Done | Live tests |
 | T008 | 1 | Research | Weekly CompanyStack competitor delta | Research | Yes | Done | Done week-0 |
@@ -140,11 +140,11 @@
 | ID | ROI | Task | Owner | Auto | Status |
 |---|---|---|---|---|---|
 | T003 | 1 | Keep /v1/company/risk liquidation invariant rock-solid | Engineering | Yes | Done |
-| T004 | 1 | Merge & deploy Wave 1 changes + metrics + SEO landers | Engineering | Yes | In PR |
-| T013 | 2 | Demote raw CH-proxy routes in homepage/docs | Engineering | Yes | In PR |
+| T004 | 1 | Merge & deploy Wave 1 changes + metrics + SEO landers | Engineering | Yes | Done |
+| T013 | 2 | Demote raw CH-proxy routes in homepage/docs | Engineering | Yes | Done |
 | T014 | 2 | Deploy runbook one-pager for Owner promote | Engineering | Yes | Done |
 | T015 | 2 | OpenAPI + llms.txt always match router | Engineering | Yes | Done | CI sync tests
-| T016 | 2 | Production /metrics path counters live + documented | Engineering | Yes | In PR |
+| T016 | 2 | Production /metrics path counters live + documented | Engineering | Yes | Done |
 | T028 | 3 | CSP-safe Cloudflare Web Analytics beacon hook (token placeholder) | Engineering | Yes | Done | Code shipped; Owner secret optional |
 | T029 | 3 | Feature-flag scaffold for future payments (off by default) | Engineering | Yes | Done |
 | T030 | 3 | Per-request upstream call budget dashboards via /metrics | Engineering | Yes | Done | /metrics upstream block |
@@ -152,7 +152,7 @@
 | T044 | 4 | Cache-Control tuning for HTML landers vs API JSON | Engineering | Yes | Done | landers max-age 3600
 | T045 | 4 | MCP server wrapper for risk + changes | Engineering | Yes | Done | mcp/server.mjs
 | T046 | 4 | Rate-limit design doc + stub headers (implement after domain) | Engineering | Yes | Done | design + stub header |
-| T047 | 4 | Robots/sitemap keep host-agnostic as landers grow | Engineering | Yes | In PR |
+| T047 | 4 | Robots/sitemap keep host-agnostic as landers grow | Engineering | Yes | Done |
 | T058 | 5 | Batch /v1 risk semantics contract tests | Engineering | Yes | Done | tests/batch-risk-contract.test.ts |
 | T059 | 5 | Changelog discipline on every contract PR | Engineering | Yes | Done | changelog-check + CI |
 | T060 | 5 | Homepage performance: shrink demo JS | Engineering | Yes | Done | Compact APP_JS |
@@ -229,16 +229,16 @@
 
 | ID | ROI | Task | Owner | Auto | Status |
 |---|---|---|---|---|---|
-| T005 | 1 | CI green gate on every PR | QA | Yes | In PR |
-| T006 | 1 | Honesty lint in CI | QA | Yes | In PR |
+| T005 | 1 | CI green gate on every PR | QA | Yes | Done |
+| T006 | 1 | Honesty lint in CI | QA | Yes | Done |
 | T007 | 1 | Liquidation never Proceed regression pack | QA | Yes | Done |
 | T017 | 2 | Add /metrics to live probes | QA | Yes | Done |
-| T018 | 2 | Block merge on honesty lint failure | QA | Yes | In PR |
-| T019 | 2 | Live probes + --strict post-deploy | QA | Yes | In PR |
+| T018 | 2 | Block merge on honesty lint failure | QA | Yes | Done |
+| T019 | 2 | Live probes + --strict post-deploy | QA | Yes | Done |
 | T020 | 2 | Release checklist Go/No-Go discipline | QA | Yes | Done |
-| T032 | 3 | Changes endpoint contract tests maintain | QA | Yes | In PR |
+| T032 | 3 | Changes endpoint contract tests maintain | QA | Yes | Done |
 | T033 | 3 | Document known unverified live cases from handover | QA | Yes | Done |
-| T034 | 3 | Flag coverage: churn, charges, name change | QA | Yes | In PR |
+| T034 | 3 | Flag coverage: churn, charges, name change | QA | Yes | Done |
 | T035 | 3 | Strike-off / Gazette live verification pack | QA | Yes | Done |
 | T048 | 4 | Metrics disclaimer test (no PII in /metrics) | QA | Yes | Done | tests/metrics.test.ts
 | T049 | 4 | OpenAPI↔router drift test keep failing closed | QA | Yes | Done | qa/OPENAPI_ROUTER_DRIFT.md |
@@ -251,7 +251,7 @@
 | T075 | 6 | Load/chaos under CH 429 simulation | QA | Yes | Done | tests/chaos-429.test.ts |
 | T076 | 6 | Preview vs prod probe matrix | QA | Yes | Done | qa/PREVIEW_PROD_MATRIX.md
 | T085 | 7 | Accessibility smoke on homepage | QA | Yes | Done | tests/a11y-home.test.ts |
-| T086 | 7 | PR template requires Quality evidence | QA | Yes | In PR |
+| T086 | 7 | PR template requires Quality evidence | QA | Yes | Done |
 | T094 | 8 | Visual regression screenshots refresh | QA | Yes | Done | PR #19; refresh after #26 deploy |
 | T099 | 9 | Pen-test vendor — Owner billing if ever | QA | No | Blocked |
 

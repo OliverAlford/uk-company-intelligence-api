@@ -778,6 +778,20 @@ export const LANDERS: Record<string, string> = {
 <li>Not a credit score. Not affiliated with Companies House. Free during beta.</li>
 </ul>`,
   }),
+  "/compare/companies-house-raw-vs-verdict": page({
+    path: "/compare/companies-house-raw-vs-verdict",
+    title: "Companies House raw API vs risk verdict | UK Company Intelligence",
+    description:
+      "Raw Companies House JSON is evidence; agents need a verdict. UKCI maps register + filings into concern, action, flags, and coverage — free during beta.",
+    h1: "Evidence in, verdict out",
+    body: `<ul>
+<li>Companies House APIs return profiles, officers, and filing history — powerful, but agents still have to interpret status and adverse filings.</li>
+<li>UKCI: <code>/v1/company/risk</code> returns concern, action, evidence-linked flags, and explicit coverage of gaps.</li>
+<li>Same <code>assess()</code> across routes so bulk/compare never disagree with risk.</li>
+<li>Monitoring: poll <code>/v1/company/changes</code> (no webhooks).</li>
+<li>Not a substitute for CH when you need raw slices — use legacy evidence routes only then. Free during beta. Not affiliated with Companies House.</li>
+</ul>`,
+  }),
 };
 
 export const SITEMAP_XML = `<?xml version="1.0" encoding="UTF-8"?>

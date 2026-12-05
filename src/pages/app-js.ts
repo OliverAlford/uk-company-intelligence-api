@@ -69,6 +69,7 @@ async function check(n){
     links.appendChild(link("/guides/ai-agent-uk-company-check","Agent guide"));
     links.appendChild(link("/guides/free-uk-company-api","Free API guide"));
     links.appendChild(link("/guides/uk-company-insolvency-check","Insolvency guide"));
+    links.appendChild(link("/guides/liquidation-never-low-risk","Never Low rule"));
     links.appendChild(link("/guides/uk-company-search-api","Search guide"));
     links.appendChild(link("/company/"+encodeURIComponent(c.company_number),"Company page"));
     if(d.sources&&/^https:\/\/find-and-update\.company-information\.service\.gov\.uk\//.test(d.sources.register_page))
