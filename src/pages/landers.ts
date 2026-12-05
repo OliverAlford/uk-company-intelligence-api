@@ -904,6 +904,20 @@ export const LANDERS: Record<string, string> = {
 <li>Not affiliated with Companies House. Free during beta.</li>
 </ul>`,
   }),
+  "/guides/uk-company-filing-history-api": page({
+    path: "/guides/uk-company-filing-history-api",
+    title: "UK company filing history API | UK Company Intelligence",
+    description:
+      "Fetch recent UK Companies House filing-history items for agents, then gate with risk or poll changes for material events.",
+    h1: "Recent filing history for UK companies",
+    body: `<ul>
+<li><code>GET /filings?number=…</code> returns the 20 most recent filing-history items (date, category, description slug).</li>
+<li>For decisioning prefer <code>GET /v1/company/risk?number=…</code> — risk already interprets strike-off and insolvency filings into flags.</li>
+<li>For ongoing digests use <code>GET /v1/company/changes?number=…&amp;since=…</code> (ranked material changes).</li>
+<li>Related: <a href="/guides/uk-company-filing-changes-api">filing changes</a>, <a href="/guides/uk-company-alerts-api">alerts</a>, <a href="/compare/companies-house-raw-vs-verdict">raw vs verdict</a>.</li>
+<li>Not affiliated with Companies House. Free during beta.</li>
+</ul>`,
+  }),
 };
 
 export const SITEMAP_XML = `<?xml version="1.0" encoding="UTF-8"?>

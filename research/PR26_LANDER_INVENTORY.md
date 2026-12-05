@@ -45,6 +45,7 @@
 | `/guides/uk-company-dormant-check` | dormant register status + filing signals |
 | `/guides/uk-company-decision-api` | decision + strengths/red-flags shape |
 | `/guides/uk-company-alerts-api` | current alerts / strike-off + insolvency filings |
+| `/guides/uk-company-filing-history-api` | recent filing-history items (/filings) |
 
 ## Owner verify after redeploy
 

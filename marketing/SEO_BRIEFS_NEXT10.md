@@ -70,3 +70,4 @@ Each page: one H1, one promise, CTA to risk/changes, honesty footer, host-agnost
 | 51 | Dormant company check | `/guides/uk-company-dormant-check` | uk company dormant check api | Shipped (this PR) |
 | 52 | Decision API | `/guides/uk-company-decision-api` | uk company decision api | Shipped (this PR) |
 | 53 | Alerts API | `/guides/uk-company-alerts-api` | uk company alerts api | Shipped (this PR) |
+| 54 | Filing history API | `/guides/uk-company-filing-history-api` | uk company filing history api | Shipped (this PR) |
