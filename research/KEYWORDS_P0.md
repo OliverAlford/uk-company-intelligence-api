@@ -46,6 +46,7 @@
 | 38 | opencorporates alternative | compare | Commercial | `/compare/opencorporates-alternative` |
 | 39 | uk compulsory strike off check api | product | Transactional | `/guides/uk-compulsory-strike-off-check` |
 | 40 | companies house api for agents | agents | Commercial | `/guides/companies-house-api-for-agents` |
+| 41 | uk company search api | product | Transactional | `/guides/uk-company-search-api` |
 
 ## Next Research actions
 1. Manual SERP spot-check wave-3 keywords after GSC impressions appear  

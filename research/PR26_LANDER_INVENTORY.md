@@ -31,6 +31,7 @@
 | `/compare/opencorporates-alternative` | OpenCorporates alternative positioning |
 | `/guides/uk-compulsory-strike-off-check` | compulsory strike-off / Gazette |
 | `/guides/companies-house-api-for-agents` | CH data shaped for agents |
+| `/guides/uk-company-search-api` | search → risk funnel |
 
 ## Owner verify after redeploy
 

@@ -42,9 +42,9 @@ ${body}
 <strong style="color:var(--ink)">Related</strong>
 <a href="/guides/companies-house-risk-api" style="margin-left:10px;color:var(--brand);text-decoration:none">Risk API guide</a>
 <a href="/guides/uk-company-filing-changes-api" style="margin-left:10px;color:var(--brand);text-decoration:none">Filing changes</a>
+<a href="/guides/free-uk-company-api" style="margin-left:10px;color:var(--brand);text-decoration:none">Free API</a>
 <a href="/guides/uk-company-insolvency-check" style="margin-left:10px;color:var(--brand);text-decoration:none">Insolvency</a>
-<a href="/guides/uk-company-dissolved-check" style="margin-left:10px;color:var(--brand);text-decoration:none">Dissolved</a>
-<a href="/compare/creditsafe-alternative" style="margin-left:10px;color:var(--brand);text-decoration:none">Creditsafe alt</a>
+<a href="/guides/companies-house-api-for-agents" style="margin-left:10px;color:var(--brand);text-decoration:none">CH for agents</a>
 <a href="/guides/ai-agent-uk-company-check" style="margin-left:10px;color:var(--brand);text-decoration:none">AI agents</a>
 </nav>
 <footer>Contains public sector information from Companies House licensed under the <a href="https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/">Open Government Licence v3.0</a>. Not affiliated with Companies House. Register and filing-compliance signals only; not a credit score and not financial advice. Free during beta — no payment protocol is implemented yet.</footer>
@@ -720,6 +720,20 @@ export const LANDERS: Record<string, string> = {
 <li>Discover: <code>/openapi.json</code>, <code>/llms.txt</code>, MCP scaffold in-repo (<code>uk_company_risk</code> + <code>uk_company_changes</code>).</li>
 <li>Monitoring via poll on <code>/v1/company/changes</code> — no webhooks.</li>
 <li>Contains CH data under OGL. Not affiliated with Companies House. Free during beta.</li>
+</ul>`,
+  }),
+  "/guides/uk-company-search-api": page({
+    path: "/guides/uk-company-search-api",
+    title: "UK company search API for agents | UK Company Intelligence",
+    description:
+      "Resolve a UK company name to a Companies House number, then run a risk verdict — OpenAPI search + evidence-linked flags, free during beta.",
+    h1: "Search, then verdict",
+    body: `<ul>
+<li><code>GET /search?q=…</code> resolves a name to company numbers (Companies House search).</li>
+<li>Then gate with <code>GET /v1/company/risk?number=…</code> for concern, action, and evidence-linked flags.</li>
+<li>Demo flow on the homepage: type a name → pick a match → see the verdict.</li>
+<li>Honest limits: search is identity resolution only — not a credit or sanctions screen.</li>
+<li>Not affiliated with Companies House. Free during beta.</li>
 </ul>`,
   }),
 };

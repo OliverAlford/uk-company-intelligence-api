@@ -232,6 +232,7 @@ export const OPENAPI_SPEC = {
     "/compare/opencorporates-alternative": { get: { tags: ["Meta"], operationId: "getCompareOpencorporatesAlternative", summary: "SEO compare: OpenCorporates alternative positioning", responses: { "200": ok("HTML", { type: "string" }, "text/html") } } },
     "/guides/uk-compulsory-strike-off-check": { get: { tags: ["Meta"], operationId: "getGuideCompulsoryStrikeOff", summary: "SEO guide: UK compulsory strike-off check", responses: { "200": ok("HTML", { type: "string" }, "text/html") } } },
     "/guides/companies-house-api-for-agents": { get: { tags: ["Meta"], operationId: "getGuideCompaniesHouseApiForAgents", summary: "SEO guide: Companies House API for AI agents", responses: { "200": ok("HTML", { type: "string" }, "text/html") } } },
+    "/guides/uk-company-search-api": { get: { tags: ["Meta"], operationId: "getGuideUkCompanySearchApi", summary: "SEO guide: UK company search API for agents", responses: { "200": ok("HTML", { type: "string" }, "text/html") } } },
   },
   components: {
     parameters: {

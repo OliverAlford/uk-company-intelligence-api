@@ -141,6 +141,7 @@ async function main() {
       "/compare/experian-alternative",
       "/guides/uk-compulsory-strike-off-check",
       "/guides/companies-house-api-for-agents",
+      "/guides/uk-company-search-api",
     ];
     for (const sample of samples) {
       const { res } = await get(sample);

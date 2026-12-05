@@ -1,6 +1,7 @@
 // Lander accessibility + conversion invariants (all SEO pages).
 import { describe, expect, it } from "vitest";
 import { LANDERS } from "../src/pages/landers";
+import { OPENAPI_SPEC } from "../src/openapi";
 
 describe("lander accessibility smoke", () => {
   const paths = Object.keys(LANDERS);
@@ -57,6 +58,7 @@ describe("lander accessibility smoke", () => {
     expect(LANDERS["/compare/opencorporates-alternative"]).toBeTruthy();
     expect(LANDERS["/guides/uk-compulsory-strike-off-check"]).toBeTruthy();
     expect(LANDERS["/guides/companies-house-api-for-agents"]).toBeTruthy();
+    expect(LANDERS["/guides/uk-company-search-api"]).toBeTruthy();
     expect(LANDERS["/guides/uk-company-filing-changes-api"]).toContain("filing changes");
     expect(LANDERS["/guides/uk-company-receivership-check"]).toContain("receivership");
     expect(LANDERS["/guides/uk-voluntary-strike-off-check"]).toContain("strike-off");
@@ -70,10 +72,18 @@ describe("lander accessibility smoke", () => {
     expect(LANDERS["/compare/opencorporates-alternative"]).toContain("OpenCorporates");
     expect(LANDERS["/guides/uk-compulsory-strike-off-check"]).toContain("compulsory");
     expect(LANDERS["/guides/companies-house-api-for-agents"]).toContain("agents");
+    expect(LANDERS["/guides/uk-company-search-api"]).toContain("/search");
     expect(LANDERS["/guides/uk-company-intelligence-api"]).toContain("/v1/company/risk");
     expect(LANDERS["/guides/uk-counterparty-risk-api"]).toContain("counterparty");
     expect(LANDERS["/guides/uk-company-dissolved-check"]).toContain("dissolved");
     expect(LANDERS["/compare/companies-house-webhook-alternative"]).toContain("/v1/company/changes");
     expect(LANDERS["/guides/uk-company-charges-api"]).toContain("charges");
+  });
+
+  it("every lander path is documented in OpenAPI", () => {
+    const openapiPaths = new Set(Object.keys(OPENAPI_SPEC.paths));
+    for (const path of paths) {
+      expect(openapiPaths.has(path), `missing OpenAPI path for ${path}`).toBe(true);
+    }
   });
 });

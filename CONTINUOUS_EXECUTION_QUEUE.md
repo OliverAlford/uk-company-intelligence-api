@@ -140,7 +140,11 @@
 | 120 | SEO | Marketing+Eng | Engineering | Next organic/conversion while Owner on GSC/WA/publish | Done (OC + compulsory SO + CH-for-agents) |
 | 121 | Research | Research | Research | SERP post-cutover inventory refresh (wave-4) | Done (this wake) |
 | 122 | QA | QA | QA | Strict probes: compulsory SO + CH-for-agents samples | Done (this wake) |
-| 123 | SEO | Marketing+Eng | Engineering | Next organic/conversion while Owner on GSC/WA/publish | Next |
+| 123 | SEO | Marketing+Eng | Engineering | Next organic/conversion while Owner on GSC/WA/publish | Done (search lander + related-nav/demo CTAs) |
+| 124 | Mkt | Marketing | Marketing | Acquisition paste packs refresh (wave-4 deep links) | Done (this wake) |
+| 125 | Research | Research | Research | Weekly competitor delta (bureau + OC rows) | Done (this wake) |
+| 126 | QA | QA | QA | Lander↔OpenAPI path parity test | Done (this wake) |
+| 127 | SEO | Marketing+Eng | Engineering | Next organic/conversion while Owner on GSC/WA/publish | Next |
 
 ## Loop
 
