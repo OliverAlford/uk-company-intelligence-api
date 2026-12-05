@@ -820,6 +820,20 @@ export const LANDERS: Record<string, string> = {
 <li>Not affiliated with Companies House. Free during beta.</li>
 </ul>`,
   }),
+  "/guides/uk-company-watchlist-api": page({
+    path: "/guides/uk-company-watchlist-api",
+    title: "UK company watchlist API | UK Company Intelligence",
+    description:
+      "Screen a named UK company watchlist in one call — same verdicts as risk and bulk, nothing stored server-side, free during beta.",
+    h1: "Watchlist screening for UK counterparties",
+    body: `<ul>
+<li>Call <code>GET /watchlist?name=…&amp;numbers=…</code> (up to 20) for a named portfolio screen — same <code>assess()</code> as <code>/v1/company/risk</code>.</li>
+<li>Not-active companies sort first and are never scored Low; CSV via <code>/watchlist-csv</code>.</li>
+<li><code>/watchlist-report</code> returns validated numbers + links without upstream lookups — useful for agent preflight.</li>
+<li>Cousin: <a href="/use-cases/uk-bulk-company-screening">bulk screening</a> when you do not need a watchlist name.</li>
+<li>Nothing is stored server-side. Not affiliated with Companies House. Free during beta.</li>
+</ul>`,
+  }),
 };
 
 export const SITEMAP_XML = `<?xml version="1.0" encoding="UTF-8"?>

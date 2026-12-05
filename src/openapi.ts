@@ -239,6 +239,7 @@ export const OPENAPI_SPEC = {
     "/compare/companies-house-raw-vs-verdict": { get: { tags: ["Meta"], operationId: "getCompareChRawVsVerdict", summary: "SEO compare: Companies House raw API vs risk verdict", responses: { "200": ok("HTML", { type: "string" }, "text/html") } } },
     "/guides/uk-company-incorporation-check": { get: { tags: ["Meta"], operationId: "getGuideIncorporationCheck", summary: "SEO guide: UK company incorporation check", responses: { "200": ok("HTML", { type: "string" }, "text/html") } } },
     "/guides/uk-company-not-active-check": { get: { tags: ["Meta"], operationId: "getGuideNotActiveCheck", summary: "SEO guide: UK company not-active check", responses: { "200": ok("HTML", { type: "string" }, "text/html") } } },
+    "/guides/uk-company-watchlist-api": { get: { tags: ["Meta"], operationId: "getGuideUkCompanyWatchlistApi", summary: "SEO guide: UK company watchlist API", responses: { "200": ok("HTML", { type: "string" }, "text/html") } } },
   },
   components: {
     parameters: {

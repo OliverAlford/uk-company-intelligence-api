@@ -53,6 +53,7 @@
 | 45 | companies house api vs risk verdict | compare | Commercial | `/compare/companies-house-raw-vs-verdict` |
 | 46 | uk company incorporation check api | product | Transactional | `/guides/uk-company-incorporation-check` |
 | 47 | uk company not active check api | product | Transactional | `/guides/uk-company-not-active-check` |
+| 48 | uk company watchlist api | product | Transactional | `/guides/uk-company-watchlist-api` |
 
 ## Next Research actions
 1. Manual SERP spot-check wave-3 keywords after GSC impressions appear  

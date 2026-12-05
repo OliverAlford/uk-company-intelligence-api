@@ -148,6 +148,7 @@ async function main() {
       "/compare/companies-house-raw-vs-verdict",
       "/guides/uk-company-incorporation-check",
       "/guides/uk-company-not-active-check",
+      "/guides/uk-company-watchlist-api",
     ];
     for (const sample of samples) {
       const { res } = await get(sample);

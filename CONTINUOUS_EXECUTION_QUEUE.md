@@ -170,7 +170,10 @@
 | 150 | SEO | Marketing+Eng | Engineering | Next organic/conversion while Owner on GSC/WA/publish | Done (not-active lander + llms high-intent) |
 | 151 | Eng | Engineering | Engineering | Traffic measurement stack post-launch refresh | Done (this wake) |
 | 152 | Research | Research | Research | POST_BIND plan superseded → post-launch pointer | Done (this wake) |
-| 153 | SEO | Marketing+Eng | Engineering | Next organic/conversion while Owner on GSC/WA/publish | Next |
+| 153 | SEO | Marketing+Eng | Engineering | Next organic/conversion while Owner on GSC/WA/publish | Done (watchlist lander + homepage link) |
+| 154 | QA | QA | QA | a11y + live-probe sample for watchlist lander | Done (this wake) |
+| 155 | Research | Research | Research | Keywords + SEO briefs + PR #26 inventory for watchlist | Done (this wake) |
+| 156 | SEO | Marketing+Eng | Engineering | Next organic/conversion while Owner on GSC/WA/publish | Next |
 
 ## Loop
 

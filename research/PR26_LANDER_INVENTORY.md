@@ -39,6 +39,7 @@
 | `/compare/companies-house-raw-vs-verdict` | raw CH JSON vs agent verdict |
 | `/guides/uk-company-incorporation-check` | incorporation / register existence |
 | `/guides/uk-company-not-active-check` | not-active status umbrella |
+| `/guides/uk-company-watchlist-api` | named watchlist screening (no server storage) |
 
 ## Owner verify after redeploy
 
