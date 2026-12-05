@@ -144,7 +144,10 @@
 | 124 | Mkt | Marketing | Marketing | Acquisition paste packs refresh (wave-4 deep links) | Done (this wake) |
 | 125 | Research | Research | Research | Weekly competitor delta (bureau + OC rows) | Done (this wake) |
 | 126 | QA | QA | QA | Lander↔OpenAPI path parity test | Done (this wake) |
-| 127 | SEO | Marketing+Eng | Engineering | Next organic/conversion while Owner on GSC/WA/publish | Next |
+| 127 | Product | Eng+Mkt | Engineering | Homepage hero Free API CTA + llms search guide | Done (this wake) |
+| 128 | Mkt | Marketing | Marketing | Social threads D/E (free API + search→verdict) | Done (this wake) |
+| 129 | QA | QA | QA | Backlog T017 /metrics probes → Done; post-launch tip note | Done (this wake) |
+| 130 | SEO | Marketing+Eng | Engineering | Next organic/conversion while Owner on GSC/WA/publish | Next |
 
 ## Loop
 

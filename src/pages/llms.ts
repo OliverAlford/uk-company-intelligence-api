@@ -50,7 +50,7 @@ Credit scores, solvency, filed accounts figures, director/PSC networks across ot
 
 ## Discoverability
 - GET /use-cases/*, /guides/*, /compare/*, /sitemap.xml: human SEO pages (host-agnostic paths)
-- High-intent guides: /guides/free-uk-company-api, /guides/companies-house-api-for-agents, /guides/uk-company-insolvency-check, /guides/uk-compulsory-strike-off-check, /guides/uk-company-administration-check, /guides/uk-company-receivership-check, /guides/uk-company-dissolved-check, /compare/creditsafe-alternative, /compare/dun-bradstreet-alternative, /compare/experian-alternative, /compare/opencorporates-alternative, /use-cases/uk-bulk-company-screening, /use-cases/uk-due-diligence-api, /guides/ai-agent-uk-company-check
+- High-intent guides: /guides/free-uk-company-api, /guides/uk-company-search-api, /guides/companies-house-api-for-agents, /guides/uk-company-insolvency-check, /guides/uk-compulsory-strike-off-check, /guides/uk-company-administration-check, /guides/uk-company-receivership-check, /guides/uk-company-dissolved-check, /compare/creditsafe-alternative, /compare/dun-bradstreet-alternative, /compare/experian-alternative, /compare/opencorporates-alternative, /use-cases/uk-bulk-company-screening, /use-cases/uk-due-diligence-api, /guides/ai-agent-uk-company-check
 - GET /status: liveness JSON (payments_enabled: false)
 - GET /metrics: privacy-safe per-isolate route counters plus pathname-only upstream CH call/cache-hit budget (no company numbers)
 - Static HTML/JS/docs support ETag / If-None-Match (304)

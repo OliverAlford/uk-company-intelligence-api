@@ -40,3 +40,28 @@ Try: https://ukcompanyintelligence.com/?utm_source=linkedin&utm_medium=social&ut
 ## Thread C — single post (Show HN echo)
 
 “Show HN-style: UK counterparty risk API for agents — evidence-linked flags, honest coverage, liquidation never Low. Free beta, no payments. https://ukcompanyintelligence.com/?utm_source=hn&utm_medium=social&utm_campaign=growth_wa”
+
+---
+
+## Thread D — X (free API / not a bureau)
+
+1/ Looking for a free UK company API for agents — not another credit bureau?
+
+2/ UKCI: one call → concern + action + evidence-linked flags from Companies House. Honest coverage of what was not checked. No credit score claims.
+
+3/ Guide: https://ukcompanyintelligence.com/guides/free-uk-company-api?utm_source=x&utm_medium=social&utm_campaign=growth_wa&utm_content=free_api  
+Compare (not Creditsafe/D&B/Experian): https://ukcompanyintelligence.com/compare/creditsafe-alternative?utm_source=x&utm_medium=social&utm_campaign=growth_wa
+
+*(After PR #26 merge+redeploy — until then use homepage CTA.)*
+
+---
+
+## Thread E — LinkedIn (search → verdict)
+
+**Hook:** Agents often search by name, then forget to gate on register status.
+
+UK Company Intelligence: resolve with `/search`, then gate with `/v1/company/risk`. Liquidation and other not-active statuses are never Low.
+
+Free beta · OpenAPI · poll `/changes` for monitoring.
+
+Try: https://ukcompanyintelligence.com/?utm_source=linkedin&utm_medium=social&utm_campaign=growth_wa&utm_content=search_verdict

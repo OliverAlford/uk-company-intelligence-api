@@ -232,7 +232,7 @@
 | T005 | 1 | CI green gate on every PR | QA | Yes | In PR |
 | T006 | 1 | Honesty lint in CI | QA | Yes | In PR |
 | T007 | 1 | Liquidation never Proceed regression pack | QA | Yes | Done |
-| T017 | 2 | Add /metrics to live probes | QA | Yes | Doing |
+| T017 | 2 | Add /metrics to live probes | QA | Yes | Done |
 | T018 | 2 | Block merge on honesty lint failure | QA | Yes | In PR |
 | T019 | 2 | Live probes + --strict post-deploy | QA | Yes | In PR |
 | T020 | 2 | Release checklist Go/No-Go discipline | QA | Yes | Done |

@@ -4,7 +4,8 @@
 **Live tip:** `https://api.ukcompanyintelligence.com` **and** `https://ukcompanyintelligence.com` — OpenAPI **1.2.0**; landers, sitemap, `/metrics`, `/changes` verified  
 **Deploy:** Succeeded (Worker `company-api`)  
 **Apex/www:** **Live** (www → 301 apex) — verified 4 Dec 2026 ~16:00 UTC  
-**Priority lock (Owner order):** GSC → WA beacon → publish → organic → conversion
+**Priority lock (Owner order):** GSC → WA beacon → publish → organic → conversion  
+**PR #26 tip:** wave-3/4 landers + conversion CTAs ready; merge+redeploy before expecting newest paths live
 
 ---
 
