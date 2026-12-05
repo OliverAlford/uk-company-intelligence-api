@@ -890,6 +890,20 @@ export const LANDERS: Record<string, string> = {
 <li>Not a credit score. Not affiliated with Companies House. Free during beta.</li>
 </ul>`,
   }),
+  "/guides/uk-company-alerts-api": page({
+    path: "/guides/uk-company-alerts-api",
+    title: "UK company alerts API | UK Company Intelligence",
+    description:
+      "Current UK Companies House alerts for agents — strike-off and insolvency filings from filing history, with evidence links.",
+    h1: "Current alerts from the UK company register",
+    body: `<ul>
+<li><code>GET /alerts?number=…</code> returns current alerts including strike-off and insolvency filings from filing history.</li>
+<li>For a full verdict + coverage block prefer <code>GET /v1/company/risk?number=…</code>; alerts is the narrow current-signal slice.</li>
+<li>Ongoing monitoring: poll <code>/v1/company/changes</code> rather than expecting push webhooks.</li>
+<li>Related: <a href="/guides/uk-company-red-flags-api">red flags</a>, <a href="/guides/uk-compulsory-strike-off-check">compulsory strike-off</a>, <a href="/guides/uk-company-insolvency-check">insolvency</a>.</li>
+<li>Not affiliated with Companies House. Free during beta.</li>
+</ul>`,
+  }),
 };
 
 export const SITEMAP_XML = `<?xml version="1.0" encoding="UTF-8"?>

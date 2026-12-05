@@ -58,6 +58,7 @@
 | 50 | uk company red flags api | product | Transactional | `/guides/uk-company-red-flags-api` |
 | 51 | uk company dormant check api | product | Transactional | `/guides/uk-company-dormant-check` |
 | 52 | uk company decision api | product | Transactional | `/guides/uk-company-decision-api` |
+| 53 | uk company alerts api | product | Transactional | `/guides/uk-company-alerts-api` |
 
 ## Next Research actions
 1. Manual SERP spot-check wave-3 keywords after GSC impressions appear  

@@ -44,6 +44,7 @@
 | `/guides/uk-company-red-flags-api` | adverse findings / redflags endpoint |
 | `/guides/uk-company-dormant-check` | dormant register status + filing signals |
 | `/guides/uk-company-decision-api` | decision + strengths/red-flags shape |
+| `/guides/uk-company-alerts-api` | current alerts / strike-off + insolvency filings |
 
 ## Owner verify after redeploy
 

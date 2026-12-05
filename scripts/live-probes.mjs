@@ -153,6 +153,7 @@ async function main() {
       "/guides/uk-company-red-flags-api",
       "/guides/uk-company-dormant-check",
       "/guides/uk-company-decision-api",
+      "/guides/uk-company-alerts-api",
     ];
     for (const sample of samples) {
       const { res } = await get(sample);
