@@ -35,10 +35,11 @@ No payment live · not affiliated with Companies House · not a credit score · 
 Run these from shell:
 
 ```bash
-curl -sS -o /dev/null -w "%{http_code}\n" https://api.ukcompanyintelligence.com/guides/uk-company-administration-check
-curl -sS -o /dev/null -w "%{http_code}\n" https://api.ukcompanyintelligence.com/guides/uk-company-receivership-check
-curl -sS -o /dev/null -w "%{http_code}\n" https://api.ukcompanyintelligence.com/use-cases/uk-due-diligence-api
-curl -sS -o /dev/null -w "%{http_code}\n" https://api.ukcompanyintelligence.com/guides/uk-company-name-change-api
+curl -sS -o /dev/null -w "%{http_code}\n" https://api.ukcompanyintelligence.com/guides/uk-company-insolvency-check
+curl -sS -o /dev/null -w "%{http_code}\n" https://api.ukcompanyintelligence.com/guides/free-uk-company-api
+curl -sS -o /dev/null -w "%{http_code}\n" https://api.ukcompanyintelligence.com/compare/experian-alternative
+curl -sS -o /dev/null -w "%{http_code}\n" https://api.ukcompanyintelligence.com/use-cases/uk-bulk-company-screening
+curl -sS -o /dev/null -w "%{http_code}\n" https://api.ukcompanyintelligence.com/compare/creditsafe-alternative
 ```
 
-Expect `200` on all four.
+Expect `200` on all five.

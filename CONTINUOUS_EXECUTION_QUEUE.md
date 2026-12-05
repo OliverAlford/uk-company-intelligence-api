@@ -134,7 +134,10 @@
 | 114 | SEO | Marketing+Eng | Engineering | Next organic/conversion while Owner on GSC/WA/publish | Done (insolvency + D&B landers + related-nav) |
 | 115 | Product | Eng+Mkt | Engineering | Demo insolvency CTA → dedicated guide; homepage compare links | Done (this wake) |
 | 116 | QA | QA | QA | Strict probes: insolvency sample + sitemap | Done (this wake) |
-| 117 | SEO | Marketing+Eng | Engineering | Next organic/conversion while Owner on GSC/WA/publish | Next |
+| 117 | SEO | Marketing+Eng | Engineering | Next organic/conversion while Owner on GSC/WA/publish | Done (Experian + free API + bulk screening) |
+| 118 | Mkt | Marketing | Marketing | Owner publish verify curls for newest landers | Done (this wake) |
+| 119 | QA | QA | QA | Strict probes: free API + Experian samples | Done (this wake) |
+| 120 | SEO | Marketing+Eng | Engineering | Next organic/conversion while Owner on GSC/WA/publish | Next |
 
 ## Loop
 

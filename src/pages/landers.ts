@@ -638,6 +638,48 @@ export const LANDERS: Record<string, string> = {
 <li>Free during beta. Not affiliated with Companies House or Dun & Bradstreet.</li>
 </ul>`,
   }),
+  "/compare/experian-alternative": page({
+    path: "/compare/experian-alternative",
+    title: "Experian alternative for agent register checks | UK Company Intelligence",
+    description:
+      "Need an agent-ready UK Companies House register layer without an Experian credit or identity product? Concern, action, evidence-linked flags — free during beta.",
+    h1: "Register verdicts, not Experian credit data",
+    body: `<ul>
+<li>UKCI is a <strong>register + filing compliance</strong> layer for agents — not an Experian credit report, score, or identity product.</li>
+<li>One call: <code>/v1/company/risk</code> → concern, action, evidence-linked flags, coverage of what was not checked.</li>
+<li>Monitoring: poll <code>/v1/company/changes</code> (no webhooks).</li>
+<li>Honest gaps: no credit scores, no consumer/business bureau files, no CCJs/sanctions/adverse media, no filed-accounts analysis.</li>
+<li>Free during beta. Not affiliated with Companies House or Experian.</li>
+</ul>`,
+  }),
+  "/guides/free-uk-company-api": page({
+    path: "/guides/free-uk-company-api",
+    title: "Free UK company API for agents | UK Company Intelligence",
+    description:
+      "Free during beta: OpenAPI UK Companies House register verdicts for agents — concern, action, evidence-linked flags, and honest coverage.",
+    h1: "A free UK company API built for agents",
+    body: `<ul>
+<li>Start with <code>GET /v1/company/risk?number=…</code> — one verdict with evidence-linked flags.</li>
+<li>Monitor with <code>GET /v1/company/changes</code> (poll; no webhooks).</li>
+<li>Discover via <code>/openapi.json</code> and <code>/llms.txt</code>. No auth during beta.</li>
+<li>Built on public Companies House data (OGL). Not a credit score. Not affiliated with Companies House.</li>
+<li>Free during beta — no payment protocol is implemented yet.</li>
+</ul>`,
+  }),
+  "/use-cases/uk-bulk-company-screening": page({
+    path: "/use-cases/uk-bulk-company-screening",
+    title: "UK bulk company screening API | UK Company Intelligence",
+    description:
+      "Screen up to 20 UK company numbers in one call, then deepen with risk verdicts and changes polling — agent-ready, free during beta.",
+    h1: "Bulk screen, then verdict",
+    body: `<ul>
+<li>Use <code>GET /bulk?numbers=…</code> (max 20) for a one-shot portfolio screen; not-active companies sort first and are not scored Low.</li>
+<li>Prefer <code>/v1/company/risk</code> for the primary agent gate, then poll <code>/v1/company/changes</code> for monitoring.</li>
+<li>See also <a href="/compare/bulk-screening-vs-verdict">bulk vs verdict</a> for when each shape fits.</li>
+<li>Honest limits: register/filing signals only — not credit, CCJs, or sanctions.</li>
+<li>Free during beta. Not affiliated with Companies House.</li>
+</ul>`,
+  }),
 };
 
 export const SITEMAP_XML = `<?xml version="1.0" encoding="UTF-8"?>

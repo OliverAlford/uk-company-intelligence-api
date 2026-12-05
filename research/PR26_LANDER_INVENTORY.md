@@ -25,6 +25,9 @@
 | `/compare/creditsafe-alternative` | credit-product alternative positioning |
 | `/guides/uk-company-insolvency-check` | insolvency umbrella (liq/admin/receivership) |
 | `/compare/dun-bradstreet-alternative` | D&B alternative positioning |
+| `/compare/experian-alternative` | Experian alternative positioning |
+| `/guides/free-uk-company-api` | free-during-beta agent API |
+| `/use-cases/uk-bulk-company-screening` | bulk screen → verdict funnel |
 
 ## Owner verify after redeploy
 

@@ -226,6 +226,9 @@ export const OPENAPI_SPEC = {
     "/compare/creditsafe-alternative": { get: { tags: ["Meta"], operationId: "getCompareCreditsafeAlternative", summary: "SEO compare: Creditsafe alternative positioning", responses: { "200": ok("HTML", { type: "string" }, "text/html") } } },
     "/guides/uk-company-insolvency-check": { get: { tags: ["Meta"], operationId: "getGuideInsolvencyCheck", summary: "SEO guide: UK company insolvency check", responses: { "200": ok("HTML", { type: "string" }, "text/html") } } },
     "/compare/dun-bradstreet-alternative": { get: { tags: ["Meta"], operationId: "getCompareDunBradstreetAlternative", summary: "SEO compare: Dun & Bradstreet alternative positioning", responses: { "200": ok("HTML", { type: "string" }, "text/html") } } },
+    "/compare/experian-alternative": { get: { tags: ["Meta"], operationId: "getCompareExperianAlternative", summary: "SEO compare: Experian alternative positioning", responses: { "200": ok("HTML", { type: "string" }, "text/html") } } },
+    "/guides/free-uk-company-api": { get: { tags: ["Meta"], operationId: "getGuideFreeUkCompanyApi", summary: "SEO guide: free UK company API for agents", responses: { "200": ok("HTML", { type: "string" }, "text/html") } } },
+    "/use-cases/uk-bulk-company-screening": { get: { tags: ["Meta"], operationId: "getUseCaseBulkCompanyScreening", summary: "SEO use-case: UK bulk company screening", responses: { "200": ok("HTML", { type: "string" }, "text/html") } } },
   },
   components: {
     parameters: {

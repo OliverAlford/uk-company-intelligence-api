@@ -51,3 +51,6 @@ Each page: one H1, one promise, CTA to risk/changes, honesty footer, host-agnost
 | 32 | Creditsafe alternative (honest) | `/compare/creditsafe-alternative` | creditsafe alternative api | Shipped (this PR) |
 | 33 | Insolvency check API | `/guides/uk-company-insolvency-check` | uk company insolvency check api | Shipped (this PR) |
 | 34 | Dun & Bradstreet alternative | `/compare/dun-bradstreet-alternative` | dun and bradstreet alternative api | Shipped (this PR) |
+| 35 | Experian alternative | `/compare/experian-alternative` | experian alternative api | Shipped (this PR) |
+| 36 | Free UK company API | `/guides/free-uk-company-api` | free uk company api | Shipped (this PR) |
+| 37 | Bulk company screening | `/use-cases/uk-bulk-company-screening` | uk bulk company screening api | Shipped (this PR) |

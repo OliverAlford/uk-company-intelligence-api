@@ -124,6 +124,7 @@ async function main() {
         check("sitemap lists receivership guide", body.includes("/guides/uk-company-receivership-check"));
         check("sitemap lists status guide", body.includes("/guides/uk-company-status-check-api"));
         check("sitemap lists insolvency guide", body.includes("/guides/uk-company-insolvency-check"));
+        check("sitemap lists free UK company API guide", body.includes("/guides/free-uk-company-api"));
       }
     }
   }
@@ -135,6 +136,8 @@ async function main() {
       "/guides/uk-company-receivership-check",
       "/guides/uk-company-status-check-api",
       "/guides/uk-company-insolvency-check",
+      "/guides/free-uk-company-api",
+      "/compare/experian-alternative",
     ];
     for (const sample of samples) {
       const { res } = await get(sample);

@@ -40,6 +40,9 @@
 | 32 | uk company status check api | product | Transactional | `/guides/uk-company-status-check-api` |
 | 33 | creditsafe alternative api | compare | Commercial | `/compare/creditsafe-alternative` |
 | 34 | dun and bradstreet alternative api | compare | Commercial | `/compare/dun-bradstreet-alternative` |
+| 35 | experian alternative api | compare | Commercial | `/compare/experian-alternative` |
+| 36 | free uk company api | product | Transactional | `/guides/free-uk-company-api` |
+| 37 | uk bulk company screening api | product | Transactional | `/use-cases/uk-bulk-company-screening` |
 
 ## Next Research actions
 1. Manual SERP spot-check wave-3 keywords after GSC impressions appear  
