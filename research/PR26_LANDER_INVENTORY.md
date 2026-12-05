@@ -34,6 +34,7 @@
 | `/guides/companies-house-api-for-agents` | CH data shaped for agents |
 | `/guides/uk-company-search-api` | search → risk funnel |
 | `/guides/uk-psc-change-monitoring` | PSC / control change polling |
+| `/guides/uk-officer-appointment-api` | officer appointment / resignation |
 
 ## Owner verify after redeploy
 

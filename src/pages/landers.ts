@@ -750,6 +750,20 @@ export const LANDERS: Record<string, string> = {
 <li>Not affiliated with Companies House. Free during beta.</li>
 </ul>`,
   }),
+  "/guides/uk-officer-appointment-api": page({
+    path: "/guides/uk-officer-appointment-api",
+    title: "UK officer appointment API | UK Company Intelligence",
+    description:
+      "Detect UK company officer appointments and resignations for agent gates — risk flags plus pollable change digests, free during beta.",
+    h1: "Officer appointments for agent gates",
+    body: `<ul>
+<li><code>GET /v1/company/risk?number=…</code> can surface recent director / officer churn as evidence-linked flags.</li>
+<li><code>GET /v1/company/changes</code> ranks appointment and resignation activity in the lookback window for monitoring agents.</li>
+<li>See also <a href="/guides/uk-company-director-changes-api">director changes</a> for the monitoring-focused guide.</li>
+<li>Honest limits: first-page officer slices and filing evidence — not a full historical officer graph.</li>
+<li>Not affiliated with Companies House. Free during beta.</li>
+</ul>`,
+  }),
 };
 
 export const SITEMAP_XML = `<?xml version="1.0" encoding="UTF-8"?>

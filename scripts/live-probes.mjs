@@ -143,6 +143,7 @@ async function main() {
       "/guides/companies-house-api-for-agents",
       "/guides/uk-company-search-api",
       "/guides/uk-psc-change-monitoring",
+      "/guides/uk-officer-appointment-api",
     ];
     for (const sample of samples) {
       const { res } = await get(sample);

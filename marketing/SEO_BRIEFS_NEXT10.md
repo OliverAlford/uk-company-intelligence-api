@@ -59,3 +59,4 @@ Each page: one H1, one promise, CTA to risk/changes, honesty footer, host-agnost
 | 40 | Companies House API for agents | `/guides/companies-house-api-for-agents` | companies house api for agents | Shipped (this PR) |
 | 41 | UK company search API | `/guides/uk-company-search-api` | uk company search api | Shipped (this PR) |
 | 42 | PSC change monitoring | `/guides/uk-psc-change-monitoring` | uk psc change monitoring api | Shipped (this PR) |
+| 43 | Officer appointment API | `/guides/uk-officer-appointment-api` | uk officer appointment api | Shipped (this PR) |

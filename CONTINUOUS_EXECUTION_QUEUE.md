@@ -153,7 +153,10 @@
 | 133 | Eng | Engineering | Engineering | MCP default base → live api. host | Done (this wake) |
 | 134 | Mkt | Marketing | Marketing | Agent tool snippets + growth funnel refresh | Done (this wake) |
 | 135 | Eng | Engineering | Engineering | WA weekly read: #26 + apex beacon checks | Done (this wake) |
-| 136 | SEO | Marketing+Eng | Engineering | Next organic/conversion while Owner on GSC/WA/publish | Next |
+| 136 | SEO | Marketing+Eng | Engineering | Next organic/conversion while Owner on GSC/WA/publish | Done (officer appointment lander) |
+| 137 | Research | Research | Research | Refresh GROWTH/DOMAIN/EXEC briefings (apex live) | Done (this wake) |
+| 138 | QA | QA | QA | Strict probes: officer appointment sample | Done (this wake) |
+| 139 | SEO | Marketing+Eng | Engineering | Next organic/conversion while Owner on GSC/WA/publish | Next |
 
 ## Loop
 
