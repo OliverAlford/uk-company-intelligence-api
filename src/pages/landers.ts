@@ -596,6 +596,20 @@ export const LANDERS: Record<string, string> = {
 <li>Not affiliated with Companies House. Free during beta.</li>
 </ul>`,
   }),
+  "/compare/creditsafe-alternative": page({
+    path: "/compare/creditsafe-alternative",
+    title: "Creditsafe alternative for agent register checks | UK Company Intelligence",
+    description:
+      "Need an agent-ready UK Companies House register layer without a credit-score product? Concern, action, evidence-linked flags, honest coverage — free during beta.",
+    h1: "Register verdicts, not credit scores",
+    body: `<ul>
+<li>UKCI is a <strong>register + filing compliance</strong> layer for agents — not a Creditsafe-style credit report or limit.</li>
+<li>One call: <code>/v1/company/risk</code> → concern, action, evidence-linked flags, coverage of what was not checked.</li>
+<li>Monitoring: poll <code>/v1/company/changes</code> (no webhooks).</li>
+<li>Honest gaps: no credit scores, CCJs, sanctions, adverse media, or filed-accounts analysis.</li>
+<li>Free during beta. Not affiliated with Companies House or Creditsafe.</li>
+</ul>`,
+  }),
 };
 
 export const SITEMAP_XML = `<?xml version="1.0" encoding="UTF-8"?>

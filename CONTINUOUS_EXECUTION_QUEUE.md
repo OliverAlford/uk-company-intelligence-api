@@ -128,7 +128,10 @@
 | 108 | SEO | Marketing+Eng | Engineering | Next organic/conversion while Owner on GSC/WA/publish | Done (status lander + hero agent CTA) |
 | 109 | Research | Research | Research | GDPR network checklist file (Fail until Owner) | Done (this wake) |
 | 110 | QA | QA | QA | Homepage curated-workflow a11y assertion | Done (this wake) |
-| 111 | SEO | Marketing+Eng | Engineering | Next organic/conversion after Owner GSC/WA/publish | Next |
+| 111 | SEO | Marketing+Eng | Engineering | Next organic/conversion after Owner GSC/WA/publish | Done (Creditsafe compare + Wave2 sync) |
+| 112 | Research | Research | Research | Domain fork A/B refresh (apex live) | Done (this wake) |
+| 113 | QA | QA | QA | Strict probes: status-check sample + sitemap | Done (this wake) |
+| 114 | SEO | Marketing+Eng | Engineering | Next organic/conversion while Owner on GSC/WA/publish | Next |
 
 ## Loop
 

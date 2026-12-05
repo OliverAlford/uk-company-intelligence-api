@@ -22,6 +22,7 @@
 | `/guides/uk-company-receivership-check` | receivership |
 | `/guides/uk-voluntary-strike-off-check` | voluntary strike-off |
 | `/guides/uk-company-status-check-api` | company status → verdict |
+| `/compare/creditsafe-alternative` | credit-product alternative positioning |
 
 ## Owner verify after redeploy
 

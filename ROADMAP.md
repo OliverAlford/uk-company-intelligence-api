@@ -52,18 +52,18 @@ Ship without Owner pricing/x402/domain decisions.
 
 | ID | Task | Owner | Status |
 |---|---|---|---|
-| W2-01 | Apex (+ www) on Worker (end 521) | Engineering | Blocked (Owner DNS) — `api.` already live |
+| W2-01 | Apex (+ www) on Worker (end 521) | Engineering | Done (apex+www live) |
 | W2-02 | Per-client rate limiting | Engineering | Later → after domain/auth |
 | W2-03 | x402 preview on risk + changes | Engineering | Blocked (price/wallet/facilitator) |
 | W2-04 | Full payment E2E pack (success/fail/replay) | Quality | Blocked (payments) |
-| W2-05 | Publish approved directory / MCP listings | Marketing | Paste packs ready; live submit after tip deploy |
-| W2-06 | SEO landers → CTA to risk/changes + related nav | Marketing | In PR #25 (20+ pages) |
-| W2-07 | Comparison pages (CH / Endole / CompanyStack / risk / MCP) | Marketing + Research | In PR #25 |
-| W2-08 | MCP server wrapping risk (+ changes) | Engineering | Later |
-| W2-09 | Demote raw CH-proxy routes in homepage/docs | Engineering + Marketing | In PR (follow-up) |
-| W2-10 | OpenAPI↔router drift check in CI | Quality | Done in test suite / keep green |
-| W2-11 | Live strike-off / Gazette verification pack | Quality | Notes in RELEASE_CHECKLIST; live sample Next |
-| W2-12 | Domain fork A/B recommendation pack | Research | Next (advice only) |
+| W2-05 | Publish approved directory / MCP listings | Marketing | Packs ready; Owner publish |
+| W2-06 | SEO landers → CTA to risk/changes + related nav | Marketing | Tip live; #26 expands |
+| W2-07 | Comparison pages (CH / Endole / CompanyStack / risk / MCP / Creditsafe) | Marketing + Research | Tip + #26 |
+| W2-08 | MCP server wrapping risk (+ changes) | Engineering | Scaffold done (`mcp/`) |
+| W2-09 | Demote raw CH-proxy routes in homepage/docs | Engineering + Marketing | Done tip |
+| W2-10 | OpenAPI↔router drift check in CI | Quality | Done / keep green |
+| W2-11 | Live strike-off / Gazette verification pack | Quality | Done notes; refresh after #26 |
+| W2-12 | Domain fork A/B recommendation pack | Research | Done (Fork A live) |
 
 ---
 

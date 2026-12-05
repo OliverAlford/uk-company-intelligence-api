@@ -122,6 +122,7 @@ async function main() {
         check("sitemap lists charges guide", body.includes("/guides/uk-company-charges-api"));
         check("sitemap lists administration guide", body.includes("/guides/uk-company-administration-check"));
         check("sitemap lists receivership guide", body.includes("/guides/uk-company-receivership-check"));
+        check("sitemap lists status guide", body.includes("/guides/uk-company-status-check-api"));
       }
     }
   }
@@ -131,6 +132,7 @@ async function main() {
       "/use-cases/agent-tools",
       "/guides/uk-company-administration-check",
       "/guides/uk-company-receivership-check",
+      "/guides/uk-company-status-check-api",
     ];
     for (const sample of samples) {
       const { res } = await get(sample);

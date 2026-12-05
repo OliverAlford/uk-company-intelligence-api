@@ -48,3 +48,4 @@ Each page: one H1, one promise, CTA to risk/changes, honesty footer, host-agnost
 | 29 | Receivership check | `/guides/uk-company-receivership-check` | uk company receivership check api | Shipped (this PR) |
 | 30 | Voluntary strike-off check | `/guides/uk-voluntary-strike-off-check` | uk voluntary strike off check api | Shipped (this PR) |
 | 31 | Company status check API | `/guides/uk-company-status-check-api` | uk company status check api | Shipped (this PR) |
+| 32 | Creditsafe alternative (honest) | `/compare/creditsafe-alternative` | creditsafe alternative api | Shipped (this PR) |
