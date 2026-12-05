@@ -38,6 +38,7 @@
 | `/guides/liquidation-never-low-risk` | honesty: not-active never Low |
 | `/compare/companies-house-raw-vs-verdict` | raw CH JSON vs agent verdict |
 | `/guides/uk-company-incorporation-check` | incorporation / register existence |
+| `/guides/uk-company-not-active-check` | not-active status umbrella |
 
 ## Owner verify after redeploy
 

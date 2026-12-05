@@ -806,6 +806,20 @@ export const LANDERS: Record<string, string> = {
 <li>Not affiliated with Companies House. Free during beta.</li>
 </ul>`,
   }),
+  "/guides/uk-company-not-active-check": page({
+    path: "/guides/uk-company-not-active-check",
+    title: "UK company not-active check API | UK Company Intelligence",
+    description:
+      "Detect not-active UK Companies House statuses for agent gates — dissolved, liquidation, administration, and more — never scored Low or Proceed.",
+    h1: "Not-active register statuses for agents",
+    body: `<ul>
+<li><code>GET /v1/company/risk?number=…</code> maps not-active statuses into concern + action with evidence.</li>
+<li>Score is <code>null</code> (not assessed) when the company is not active — never Low or Proceed.</li>
+<li>Deep-dives: <a href="/guides/liquidation-never-low-risk">never Low</a>, dissolved, insolvency, administration, receivership, status check.</li>
+<li>Poll <code>/v1/company/changes</code> after onboarding for new status-changing filings.</li>
+<li>Not affiliated with Companies House. Free during beta.</li>
+</ul>`,
+  }),
 };
 
 export const SITEMAP_XML = `<?xml version="1.0" encoding="UTF-8"?>

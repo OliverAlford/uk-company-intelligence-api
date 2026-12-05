@@ -167,7 +167,10 @@
 | 147 | QA | QA | QA | Strict probes: CH raw-vs-verdict sample | Done (this wake) |
 | 148 | SEO | Marketing+Eng | Engineering | Next organic/conversion while Owner on GSC/WA/publish | Done (incorporation lander + related-nav) |
 | 149 | QA | QA | QA | Release checklist post-#26 verify + lander floor ≥50 | Done (this wake) |
-| 150 | SEO | Marketing+Eng | Engineering | Next organic/conversion while Owner on GSC/WA/publish | Next |
+| 150 | SEO | Marketing+Eng | Engineering | Next organic/conversion while Owner on GSC/WA/publish | Done (not-active lander + llms high-intent) |
+| 151 | Eng | Engineering | Engineering | Traffic measurement stack post-launch refresh | Done (this wake) |
+| 152 | Research | Research | Research | POST_BIND plan superseded → post-launch pointer | Done (this wake) |
+| 153 | SEO | Marketing+Eng | Engineering | Next organic/conversion while Owner on GSC/WA/publish | Next |
 
 ## Loop
 
