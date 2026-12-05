@@ -142,6 +142,7 @@ async function main() {
       "/guides/uk-compulsory-strike-off-check",
       "/guides/companies-house-api-for-agents",
       "/guides/uk-company-search-api",
+      "/guides/uk-psc-change-monitoring",
     ];
     for (const sample of samples) {
       const { res } = await get(sample);

@@ -1,7 +1,8 @@
 # PR #26 lander inventory (pre-merge)
 
-**Dept:** Research / Eng · **Date:** 4 December 2026 (Europe/London) · **Tip SHA:** see PR #26  
-**Live tip:** many first-wave landers 200; wave-3+ still **404** until merge+redeploy
+**Dept:** Research / Eng · **Date:** 5 December 2026 (Europe/London) · **Tip SHA:** see PR #26  
+**Live tip:** many first-wave landers 200; wave-3/4 still **404** until merge+redeploy  
+**Merge-ready:** CI green; Owner soft-gate only (merge + redeploy Worker `company-api`)
 
 ## Already useful on live tip (examples)
 
@@ -32,6 +33,7 @@
 | `/guides/uk-compulsory-strike-off-check` | compulsory strike-off / Gazette |
 | `/guides/companies-house-api-for-agents` | CH data shaped for agents |
 | `/guides/uk-company-search-api` | search → risk funnel |
+| `/guides/uk-psc-change-monitoring` | PSC / control change polling |
 
 ## Owner verify after redeploy
 

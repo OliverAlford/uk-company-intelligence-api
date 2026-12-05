@@ -736,6 +736,20 @@ export const LANDERS: Record<string, string> = {
 <li>Not affiliated with Companies House. Free during beta.</li>
 </ul>`,
   }),
+  "/guides/uk-psc-change-monitoring": page({
+    path: "/guides/uk-psc-change-monitoring",
+    title: "UK PSC change monitoring API | UK Company Intelligence",
+    description:
+      "Poll for Persons with Significant Control changes on UK companies — evidence-linked change digests for agents, free during beta.",
+    h1: "Monitor PSC / control changes",
+    body: `<ul>
+<li><code>GET /v1/company/changes?number=…&amp;since=…</code> ranks material control / PSC-related filings in the lookback window.</li>
+<li>Pair with <code>/v1/company/risk</code> for a one-shot gate, then poll changes for ongoing monitoring (no webhooks).</li>
+<li>See also <a href="/guides/uk-psc-check-limits">PSC check honest limits</a> — UKCI is not a beneficial-ownership graph across companies.</li>
+<li>Honest gaps: no director networks across other companies; no credit or sanctions screens.</li>
+<li>Not affiliated with Companies House. Free during beta.</li>
+</ul>`,
+  }),
 };
 
 export const SITEMAP_XML = `<?xml version="1.0" encoding="UTF-8"?>

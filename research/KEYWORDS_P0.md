@@ -47,6 +47,7 @@
 | 39 | uk compulsory strike off check api | product | Transactional | `/guides/uk-compulsory-strike-off-check` |
 | 40 | companies house api for agents | agents | Commercial | `/guides/companies-house-api-for-agents` |
 | 41 | uk company search api | product | Transactional | `/guides/uk-company-search-api` |
+| 42 | uk psc change monitoring api | product | Transactional | `/guides/uk-psc-change-monitoring` |
 
 ## Next Research actions
 1. Manual SERP spot-check wave-3 keywords after GSC impressions appear  

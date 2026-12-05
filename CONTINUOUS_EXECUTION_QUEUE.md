@@ -147,7 +147,10 @@
 | 127 | Product | Eng+Mkt | Engineering | Homepage hero Free API CTA + llms search guide | Done (this wake) |
 | 128 | Mkt | Marketing | Marketing | Social threads D/E (free API + search→verdict) | Done (this wake) |
 | 129 | QA | QA | QA | Backlog T017 /metrics probes → Done; post-launch tip note | Done (this wake) |
-| 130 | SEO | Marketing+Eng | Engineering | Next organic/conversion while Owner on GSC/WA/publish | Next |
+| 130 | Eng | Engineering | Engineering | README: apex live + changes/metrics quickstart | Done (this wake) |
+| 131 | SEO | Marketing+Eng | Engineering | PSC change monitoring lander | Done (this wake) |
+| 132 | Research | Research | Research | PR #26 inventory merge-ready note | Done (this wake) |
+| 133 | SEO | Marketing+Eng | Engineering | Next organic/conversion while Owner on GSC/WA/publish | Next |
 
 ## Loop
 
