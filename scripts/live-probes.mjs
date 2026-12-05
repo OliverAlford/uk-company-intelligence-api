@@ -123,6 +123,7 @@ async function main() {
         check("sitemap lists administration guide", body.includes("/guides/uk-company-administration-check"));
         check("sitemap lists receivership guide", body.includes("/guides/uk-company-receivership-check"));
         check("sitemap lists status guide", body.includes("/guides/uk-company-status-check-api"));
+        check("sitemap lists insolvency guide", body.includes("/guides/uk-company-insolvency-check"));
       }
     }
   }
@@ -133,6 +134,7 @@ async function main() {
       "/guides/uk-company-administration-check",
       "/guides/uk-company-receivership-check",
       "/guides/uk-company-status-check-api",
+      "/guides/uk-company-insolvency-check",
     ];
     for (const sample of samples) {
       const { res } = await get(sample);

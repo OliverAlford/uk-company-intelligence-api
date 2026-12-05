@@ -23,6 +23,8 @@
 | `/guides/uk-voluntary-strike-off-check` | voluntary strike-off |
 | `/guides/uk-company-status-check-api` | company status → verdict |
 | `/compare/creditsafe-alternative` | credit-product alternative positioning |
+| `/guides/uk-company-insolvency-check` | insolvency umbrella (liq/admin/receivership) |
+| `/compare/dun-bradstreet-alternative` | D&B alternative positioning |
 
 ## Owner verify after redeploy
 

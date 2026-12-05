@@ -131,7 +131,10 @@
 | 111 | SEO | Marketing+Eng | Engineering | Next organic/conversion after Owner GSC/WA/publish | Done (Creditsafe compare + Wave2 sync) |
 | 112 | Research | Research | Research | Domain fork A/B refresh (apex live) | Done (this wake) |
 | 113 | QA | QA | QA | Strict probes: status-check sample + sitemap | Done (this wake) |
-| 114 | SEO | Marketing+Eng | Engineering | Next organic/conversion while Owner on GSC/WA/publish | Next |
+| 114 | SEO | Marketing+Eng | Engineering | Next organic/conversion while Owner on GSC/WA/publish | Done (insolvency + D&B landers + related-nav) |
+| 115 | Product | Eng+Mkt | Engineering | Demo insolvency CTA → dedicated guide; homepage compare links | Done (this wake) |
+| 116 | QA | QA | QA | Strict probes: insolvency sample + sitemap | Done (this wake) |
+| 117 | SEO | Marketing+Eng | Engineering | Next organic/conversion while Owner on GSC/WA/publish | Next |
 
 ## Loop
 

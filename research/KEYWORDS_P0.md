@@ -34,11 +34,12 @@
 | 26 | uk company name change api | product | Transactional | `/guides/uk-company-name-change-api` |
 | 27 | uk due diligence api | compliance | Commercial | `/use-cases/uk-due-diligence-api` |
 | 28 | uk company administration check api | product | Transactional | `/guides/uk-company-administration-check` |
-| 29 | uk company insolvency check api | product | Transactional | `/guides/uk-company-administration-check` |
+| 29 | uk company insolvency check api | product | Transactional | `/guides/uk-company-insolvency-check` |
 | 30 | uk company receivership check api | product | Transactional | `/guides/uk-company-receivership-check` |
 | 31 | uk voluntary strike off check api | product | Transactional | `/guides/uk-voluntary-strike-off-check` |
 | 32 | uk company status check api | product | Transactional | `/guides/uk-company-status-check-api` |
 | 33 | creditsafe alternative api | compare | Commercial | `/compare/creditsafe-alternative` |
+| 34 | dun and bradstreet alternative api | compare | Commercial | `/compare/dun-bradstreet-alternative` |
 
 ## Next Research actions
 1. Manual SERP spot-check wave-3 keywords after GSC impressions appear  

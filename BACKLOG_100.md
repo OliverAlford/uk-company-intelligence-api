@@ -28,7 +28,7 @@
 | T006 | 1 | QA | Honesty lint in CI | QA | Yes | In PR | In PR #9 |
 | T007 | 1 | QA | Liquidation never Proceed regression pack | QA | Yes | Done | Live tests |
 | T008 | 1 | Research | Weekly CompanyStack competitor delta | Research | Yes | Done | Done week-0 |
-| T009 | 2 | Marketing | Comparison pages: CH vs UKCI, Endole alternative copy refresh | Marketing | Yes | In PR | In PR #9 routes |
+| T009 | 2 | Marketing | Comparison pages: CH vs UKCI, Endole / Creditsafe / D&B alternatives | Marketing | Yes | In PR | Tip + #26 compare set |
 | T010 | 2 | Marketing | Directory listing paste-packs (RapidAPI, awesome-lists, MCP indexes) | Marketing | Yes | Done | marketing/ACQUISITION_PASTE_PACKS.md |
 | T011 | 2 | Marketing | Live directory submit — wait for domain | Marketing | No | Blocked | Owner domain |
 | T012 | 2 | Marketing | UTM conventions for all listing/outbound links | Marketing | Yes | Done | marketing/UTM_CONVENTIONS.md |

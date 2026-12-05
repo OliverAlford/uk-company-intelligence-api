@@ -49,3 +49,5 @@ Each page: one H1, one promise, CTA to risk/changes, honesty footer, host-agnost
 | 30 | Voluntary strike-off check | `/guides/uk-voluntary-strike-off-check` | uk voluntary strike off check api | Shipped (this PR) |
 | 31 | Company status check API | `/guides/uk-company-status-check-api` | uk company status check api | Shipped (this PR) |
 | 32 | Creditsafe alternative (honest) | `/compare/creditsafe-alternative` | creditsafe alternative api | Shipped (this PR) |
+| 33 | Insolvency check API | `/guides/uk-company-insolvency-check` | uk company insolvency check api | Shipped (this PR) |
+| 34 | Dun & Bradstreet alternative | `/compare/dun-bradstreet-alternative` | dun and bradstreet alternative api | Shipped (this PR) |

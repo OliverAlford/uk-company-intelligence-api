@@ -228,7 +228,7 @@ describe("HTML never executes company data", () => {
     expect(APP_JS).toContain("/openapi.json");
     expect(APP_JS).toContain("/guides/uk-company-filing-changes-api");
     expect(APP_JS).toContain("/guides/ai-agent-uk-company-check");
-    expect(APP_JS).toContain("/guides/uk-company-administration-check");
+    expect(APP_JS).toContain("/guides/uk-company-insolvency-check");
     expect(APP_JS).toContain("Agent guide");
     expect(APP_JS).toContain("Insolvency guide");
   });

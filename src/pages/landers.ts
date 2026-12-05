@@ -42,9 +42,9 @@ ${body}
 <strong style="color:var(--ink)">Related</strong>
 <a href="/guides/companies-house-risk-api" style="margin-left:10px;color:var(--brand);text-decoration:none">Risk API guide</a>
 <a href="/guides/uk-company-filing-changes-api" style="margin-left:10px;color:var(--brand);text-decoration:none">Filing changes</a>
-<a href="/guides/uk-company-administration-check" style="margin-left:10px;color:var(--brand);text-decoration:none">Administration</a>
+<a href="/guides/uk-company-insolvency-check" style="margin-left:10px;color:var(--brand);text-decoration:none">Insolvency</a>
 <a href="/guides/uk-company-dissolved-check" style="margin-left:10px;color:var(--brand);text-decoration:none">Dissolved</a>
-<a href="/use-cases/uk-due-diligence-api" style="margin-left:10px;color:var(--brand);text-decoration:none">Due diligence</a>
+<a href="/compare/creditsafe-alternative" style="margin-left:10px;color:var(--brand);text-decoration:none">Creditsafe alt</a>
 <a href="/guides/ai-agent-uk-company-check" style="margin-left:10px;color:var(--brand);text-decoration:none">AI agents</a>
 </nav>
 <footer>Contains public sector information from Companies House licensed under the <a href="https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/">Open Government Licence v3.0</a>. Not affiliated with Companies House. Register and filing-compliance signals only; not a credit score and not financial advice. Free during beta — no payment protocol is implemented yet.</footer>
@@ -608,6 +608,34 @@ export const LANDERS: Record<string, string> = {
 <li>Monitoring: poll <code>/v1/company/changes</code> (no webhooks).</li>
 <li>Honest gaps: no credit scores, CCJs, sanctions, adverse media, or filed-accounts analysis.</li>
 <li>Free during beta. Not affiliated with Companies House or Creditsafe.</li>
+</ul>`,
+  }),
+  "/guides/uk-company-insolvency-check": page({
+    path: "/guides/uk-company-insolvency-check",
+    title: "UK company insolvency check API | UK Company Intelligence",
+    description:
+      "Agent-ready insolvency signals from Companies House — liquidation, administration, receivership cases and filing evidence — with concern, action, and coverage.",
+    h1: "UK company insolvency checks for agents",
+    body: `<ul>
+<li><code>GET /v1/company/risk?number=…</code> surfaces insolvency process, liquidation, administration, and receivership as evidence-linked flags.</li>
+<li>Not-active / insolvency-process companies are never Low or Proceed — score is null and the verdict says why.</li>
+<li>Related deep-dives: administration, receivership, liquidation, and dissolved guides.</li>
+<li>Poll <code>/v1/company/changes</code> for new insolvency steps after you accept a counterparty.</li>
+<li>Not a credit score. Not affiliated with Companies House. Free during beta.</li>
+</ul>`,
+  }),
+  "/compare/dun-bradstreet-alternative": page({
+    path: "/compare/dun-bradstreet-alternative",
+    title: "Dun & Bradstreet alternative for agent register checks | UK Company Intelligence",
+    description:
+      "Need UK Companies House register verdicts for agents without a Dun & Bradstreet credit-data stack? Evidence-linked concern and action — free during beta.",
+    h1: "Register layer, not a D&B credit stack",
+    body: `<ul>
+<li>UKCI is a <strong>Companies House register + filing compliance</strong> API for agents — not a Dun & Bradstreet (D&B) credit, trade, or limit product.</li>
+<li>One call: <code>/v1/company/risk</code> → concern, action, evidence-linked flags, explicit coverage gaps.</li>
+<li>Monitoring: poll <code>/v1/company/changes</code> (no webhooks).</li>
+<li>Honest gaps: no DUNS mapping, no credit scores, no trade payment behaviour, no CCJs/sanctions/adverse media.</li>
+<li>Free during beta. Not affiliated with Companies House or Dun & Bradstreet.</li>
 </ul>`,
   }),
 };

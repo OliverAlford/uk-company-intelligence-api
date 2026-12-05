@@ -238,7 +238,7 @@ footer{border-top:1px solid var(--line);background:#fff;padding:28px 0;color:var
     <div class="card"><h3 style="margin-top:0"><a href="/compare/companies-house-mcp-vs-risk-api">MCP vs risk API</a></h3><p class="sub" style="margin:0">When MCP register tools are enough — and when they are not.</p></div>
     <div class="card"><h3 style="margin-top:0"><a href="/compare/companies-house-webhook-alternative">Webhook alternative</a></h3><p class="sub" style="margin:0">Poll ranked changes when you cannot wait on webhooks.</p></div>
   </div>
-  <p class="links" style="margin-top:18px"><a href="/sitemap.xml">All pages</a><a href="/guides/companies-house-risk-api">Risk API guide</a><a href="/guides/uk-company-filing-changes-api">Filing changes</a><a href="/guides/uk-company-receivership-check">Receivership</a><a href="/guides/openapi-uk-company-intelligence">OpenAPI guide</a><a href="#try">Try the demo</a></p>
+  <p class="links" style="margin-top:18px"><a href="/sitemap.xml">All pages</a><a href="/guides/companies-house-risk-api">Risk API guide</a><a href="/guides/uk-company-insolvency-check">Insolvency</a><a href="/compare/creditsafe-alternative">Creditsafe alt</a><a href="/guides/openapi-uk-company-intelligence">OpenAPI guide</a><a href="#try">Try the demo</a></p>
 </div></section>
 
 <section id="verdict" style="background:#fff;border-top:1px solid var(--line)"><div class="wrap">
