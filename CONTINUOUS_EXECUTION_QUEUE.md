@@ -345,7 +345,7 @@
 
 - **Closed:** growth `post26`–`post50` / #33 superseded · launch-readiness #34 — do not push.  
 - **Active:** `cursor/auto-queue-growth-post51-11b4` (from `main`; Q312–Q314 electrical; Next Q315).  
-- **Prod redeploy:** Worker `company-api` from `main` `789dacb` (2026-12-06 ~23:14 UTC). Pest lander **200**; launch CSP/nav/CTA fixes still live.
+- **Prod redeploy:** Worker `company-api` from launch tip; electrical lands after this PR merge+redeploy. Launch readiness ≥95.
 
 ## Blocked for Owner (not in active queue)
 
@@ -354,4 +354,4 @@
 3. **Publish** Dev.to / listings / Show HN (apex UTMs)  
 
 Also: payment enablement · automerge settings.  
-**Done:** merge #26–#32 + #34–#51 + Worker redeploy. Apex + www live.
+**Done:** merge #26–#32 + #34–#51 + launch #53–#59 + Worker redeploy. Apex + www live. Readiness ≥95.
