@@ -100,7 +100,8 @@
 | `/use-cases/painting-decorating-contractor-screen` | Painting decorating contractor register screen (PR #64; live after 2026-12-06 redeploy) |
 | `/use-cases/glazing-contractor-screen` | Glazing contractor register screen (PR #65; live after 2026-12-06 redeploy) |
 | `/use-cases/hvac-contractor-screen` | HVAC contractor register screen (PR #66; live after 2026-12-06 redeploy) |
-| `/use-cases/landscaping-contractor-screen` | Landscaping contractor register screen (post-#66 growth PR) |
+| `/use-cases/landscaping-contractor-screen` | Landscaping contractor register screen (PR #67; live after 2026-12-06 redeploy) |
+| `/use-cases/groundworks-contractor-screen` | Groundworks contractor register screen (post-#67 growth PR) |
 
 ## Owner verify after redeploy
 
