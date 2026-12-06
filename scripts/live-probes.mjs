@@ -208,6 +208,7 @@ async function main() {
       "/use-cases/fire-protection-contractor-screen",
       "/use-cases/painting-decorating-contractor-screen",
       "/use-cases/glazing-contractor-screen",
+      "/use-cases/hvac-contractor-screen",
       "/privacy",
       "/terms",
     ];

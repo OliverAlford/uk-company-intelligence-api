@@ -113,6 +113,7 @@
 | 105 | fire protection contractor uk company screen api | fire-protection | Commercial | `/use-cases/fire-protection-contractor-screen` |
 | 106 | painting decorating contractor uk company screen api | painting-decorating | Commercial | `/use-cases/painting-decorating-contractor-screen` |
 | 107 | glazing contractor uk company screen api | glazing | Commercial | `/use-cases/glazing-contractor-screen` |
+| 108 | hvac contractor uk company screen api | hvac | Commercial | `/use-cases/hvac-contractor-screen` |
 
 ## Next Research actions
 1. Manual SERP spot-check wave-3 keywords after GSC impressions appear  
