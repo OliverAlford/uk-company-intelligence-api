@@ -119,6 +119,7 @@
 | 111 | joinery contractor uk company screen api | joinery | Commercial | `/use-cases/joinery-contractor-screen` |
 | 112 | plastering contractor uk company screen api | plastering | Commercial | `/use-cases/plastering-contractor-screen` |
 | 113 | tiling contractor uk company screen api | tiling | Commercial | `/use-cases/tiling-contractor-screen` |
+| 114 | bricklaying contractor uk company screen api | bricklaying | Commercial | `/use-cases/bricklaying-contractor-screen` |
 
 ## Next Research actions
 1. Manual SERP spot-check wave-3 keywords after GSC impressions appear  
