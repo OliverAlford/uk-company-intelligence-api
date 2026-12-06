@@ -296,6 +296,7 @@ export const OPENAPI_SPEC = {
     "/use-cases/plumbing-contractor-screen": { get: { tags: ["Meta"], operationId: "getUseCasePlumbingContractorScreen", summary: "SEO use-case: plumbing contractor screen", responses: { "200": ok("HTML", { type: "string" }, "text/html") } } },
     "/use-cases/scaffolding-contractor-screen": { get: { tags: ["Meta"], operationId: "getUseCaseScaffoldingContractorScreen", summary: "SEO use-case: scaffolding contractor screen", responses: { "200": ok("HTML", { type: "string" }, "text/html") } } },
     "/use-cases/roofing-contractor-screen": { get: { tags: ["Meta"], operationId: "getUseCaseRoofingContractorScreen", summary: "SEO use-case: roofing contractor screen", responses: { "200": ok("HTML", { type: "string" }, "text/html") } } },
+    "/use-cases/fire-protection-contractor-screen": { get: { tags: ["Meta"], operationId: "getUseCaseFireProtectionContractorScreen", summary: "SEO use-case: fire protection contractor screen", responses: { "200": ok("HTML", { type: "string" }, "text/html") } } },
     "/privacy": { get: { tags: ["Meta"], operationId: "getPrivacyPolicy", summary: "Privacy Policy (HTML)", responses: { "200": ok("HTML", { type: "string" }, "text/html") } } },
     "/terms": { get: { tags: ["Meta"], operationId: "getTermsOfService", summary: "Terms of Service (HTML)", responses: { "200": ok("HTML", { type: "string" }, "text/html") } } },
   },

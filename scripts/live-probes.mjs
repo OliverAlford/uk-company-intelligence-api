@@ -205,6 +205,7 @@ async function main() {
       "/use-cases/plumbing-contractor-screen",
       "/use-cases/scaffolding-contractor-screen",
       "/use-cases/roofing-contractor-screen",
+      "/use-cases/fire-protection-contractor-screen",
       "/privacy",
       "/terms",
     ];
