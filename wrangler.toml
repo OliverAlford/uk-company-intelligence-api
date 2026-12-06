@@ -11,3 +11,6 @@ enabled = true
 #   npx wrangler secret put CH_API_KEY
 # Optional visitor analytics (Owner creates WA site first):
 #   npx wrangler secret put CF_WEB_ANALYTICS_TOKEN
+# Optional Google Ads conversion (AW-… ID; optional conversion label):
+#   npx wrangler secret put GOOGLE_ADS_ID
+#   npx wrangler secret put GOOGLE_ADS_CONVERSION_LABEL

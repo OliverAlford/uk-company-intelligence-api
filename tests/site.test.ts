@@ -4,8 +4,11 @@ import {
   BRAND_WWW,
   FALLBACK_ORIGIN,
   htmlCspWithOptionalWa,
+  marketingTagsJs,
+  normalisedGoogleAdsId,
   publicOrigin,
   rewriteOriginPlaceholders,
+  withOptionalGoogleAdsTags,
   withOptionalWaBeacon,
 } from "../src/lib/site";
 import worker from "../src/index";
@@ -42,7 +45,30 @@ describe("site helpers", () => {
       const csp = htmlCspWithOptionalWa(token);
       expect(csp).toContain("static.cloudflareinsights.com");
       expect(csp).toContain("cloudflareinsights.com");
+      expect(csp).not.toContain("googletagmanager.com");
     }
+  });
+
+  it("normalises Google Ads IDs and builds marketing-tags.js", () => {
+    expect(normalisedGoogleAdsId(undefined)).toBeNull();
+    expect(normalisedGoogleAdsId("bad id")).toBeNull();
+    expect(normalisedGoogleAdsId("1234567890")).toBe("AW-1234567890");
+    expect(normalisedGoogleAdsId("AW-1234567890")).toBe("AW-1234567890");
+    expect(marketingTagsJs({})).toBeNull();
+    const js = marketingTagsJs({ GOOGLE_ADS_ID: "AW-1234567890", GOOGLE_ADS_CONVERSION_LABEL: "AbCd_1" });
+    expect(js).toContain("gtag('config','AW-1234567890')");
+    expect(js).toContain("AW-1234567890/AbCd_1");
+  });
+
+  it("injects Google Ads tags and expands CSP when configured", () => {
+    const html = "<html><body>hi</body></html>";
+    expect(withOptionalGoogleAdsTags(html, {})).toBe(html);
+    const withAds = withOptionalGoogleAdsTags(html, { GOOGLE_ADS_ID: "AW-1234567890" });
+    expect(withAds).toContain("googletagmanager.com/gtag/js?id=AW-1234567890");
+    expect(withAds).toContain("/marketing-tags.js");
+    const csp = htmlCspWithOptionalWa({ GOOGLE_ADS_ID: "AW-1234567890" });
+    expect(csp).toContain("googletagmanager.com");
+    expect(csp).toContain("googleadservices.com");
   });
 });
 

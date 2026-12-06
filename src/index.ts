@@ -12,9 +12,11 @@ import {
   BRAND_APEX,
   BRAND_WWW,
   htmlCspWithOptionalWa,
+  marketingTagsJs,
   publicOrigin,
   rewriteOriginPlaceholders,
   robotsTxt,
+  withOptionalGoogleAdsTags,
   withOptionalWaBeacon,
 } from "./lib/site";
 import { OPENAPI_SPEC } from "./openapi";
@@ -34,6 +36,10 @@ export interface Env {
   CH_API_KEY?: string;
   /** Optional Cloudflare Web Analytics site token (Owner §3 to create/set). */
   CF_WEB_ANALYTICS_TOKEN?: string;
+  /** Optional Google Ads conversion ID (`AW-…` or digits). Owner §3 secret. */
+  GOOGLE_ADS_ID?: string;
+  /** Optional Google Ads conversion label (fires page-load conversion when set). */
+  GOOGLE_ADS_CONVERSION_LABEL?: string;
 }
 
 /** Routes that take ?number= */
@@ -98,7 +104,8 @@ function openapiFor(origin: string): unknown {
 }
 
 function htmlPage(body: string, env: Env, maxAge = 3600): Response {
-  return text(withOptionalWaBeacon(body, env.CF_WEB_ANALYTICS_TOKEN), "text/html; charset=utf-8", maxAge);
+  const withAds = withOptionalGoogleAdsTags(body, env);
+  return text(withOptionalWaBeacon(withAds, env.CF_WEB_ANALYTICS_TOKEN), "text/html; charset=utf-8", maxAge);
 }
 
 /** Static routes that do not need request host (app.js / favicon / ops). */
@@ -134,6 +141,7 @@ function isStaticPath(pathname: string): boolean {
     pathname === "/llms.txt" ||
     pathname === "/robots.txt" ||
     pathname === "/sitemap.xml" ||
+    pathname === "/marketing-tags.js" ||
     LANDER_PATHS.has(pathname) ||
     LEGAL_PATHS.has(pathname)
   );
@@ -143,6 +151,12 @@ function staticResponse(pathname: string, request: Request, env: Env): Response 
   if (pathname in STATIC_FIXED) return STATIC_FIXED[pathname]();
 
   const origin = publicOrigin(request);
+
+  if (pathname === "/marketing-tags.js") {
+    const js = marketingTagsJs(env);
+    if (!js) return text("// marketing tags unset\n", "application/javascript; charset=utf-8", 60);
+    return text(js, "application/javascript; charset=utf-8", 300);
+  }
 
   if (pathname === "/openapi.json" || pathname === "/openapi") {
     return text(JSON.stringify(openapiFor(origin)), "application/json; charset=utf-8");
@@ -306,7 +320,7 @@ export default {
       }
     }
     const ct = res.headers.get("Content-Type") || "";
-    const htmlCsp = ct.includes("text/html") ? htmlCspWithOptionalWa(env.CF_WEB_ANALYTICS_TOKEN) : undefined;
+    const htmlCsp = ct.includes("text/html") ? htmlCspWithOptionalWa(env) : undefined;
     return withStandardHeaders(res, { htmlCsp });
   },
 };
