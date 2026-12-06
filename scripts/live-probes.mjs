@@ -176,6 +176,7 @@ async function main() {
       "/use-cases/insurance-underwriting-screen",
       "/use-cases/property-landlord-company-check",
       "/use-cases/legal-entity-verification",
+      "/use-cases/bank-account-opening-kyb",
     ];
     for (const sample of samples) {
       const { res } = await get(sample);

@@ -1212,6 +1212,20 @@ export const LANDERS: Record<string, string> = {
 <li>Not affiliated with Companies House. Free during beta.</li>
 </ul>`,
   }),
+  "/use-cases/bank-account-opening-kyb": page({
+    path: "/use-cases/bank-account-opening-kyb",
+    title: "Bank account opening KYB UK company API | UK Company Intelligence",
+    description:
+      "Companies House register KYB for UK business bank account opening — status, insolvency and filing gates before account create.",
+    h1: "Bank account opening KYB gates",
+    body: `<ul>
+<li>Call <code>GET /v1/company/risk?number=…</code> before account create — liquidations and not-active statuses never score Low.</li>
+<li>Collect <a href="/guides/uk-company-directors-api">directors</a>, <a href="/guides/uk-company-psc-api">PSC</a>, and <a href="/guides/uk-company-red-flags-api">red flags</a> for the KYB pack.</li>
+<li>After open, poll <a href="/guides/uk-company-changes-api"><code>/v1/company/changes</code></a> for ongoing monitoring.</li>
+<li>Complement: <a href="/use-cases/fintech-kyb-onboarding">fintech KYB</a>. Not a full AML stack — no PEP/sanctions claims.</li>
+<li>Not affiliated with Companies House. Free during beta.</li>
+</ul>`,
+  }),
 };
 
 export const SITEMAP_XML = `<?xml version="1.0" encoding="UTF-8"?>

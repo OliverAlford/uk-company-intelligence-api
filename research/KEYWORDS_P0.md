@@ -81,6 +81,7 @@
 | 73 | insurance underwriting uk company screen api | insurance | Commercial | `/use-cases/insurance-underwriting-screen` |
 | 74 | property landlord uk company check api | property | Commercial | `/use-cases/property-landlord-company-check` |
 | 75 | uk legal entity verification api | product | Transactional | `/use-cases/legal-entity-verification` |
+| 76 | bank account opening kyb uk company api | fintech | Commercial | `/use-cases/bank-account-opening-kyb` |
 
 ## Next Research actions
 1. Manual SERP spot-check wave-3 keywords after GSC impressions appear  

@@ -67,6 +67,7 @@
 | `/use-cases/insurance-underwriting-screen` | pre-bind register screen |
 | `/use-cases/property-landlord-company-check` | corporate landlord lease gate |
 | `/use-cases/legal-entity-verification` | search → summary → risk gate |
+| `/use-cases/bank-account-opening-kyb` | business bank KYB gate |
 
 ## Owner verify after redeploy
 

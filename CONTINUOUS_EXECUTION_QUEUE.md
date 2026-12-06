@@ -254,7 +254,10 @@
 | 234 | SEO | Marketing+Eng | Engineering | Next organic/conversion while Owner on GSC/WA/publish | Done (legal-entity-verification use-case + llms) |
 | 235 | QA | QA | QA | a11y + live-probe sample for legal-entity-verification use-case | Done (this wake) |
 | 236 | Research | Research | Research | Keywords + SEO briefs + inventory for legal-entity-verification | Done (this wake) |
-| 237 | SEO | Marketing+Eng | Engineering | Next organic/conversion while Owner on GSC/WA/publish | Next |
+| 237 | SEO | Marketing+Eng | Engineering | Next organic/conversion while Owner on GSC/WA/publish | Done (bank-account-opening-kyb use-case + llms) |
+| 238 | QA | QA | QA | a11y + live-probe sample for bank-account-opening-kyb use-case | Done (this wake) |
+| 239 | Research | Research | Research | Keywords + SEO briefs + inventory for bank-account-opening-kyb | Done (this wake) |
+| 240 | SEO | Marketing+Eng | Engineering | Next organic/conversion while Owner on GSC/WA/publish | Next |
 
 ## Loop
 
