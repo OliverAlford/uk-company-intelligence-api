@@ -1226,6 +1226,20 @@ export const LANDERS: Record<string, string> = {
 <li>Not affiliated with Companies House. Free during beta.</li>
 </ul>`,
   }),
+  "/compare/kompany-alternative": page({
+    path: "/compare/kompany-alternative",
+    title: "Kompany alternative for UK company risk API | UK Company Intelligence",
+    description:
+      "Agent-friendly UK Companies House risk verdicts as a lightweight alternative positioning to multi-jurisdiction KYB platforms — honest UK register scope.",
+    h1: "UK register risk vs multi-jurisdiction KYB",
+    body: `<ul>
+<li>UKCI focuses on UK Companies House register and filing signals with a single <code>assess()</code> brain — free during beta.</li>
+<li>Use <code>/v1/company/risk</code>, <a href="/guides/uk-company-decision-api">decision</a>, and <a href="/guides/uk-company-changes-api">changes</a> for agent gates and polls.</li>
+<li>We do not claim global company coverage, IDV, or sanctions — see <a href="/use-cases/aml-kyb-checks">AML/KYB limits</a>.</li>
+<li>Related compares: <a href="/compare/creditsafe-alternative">Creditsafe</a>, <a href="/compare/opencorporates-alternative">OpenCorporates</a>.</li>
+<li>Not affiliated with Companies House or Kompany. Free during beta.</li>
+</ul>`,
+  }),
 };
 
 export const SITEMAP_XML = `<?xml version="1.0" encoding="UTF-8"?>

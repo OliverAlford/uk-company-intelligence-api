@@ -68,6 +68,7 @@
 | `/use-cases/property-landlord-company-check` | corporate landlord lease gate |
 | `/use-cases/legal-entity-verification` | search → summary → risk gate |
 | `/use-cases/bank-account-opening-kyb` | business bank KYB gate |
+| `/compare/kompany-alternative` | UK-scope vs multi-jurisdiction KYB |
 
 ## Owner verify after redeploy
 

@@ -257,7 +257,10 @@
 | 237 | SEO | Marketing+Eng | Engineering | Next organic/conversion while Owner on GSC/WA/publish | Done (bank-account-opening-kyb use-case + llms) |
 | 238 | QA | QA | QA | a11y + live-probe sample for bank-account-opening-kyb use-case | Done (this wake) |
 | 239 | Research | Research | Research | Keywords + SEO briefs + inventory for bank-account-opening-kyb | Done (this wake) |
-| 240 | SEO | Marketing+Eng | Engineering | Next organic/conversion while Owner on GSC/WA/publish | Next |
+| 240 | SEO | Marketing+Eng | Engineering | Next organic/conversion while Owner on GSC/WA/publish | Done (kompany-alternative compare + llms) |
+| 241 | QA | QA | QA | a11y + live-probe sample for kompany-alternative compare | Done (this wake) |
+| 242 | Research | Research | Research | Keywords + SEO briefs + inventory for kompany-alternative | Done (this wake) |
+| 243 | SEO | Marketing+Eng | Engineering | Next organic/conversion while Owner on GSC/WA/publish | Next |
 
 ## Loop
 

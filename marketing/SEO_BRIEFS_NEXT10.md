@@ -93,3 +93,4 @@ Each page: one H1, one promise, CTA to risk/changes, honesty footer, host-agnost
 | 74 | Property landlord company check | `/use-cases/property-landlord-company-check` | property landlord uk company check api | Shipped (this PR) |
 | 75 | Legal entity verification | `/use-cases/legal-entity-verification` | uk legal entity verification api | Shipped (this PR) |
 | 76 | Bank account opening KYB | `/use-cases/bank-account-opening-kyb` | bank account opening kyb uk company api | Shipped (this PR) |
+| 77 | Kompany alternative | `/compare/kompany-alternative` | kompany alternative uk company api | Shipped (this PR) |

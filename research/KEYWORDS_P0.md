@@ -82,6 +82,7 @@
 | 74 | property landlord uk company check api | property | Commercial | `/use-cases/property-landlord-company-check` |
 | 75 | uk legal entity verification api | product | Transactional | `/use-cases/legal-entity-verification` |
 | 76 | bank account opening kyb uk company api | fintech | Commercial | `/use-cases/bank-account-opening-kyb` |
+| 77 | kompany alternative uk company api | competitive | Commercial | `/compare/kompany-alternative` |
 
 ## Next Research actions
 1. Manual SERP spot-check wave-3 keywords after GSC impressions appear  
