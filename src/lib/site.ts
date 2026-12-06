@@ -63,6 +63,7 @@ export function withOptionalWaBeacon(html: string, token: string | undefined): s
 export type MarketingTagEnv = {
   GOOGLE_ADS_ID?: string;
   GOOGLE_ADS_CONVERSION_LABEL?: string;
+  LINKEDIN_PARTNER_ID?: string;
 };
 
 /** Normalise Owner-provided Google Ads ID to `AW-…` or null if unsafe/unset. */
@@ -80,31 +81,57 @@ export function safeGoogleAdsConversionLabel(raw: string | undefined): string | 
   return t;
 }
 
-/** First-party JS config for gtag — avoids inline scripts under CSP. */
+/** Normalise LinkedIn Insight partner ID (digits only) or null. */
+export function normalisedLinkedInPartnerId(raw: string | undefined): string | null {
+  const t = typeof raw === "string" ? raw.trim() : "";
+  if (!t || !/^[0-9]{4,12}$/.test(t)) return null;
+  return t;
+}
+
+/** First-party JS config for ads tags — avoids inline scripts under CSP. */
 export function marketingTagsJs(env: MarketingTagEnv): string | null {
   const adsId = normalisedGoogleAdsId(env.GOOGLE_ADS_ID);
-  if (!adsId) return null;
-  const label = safeGoogleAdsConversionLabel(env.GOOGLE_ADS_CONVERSION_LABEL);
-  const lines = [
-    "window.dataLayer=window.dataLayer||[];",
-    "function gtag(){dataLayer.push(arguments);}",
-    "gtag('js',new Date());",
-    `gtag('config','${adsId}');`,
-  ];
-  if (label) {
-    lines.push(`gtag('event','conversion',{'send_to':'${adsId}/${label}'});`);
+  const linkedIn = normalisedLinkedInPartnerId(env.LINKEDIN_PARTNER_ID);
+  if (!adsId && !linkedIn) return null;
+  const lines: string[] = [];
+  if (adsId) {
+    const label = safeGoogleAdsConversionLabel(env.GOOGLE_ADS_CONVERSION_LABEL);
+    lines.push(
+      "window.dataLayer=window.dataLayer||[];",
+      "function gtag(){dataLayer.push(arguments);}",
+      "gtag('js',new Date());",
+      `gtag('config','${adsId}');`
+    );
+    if (label) {
+      lines.push(`gtag('event','conversion',{'send_to':'${adsId}/${label}'});`);
+    }
+  }
+  if (linkedIn) {
+    lines.push(
+      `window._linkedin_data_partner_ids=window._linkedin_data_partner_ids||[];`,
+      `window._linkedin_data_partner_ids.push('${linkedIn}');`
+    );
   }
   return lines.join("\n") + "\n";
 }
 
-/** Inject Google Ads gtag loader + /marketing-tags.js when GOOGLE_ADS_ID is set. */
+/** Inject Google Ads / LinkedIn loaders + /marketing-tags.js when configured. */
 export function withOptionalGoogleAdsTags(html: string, env: MarketingTagEnv): string {
   const adsId = normalisedGoogleAdsId(env.GOOGLE_ADS_ID);
-  if (!adsId || !marketingTagsJs(env)) return html;
-  if (html.includes("googletagmanager.com/gtag/js")) return html;
-  const snippet =
-    `<script async src="https://www.googletagmanager.com/gtag/js?id=${adsId}"></script>\n` +
-    `<script defer src="/marketing-tags.js"></script>\n`;
+  const linkedIn = normalisedLinkedInPartnerId(env.LINKEDIN_PARTNER_ID);
+  if ((!adsId && !linkedIn) || !marketingTagsJs(env)) return html;
+  const parts: string[] = [];
+  if (adsId && !html.includes("googletagmanager.com/gtag/js")) {
+    parts.push(`<script async src="https://www.googletagmanager.com/gtag/js?id=${adsId}"></script>`);
+  }
+  if (linkedIn && !html.includes("snap.licdn.com/li.lms-analytics/insight.min.js")) {
+    parts.push(`<script async src="https://snap.licdn.com/li.lms-analytics/insight.min.js"></script>`);
+  }
+  if (!html.includes("/marketing-tags.js")) {
+    parts.push(`<script defer src="/marketing-tags.js"></script>`);
+  }
+  if (!parts.length) return html;
+  const snippet = parts.join("\n") + "\n";
   const idx = html.lastIndexOf("</body>");
   if (idx === -1) return html + snippet;
   return html.slice(0, idx) + snippet + html.slice(idx);
@@ -124,15 +151,18 @@ export function htmlCspWithOptionalWa(envOrToken?: HtmlCspEnv | string): string 
       ? { CF_WEB_ANALYTICS_TOKEN: envOrToken }
       : envOrToken;
   const google = Boolean(normalisedGoogleAdsId(env.GOOGLE_ADS_ID));
-  const scriptExtra = google
-    ? " https://www.googletagmanager.com https://www.googleadservices.com https://www.google.com"
-    : "";
-  const imgExtra = google
-    ? " https://www.googletagmanager.com https://www.googleadservices.com https://www.google.com https://googleads.g.doubleclick.net"
-    : "";
-  const connectExtra = google
-    ? " https://www.googletagmanager.com https://www.googleadservices.com https://www.google.com https://googleads.g.doubleclick.net"
-    : "";
+  const linkedIn = Boolean(normalisedLinkedInPartnerId(env.LINKEDIN_PARTNER_ID));
+  const scriptExtra =
+    (google ? " https://www.googletagmanager.com https://www.googleadservices.com https://www.google.com" : "") +
+    (linkedIn ? " https://snap.licdn.com" : "");
+  const imgExtra =
+    (google
+      ? " https://www.googletagmanager.com https://www.googleadservices.com https://www.google.com https://googleads.g.doubleclick.net"
+      : "") + (linkedIn ? " https://px.ads.linkedin.com https://www.linkedin.com" : "");
+  const connectExtra =
+    (google
+      ? " https://www.googletagmanager.com https://www.googleadservices.com https://www.google.com https://googleads.g.doubleclick.net"
+      : "") + (linkedIn ? " https://px.ads.linkedin.com https://www.linkedin.com https://snap.licdn.com" : "");
   return (
     "default-src 'self'; " +
     `script-src 'self' https://static.cloudflareinsights.com${scriptExtra}; ` +
