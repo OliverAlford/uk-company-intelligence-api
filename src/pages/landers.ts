@@ -1533,6 +1533,20 @@ export const LANDERS: Record<string, string> = {
 <li>Not affiliated with Companies House. Free during beta.</li>
 </ul>`,
   }),
+  "/use-cases/legal-practice-screen": page({
+    path: "/use-cases/legal-practice-screen",
+    title: "Legal practice UK company screen API | UK Company Intelligence",
+    description:
+      "Screen UK legal practices on Companies House before engagement — status, insolvency and filing risk, then poll for changes.",
+    h1: "Legal practice register screens",
+    body: `<ul>
+<li>Gate practice engagement with <code>GET /v1/company/risk?number=…</code> — not-active and insolvency-history companies never score Low.</li>
+<li>Bundle <a href="/guides/uk-company-red-flags-api">red flags</a>, <a href="/guides/uk-company-status-check-api">status</a>, and <a href="/guides/uk-company-officers-api">officers</a> for the engagement pack.</li>
+<li>After engage, poll <a href="/guides/uk-company-changes-api"><code>/v1/company/changes</code></a> for insolvency steps and office moves.</li>
+<li>Related: <a href="/use-cases/legal-entity-verification">legal entity verification</a>, <a href="/use-cases/accounting-practice-screen">accounting practice</a>. Honest limits: register/filing only — not SRA authorisation, practising certificates, or panel quality ratings.</li>
+<li>Not affiliated with Companies House. Free during beta.</li>
+</ul>`,
+  }),
 };
 
 export const SITEMAP_XML = `<?xml version="1.0" encoding="UTF-8"?>

@@ -288,6 +288,7 @@ export const OPENAPI_SPEC = {
     "/use-cases/waste-management-contractor": { get: { tags: ["Meta"], operationId: "getUseCaseWasteManagementContractor", summary: "SEO use-case: waste management contractor", responses: { "200": ok("HTML", { type: "string" }, "text/html") } } },
     "/use-cases/it-msp-vendor": { get: { tags: ["Meta"], operationId: "getUseCaseItMspVendor", summary: "SEO use-case: IT MSP vendor", responses: { "200": ok("HTML", { type: "string" }, "text/html") } } },
     "/use-cases/accounting-practice-screen": { get: { tags: ["Meta"], operationId: "getUseCaseAccountingPracticeScreen", summary: "SEO use-case: accounting practice screen", responses: { "200": ok("HTML", { type: "string" }, "text/html") } } },
+    "/use-cases/legal-practice-screen": { get: { tags: ["Meta"], operationId: "getUseCaseLegalPracticeScreen", summary: "SEO use-case: legal practice screen", responses: { "200": ok("HTML", { type: "string" }, "text/html") } } },
   },
   components: {
     parameters: {
