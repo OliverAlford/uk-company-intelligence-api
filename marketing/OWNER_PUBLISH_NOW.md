@@ -14,7 +14,7 @@
 | 4 | **LinkedIn Insight** | `npx wrangler secret put LINKEDIN_PARTNER_ID` (digits) → redeploy | `/status` → `linkedin_insight_configured: true` |
 | 5 | **Publish** | Prefer apex UTMs from paste packs | Live URLs |
 
-**Done:** Launch readiness ≥95 (`/privacy`, `/terms` + footers; tip after #53–#59). Auto growth on `cursor/auto-queue-growth-post73-11b4` (drylining). Confirm WA dashboard hits. Ads secrets optional (out of growth path).
+**Done:** Launch readiness ≥95 (`/privacy`, `/terms` + footers; tip after #53–#59). Auto growth on `cursor/auto-queue-growth-post74-11b4` (carpentry). Confirm WA dashboard hits. Ads secrets optional (out of growth path).
 
 ## Paste pack index
 
@@ -112,6 +112,7 @@ curl -sS -o /dev/null -w "%{http_code}\n" https://api.ukcompanyintelligence.com/
 curl -sS -o /dev/null -w "%{http_code}\n" https://api.ukcompanyintelligence.com/use-cases/bricklaying-contractor-screen
 curl -sS -o /dev/null -w "%{http_code}\n" https://api.ukcompanyintelligence.com/use-cases/floor-fitting-contractor-screen
 curl -sS -o /dev/null -w "%{http_code}\n" https://api.ukcompanyintelligence.com/use-cases/drylining-contractor-screen
+curl -sS -o /dev/null -w "%{http_code}\n" https://api.ukcompanyintelligence.com/use-cases/carpentry-contractor-screen
 ```
 
-**Verified 2026-12-06 ~23:54 UTC after #73 redeploy:** tip landers incl. floor-fitting-contractor-screen **200**; monitoring CTA → changes guide; CSP Insights allowed; nav “How it decides” → unique `#verdict`. Drylining path lands when follow-on growth PR merges + redeploy.
+**Verified 2026-12-06 ~23:56 UTC after #74 redeploy:** tip landers incl. drylining-contractor-screen **200**; monitoring CTA → changes guide; CSP Insights allowed; nav “How it decides” → unique `#verdict`. Carpentry path lands when follow-on growth PR merges + redeploy.
