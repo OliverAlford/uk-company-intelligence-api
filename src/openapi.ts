@@ -279,6 +279,7 @@ export const OPENAPI_SPEC = {
     "/use-cases/franchisee-company-check": { get: { tags: ["Meta"], operationId: "getUseCaseFranchiseeCompanyCheck", summary: "SEO use-case: franchisee company check", responses: { "200": ok("HTML", { type: "string" }, "text/html") } } },
     "/use-cases/hospitality-supplier-screen": { get: { tags: ["Meta"], operationId: "getUseCaseHospitalitySupplierScreen", summary: "SEO use-case: hospitality supplier screen", responses: { "200": ok("HTML", { type: "string" }, "text/html") } } },
     "/use-cases/facilities-management-vendor": { get: { tags: ["Meta"], operationId: "getUseCaseFacilitiesManagementVendor", summary: "SEO use-case: facilities management vendor", responses: { "200": ok("HTML", { type: "string" }, "text/html") } } },
+    "/use-cases/healthcare-supplier-screen": { get: { tags: ["Meta"], operationId: "getUseCaseHealthcareSupplierScreen", summary: "SEO use-case: healthcare supplier screen", responses: { "200": ok("HTML", { type: "string" }, "text/html") } } },
   },
   components: {
     parameters: {

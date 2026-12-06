@@ -290,7 +290,10 @@
 | 270 | SEO | Marketing+Eng | Engineering | Next organic/conversion while Owner on GSC/WA/publish | Done (facilities-management-vendor use-case + llms; new growth PR) |
 | 271 | QA | QA | QA | a11y + live-probe sample for facilities-management-vendor use-case | Done (this wake) |
 | 272 | Research | Research | Research | Keywords + SEO briefs + inventory for facilities-management-vendor | Done (this wake) |
-| 273 | SEO | Marketing+Eng | Engineering | Next organic/conversion while Owner on GSC/WA/publish | Next |
+| 273 | SEO | Marketing+Eng | Engineering | Next organic/conversion while Owner on GSC/WA/publish | Done (healthcare-supplier-screen use-case + llms; new growth PR) |
+| 274 | QA | QA | QA | a11y + live-probe sample for healthcare-supplier-screen use-case | Done (this wake) |
+| 275 | Research | Research | Research | Keywords + SEO briefs + inventory for healthcare-supplier-screen | Done (this wake) |
+| 276 | SEO | Marketing+Eng | Engineering | Next organic/conversion while Owner on GSC/WA/publish | Next |
 
 ## Loop
 
@@ -299,11 +302,11 @@
 3. Update `BACKLOG_100` + this queue  
 4. Stop only at Hard stop table  
 
-## Execution branch (post-#37)
+## Execution branch (post-#38)
 
-- **Closed:** growth `post26`–`post36` / #33 superseded · launch-readiness #34 — do not push.  
-- **Active:** `cursor/auto-queue-growth-post37-11b4` (from `main`; Q270–Q272 facilities; Next Q273).  
-- **Prod redeploy:** Worker `company-api` from `main` `1c8030b` (2026-12-06 ~22:32 UTC). Hospitality lander **200**; launch CSP/nav/CTA fixes still live.
+- **Closed:** growth `post26`–`post37` / #33 superseded · launch-readiness #34 — do not push.  
+- **Active:** `cursor/auto-queue-growth-post38-11b4` (from `main`; Q273–Q275 healthcare; Next Q276).  
+- **Prod redeploy:** Worker `company-api` from `main` `9d25233` (2026-12-06 ~22:35 UTC). Facilities lander **200**; launch CSP/nav/CTA fixes still live.
 
 ## Blocked for Owner (not in active queue)
 
@@ -312,4 +315,4 @@
 3. **Publish** Dev.to / listings / Show HN (apex UTMs)  
 
 Also: payment enablement · automerge settings.  
-**Done:** merge #26–#32 + #34–#37 + Worker redeploy. Apex + www live.
+**Done:** merge #26–#32 + #34–#38 + Worker redeploy. Apex + www live.
