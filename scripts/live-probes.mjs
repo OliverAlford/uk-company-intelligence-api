@@ -187,6 +187,7 @@ async function main() {
       "/use-cases/ecommerce-merchant-vetting",
       "/use-cases/franchisee-company-check",
       "/use-cases/hospitality-supplier-screen",
+      "/use-cases/facilities-management-vendor",
     ];
     for (const sample of samples) {
       const { res } = await get(sample);

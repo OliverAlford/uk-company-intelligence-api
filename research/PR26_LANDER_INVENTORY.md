@@ -77,7 +77,8 @@
 | `/use-cases/recruitment-agency-vetting` | Recruitment agency register vetting (PR #32; live after 2026-12-06 redeploy) |
 | `/use-cases/ecommerce-merchant-vetting` | Ecommerce merchant register vetting (PR #35; live after 2026-12-06 redeploy) |
 | `/use-cases/franchisee-company-check` | Franchisee register company check (PR #36; live after 2026-12-06 redeploy) |
-| `/use-cases/hospitality-supplier-screen` | Hospitality supplier register screen (post-#36 growth PR) |
+| `/use-cases/hospitality-supplier-screen` | Hospitality supplier register screen (PR #37; live after 2026-12-06 redeploy) |
+| `/use-cases/facilities-management-vendor` | Facilities management vendor register screen (post-#37 growth PR) |
 
 ## Owner verify after redeploy
 
