@@ -40,6 +40,8 @@ export interface Env {
   GOOGLE_ADS_ID?: string;
   /** Optional Google Ads conversion label (fires page-load conversion when set). */
   GOOGLE_ADS_CONVERSION_LABEL?: string;
+  /** Optional LinkedIn Insight Tag partner ID (digits). Owner §3 secret. */
+  LINKEDIN_PARTNER_ID?: string;
 }
 
 /** Routes that take ?number= */

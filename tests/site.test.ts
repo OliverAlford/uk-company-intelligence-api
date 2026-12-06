@@ -6,6 +6,7 @@ import {
   htmlCspWithOptionalWa,
   marketingTagsJs,
   normalisedGoogleAdsId,
+  normalisedLinkedInPartnerId,
   publicOrigin,
   rewriteOriginPlaceholders,
   withOptionalGoogleAdsTags,
@@ -69,6 +70,19 @@ describe("site helpers", () => {
     const csp = htmlCspWithOptionalWa({ GOOGLE_ADS_ID: "AW-1234567890" });
     expect(csp).toContain("googletagmanager.com");
     expect(csp).toContain("googleadservices.com");
+  });
+
+  it("injects LinkedIn Insight Tag and expands CSP when configured", () => {
+    expect(normalisedLinkedInPartnerId("12ab")).toBeNull();
+    expect(normalisedLinkedInPartnerId("123456")).toBe("123456");
+    const html = "<html><body>hi</body></html>";
+    const withLi = withOptionalGoogleAdsTags(html, { LINKEDIN_PARTNER_ID: "123456" });
+    expect(withLi).toContain("snap.licdn.com/li.lms-analytics/insight.min.js");
+    expect(withLi).toContain("/marketing-tags.js");
+    expect(marketingTagsJs({ LINKEDIN_PARTNER_ID: "123456" })).toContain("_linkedin_data_partner_ids");
+    const csp = htmlCspWithOptionalWa({ LINKEDIN_PARTNER_ID: "123456" });
+    expect(csp).toContain("snap.licdn.com");
+    expect(csp).toContain("px.ads.linkedin.com");
   });
 });
 
