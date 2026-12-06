@@ -1299,6 +1299,20 @@ export const LANDERS: Record<string, string> = {
 <li>Not affiliated with Companies House. Free during beta.</li>
 </ul>`,
   }),
+  "/use-cases/trade-credit-screen": page({
+    path: "/use-cases/trade-credit-screen",
+    title: "Trade credit UK company screen API | UK Company Intelligence",
+    description:
+      "Screen UK buyers before extending trade credit — Companies House status, insolvency and filing risk, then poll for changes.",
+    h1: "Trade credit register screens",
+    body: `<ul>
+<li>Gate credit terms with <code>GET /v1/company/risk?number=…</code> — liquidation and not-active statuses never score Low.</li>
+<li>Bundle <a href="/guides/uk-company-decision-api">decision</a>, <a href="/guides/uk-company-red-flags-api">red flags</a>, and <a href="/guides/uk-company-health-api">filing health</a> for credit ops.</li>
+<li>After terms are live, poll <a href="/guides/uk-company-changes-api"><code>/v1/company/changes</code></a> for insolvency steps and overdue filings.</li>
+<li>Related: <a href="/use-cases/invoice-risk">invoice risk</a>, <a href="/use-cases/lending-counterparty-screen">lending screen</a>. Honest limits: register/filing only — not credit bureau scores, payment history, or affordability.</li>
+<li>Not affiliated with Companies House. Free during beta.</li>
+</ul>`,
+  }),
 };
 
 export const SITEMAP_XML = `<?xml version="1.0" encoding="UTF-8"?>

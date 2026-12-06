@@ -181,6 +181,7 @@ async function main() {
       "/use-cases/lending-counterparty-screen",
       "/use-cases/construction-subcontractor-screen",
       "/use-cases/logistics-carrier-vetting",
+      "/use-cases/trade-credit-screen",
     ];
     for (const sample of samples) {
       const { res } = await get(sample);

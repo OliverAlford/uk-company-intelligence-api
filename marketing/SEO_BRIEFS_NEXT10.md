@@ -96,4 +96,5 @@ Each page: one H1, one promise, CTA to risk/changes, honesty footer, host-agnost
 | 77 | Kompany alternative | `/compare/kompany-alternative` | kompany alternative uk company api | Shipped (PR #26) |
 | 78 | Lending counterparty screen | `/use-cases/lending-counterparty-screen` | lending counterparty uk company screen api | Shipped (this PR) |
 | 79 | Construction subcontractor screen | `/use-cases/construction-subcontractor-screen` | construction subcontractor uk company screen api | Shipped (this PR) |
-| 80 | Logistics carrier vetting | `/use-cases/logistics-carrier-vetting` | logistics carrier vetting uk company api | Shipped (this PR) |
+| 80 | Logistics carrier vetting | `/use-cases/logistics-carrier-vetting` | logistics carrier vetting uk company api | Shipped (PR #29) |
+| 81 | Trade credit screen | `/use-cases/trade-credit-screen` | trade credit uk company screen api | Shipped (this PR) |
