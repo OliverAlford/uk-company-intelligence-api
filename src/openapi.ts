@@ -272,6 +272,7 @@ export const OPENAPI_SPEC = {
     "/use-cases/lending-counterparty-screen": { get: { tags: ["Meta"], operationId: "getUseCaseLendingCounterpartyScreen", summary: "SEO use-case: lending counterparty screen", responses: { "200": ok("HTML", { type: "string" }, "text/html") } } },
     "/use-cases/construction-subcontractor-screen": { get: { tags: ["Meta"], operationId: "getUseCaseConstructionSubcontractorScreen", summary: "SEO use-case: construction subcontractor screen", responses: { "200": ok("HTML", { type: "string" }, "text/html") } } },
     "/use-cases/logistics-carrier-vetting": { get: { tags: ["Meta"], operationId: "getUseCaseLogisticsCarrierVetting", summary: "SEO use-case: logistics carrier vetting", responses: { "200": ok("HTML", { type: "string" }, "text/html") } } },
+    "/use-cases/trade-credit-screen": { get: { tags: ["Meta"], operationId: "getUseCaseTradeCreditScreen", summary: "SEO use-case: trade credit screen", responses: { "200": ok("HTML", { type: "string" }, "text/html") } } },
   },
   components: {
     parameters: {
