@@ -223,6 +223,18 @@ describe("HTML never executes company data", () => {
     expect(html).toContain('<script src="/app.js" defer></script>');
     expect(html).not.toMatch(/<script>(?!<\/script>)/); // no inline script
   });
+  it("demo verdict links convert to changes, OpenAPI, monitor, agent guide", () => {
+    expect(APP_JS).toContain("/v1/company/changes");
+    expect(APP_JS).toContain("/openapi.json");
+    expect(APP_JS).toContain("/guides/uk-company-filing-changes-api");
+    expect(APP_JS).toContain("/guides/ai-agent-uk-company-check");
+    expect(APP_JS).toContain("/guides/uk-company-insolvency-check");
+    expect(APP_JS).toContain("/guides/free-uk-company-api");
+    expect(APP_JS).toContain("/guides/uk-company-search-api");
+    expect(APP_JS).toContain("/guides/liquidation-never-low-risk");
+    expect(APP_JS).toContain("Agent guide");
+    expect(APP_JS).toContain("Insolvency guide");
+  });
   it("CSV neutralises formula injection", async () => {
     const res = await call(`/bulk-csv?numbers=11111111`);
     const csv = await res.text();

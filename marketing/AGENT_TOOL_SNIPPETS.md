@@ -1,7 +1,8 @@
 # Agent tool-definition snippets
 
-**Department:** Marketing + Engineering · **Date:** 3 December 2026 (Europe/London)  
+**Department:** Marketing + Engineering · **Date:** 5 December 2026 (Europe/London)  
 **Live API base:** `https://api.ukcompanyintelligence.com`  
+**Brand apex:** `https://ukcompanyintelligence.com`  
 **Preview fallback:** `https://company-api.ukcompanyintel.workers.dev`
 
 ## OpenAI-style function tool (risk)
@@ -44,10 +45,16 @@ Call: `GET {base}/v1/company/risk?number={number}`
 
 Call: `GET {base}/v1/company/changes?number={number}&since={since}`
 
+## Optional: name → number (HTTP search, not MCP yet)
+
+Call: `GET {base}/search?q={name}` then pass `company_number` into `uk_company_risk`.  
+Guide (after PR #26): `/guides/uk-company-search-api`
+
 ## Discovery
 
 - `{base}/llms.txt`
 - `{base}/openapi.json`
+- MCP scaffold: `mcp/server.mjs` (defaults to live API base)
 
 ## Honesty
 

@@ -25,9 +25,11 @@ Quality gate before merge to `main` or any production deploy. Owner hard gates (
 
 ## After deploy
 
-- [ ] Re-run `npm run probes`
+- [ ] Re-run `npm run probes -- --base https://api.ukcompanyintelligence.com --strict`
+- [ ] Spot-check apex `https://ukcompanyintelligence.com/` 200; www → 301
+- [ ] After PR #26: verify newest landers 200 (see `marketing/OWNER_PUBLISH_NOW.md` curls)
+- [ ] Optional: confirm WA beacon in view-source if `CF_WEB_ANALYTICS_TOKEN` was set
 - [ ] Note deploy time and version in weekly KPI notes
-- [ ] If Cache API still inactive (`*.workers.dev`), leave domain decision deferred — do not invent DNS
 
 ## Probe failures
 

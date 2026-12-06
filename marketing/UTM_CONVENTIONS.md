@@ -1,9 +1,7 @@
 # UTM conventions
 
-**Department:** Marketing · **ROI backlog:** T-level acquisition hygiene  
-**Date:** 3 December 2026 (Europe/London)  
-**Updated:** 4 December 2026 — preferred primary planned  
-**Status:** Active for all draft listing / campaign links
+**Department:** Marketing · **Date:** 4 December 2026 (Europe/London)  
+**Status:** Active — tip + apex live
 
 ## Required params
 
@@ -11,36 +9,30 @@
 |---|---|
 | `utm_source` | `rapidapi`, `awesome_agents`, `mcp_dir`, `devto`, `hashnode`, `hn`, `ph`, `linkedin`, `x`, `manual` |
 | `utm_medium` | `listing`, `article`, `social`, `referral`, `email` |
-| `utm_campaign` | `wave1_beta`, `seo_<slug>`, `launch_<channel>` |
+| `utm_campaign` | `growth_wa`, `wave1_beta`, `seo_<slug>`, `launch_<channel>` |
 
 Optional: `utm_content` for A/B creatives (`cta_try`, `cta_openapi`, `cta_changes`).
 
 ## Base URL
 
-**Live API (custom domain connected):**
-
-`https://api.ukcompanyintelligence.com`
-
-**Human / SEO apex (attach pending — 521 today):**
-
-`https://ukcompanyintelligence.com`
-
+**Human / SEO (prefer for posts & listings):** `https://ukcompanyintelligence.com`  
+**API / agents:** `https://api.ukcompanyintelligence.com`  
 **Preview fallback:** `https://company-api.ukcompanyintel.workers.dev`
 
-See [`BRAND_URLS.md`](./BRAND_URLS.md) · plan [`../research/POST_BIND_EXECUTION_PLAN.md`](../research/POST_BIND_EXECUTION_PLAN.md).
+See [`BRAND_URLS.md`](./BRAND_URLS.md) · [`../research/POST_LAUNCH_EXECUTION_PLAN.md`](../research/POST_LAUNCH_EXECUTION_PLAN.md).
 
-## Examples (live API host)
+## Examples (apex)
 
 ```text
-https://api.ukcompanyintelligence.com/?utm_source=devto&utm_medium=article&utm_campaign=wave1_beta&utm_content=cta_try
+https://ukcompanyintelligence.com/?utm_source=devto&utm_medium=article&utm_campaign=growth_wa&utm_content=cta_try
 
-https://api.ukcompanyintelligence.com/use-cases/agent-tools?utm_source=mcp_dir&utm_medium=listing&utm_campaign=wave1_beta
+https://ukcompanyintelligence.com/use-cases/agent-tools?utm_source=mcp_dir&utm_medium=listing&utm_campaign=growth_wa
 
-https://api.ukcompanyintelligence.com/llms.txt?utm_source=awesome_agents&utm_medium=listing&utm_campaign=wave1_beta
+https://ukcompanyintelligence.com/llms.txt?utm_source=awesome_agents&utm_medium=listing&utm_campaign=growth_wa
 ```
 
 ## Rules
 
 1. Never put company numbers in UTMs.  
-2. Do not claim Web Analytics attribution until Owner sets `CF_WEB_ANALYTICS_TOKEN` and redeploys.  
-3. Live directory submit: prefer after deploy of current tip (landers/`/metrics`); apex preferred for human SEO listings.
+2. Do not claim full WA HTML attribution until Owner sets `CF_WEB_ANALYTICS_TOKEN` and redeploys.  
+3. Live directory / Dev.to / HN / X publish still needs Owner go.
