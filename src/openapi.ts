@@ -292,6 +292,7 @@ export const OPENAPI_SPEC = {
     "/use-cases/security-guarding-contractor": { get: { tags: ["Meta"], operationId: "getUseCaseSecurityGuardingContractor", summary: "SEO use-case: security guarding contractor", responses: { "200": ok("HTML", { type: "string" }, "text/html") } } },
     "/use-cases/catering-supplier-screen": { get: { tags: ["Meta"], operationId: "getUseCaseCateringSupplierScreen", summary: "SEO use-case: catering supplier screen", responses: { "200": ok("HTML", { type: "string" }, "text/html") } } },
     "/use-cases/pest-control-contractor": { get: { tags: ["Meta"], operationId: "getUseCasePestControlContractor", summary: "SEO use-case: pest control contractor", responses: { "200": ok("HTML", { type: "string" }, "text/html") } } },
+    "/privacy": { get: { tags: ["Meta"], operationId: "getPrivacyPolicy", summary: "Privacy Policy (HTML)", responses: { "200": ok("HTML", { type: "string" }, "text/html") } } },
   },
   components: {
     parameters: {
