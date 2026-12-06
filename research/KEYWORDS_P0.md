@@ -107,6 +107,7 @@
 | 99 | catering supplier uk company screen api | catering | Commercial | `/use-cases/catering-supplier-screen` |
 | 100 | pest control contractor uk company screen api | pest-control | Commercial | `/use-cases/pest-control-contractor` |
 | 101 | electrical contractor uk company screen api | electrical | Commercial | `/use-cases/electrical-contractor-screen` |
+| 102 | plumbing contractor uk company screen api | plumbing | Commercial | `/use-cases/plumbing-contractor-screen` |
 
 ## Next Research actions
 1. Manual SERP spot-check wave-3 keywords after GSC impressions appear  
