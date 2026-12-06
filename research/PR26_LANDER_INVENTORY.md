@@ -97,7 +97,8 @@
 | `/use-cases/scaffolding-contractor-screen` | Scaffolding contractor register screen (PR #61; live after 2026-12-06 redeploy) |
 | `/use-cases/roofing-contractor-screen` | Roofing contractor register screen (PR #62; live after 2026-12-06 redeploy) |
 | `/use-cases/fire-protection-contractor-screen` | Fire protection contractor register screen (PR #63; live after 2026-12-06 redeploy) |
-| `/use-cases/painting-decorating-contractor-screen` | Painting decorating contractor register screen (post-#63 growth PR) |
+| `/use-cases/painting-decorating-contractor-screen` | Painting decorating contractor register screen (PR #64; live after 2026-12-06 redeploy) |
+| `/use-cases/glazing-contractor-screen` | Glazing contractor register screen (post-#64 growth PR) |
 
 ## Owner verify after redeploy
 
