@@ -126,4 +126,5 @@ Each page: one H1, one promise, CTA to risk/changes, honesty footer, host-agnost
 | 107 | Glazing contractor screen | `/use-cases/glazing-contractor-screen` | glazing contractor uk company screen api | Shipped (PR #65) |
 | 108 | HVAC contractor screen | `/use-cases/hvac-contractor-screen` | hvac contractor uk company screen api | Shipped (PR #66) |
 | 109 | Landscaping contractor screen | `/use-cases/landscaping-contractor-screen` | landscaping contractor uk company screen api | Shipped (PR #67) |
-| 110 | Groundworks contractor screen | `/use-cases/groundworks-contractor-screen` | groundworks contractor uk company screen api | Shipped (this PR) |
+| 110 | Groundworks contractor screen | `/use-cases/groundworks-contractor-screen` | groundworks contractor uk company screen api | Shipped (PR #68) |
+| 111 | Joinery contractor screen | `/use-cases/joinery-contractor-screen` | joinery contractor uk company screen api | Shipped (this PR) |
