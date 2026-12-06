@@ -111,4 +111,5 @@ Each page: one H1, one promise, CTA to risk/changes, honesty footer, host-agnost
 | 92 | Manufacturing supplier screen | `/use-cases/manufacturing-supplier-screen` | manufacturing supplier uk company screen api | Shipped (PR #43) |
 | 93 | Charity grantee screen | `/use-cases/charity-grantee-screen` | charity grantee uk company screen api | Shipped (PR #44) |
 | 94 | Waste management contractor | `/use-cases/waste-management-contractor` | waste management contractor uk company screen api | Shipped (PR #45) |
-| 95 | IT MSP vendor | `/use-cases/it-msp-vendor` | it msp vendor uk company screen api | Shipped (this PR) |
+| 95 | IT MSP vendor | `/use-cases/it-msp-vendor` | it msp vendor uk company screen api | Shipped (PR #46) |
+| 96 | Accounting practice screen | `/use-cases/accounting-practice-screen` | accounting practice uk company screen api | Shipped (this PR) |
