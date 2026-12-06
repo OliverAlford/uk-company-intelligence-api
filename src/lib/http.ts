@@ -21,8 +21,9 @@ export const RATE_LIMIT_STUB_HEADERS: Record<string, string> = {
 };
 
 const JSON_CSP = "default-src 'none'; frame-ancestors 'none'";
+/** Default HTML CSP — allows Cloudflare Insights (zone or Worker beacon). */
 export const HTML_CSP =
-  "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'";
+  "default-src 'self'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://cloudflareinsights.com https://*.cloudflareinsights.com; base-uri 'none'; form-action 'self'; frame-ancestors 'none'";
 
 export function withStandardHeaders(
   res: Response,

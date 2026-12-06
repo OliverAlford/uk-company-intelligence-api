@@ -226,14 +226,28 @@ describe("HTML never executes company data", () => {
   it("demo verdict links convert to changes, OpenAPI, monitor, agent guide", () => {
     expect(APP_JS).toContain("/v1/company/changes");
     expect(APP_JS).toContain("/openapi.json");
-    expect(APP_JS).toContain("/guides/uk-company-filing-changes-api");
+    expect(APP_JS).toContain("/use-cases/uk-company-monitoring-api");
     expect(APP_JS).toContain("/guides/ai-agent-uk-company-check");
-    expect(APP_JS).toContain("/guides/uk-company-insolvency-check");
     expect(APP_JS).toContain("/guides/free-uk-company-api");
-    expect(APP_JS).toContain("/guides/uk-company-search-api");
-    expect(APP_JS).toContain("/guides/liquidation-never-low-risk");
     expect(APP_JS).toContain("Agent guide");
-    expect(APP_JS).toContain("Insolvency guide");
+    expect(APP_JS).toContain("Monitor next");
+    expect(APP_JS).toContain('getElementById("demo-result")');
+  });
+
+  it("homepage has one #verdict target and absolute canonical", async () => {
+    const html = await (await call(`/`)).text();
+    expect(html).toContain('rel="canonical" href="https://ukcompanyintelligence.com/"');
+    expect(html).toContain('id="verdict"');
+    expect(html).toContain('id="demo-result"');
+    expect(html.match(/id="verdict"/g)?.length).toBe(1);
+  });
+
+  it("serves favicon without 404", async () => {
+    const svg = await call(`/favicon.svg`);
+    expect(svg.status).toBe(200);
+    expect(svg.headers.get("Content-Type")).toContain("image/svg+xml");
+    const ico = await call(`/favicon.ico`);
+    expect(ico.status).toBe(200);
   });
   it("CSV neutralises formula injection", async () => {
     const res = await call(`/bulk-csv?numbers=11111111`);

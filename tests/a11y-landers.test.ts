@@ -1,9 +1,11 @@
 // Lander accessibility + conversion invariants (all SEO pages).
 import { describe, expect, it } from "vitest";
 import {
+  BRAND_CANONICAL_ORIGIN,
   CHANGES_GUIDE_PATH,
   LANDERS,
   MONITORING_LANDER_PATH,
+  secondaryMonitorHref,
 } from "../src/pages/landers";
 import { OPENAPI_SPEC } from "../src/openapi";
 
@@ -25,14 +27,22 @@ describe("lander accessibility smoke", () => {
       expect(html, path).toContain("Try a risk check");
       expect(html, path).toContain('href="/#try"');
       expect(html, path).toContain("Monitor with changes");
-      const monitorHref =
-        path === MONITORING_LANDER_PATH ? CHANGES_GUIDE_PATH : MONITORING_LANDER_PATH;
-      expect(html, path).toContain(`href="${monitorHref}"`);
+      expect(html, path).toContain(`href="${secondaryMonitorHref(path)}"`);
+      expect(html, path).toContain(`rel="canonical" href="${BRAND_CANONICAL_ORIGIN}${path}"`);
       expect(html, path).toContain('href="/openapi.json"');
       expect(html, path).toMatch(/aria-label="Related pages"/);
       expect(html, path).toContain("Not affiliated with Companies House");
       expect(html, path).toContain("not a credit score");
     }
+  });
+
+  it("secondary monitor CTA never self-links or ping-pongs monitoring↔changes", () => {
+    expect(secondaryMonitorHref(MONITORING_LANDER_PATH)).toBe(CHANGES_GUIDE_PATH);
+    expect(secondaryMonitorHref(CHANGES_GUIDE_PATH)).toBe("/guides/uk-company-filing-changes-api");
+    expect(secondaryMonitorHref("/use-cases/saas-vendor-risk")).toBe(MONITORING_LANDER_PATH);
+    // No 2-hop cycle between monitoring and changes guide.
+    const fromMonitoring = secondaryMonitorHref(MONITORING_LANDER_PATH);
+    expect(secondaryMonitorHref(fromMonitoring)).not.toBe(MONITORING_LANDER_PATH);
   });
 
   it("CTA and related chrome never self-reference the current lander path", () => {

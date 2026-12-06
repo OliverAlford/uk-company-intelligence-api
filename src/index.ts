@@ -19,6 +19,7 @@ import {
 } from "./lib/site";
 import { OPENAPI_SPEC } from "./openapi";
 import { APP_JS } from "./pages/app-js";
+import { FAVICON_SVG } from "./pages/favicon";
 import { HOME_HTML } from "./pages/home";
 import { LANDERS } from "./pages/landers";
 import { LLMS_TXT } from "./pages/llms";
@@ -99,9 +100,12 @@ function htmlPage(body: string, env: Env, maxAge = 3600): Response {
   return text(withOptionalWaBeacon(body, env.CF_WEB_ANALYTICS_TOKEN), "text/html; charset=utf-8", maxAge);
 }
 
-/** Static routes that do not need request host (app.js only). */
+/** Static routes that do not need request host (app.js / favicon / ops). */
 const STATIC_FIXED: Record<string, () => Response> = {
   "/app.js": () => text(APP_JS, "application/javascript; charset=utf-8", 300),
+  "/favicon.svg": () => text(FAVICON_SVG, "image/svg+xml; charset=utf-8", 86400),
+  // Browsers still request /favicon.ico by default — same SVG payload is fine.
+  "/favicon.ico": () => text(FAVICON_SVG, "image/svg+xml; charset=utf-8", 86400),
   "/metrics": () => json(metricsSnapshot(), 200, { "Cache-Control": "no-store" }),
   "/status": () =>
     json(
@@ -162,6 +166,7 @@ function staticResponse(pathname: string, request: Request, env: Env): Response 
 export const STATIC_ROUTES: Record<string, () => Response> = {
   "/": () => text(HOME_HTML, "text/html; charset=utf-8", 300),
   "/app.js": STATIC_FIXED["/app.js"],
+  // Favicons are served via STATIC_FIXED only (not OpenAPI inventory).
   "/openapi.json": () => text(JSON.stringify(OPENAPI_SPEC), "application/json; charset=utf-8"),
   "/openapi": () => text(JSON.stringify(OPENAPI_SPEC), "application/json; charset=utf-8"),
   "/llms.txt": () => text(LLMS_TXT, "text/plain; charset=utf-8"),
