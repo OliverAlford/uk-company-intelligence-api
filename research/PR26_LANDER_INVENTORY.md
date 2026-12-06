@@ -79,7 +79,8 @@
 | `/use-cases/franchisee-company-check` | Franchisee register company check (PR #36; live after 2026-12-06 redeploy) |
 | `/use-cases/hospitality-supplier-screen` | Hospitality supplier register screen (PR #37; live after 2026-12-06 redeploy) |
 | `/use-cases/facilities-management-vendor` | Facilities management vendor register screen (PR #38; live after 2026-12-06 redeploy) |
-| `/use-cases/healthcare-supplier-screen` | Healthcare supplier register screen (post-#38 growth PR) |
+| `/use-cases/healthcare-supplier-screen` | Healthcare supplier register screen (PR #39; live after 2026-12-06 redeploy) |
+| `/use-cases/education-supplier-screen` | Education supplier register screen (post-#39 growth PR) |
 
 ## Owner verify after redeploy
 

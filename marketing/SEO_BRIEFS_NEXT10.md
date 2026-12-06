@@ -104,4 +104,5 @@ Each page: one H1, one promise, CTA to risk/changes, honesty footer, host-agnost
 | 85 | Franchisee company check | `/use-cases/franchisee-company-check` | franchisee uk company check api | Shipped (PR #36) |
 | 86 | Hospitality supplier screen | `/use-cases/hospitality-supplier-screen` | hospitality supplier uk company screen api | Shipped (PR #37) |
 | 87 | Facilities management vendor | `/use-cases/facilities-management-vendor` | facilities management vendor uk company screen api | Shipped (PR #38) |
-| 88 | Healthcare supplier screen | `/use-cases/healthcare-supplier-screen` | healthcare supplier uk company screen api | Shipped (this PR) |
+| 88 | Healthcare supplier screen | `/use-cases/healthcare-supplier-screen` | healthcare supplier uk company screen api | Shipped (PR #39) |
+| 89 | Education supplier screen | `/use-cases/education-supplier-screen` | education supplier uk company screen api | Shipped (this PR) |
