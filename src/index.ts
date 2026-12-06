@@ -22,6 +22,7 @@ import { APP_JS } from "./pages/app-js";
 import { FAVICON_SVG } from "./pages/favicon";
 import { HOME_HTML } from "./pages/home";
 import { LANDERS } from "./pages/landers";
+import { LEGAL_PAGES } from "./pages/legal";
 import { LLMS_TXT } from "./pages/llms";
 import * as company from "./routes/company";
 import * as batch from "./routes/batch";
@@ -122,6 +123,7 @@ const STATIC_FIXED: Record<string, () => Response> = {
 };
 
 const LANDER_PATHS = new Set(Object.keys(LANDERS));
+const LEGAL_PATHS = new Set(Object.keys(LEGAL_PAGES));
 
 function isStaticPath(pathname: string): boolean {
   return (
@@ -132,7 +134,8 @@ function isStaticPath(pathname: string): boolean {
     pathname === "/llms.txt" ||
     pathname === "/robots.txt" ||
     pathname === "/sitemap.xml" ||
-    LANDER_PATHS.has(pathname)
+    LANDER_PATHS.has(pathname) ||
+    LEGAL_PATHS.has(pathname)
   );
 }
 
@@ -151,13 +154,19 @@ function staticResponse(pathname: string, request: Request, env: Env): Response 
     return text(robotsTxt(origin), "text/plain; charset=utf-8");
   }
   if (pathname === "/sitemap.xml") {
-    return text(absoluteSitemap(origin, Object.keys(LANDERS).sort()), "application/xml; charset=utf-8");
+    return text(
+      absoluteSitemap(origin, [...Object.keys(LANDERS), ...Object.keys(LEGAL_PAGES)].sort()),
+      "application/xml; charset=utf-8"
+    );
   }
   if (pathname === "/") {
     return htmlPage(rewriteOriginPlaceholders(HOME_HTML, origin), env, 300);
   }
   if (LANDER_PATHS.has(pathname)) {
     return htmlPage(LANDERS[pathname], env, 3600);
+  }
+  if (LEGAL_PATHS.has(pathname)) {
+    return htmlPage(LEGAL_PAGES[pathname], env, 3600);
   }
   return errorJson(404, "not_found", "No such endpoint.");
 }
@@ -174,12 +183,18 @@ export const STATIC_ROUTES: Record<string, () => Response> = {
   // Inventory only — live handler uses host-aware absoluteSitemap() in staticResponse.
   "/sitemap.xml": () =>
     text(
-      absoluteSitemap(publicOrigin(new Request("https://api.ukcompanyintelligence.com/")), Object.keys(LANDERS).sort()),
+      absoluteSitemap(
+        publicOrigin(new Request("https://api.ukcompanyintelligence.com/")),
+        [...Object.keys(LANDERS), ...Object.keys(LEGAL_PAGES)].sort()
+      ),
       "application/xml; charset=utf-8"
     ),
   "/metrics": STATIC_FIXED["/metrics"],
   ...Object.fromEntries(
     Object.entries(LANDERS).map(([path, html]) => [path, () => text(html, "text/html; charset=utf-8", 3600)])
+  ),
+  ...Object.fromEntries(
+    Object.entries(LEGAL_PAGES).map(([path, html]) => [path, () => text(html, "text/html; charset=utf-8", 3600)])
   ),
   "/status": STATIC_FIXED["/status"],
 };
