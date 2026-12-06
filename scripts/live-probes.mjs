@@ -215,6 +215,7 @@ async function main() {
       "/use-cases/plastering-contractor-screen",
       "/use-cases/tiling-contractor-screen",
       "/use-cases/bricklaying-contractor-screen",
+      "/use-cases/floor-fitting-contractor-screen",
       "/privacy",
       "/terms",
     ];
