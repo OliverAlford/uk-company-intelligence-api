@@ -1058,6 +1058,20 @@ export const LANDERS: Record<string, string> = {
 <li>Not affiliated with Companies House. Free during beta.</li>
 </ul>`,
   }),
+  "/guides/uk-company-directors-api": page({
+    path: "/guides/uk-company-directors-api",
+    title: "UK company directors API | UK Company Intelligence",
+    description:
+      "Current and resigned UK company directors from the register — pair with risk verdict and change polling for onboarding gates.",
+    h1: "Directors list for agents",
+    body: `<ul>
+<li><code>GET /directors?number=…</code> returns current and resigned directors from the first 100 officer records.</li>
+<li>For paginated officers use <a href="/guides/uk-company-officers-api"><code>/officers</code></a>; for appointments see <a href="/guides/uk-officer-appointment-api">officer appointment</a>.</li>
+<li>Always gate with <code>/v1/company/risk</code> — director lists alone are not clearance; liquidations never score Low.</li>
+<li>After accept, poll <code>/v1/company/changes</code> for director and filing changes.</li>
+<li>Not affiliated with Companies House. Free during beta.</li>
+</ul>`,
+  }),
 };
 
 export const SITEMAP_XML = `<?xml version="1.0" encoding="UTF-8"?>

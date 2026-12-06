@@ -56,6 +56,7 @@
 | `/guides/uk-company-active-check` | active register status + risk gate |
 | `/guides/uk-company-bulk-csv-api` | /bulk-csv spreadsheet export |
 | `/guides/uk-company-psc-api` | /psc persons with significant control |
+| `/guides/uk-company-directors-api` | /directors current + resigned |
 
 ## Owner verify after redeploy
 

@@ -221,7 +221,10 @@
 | 201 | SEO | Marketing+Eng | Engineering | Next organic/conversion while Owner on GSC/WA/publish | Done (psc lander + llms) |
 | 202 | QA | QA | QA | a11y + live-probe sample for psc lander | Done (this wake) |
 | 203 | Research | Research | Research | Keywords + SEO briefs + inventory for psc | Done (this wake) |
-| 204 | SEO | Marketing+Eng | Engineering | Next organic/conversion while Owner on GSC/WA/publish | Next |
+| 204 | SEO | Marketing+Eng | Engineering | Next organic/conversion while Owner on GSC/WA/publish | Done (directors lander + llms) |
+| 205 | QA | QA | QA | a11y + live-probe sample for directors lander | Done (this wake) |
+| 206 | Research | Research | Research | Keywords + SEO briefs + inventory for directors | Done (this wake) |
+| 207 | SEO | Marketing+Eng | Engineering | Next organic/conversion while Owner on GSC/WA/publish | Next |
 
 ## Loop
 
