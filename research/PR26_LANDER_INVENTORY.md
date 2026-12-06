@@ -76,7 +76,8 @@
 | `/use-cases/saas-vendor-risk` | SaaS vendor register risk (PR #31; live after 2026-12-06 redeploy) |
 | `/use-cases/recruitment-agency-vetting` | Recruitment agency register vetting (PR #32; live after 2026-12-06 redeploy) |
 | `/use-cases/ecommerce-merchant-vetting` | Ecommerce merchant register vetting (PR #35; live after 2026-12-06 redeploy) |
-| `/use-cases/franchisee-company-check` | Franchisee register company check (post-#35 growth PR) |
+| `/use-cases/franchisee-company-check` | Franchisee register company check (PR #36; live after 2026-12-06 redeploy) |
+| `/use-cases/hospitality-supplier-screen` | Hospitality supplier register screen (post-#36 growth PR) |
 
 ## Owner verify after redeploy
 
