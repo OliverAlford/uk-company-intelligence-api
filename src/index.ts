@@ -13,6 +13,8 @@ import {
   BRAND_WWW,
   htmlCspWithOptionalWa,
   marketingTagsJs,
+  normalisedGoogleAdsId,
+  normalisedLinkedInPartnerId,
   publicOrigin,
   rewriteOriginPlaceholders,
   robotsTxt,
@@ -117,18 +119,6 @@ const STATIC_FIXED: Record<string, () => Response> = {
   // Browsers still request /favicon.ico by default — same SVG payload is fine.
   "/favicon.ico": () => text(FAVICON_SVG, "image/svg+xml; charset=utf-8", 86400),
   "/metrics": () => json(metricsSnapshot(), 200, { "Cache-Control": "no-store" }),
-  "/status": () =>
-    json(
-      {
-        ok: true,
-        service: "uk-company-intelligence-api",
-        api_version: "1",
-        payments_enabled: false,
-        generated_at: new Date().toISOString(),
-      },
-      200,
-      { "Cache-Control": "no-store" }
-    ),
 };
 
 const LANDER_PATHS = new Set(Object.keys(LANDERS));
@@ -143,16 +133,41 @@ function isStaticPath(pathname: string): boolean {
     pathname === "/llms.txt" ||
     pathname === "/robots.txt" ||
     pathname === "/sitemap.xml" ||
+    pathname === "/status" ||
     pathname === "/marketing-tags.js" ||
     LANDER_PATHS.has(pathname) ||
     LEGAL_PATHS.has(pathname)
   );
 }
 
+function waTokenConfigured(token: string | undefined): boolean {
+  const t = typeof token === "string" ? token.trim() : "";
+  return Boolean(t && /^[a-zA-Z0-9_-]+$/.test(t));
+}
+
 function staticResponse(pathname: string, request: Request, env: Env): Response {
   if (pathname in STATIC_FIXED) return STATIC_FIXED[pathname]();
 
   const origin = publicOrigin(request);
+
+  if (pathname === "/status") {
+    return json(
+      {
+        ok: true,
+        service: "uk-company-intelligence-api",
+        api_version: "1",
+        payments_enabled: false,
+        measurement: {
+          wa_beacon_configured: waTokenConfigured(env.CF_WEB_ANALYTICS_TOKEN),
+          google_ads_configured: Boolean(normalisedGoogleAdsId(env.GOOGLE_ADS_ID)),
+          linkedin_insight_configured: Boolean(normalisedLinkedInPartnerId(env.LINKEDIN_PARTNER_ID)),
+        },
+        generated_at: new Date().toISOString(),
+      },
+      200,
+      { "Cache-Control": "no-store" }
+    );
+  }
 
   if (pathname === "/marketing-tags.js") {
     const js = marketingTagsJs(env);
@@ -212,7 +227,23 @@ export const STATIC_ROUTES: Record<string, () => Response> = {
   ...Object.fromEntries(
     Object.entries(LEGAL_PAGES).map(([path, html]) => [path, () => text(html, "text/html; charset=utf-8", 3600)])
   ),
-  "/status": STATIC_FIXED["/status"],
+  "/status": () =>
+    json(
+      {
+        ok: true,
+        service: "uk-company-intelligence-api",
+        api_version: "1",
+        payments_enabled: false,
+        measurement: {
+          wa_beacon_configured: false,
+          google_ads_configured: false,
+          linkedin_insight_configured: false,
+        },
+        generated_at: new Date().toISOString(),
+      },
+      200,
+      { "Cache-Control": "no-store" }
+    ),
 };
 
 function maybeNotModified(request: Request, res: Response): Response {
