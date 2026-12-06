@@ -260,6 +260,7 @@ export const OPENAPI_SPEC = {
     "/guides/uk-company-watchlist-csv-api": { get: { tags: ["Meta"], operationId: "getGuideUkCompanyWatchlistCsvApi", summary: "SEO guide: UK company watchlist CSV API", responses: { "200": ok("HTML", { type: "string" }, "text/html") } } },
     "/guides/uk-company-watchlist-report-api": { get: { tags: ["Meta"], operationId: "getGuideUkCompanyWatchlistReportApi", summary: "SEO guide: UK company watchlist report API", responses: { "200": ok("HTML", { type: "string" }, "text/html") } } },
     "/guides/uk-company-page-api": { get: { tags: ["Meta"], operationId: "getGuideUkCompanyPageApi", summary: "SEO guide: UK company HTML page API", responses: { "200": ok("HTML", { type: "string" }, "text/html") } } },
+    "/guides/uk-company-changes-api": { get: { tags: ["Meta"], operationId: "getGuideUkCompanyChangesApi", summary: "SEO guide: UK company changes API", responses: { "200": ok("HTML", { type: "string" }, "text/html") } } },
   },
   components: {
     parameters: {

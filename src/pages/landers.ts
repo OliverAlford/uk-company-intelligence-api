@@ -1114,6 +1114,20 @@ export const LANDERS: Record<string, string> = {
 <li>Not affiliated with Companies House. Free during beta.</li>
 </ul>`,
   }),
+  "/guides/uk-company-changes-api": page({
+    path: "/guides/uk-company-changes-api",
+    title: "UK company changes API | UK Company Intelligence",
+    description:
+      "Poll a Companies House change digest for a UK company — status, filings, officers and PSC deltas without webhooks.",
+    h1: "Company change digest for agents",
+    body: `<ul>
+<li><code>GET /v1/company/changes?number=…&amp;since=YYYY-MM-DD</code> returns a change digest (default since ≈ 90 days; max 730 days back).</li>
+<li>Use after an accept gate from <code>/v1/company/risk</code> — not a substitute for the initial verdict.</li>
+<li>Related: <a href="/guides/uk-company-alerts-api">alerts</a>, <a href="/guides/uk-company-filing-changes-api">filing changes</a>, <a href="/compare/companies-house-webhook-alternative">webhook alternative</a>.</li>
+<li>Honest limits: register/filing deltas only — not real-time push, credit events, or sanctions.</li>
+<li>Not affiliated with Companies House. Free during beta.</li>
+</ul>`,
+  }),
 };
 
 export const SITEMAP_XML = `<?xml version="1.0" encoding="UTF-8"?>
