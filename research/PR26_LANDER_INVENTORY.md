@@ -71,6 +71,7 @@
 | `/compare/kompany-alternative` | UK-scope vs multi-jurisdiction KYB |
 | `/use-cases/lending-counterparty-screen` | pre-lend register screen (post-#26 growth PR) |
 | `/use-cases/construction-subcontractor-screen` | construction subcontractor register screen (post-#26 growth PR) |
+| `/use-cases/logistics-carrier-vetting` | logistics/haulage carrier register vetting (post-#26 growth PR) |
 
 ## Owner verify after redeploy
 

@@ -73,6 +73,7 @@ curl -sS -o /dev/null -w "%{http_code}\n" https://api.ukcompanyintelligence.com/
 curl -sS -o /dev/null -w "%{http_code}\n" https://api.ukcompanyintelligence.com/compare/kompany-alternative
 curl -sS -o /dev/null -w "%{http_code}\n" https://api.ukcompanyintelligence.com/use-cases/lending-counterparty-screen
 curl -sS -o /dev/null -w "%{http_code}\n" https://api.ukcompanyintelligence.com/use-cases/construction-subcontractor-screen
+curl -sS -o /dev/null -w "%{http_code}\n" https://api.ukcompanyintelligence.com/use-cases/logistics-carrier-vetting
 ```
 
-Expect `200` on all #26 tip paths after redeploy. Lending + construction paths land when PR #27 merges + redeploy. After #28 redeploy, `/use-cases/uk-company-monitoring-api` secondary CTA should point at `/guides/uk-company-changes-api` (not self).
+Expect `200` on all #26 tip paths after redeploy. Lending / construction / logistics paths land when PR #27 merges + redeploy. After #28 redeploy, `/use-cases/uk-company-monitoring-api` secondary CTA should point at `/guides/uk-company-changes-api` (not self).
