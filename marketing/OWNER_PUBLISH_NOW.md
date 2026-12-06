@@ -12,7 +12,7 @@
 | 2 | **WA secret (optional)** | `npx wrangler secret put CF_WEB_ANALYTICS_TOKEN` then redeploy if beacon still missing | View-source shows `beacon.min.js` |
 | 3 | **Publish** | Prefer apex UTMs from paste packs | Live URLs |
 
-**Done:** PRs #26–#32 + #34 + #35 merged. Worker `company-api` redeployed from `main` `174d178` (2026-12-06 ~22:26 UTC). Ecommerce lander **200**; CSP Insights allowed; `#verdict` nav fixed. Auto continues on `cursor/auto-queue-growth-post35-11b4`. Confirm WA dashboard hits.
+**Done:** PRs #26–#32 + #34–#36 merged. Worker `company-api` redeployed from `main` `9935f9b` (2026-12-06 ~22:28 UTC). Franchisee lander **200**; CSP Insights allowed. Auto continues on `cursor/auto-queue-growth-post36-11b4`. Confirm WA dashboard hits.
 
 ## Paste pack index
 
@@ -79,6 +79,7 @@ curl -sS -o /dev/null -w "%{http_code}\n" https://api.ukcompanyintelligence.com/
 curl -sS -o /dev/null -w "%{http_code}\n" https://api.ukcompanyintelligence.com/use-cases/recruitment-agency-vetting
 curl -sS -o /dev/null -w "%{http_code}\n" https://api.ukcompanyintelligence.com/use-cases/ecommerce-merchant-vetting
 curl -sS -o /dev/null -w "%{http_code}\n" https://api.ukcompanyintelligence.com/use-cases/franchisee-company-check
+curl -sS -o /dev/null -w "%{http_code}\n" https://api.ukcompanyintelligence.com/use-cases/hospitality-supplier-screen
 ```
 
-**Verified 2026-12-06 ~22:26 UTC after #35 redeploy:** tip landers incl. ecommerce-merchant-vetting **200**; monitoring CTA → changes guide; CSP Insights allowed. Franchisee path lands when follow-on growth PR merges + redeploy.
+**Verified 2026-12-06 ~22:28 UTC after #36 redeploy:** tip landers incl. franchisee-company-check **200**; monitoring CTA → changes guide; CSP Insights allowed. Hospitality path lands when follow-on growth PR merges + redeploy.

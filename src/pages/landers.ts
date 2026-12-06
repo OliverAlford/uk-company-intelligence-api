@@ -1379,6 +1379,20 @@ export const LANDERS: Record<string, string> = {
 <li>Not affiliated with Companies House. Free during beta.</li>
 </ul>`,
   }),
+  "/use-cases/hospitality-supplier-screen": page({
+    path: "/use-cases/hospitality-supplier-screen",
+    title: "Hospitality supplier UK company screen API | UK Company Intelligence",
+    description:
+      "Screen UK hospitality suppliers on Companies House before onboarding — status, insolvency and filing risk, then poll for changes.",
+    h1: "Hospitality supplier register screens",
+    body: `<ul>
+<li>Gate supplier onboarding with <code>GET /v1/company/risk?number=…</code> — not-active and insolvency-history companies never score Low.</li>
+<li>Bundle <a href="/guides/uk-company-red-flags-api">red flags</a>, <a href="/guides/uk-company-status-check-api">status</a>, and <a href="/guides/uk-company-health-api">filing health</a> for the supplier pack.</li>
+<li>After go-live, poll <a href="/guides/uk-company-changes-api"><code>/v1/company/changes</code></a> for insolvency steps and overdue filings.</li>
+<li>Related: <a href="/use-cases/supplier-vetting">supplier vetting</a>, <a href="/use-cases/procurement-vendor-screening">procurement</a>. Honest limits: register/filing only — not food hygiene ratings, allergen compliance, or delivery SLAs.</li>
+<li>Not affiliated with Companies House. Free during beta.</li>
+</ul>`,
+  }),
 };
 
 export const SITEMAP_XML = `<?xml version="1.0" encoding="UTF-8"?>
