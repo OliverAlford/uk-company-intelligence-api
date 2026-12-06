@@ -14,7 +14,7 @@
 | 4 | **LinkedIn Insight** | `npx wrangler secret put LINKEDIN_PARTNER_ID` (digits) → redeploy | `/status` → `linkedin_insight_configured: true` |
 | 5 | **Publish** | Prefer apex UTMs from paste packs | Live URLs |
 
-**Done:** Launch legal pages live (`/privacy`, `/terms` + footers). Ads tag **code** live (secrets Owner). Tip `main` after #53–#58. Confirm WA dashboard hits + set secrets above for 95+ readiness.
+**Done:** Launch readiness ≥95 (`/privacy`, `/terms` + footers; tip after #53–#59). Auto growth resumes on `cursor/auto-queue-growth-post51-11b4` (electrical). Confirm WA dashboard hits.
 
 ## Paste pack index
 
@@ -95,6 +95,8 @@ curl -sS -o /dev/null -w "%{http_code}\n" https://api.ukcompanyintelligence.com/
 curl -sS -o /dev/null -w "%{http_code}\n" https://api.ukcompanyintelligence.com/use-cases/legal-practice-screen
 curl -sS -o /dev/null -w "%{http_code}\n" https://api.ukcompanyintelligence.com/use-cases/security-guarding-contractor
 curl -sS -o /dev/null -w "%{http_code}\n" https://api.ukcompanyintelligence.com/use-cases/catering-supplier-screen
+curl -sS -o /dev/null -w "%{http_code}\n" https://api.ukcompanyintelligence.com/use-cases/pest-control-contractor
+curl -sS -o /dev/null -w "%{http_code}\n" https://api.ukcompanyintelligence.com/use-cases/electrical-contractor-screen
 ```
 
-**Verified 2026-12-06 ~23:00 UTC after #49 redeploy:** tip landers incl. security-guarding-contractor **200**; monitoring CTA → changes guide; CSP Insights allowed; nav “How it decides” → unique `#verdict`. Catering path lands when follow-on growth PR merges + redeploy.
+**Verified 2026-12-06 ~23:14 UTC after #51 redeploy:** tip landers incl. pest-control-contractor **200**; monitoring CTA → changes guide; CSP Insights allowed; nav “How it decides” → unique `#verdict`. Electrical path lands when follow-on growth PR merges + redeploy.

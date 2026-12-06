@@ -116,4 +116,5 @@ Each page: one H1, one promise, CTA to risk/changes, honesty footer, host-agnost
 | 97 | Legal practice screen | `/use-cases/legal-practice-screen` | legal practice uk company screen api | Shipped (PR #48) |
 | 98 | Security guarding contractor | `/use-cases/security-guarding-contractor` | security guarding contractor uk company screen api | Shipped (PR #49) |
 | 99 | Catering supplier screen | `/use-cases/catering-supplier-screen` | catering supplier uk company screen api | Shipped (PR #50) |
-| 100 | Pest control contractor | `/use-cases/pest-control-contractor` | pest control contractor uk company screen api | Shipped (this PR) |
+| 100 | Pest control contractor | `/use-cases/pest-control-contractor` | pest control contractor uk company screen api | Shipped (PR #51) |
+| 101 | Electrical contractor screen | `/use-cases/electrical-contractor-screen` | electrical contractor uk company screen api | Shipped (this PR) |
