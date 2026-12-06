@@ -94,7 +94,8 @@
 | `/use-cases/pest-control-contractor` | Pest control contractor register screen (PR #51; live after 2026-12-06 redeploy) |
 | `/use-cases/electrical-contractor-screen` | Electrical contractor register screen (PR #52; live after 2026-12-06 redeploy) |
 | `/use-cases/plumbing-contractor-screen` | Plumbing contractor register screen (PR #60; live after 2026-12-06 redeploy) |
-| `/use-cases/scaffolding-contractor-screen` | Scaffolding contractor register screen (post-#60 growth PR) |
+| `/use-cases/scaffolding-contractor-screen` | Scaffolding contractor register screen (PR #61; live after 2026-12-06 redeploy) |
+| `/use-cases/roofing-contractor-screen` | Roofing contractor register screen (post-#61 growth PR) |
 
 ## Owner verify after redeploy
 
