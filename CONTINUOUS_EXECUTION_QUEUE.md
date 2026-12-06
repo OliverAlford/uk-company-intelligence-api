@@ -311,7 +311,10 @@
 | 291 | SEO | Marketing+Eng | Engineering | Next organic/conversion while Owner on GSC/WA/publish | Done (waste-management-contractor use-case + llms; new growth PR) |
 | 292 | QA | QA | QA | a11y + live-probe sample for waste-management-contractor use-case | Done (this wake) |
 | 293 | Research | Research | Research | Keywords + SEO briefs + inventory for waste-management-contractor | Done (this wake) |
-| 294 | SEO | Marketing+Eng | Engineering | Next organic/conversion while Owner on GSC/WA/publish | Next |
+| 294 | SEO | Marketing+Eng | Engineering | Next organic/conversion while Owner on GSC/WA/publish | Done (it-msp-vendor use-case + llms; new growth PR) |
+| 295 | QA | QA | QA | a11y + live-probe sample for it-msp-vendor use-case | Done (this wake) |
+| 296 | Research | Research | Research | Keywords + SEO briefs + inventory for it-msp-vendor | Done (this wake) |
+| 297 | SEO | Marketing+Eng | Engineering | Next organic/conversion while Owner on GSC/WA/publish | Next |
 
 ## Loop
 
@@ -320,11 +323,11 @@
 3. Update `BACKLOG_100` + this queue  
 4. Stop only at Hard stop table  
 
-## Execution branch (post-#44)
+## Execution branch (post-#45)
 
-- **Closed:** growth `post26`–`post43` / #33 superseded · launch-readiness #34 — do not push.  
-- **Active:** `cursor/auto-queue-growth-post44-11b4` (from `main`; Q291–Q293 waste; Next Q294).  
-- **Prod redeploy:** Worker `company-api` from `main` `ce16515` (2026-12-06 ~22:49 UTC). Charity lander **200**; launch CSP/nav/CTA fixes still live.
+- **Closed:** growth `post26`–`post44` / #33 superseded · launch-readiness #34 — do not push.  
+- **Active:** `cursor/auto-queue-growth-post45-11b4` (from `main`; Q294–Q296 IT MSP; Next Q297).  
+- **Prod redeploy:** Worker `company-api` from `main` `47533a0` (2026-12-06 ~22:51 UTC). Waste lander **200**; launch CSP/nav/CTA fixes still live.
 
 ## Blocked for Owner (not in active queue)
 
@@ -333,4 +336,4 @@
 3. **Publish** Dev.to / listings / Show HN (apex UTMs)  
 
 Also: payment enablement · automerge settings.  
-**Done:** merge #26–#32 + #34–#44 + Worker redeploy. Apex + www live.
+**Done:** merge #26–#32 + #34–#45 + Worker redeploy. Apex + www live.
