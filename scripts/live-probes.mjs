@@ -159,6 +159,7 @@ async function main() {
       "/guides/uk-company-report-api",
       "/guides/uk-company-officers-api",
       "/guides/uk-company-timeline-api",
+      "/guides/uk-company-summary-api",
     ];
     for (const sample of samples) {
       const { res } = await get(sample);

@@ -974,6 +974,20 @@ export const LANDERS: Record<string, string> = {
 <li>Not affiliated with Companies House. Free during beta.</li>
 </ul>`,
   }),
+  "/guides/uk-company-summary-api": page({
+    path: "/guides/uk-company-summary-api",
+    title: "UK company summary API | UK Company Intelligence",
+    description:
+      "Compact UK company summary from Companies House — name, status, incorporation date, jurisdiction, SIC codes and previous names — then gate with risk.",
+    h1: "Company profile summary for agents",
+    body: `<ul>
+<li><code>GET /summary?number=…</code> returns name, status, incorporation date, jurisdiction, SIC codes and previous names.</li>
+<li>Summary is identity context, not a verdict — call <code>GET /v1/company/risk?number=…</code> for concern/action + evidence-linked flags.</li>
+<li>Resolve names first with <code>/search</code>, then confirm existence via summary or risk (see <a href="/guides/uk-company-incorporation-check">incorporation check</a>).</li>
+<li>Related: <a href="/guides/uk-company-search-api">search</a>, <a href="/guides/uk-company-status-check-api">status check</a>, <a href="/guides/uk-company-report-api">report</a>.</li>
+<li>Not affiliated with Companies House. Free during beta.</li>
+</ul>`,
+  }),
 };
 
 export const SITEMAP_XML = `<?xml version="1.0" encoding="UTF-8"?>

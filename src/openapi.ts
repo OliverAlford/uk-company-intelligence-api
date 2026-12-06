@@ -250,6 +250,7 @@ export const OPENAPI_SPEC = {
     "/guides/uk-company-report-api": { get: { tags: ["Meta"], operationId: "getGuideUkCompanyReportApi", summary: "SEO guide: UK company report API", responses: { "200": ok("HTML", { type: "string" }, "text/html") } } },
     "/guides/uk-company-officers-api": { get: { tags: ["Meta"], operationId: "getGuideUkCompanyOfficersApi", summary: "SEO guide: UK company officers API", responses: { "200": ok("HTML", { type: "string" }, "text/html") } } },
     "/guides/uk-company-timeline-api": { get: { tags: ["Meta"], operationId: "getGuideUkCompanyTimelineApi", summary: "SEO guide: UK company timeline API", responses: { "200": ok("HTML", { type: "string" }, "text/html") } } },
+    "/guides/uk-company-summary-api": { get: { tags: ["Meta"], operationId: "getGuideUkCompanySummaryApi", summary: "SEO guide: UK company summary API", responses: { "200": ok("HTML", { type: "string" }, "text/html") } } },
   },
   components: {
     parameters: {

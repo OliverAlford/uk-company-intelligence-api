@@ -50,6 +50,7 @@
 | `/guides/uk-company-report-api` | combined report (/report) |
 | `/guides/uk-company-officers-api` | officers + directors list endpoints |
 | `/guides/uk-company-timeline-api` | incorporation / PSC / officer / filing timeline |
+| `/guides/uk-company-summary-api` | profile summary (/summary) |
 
 ## Owner verify after redeploy
 

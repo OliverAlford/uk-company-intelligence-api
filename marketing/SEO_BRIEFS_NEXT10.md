@@ -75,3 +75,4 @@ Each page: one H1, one promise, CTA to risk/changes, honesty footer, host-agnost
 | 56 | Combined report API | `/guides/uk-company-report-api` | uk company report api | Shipped (this PR) |
 | 57 | Officers / directors API | `/guides/uk-company-officers-api` | uk company officers api | Shipped (this PR) |
 | 58 | Company timeline API | `/guides/uk-company-timeline-api` | uk company timeline api | Shipped (this PR) |
+| 59 | Company summary API | `/guides/uk-company-summary-api` | uk company summary api | Shipped (this PR) |

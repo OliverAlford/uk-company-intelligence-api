@@ -64,6 +64,7 @@
 | 56 | uk company report api | product | Transactional | `/guides/uk-company-report-api` |
 | 57 | uk company officers api | product | Transactional | `/guides/uk-company-officers-api` |
 | 58 | uk company timeline api | product | Transactional | `/guides/uk-company-timeline-api` |
+| 59 | uk company summary api | product | Transactional | `/guides/uk-company-summary-api` |
 
 ## Next Research actions
 1. Manual SERP spot-check wave-3 keywords after GSC impressions appear  
