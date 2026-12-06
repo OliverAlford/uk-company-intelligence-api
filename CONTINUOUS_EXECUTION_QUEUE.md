@@ -224,7 +224,10 @@
 | 204 | SEO | Marketing+Eng | Engineering | Next organic/conversion while Owner on GSC/WA/publish | Done (directors lander + llms) |
 | 205 | QA | QA | QA | a11y + live-probe sample for directors lander | Done (this wake) |
 | 206 | Research | Research | Research | Keywords + SEO briefs + inventory for directors | Done (this wake) |
-| 207 | SEO | Marketing+Eng | Engineering | Next organic/conversion while Owner on GSC/WA/publish | Next |
+| 207 | SEO | Marketing+Eng | Engineering | Next organic/conversion while Owner on GSC/WA/publish | Done (watchlist-csv lander + llms) |
+| 208 | QA | QA | QA | a11y + live-probe sample for watchlist-csv lander | Done (this wake) |
+| 209 | Research | Research | Research | Keywords + SEO briefs + inventory for watchlist-csv | Done (this wake) |
+| 210 | SEO | Marketing+Eng | Engineering | Next organic/conversion while Owner on GSC/WA/publish | Next |
 
 ## Loop
 

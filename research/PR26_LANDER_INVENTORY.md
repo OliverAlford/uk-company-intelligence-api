@@ -57,6 +57,7 @@
 | `/guides/uk-company-bulk-csv-api` | /bulk-csv spreadsheet export |
 | `/guides/uk-company-psc-api` | /psc persons with significant control |
 | `/guides/uk-company-directors-api` | /directors current + resigned |
+| `/guides/uk-company-watchlist-csv-api` | /watchlist-csv spreadsheet export |
 
 ## Owner verify after redeploy
 

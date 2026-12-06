@@ -257,6 +257,7 @@ export const OPENAPI_SPEC = {
     "/guides/uk-company-bulk-csv-api": { get: { tags: ["Meta"], operationId: "getGuideUkCompanyBulkCsvApi", summary: "SEO guide: UK company bulk CSV screening API", responses: { "200": ok("HTML", { type: "string" }, "text/html") } } },
     "/guides/uk-company-psc-api": { get: { tags: ["Meta"], operationId: "getGuideUkCompanyPscApi", summary: "SEO guide: UK company PSC API", responses: { "200": ok("HTML", { type: "string" }, "text/html") } } },
     "/guides/uk-company-directors-api": { get: { tags: ["Meta"], operationId: "getGuideUkCompanyDirectorsApi", summary: "SEO guide: UK company directors API", responses: { "200": ok("HTML", { type: "string" }, "text/html") } } },
+    "/guides/uk-company-watchlist-csv-api": { get: { tags: ["Meta"], operationId: "getGuideUkCompanyWatchlistCsvApi", summary: "SEO guide: UK company watchlist CSV API", responses: { "200": ok("HTML", { type: "string" }, "text/html") } } },
   },
   components: {
     parameters: {
