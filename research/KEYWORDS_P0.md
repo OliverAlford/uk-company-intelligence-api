@@ -123,6 +123,7 @@
 | 115 | floor fitting contractor uk company screen api | floor-fitting | Commercial | `/use-cases/floor-fitting-contractor-screen` |
 | 116 | drylining contractor uk company screen api | drylining | Commercial | `/use-cases/drylining-contractor-screen` |
 | 117 | carpentry contractor uk company screen api | carpentry | Commercial | `/use-cases/carpentry-contractor-screen` |
+| 118 | demolition contractor uk company screen api | demolition | Commercial | `/use-cases/demolition-contractor-screen` |
 
 ## Next Research actions
 1. Manual SERP spot-check wave-3 keywords after GSC impressions appear  

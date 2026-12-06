@@ -380,7 +380,10 @@
 | 360 | SEO | Marketing+Eng | Engineering | Next organic/conversion while Owner on GSC/WA/publish | Done (carpentry-contractor-screen use-case + llms; new growth PR) |
 | 361 | QA | QA | QA | a11y + live-probe sample for carpentry-contractor-screen use-case | Done (this wake) |
 | 362 | Research | Research | Research | Keywords + SEO briefs + inventory for carpentry-contractor-screen | Done (this wake) |
-| 363 | SEO | Marketing+Eng | Engineering | Next organic/conversion while Owner on GSC/WA/publish | Next |
+| 363 | SEO | Marketing+Eng | Engineering | Next organic/conversion while Owner on GSC/WA/publish | Done (demolition-contractor-screen use-case + llms; new growth PR) |
+| 364 | QA | QA | QA | a11y + live-probe sample for demolition-contractor-screen use-case | Done (this wake) |
+| 365 | Research | Research | Research | Keywords + SEO briefs + inventory for demolition-contractor-screen | Done (this wake) |
+| 366 | SEO | Marketing+Eng | Engineering | Next organic/conversion while Owner on GSC/WA/publish | Next |
 
 ## Loop
 
@@ -392,8 +395,8 @@
 ## Execution branch (post-#72)
 
 - **Closed:** growth `post26`–`post71` / #33 superseded · launch-readiness #34 — do not push.  
-- **Active:** `cursor/auto-queue-growth-post74-11b4` (from `main`; Q360–Q362 carpentry; Next Q363).  
-- **Prod redeploy:** Worker `company-api` from `main` `70cc810` (2026-12-06 ~23:56 UTC). Drylining lander **200**; launch readiness ≥95.
+- **Active:** `cursor/auto-queue-growth-post75-11b4` (from `main`; Q363–Q365 demolition; Next Q366).  
+- **Prod redeploy:** Worker `company-api` from `main` `d80477c` (2026-12-06 ~23:58 UTC). Carpentry lander **200**; launch readiness ≥95.
 
 ## Blocked for Owner (not in active queue)
 
@@ -402,4 +405,4 @@
 3. **Publish** Dev.to / listings / Show HN (apex UTMs)  
 
 Also: payment enablement · automerge settings.  
-**Done:** merge #26–#32 + #34–#52 + #60–#74 + launch #53–#59 + Worker redeploy. Apex + www live. Readiness ≥95. Ads-secret Owner asks stay out of growth path.
+**Done:** merge #26–#32 + #34–#52 + #60–#75 + launch #53–#59 + Worker redeploy. Apex + www live. Readiness ≥95. Ads-secret Owner asks stay out of growth path.

@@ -133,4 +133,5 @@ Each page: one H1, one promise, CTA to risk/changes, honesty footer, host-agnost
 | 114 | Bricklaying contractor screen | `/use-cases/bricklaying-contractor-screen` | bricklaying contractor uk company screen api | Shipped (PR #72) |
 | 115 | Floor fitting contractor screen | `/use-cases/floor-fitting-contractor-screen` | floor fitting contractor uk company screen api | Shipped (PR #73) |
 | 116 | Drylining contractor screen | `/use-cases/drylining-contractor-screen` | drylining contractor uk company screen api | Shipped (PR #74) |
-| 117 | Carpentry contractor screen | `/use-cases/carpentry-contractor-screen` | carpentry contractor uk company screen api | Shipped (this PR) |
+| 117 | Carpentry contractor screen | `/use-cases/carpentry-contractor-screen` | carpentry contractor uk company screen api | Shipped (PR #75) |
+| 118 | Demolition contractor screen | `/use-cases/demolition-contractor-screen` | demolition contractor uk company screen api | Shipped (this PR) |
