@@ -12,7 +12,7 @@
 | 2 | **WA secret (optional)** | `npx wrangler secret put CF_WEB_ANALYTICS_TOKEN` then redeploy if beacon still missing | View-source shows `beacon.min.js` |
 | 3 | **Publish** | Prefer apex UTMs from paste packs | Live URLs |
 
-**Done:** PRs #26–#31 merged. Worker `company-api` redeployed from `main` `2e03257` (version `dcabca68…`, 2026-12-06 ~22:11 UTC). Tip landers incl. saas-vendor-risk **200**; monitoring CTA → changes guide. Auto continues on `cursor/auto-queue-growth-post31-11b4`. Optional: WA beacon secret still if not set.
+**Done:** PRs #26–#32 + #34 (launch readiness) merged. Worker `company-api` redeployed from `main` `e20f862` (2026-12-06 ~22:24 UTC). CSP Insights allowed; `#verdict` nav fixed; tip landers **200**; monitoring CTA → changes guide. Auto continues on `cursor/auto-queue-growth-post34-11b4`. Confirm WA dashboard hits after CSP fix.
 
 ## Paste pack index
 
@@ -77,6 +77,7 @@ curl -sS -o /dev/null -w "%{http_code}\n" https://api.ukcompanyintelligence.com/
 curl -sS -o /dev/null -w "%{http_code}\n" https://api.ukcompanyintelligence.com/use-cases/trade-credit-screen
 curl -sS -o /dev/null -w "%{http_code}\n" https://api.ukcompanyintelligence.com/use-cases/saas-vendor-risk
 curl -sS -o /dev/null -w "%{http_code}\n" https://api.ukcompanyintelligence.com/use-cases/recruitment-agency-vetting
+curl -sS -o /dev/null -w "%{http_code}\n" https://api.ukcompanyintelligence.com/use-cases/ecommerce-merchant-vetting
 ```
 
-**Verified 2026-12-06 ~22:11 UTC after #31 redeploy:** tip landers incl. saas-vendor-risk **200**; monitoring CTA → `/guides/uk-company-changes-api`. Recruitment path lands when follow-on growth PR merges + redeploy.
+**Verified 2026-12-06 ~22:14 UTC after #32 redeploy:** tip landers incl. recruitment-agency-vetting **200**; monitoring CTA → `/guides/uk-company-changes-api`. Ecommerce path lands when follow-on growth PR merges + redeploy.

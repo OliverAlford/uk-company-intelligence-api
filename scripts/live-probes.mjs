@@ -184,6 +184,7 @@ async function main() {
       "/use-cases/trade-credit-screen",
       "/use-cases/saas-vendor-risk",
       "/use-cases/recruitment-agency-vetting",
+      "/use-cases/ecommerce-merchant-vetting",
     ];
     for (const sample of samples) {
       const { res } = await get(sample);
