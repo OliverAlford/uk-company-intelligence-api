@@ -210,6 +210,7 @@ async function main() {
       "/use-cases/glazing-contractor-screen",
       "/use-cases/hvac-contractor-screen",
       "/use-cases/landscaping-contractor-screen",
+      "/use-cases/groundworks-contractor-screen",
       "/privacy",
       "/terms",
     ];
