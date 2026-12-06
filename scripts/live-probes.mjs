@@ -201,6 +201,7 @@ async function main() {
       "/use-cases/security-guarding-contractor",
       "/use-cases/catering-supplier-screen",
       "/use-cases/pest-control-contractor",
+      "/use-cases/electrical-contractor-screen",
       "/privacy",
       "/terms",
     ];
