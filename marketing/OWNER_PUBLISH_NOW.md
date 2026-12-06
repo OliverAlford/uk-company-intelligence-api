@@ -9,9 +9,10 @@
 | # | Action | Exact next step | Done when |
 |---|---|---|---|
 | 1 | **GSC** | Domain property `ukcompanyintelligence.com` + TXT · submit `https://ukcompanyintelligence.com/sitemap.xml` | Verified + sitemap Success |
-| 2 | **WA beacon** | `npx wrangler secret put CF_WEB_ANALYTICS_TOKEN` then deploy `main` | View-source shows `beacon.min.js` |
-| 3 | **Merge #26** | Merge PR + redeploy Worker (newest landers) — inventory: `research/PR26_LANDER_INVENTORY.md` | Dissolved/DD/admin/receivership paths 200 |
-| 4 | **Publish** | Prefer apex UTMs from paste packs | Live URLs |
+| 2 | **WA + redeploy** | `npx wrangler secret put CF_WEB_ANALYTICS_TOKEN` then deploy Worker `company-api` from `main` (lands merged #26 landers + HTML beacon) | View-source shows `beacon.min.js`; inventory curls 200 |
+| 3 | **Publish** | Prefer apex UTMs from paste packs | Live URLs |
+
+**Done:** PR #26 merged to `main` (`d5651ae`, tip was `9258026`). UCI-32 complete. Auto no longer pushes `cursor/auto-queue-growth-seo-11b4`.
 
 ## Paste pack index
 
@@ -70,6 +71,7 @@ curl -sS -o /dev/null -w "%{http_code}\n" https://api.ukcompanyintelligence.com/
 curl -sS -o /dev/null -w "%{http_code}\n" https://api.ukcompanyintelligence.com/use-cases/legal-entity-verification
 curl -sS -o /dev/null -w "%{http_code}\n" https://api.ukcompanyintelligence.com/use-cases/bank-account-opening-kyb
 curl -sS -o /dev/null -w "%{http_code}\n" https://api.ukcompanyintelligence.com/compare/kompany-alternative
+curl -sS -o /dev/null -w "%{http_code}\n" https://api.ukcompanyintelligence.com/use-cases/lending-counterparty-screen
 ```
 
-Expect `200` on all thirty-five.
+Expect `200` on all #26 tip paths after redeploy; lending path is on the follow-on growth PR until that merges.

@@ -1257,6 +1257,20 @@ export const LANDERS: Record<string, string> = {
 <li>Not affiliated with Companies House or Kompany. Free during beta.</li>
 </ul>`,
   }),
+  "/use-cases/lending-counterparty-screen": page({
+    path: "/use-cases/lending-counterparty-screen",
+    title: "Lending counterparty UK company screen API | UK Company Intelligence",
+    description:
+      "Pre-lend UK company register screens — status, insolvency and filing risk before facility, then monitor with change polls.",
+    h1: "Lending counterparty register screens",
+    body: `<ul>
+<li>Gate facilities with <code>GET /v1/company/risk?number=…</code> — not-active and insolvency-history companies never score Low.</li>
+<li>Bundle <a href="/guides/uk-company-decision-api">decision</a>, <a href="/guides/uk-company-red-flags-api">red flags</a>, and <a href="/guides/uk-company-report-api">report</a> for credit ops review.</li>
+<li>After drawdown, poll <a href="/guides/uk-company-changes-api"><code>/v1/company/changes</code></a> for material events.</li>
+<li>Honest limits: register/filing only — not credit bureau scores, affordability, or personal guarantees.</li>
+<li>Not affiliated with Companies House. Free during beta.</li>
+</ul>`,
+  }),
 };
 
 export const SITEMAP_XML = `<?xml version="1.0" encoding="UTF-8"?>

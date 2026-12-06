@@ -260,7 +260,10 @@
 | 240 | SEO | Marketing+Eng | Engineering | Next organic/conversion while Owner on GSC/WA/publish | Done (kompany-alternative compare + llms) |
 | 241 | QA | QA | QA | a11y + live-probe sample for kompany-alternative compare | Done (this wake) |
 | 242 | Research | Research | Research | Keywords + SEO briefs + inventory for kompany-alternative | Done (this wake) |
-| 243 | SEO | Marketing+Eng | Engineering | Next organic/conversion while Owner on GSC/WA/publish | Next |
+| 243 | SEO | Marketing+Eng | Engineering | Next organic/conversion while Owner on GSC/WA/publish | Done (lending-counterparty use-case + llms; new growth PR) |
+| 244 | QA | QA | QA | a11y + live-probe sample for lending-counterparty use-case | Done (this wake) |
+| 245 | Research | Research | Research | Keywords + SEO briefs + inventory for lending-counterparty | Done (this wake) |
+| 246 | SEO | Marketing+Eng | Engineering | Next organic/conversion while Owner on GSC/WA/publish | Next |
 
 ## Loop
 
@@ -269,7 +272,16 @@
 3. Update `BACKLOG_100` + this queue  
 4. Stop only at Hard stop table  
 
+## Execution branch (post-#26)
+
+- **Closed:** `cursor/auto-queue-growth-seo-11b4` (PR #26 merged `d5651ae`) — do not push.  
+- **Active:** `cursor/auto-queue-growth-post26-11b4` (continue from Q243+).
+
 ## Blocked for Owner (not in active queue)
 
-GSC verify · Worker `CF_WEB_ANALYTICS_TOKEN` + redeploy · live listing/HN/PH/Dev.to publish · payment enablement · automerge settings · merge PR #26 + redeploy.  
-Tip deployed; **apex + www live** (www→apex 301); zone WA collecting; HTML beacon still needs secret.
+1. **GSC** domain verify + submit sitemap  
+2. **WA** `CF_WEB_ANALYTICS_TOKEN` + **redeploy** Worker `company-api` from `main` (lands #26 + beacon)  
+3. **Publish** Dev.to / listings / Show HN (apex UTMs)  
+
+Also: payment enablement · automerge settings.  
+**Done:** merge PR #26. Apex + www live (www→apex 301); zone WA collecting; HTML beacon still needs secret + redeploy.
