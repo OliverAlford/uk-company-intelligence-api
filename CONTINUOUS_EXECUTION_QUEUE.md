@@ -275,7 +275,10 @@
 | 255 | SEO | Marketing+Eng | Engineering | Next organic/conversion while Owner on GSC/WA/publish | Done (saas-vendor-risk use-case + llms; new growth PR) |
 | 256 | QA | QA | QA | a11y + live-probe sample for saas-vendor-risk use-case | Done (this wake) |
 | 257 | Research | Research | Research | Keywords + SEO briefs + inventory for saas-vendor-risk | Done (this wake) |
-| 258 | SEO | Marketing+Eng | Engineering | Next organic/conversion while Owner on GSC/WA/publish | Next |
+| 258 | SEO | Marketing+Eng | Engineering | Next organic/conversion while Owner on GSC/WA/publish | Done (recruitment-agency-vetting use-case + llms; new growth PR) |
+| 259 | QA | QA | QA | a11y + live-probe sample for recruitment-agency-vetting use-case | Done (this wake) |
+| 260 | Research | Research | Research | Keywords + SEO briefs + inventory for recruitment-agency-vetting | Done (this wake) |
+| 261 | SEO | Marketing+Eng | Engineering | Next organic/conversion while Owner on GSC/WA/publish | Next |
 
 ## Loop
 
@@ -284,12 +287,12 @@
 3. Update `BACKLOG_100` + this queue  
 4. Stop only at Hard stop table  
 
-## Execution branch (post-#30)
+## Execution branch (post-#31)
 
-- **Closed:** `cursor/auto-queue-growth-seo-11b4` (PR #26) · `post26` (#27) · `post27` (#29) · `post29` (#30 merged `908dddd`) — do not push.  
+- **Closed:** `cursor/auto-queue-growth-seo-11b4` (PR #26) · `post26` (#27) · `post27` (#29) · `post29` (#30) · `post30` (#31 merged `2e03257`) — do not push.  
 - **Closed fix:** `cursor/fix-monitoring-cta-self-link-11b4` (PR #28).  
-- **Active:** `cursor/auto-queue-growth-post30-11b4` (from `main`; Q255–Q257 saas-vendor; Next Q258).  
-- **Prod redeploy:** Worker `company-api` version `06f99cc0…` from `main` `908dddd` (2026-12-06 ~22:07 UTC). Tip landers **200**; monitoring CTA → `/guides/uk-company-changes-api`.
+- **Active:** `cursor/auto-queue-growth-post31-11b4` (from `main`; Q258–Q260 recruitment-agency; Next Q261).  
+- **Prod redeploy:** Worker `company-api` version `dcabca68…` / deployment `edd27884…` from `main` `2e03257` (2026-12-06 ~22:11 UTC). Tip landers incl. saas-vendor-risk **200**; monitoring CTA → `/guides/uk-company-changes-api`.
 
 ## Blocked for Owner (not in active queue)
 
@@ -298,4 +301,4 @@
 3. **Publish** Dev.to / listings / Show HN (apex UTMs)  
 
 Also: payment enablement · automerge settings.  
-**Done:** merge #26–#30 + Worker redeploy of `main` landers/#28 CTA. Apex + www live.
+**Done:** merge #26–#31 + Worker redeploy of `main` landers/#28 CTA. Apex + www live.

@@ -1327,6 +1327,20 @@ export const LANDERS: Record<string, string> = {
 <li>Not affiliated with Companies House. Free during beta.</li>
 </ul>`,
   }),
+  "/use-cases/recruitment-agency-vetting": page({
+    path: "/use-cases/recruitment-agency-vetting",
+    title: "Recruitment agency UK company vetting API | UK Company Intelligence",
+    description:
+      "Vet UK recruitment and staffing agencies on Companies House before contracting — status, insolvency and filing risk, then poll for changes.",
+    h1: "Recruitment agency register vetting",
+    body: `<ul>
+<li>Gate agency onboarding with <code>GET /v1/company/risk?number=…</code> — not-active and insolvency-history companies never score Low.</li>
+<li>Bundle <a href="/guides/uk-company-red-flags-api">red flags</a>, <a href="/guides/uk-company-officers-api">officers</a>, and <a href="/guides/uk-company-status-check-api">status</a> for the agency pack.</li>
+<li>After go-live, poll <a href="/guides/uk-company-changes-api"><code>/v1/company/changes</code></a> for insolvency steps, charges and office moves.</li>
+<li>Related: <a href="/use-cases/supplier-vetting">supplier vetting</a>, <a href="/use-cases/procurement-vendor-screening">procurement</a>. Honest limits: register/filing only — not employment agency licences, payroll compliance, or candidate right-to-work.</li>
+<li>Not affiliated with Companies House. Free during beta.</li>
+</ul>`,
+  }),
 };
 
 export const SITEMAP_XML = `<?xml version="1.0" encoding="UTF-8"?>

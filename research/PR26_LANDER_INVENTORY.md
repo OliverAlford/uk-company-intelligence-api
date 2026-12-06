@@ -73,7 +73,8 @@
 | `/use-cases/construction-subcontractor-screen` | construction subcontractor register screen (post-#26 growth PR) |
 | `/use-cases/logistics-carrier-vetting` | logistics/haulage carrier register vetting (PR #29) |
 | `/use-cases/trade-credit-screen` | trade credit register screen (PR #30; live after 2026-12-06 redeploy) |
-| `/use-cases/saas-vendor-risk` | SaaS vendor register risk (post-#30 growth PR) |
+| `/use-cases/saas-vendor-risk` | SaaS vendor register risk (PR #31; live after 2026-12-06 redeploy) |
+| `/use-cases/recruitment-agency-vetting` | Recruitment agency register vetting (post-#31 growth PR) |
 
 ## Owner verify after redeploy
 
