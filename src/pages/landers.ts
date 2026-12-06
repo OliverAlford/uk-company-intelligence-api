@@ -988,6 +988,20 @@ export const LANDERS: Record<string, string> = {
 <li>Not affiliated with Companies House. Free during beta.</li>
 </ul>`,
   }),
+  "/guides/uk-company-analysis-api": page({
+    path: "/guides/uk-company-analysis-api",
+    title: "UK company analysis API | UK Company Intelligence",
+    description:
+      "Filing-compliance analysis with a plain-English summary for UK companies — same assess() as risk and health, free during beta.",
+    h1: "Company analysis with written summary",
+    body: `<ul>
+<li><code>GET /analysis?number=…</code> returns the <code>/health</code> assessment plus a plain-English summary.</li>
+<li>Same scoring brain as <code>/v1/company/risk</code> — not-active companies are never Low or Proceed.</li>
+<li>Prefer risk for machine concern/action + coverage; use analysis when your agent wants a short narrative alongside the score.</li>
+<li>Related: <a href="/guides/uk-company-health-api">health</a>, <a href="/guides/uk-company-decision-api">decision</a>, <a href="/guides/uk-company-report-api">report</a>.</li>
+<li>Not a credit score. Not affiliated with Companies House. Free during beta.</li>
+</ul>`,
+  }),
 };
 
 export const SITEMAP_XML = `<?xml version="1.0" encoding="UTF-8"?>
