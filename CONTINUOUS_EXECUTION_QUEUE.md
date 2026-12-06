@@ -200,7 +200,10 @@
 | 180 | SEO | Marketing+Eng | Engineering | Next organic/conversion while Owner on GSC/WA/publish | Done (officers lander + llms) |
 | 181 | QA | QA | QA | a11y + live-probe sample for officers lander | Done (this wake) |
 | 182 | Research | Research | Research | Keywords + SEO briefs + inventory for officers | Done (this wake) |
-| 183 | SEO | Marketing+Eng | Engineering | Next organic/conversion while Owner on GSC/WA/publish | Next |
+| 183 | SEO | Marketing+Eng | Engineering | Next organic/conversion while Owner on GSC/WA/publish | Done (timeline lander + llms) |
+| 184 | QA | QA | QA | a11y + live-probe sample for timeline lander | Done (this wake) |
+| 185 | Research | Research | Research | Keywords + SEO briefs + inventory for timeline | Done (this wake) |
+| 186 | SEO | Marketing+Eng | Engineering | Next organic/conversion while Owner on GSC/WA/publish | Next |
 
 ## Loop
 

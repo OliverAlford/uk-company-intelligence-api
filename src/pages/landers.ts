@@ -960,6 +960,20 @@ export const LANDERS: Record<string, string> = {
 <li>Not affiliated with Companies House. Free during beta.</li>
 </ul>`,
   }),
+  "/guides/uk-company-timeline-api": page({
+    path: "/guides/uk-company-timeline-api",
+    title: "UK company timeline API | UK Company Intelligence",
+    description:
+      "A chronological UK company timeline from Companies House — incorporation, PSC notifications, director appointments and recent filings.",
+    h1: "Company timeline for agents",
+    body: `<ul>
+<li><code>GET /timeline?number=…</code> returns incorporation, PSC notifications, director appointments and recent filings, newest first.</li>
+<li>Timeline is context, not a verdict — gate with <code>GET /v1/company/risk?number=…</code> for concern/action + evidence.</li>
+<li>For ranked material changes since a date use <code>/v1/company/changes</code> instead of replaying the full timeline.</li>
+<li>Related: <a href="/guides/uk-company-filing-history-api">filing history</a>, <a href="/guides/uk-officer-appointment-api">officer appointment</a>, <a href="/guides/uk-psc-change-monitoring">PSC change monitoring</a>.</li>
+<li>Not affiliated with Companies House. Free during beta.</li>
+</ul>`,
+  }),
 };
 
 export const SITEMAP_XML = `<?xml version="1.0" encoding="UTF-8"?>

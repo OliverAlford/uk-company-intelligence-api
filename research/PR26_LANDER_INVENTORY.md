@@ -49,6 +49,7 @@
 | `/guides/uk-company-health-api` | filing-compliance health (/health) |
 | `/guides/uk-company-report-api` | combined report (/report) |
 | `/guides/uk-company-officers-api` | officers + directors list endpoints |
+| `/guides/uk-company-timeline-api` | incorporation / PSC / officer / filing timeline |
 
 ## Owner verify after redeploy
 
