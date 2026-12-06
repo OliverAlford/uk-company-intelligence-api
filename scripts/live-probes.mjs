@@ -174,6 +174,7 @@ async function main() {
       "/use-cases/marketplace-seller-vetting",
       "/use-cases/procurement-vendor-screening",
       "/use-cases/insurance-underwriting-screen",
+      "/use-cases/property-landlord-company-check",
     ];
     for (const sample of samples) {
       const { res } = await get(sample);

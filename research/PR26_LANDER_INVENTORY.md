@@ -65,6 +65,7 @@
 | `/use-cases/marketplace-seller-vetting` | marketplace seller activation gate |
 | `/use-cases/procurement-vendor-screening` | procurement shortlist + post-award poll |
 | `/use-cases/insurance-underwriting-screen` | pre-bind register screen |
+| `/use-cases/property-landlord-company-check` | corporate landlord lease gate |
 
 ## Owner verify after redeploy
 

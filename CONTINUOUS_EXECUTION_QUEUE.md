@@ -248,7 +248,10 @@
 | 228 | SEO | Marketing+Eng | Engineering | Next organic/conversion while Owner on GSC/WA/publish | Done (insurance-underwriting use-case + llms) |
 | 229 | QA | QA | QA | a11y + live-probe sample for insurance-underwriting use-case | Done (this wake) |
 | 230 | Research | Research | Research | Keywords + SEO briefs + inventory for insurance-underwriting | Done (this wake) |
-| 231 | SEO | Marketing+Eng | Engineering | Next organic/conversion while Owner on GSC/WA/publish | Next |
+| 231 | SEO | Marketing+Eng | Engineering | Next organic/conversion while Owner on GSC/WA/publish | Done (property-landlord use-case + llms) |
+| 232 | QA | QA | QA | a11y + live-probe sample for property-landlord use-case | Done (this wake) |
+| 233 | Research | Research | Research | Keywords + SEO briefs + inventory for property-landlord | Done (this wake) |
+| 234 | SEO | Marketing+Eng | Engineering | Next organic/conversion while Owner on GSC/WA/publish | Next |
 
 ## Loop
 

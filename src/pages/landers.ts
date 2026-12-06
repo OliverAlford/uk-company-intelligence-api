@@ -1184,6 +1184,20 @@ export const LANDERS: Record<string, string> = {
 <li>Not affiliated with Companies House. Free during beta.</li>
 </ul>`,
   }),
+  "/use-cases/property-landlord-company-check": page({
+    path: "/use-cases/property-landlord-company-check",
+    title: "Property landlord UK company check API | UK Company Intelligence",
+    description:
+      "Check UK corporate landlords on Companies House register status and filing risk before lease — then monitor with change polls.",
+    h1: "Corporate landlord register checks",
+    body: `<ul>
+<li>Gate leases with <code>GET /v1/company/risk?number=…</code> — dissolved, strike-off and insolvency never score Low.</li>
+<li>Confirm identity with <a href="/guides/uk-company-summary-api">summary</a> and <a href="/guides/uk-company-officers-api">officers</a>; browse <a href="/guides/uk-company-page-api">HTML company page</a> if needed.</li>
+<li>After signature, poll <a href="/guides/uk-company-changes-api"><code>/v1/company/changes</code></a> for status and filing events.</li>
+<li>Honest limits: register/filing only — not creditworthiness, rent history, or property title checks.</li>
+<li>Not affiliated with Companies House. Free during beta.</li>
+</ul>`,
+  }),
 };
 
 export const SITEMAP_XML = `<?xml version="1.0" encoding="UTF-8"?>

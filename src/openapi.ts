@@ -265,6 +265,7 @@ export const OPENAPI_SPEC = {
     "/use-cases/marketplace-seller-vetting": { get: { tags: ["Meta"], operationId: "getUseCaseMarketplaceSellerVetting", summary: "SEO use-case: marketplace seller vetting", responses: { "200": ok("HTML", { type: "string" }, "text/html") } } },
     "/use-cases/procurement-vendor-screening": { get: { tags: ["Meta"], operationId: "getUseCaseProcurementVendorScreening", summary: "SEO use-case: procurement vendor screening", responses: { "200": ok("HTML", { type: "string" }, "text/html") } } },
     "/use-cases/insurance-underwriting-screen": { get: { tags: ["Meta"], operationId: "getUseCaseInsuranceUnderwritingScreen", summary: "SEO use-case: insurance underwriting screen", responses: { "200": ok("HTML", { type: "string" }, "text/html") } } },
+    "/use-cases/property-landlord-company-check": { get: { tags: ["Meta"], operationId: "getUseCasePropertyLandlordCompanyCheck", summary: "SEO use-case: property landlord company check", responses: { "200": ok("HTML", { type: "string" }, "text/html") } } },
   },
   components: {
     parameters: {

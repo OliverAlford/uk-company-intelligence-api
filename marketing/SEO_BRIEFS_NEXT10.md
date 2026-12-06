@@ -90,3 +90,4 @@ Each page: one H1, one promise, CTA to risk/changes, honesty footer, host-agnost
 | 71 | Marketplace seller vetting | `/use-cases/marketplace-seller-vetting` | marketplace seller vetting uk company api | Shipped (this PR) |
 | 72 | Procurement vendor screening | `/use-cases/procurement-vendor-screening` | procurement vendor screening uk company api | Shipped (this PR) |
 | 73 | Insurance underwriting screen | `/use-cases/insurance-underwriting-screen` | insurance underwriting uk company screen api | Shipped (this PR) |
+| 74 | Property landlord company check | `/use-cases/property-landlord-company-check` | property landlord uk company check api | Shipped (this PR) |
