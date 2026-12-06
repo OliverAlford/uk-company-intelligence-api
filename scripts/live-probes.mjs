@@ -163,6 +163,7 @@ async function main() {
       "/guides/uk-company-analysis-api",
       "/guides/uk-company-strengths-api",
       "/guides/uk-company-active-check",
+      "/guides/uk-company-bulk-csv-api",
     ];
     for (const sample of samples) {
       const { res } = await get(sample);

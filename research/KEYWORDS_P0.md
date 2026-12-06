@@ -68,6 +68,7 @@
 | 60 | uk company analysis api | product | Transactional | `/guides/uk-company-analysis-api` |
 | 61 | uk company strengths api | product | Transactional | `/guides/uk-company-strengths-api` |
 | 62 | uk company active check api | product | Transactional | `/guides/uk-company-active-check` |
+| 63 | uk company bulk csv screening api | product | Transactional | `/guides/uk-company-bulk-csv-api` |
 
 ## Next Research actions
 1. Manual SERP spot-check wave-3 keywords after GSC impressions appear  

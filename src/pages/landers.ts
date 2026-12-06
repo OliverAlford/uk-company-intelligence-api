@@ -1030,6 +1030,20 @@ export const LANDERS: Record<string, string> = {
 <li>Not affiliated with Companies House. Free during beta.</li>
 </ul>`,
   }),
+  "/guides/uk-company-bulk-csv-api": page({
+    path: "/guides/uk-company-bulk-csv-api",
+    title: "UK company bulk CSV screening API | UK Company Intelligence",
+    description:
+      "CSV export of UK company bulk screening — same verdict rules as /bulk, ready for spreadsheets and ops review queues.",
+    h1: "Bulk screening as CSV",
+    body: `<ul>
+<li><code>GET /bulk-csv?numbers=…</code> returns the same screen as <code>/bulk</code> (max 20) as <code>text/csv</code>.</li>
+<li>Not-active companies appear first and are never scored Low — liquidations are never Proceed.</li>
+<li>Prefer JSON <code>/bulk</code> for agents; use CSV when humans need a review sheet. See <a href="/use-cases/uk-bulk-company-screening">bulk screening</a>.</li>
+<li>Honest limits: register/filing signals only — not credit scores or full KYB.</li>
+<li>Not affiliated with Companies House. Free during beta.</li>
+</ul>`,
+  }),
 };
 
 export const SITEMAP_XML = `<?xml version="1.0" encoding="UTF-8"?>

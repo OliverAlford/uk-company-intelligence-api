@@ -54,6 +54,7 @@
 | `/guides/uk-company-analysis-api` | health + plain-English analysis (/analysis) |
 | `/guides/uk-company-strengths-api` | positive findings for active companies (/strengths) |
 | `/guides/uk-company-active-check` | active register status + risk gate |
+| `/guides/uk-company-bulk-csv-api` | /bulk-csv spreadsheet export |
 
 ## Owner verify after redeploy
 

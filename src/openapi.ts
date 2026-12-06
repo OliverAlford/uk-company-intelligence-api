@@ -254,6 +254,7 @@ export const OPENAPI_SPEC = {
     "/guides/uk-company-analysis-api": { get: { tags: ["Meta"], operationId: "getGuideUkCompanyAnalysisApi", summary: "SEO guide: UK company analysis API", responses: { "200": ok("HTML", { type: "string" }, "text/html") } } },
     "/guides/uk-company-strengths-api": { get: { tags: ["Meta"], operationId: "getGuideUkCompanyStrengthsApi", summary: "SEO guide: UK company strengths API", responses: { "200": ok("HTML", { type: "string" }, "text/html") } } },
     "/guides/uk-company-active-check": { get: { tags: ["Meta"], operationId: "getGuideUkCompanyActiveCheck", summary: "SEO guide: UK company active check", responses: { "200": ok("HTML", { type: "string" }, "text/html") } } },
+    "/guides/uk-company-bulk-csv-api": { get: { tags: ["Meta"], operationId: "getGuideUkCompanyBulkCsvApi", summary: "SEO guide: UK company bulk CSV screening API", responses: { "200": ok("HTML", { type: "string" }, "text/html") } } },
   },
   components: {
     parameters: {
