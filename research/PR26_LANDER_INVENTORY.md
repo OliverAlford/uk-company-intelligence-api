@@ -82,7 +82,8 @@
 | `/use-cases/healthcare-supplier-screen` | Healthcare supplier register screen (PR #39; live after 2026-12-06 redeploy) |
 | `/use-cases/education-supplier-screen` | Education supplier register screen (PR #40; live after 2026-12-06 redeploy) |
 | `/use-cases/energy-supplier-screen` | Energy supplier register screen (PR #41; live after 2026-12-06 redeploy) |
-| `/use-cases/cleaning-contractor-screen` | Cleaning contractor register screen (post-#41 growth PR) |
+| `/use-cases/cleaning-contractor-screen` | Cleaning contractor register screen (PR #42; live after 2026-12-06 redeploy) |
+| `/use-cases/manufacturing-supplier-screen` | Manufacturing supplier register screen (post-#42 growth PR) |
 
 ## Owner verify after redeploy
 
