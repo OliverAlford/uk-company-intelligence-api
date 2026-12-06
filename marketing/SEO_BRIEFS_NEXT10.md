@@ -98,4 +98,5 @@ Each page: one H1, one promise, CTA to risk/changes, honesty footer, host-agnost
 | 79 | Construction subcontractor screen | `/use-cases/construction-subcontractor-screen` | construction subcontractor uk company screen api | Shipped (this PR) |
 | 80 | Logistics carrier vetting | `/use-cases/logistics-carrier-vetting` | logistics carrier vetting uk company api | Shipped (PR #29) |
 | 81 | Trade credit screen | `/use-cases/trade-credit-screen` | trade credit uk company screen api | Shipped (PR #30) |
-| 82 | SaaS vendor risk | `/use-cases/saas-vendor-risk` | saas vendor risk uk company api | Shipped (this PR) |
+| 82 | SaaS vendor risk | `/use-cases/saas-vendor-risk` | saas vendor risk uk company api | Shipped (PR #31) |
+| 83 | Recruitment agency vetting | `/use-cases/recruitment-agency-vetting` | recruitment agency vetting uk company api | Shipped (this PR) |
