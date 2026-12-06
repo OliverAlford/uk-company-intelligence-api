@@ -55,6 +55,7 @@
 | `/guides/uk-company-strengths-api` | positive findings for active companies (/strengths) |
 | `/guides/uk-company-active-check` | active register status + risk gate |
 | `/guides/uk-company-bulk-csv-api` | /bulk-csv spreadsheet export |
+| `/guides/uk-company-psc-api` | /psc persons with significant control |
 
 ## Owner verify after redeploy
 

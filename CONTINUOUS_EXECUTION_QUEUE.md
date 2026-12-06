@@ -218,7 +218,10 @@
 | 198 | SEO | Marketing+Eng | Engineering | Next organic/conversion while Owner on GSC/WA/publish | Done (bulk-csv lander + llms) |
 | 199 | QA | QA | QA | a11y + live-probe sample for bulk-csv lander | Done (this wake) |
 | 200 | Research | Research | Research | Keywords + SEO briefs + inventory for bulk-csv | Done (this wake) |
-| 201 | SEO | Marketing+Eng | Engineering | Next organic/conversion while Owner on GSC/WA/publish | Next |
+| 201 | SEO | Marketing+Eng | Engineering | Next organic/conversion while Owner on GSC/WA/publish | Done (psc lander + llms) |
+| 202 | QA | QA | QA | a11y + live-probe sample for psc lander | Done (this wake) |
+| 203 | Research | Research | Research | Keywords + SEO briefs + inventory for psc | Done (this wake) |
+| 204 | SEO | Marketing+Eng | Engineering | Next organic/conversion while Owner on GSC/WA/publish | Next |
 
 ## Loop
 

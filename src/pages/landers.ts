@@ -1044,6 +1044,20 @@ export const LANDERS: Record<string, string> = {
 <li>Not affiliated with Companies House. Free during beta.</li>
 </ul>`,
   }),
+  "/guides/uk-company-psc-api": page({
+    path: "/guides/uk-company-psc-api",
+    title: "UK company PSC API | UK Company Intelligence",
+    description:
+      "Persons with significant control (PSC) for a UK company — notified and ceased dates from the register, with honest coverage limits.",
+    h1: "PSC list for agents",
+    body: `<ul>
+<li><code>GET /psc?number=…</code> returns the PSC list (first 100) with notified and ceased dates.</li>
+<li>Pair with <a href="/guides/uk-psc-change-monitoring">PSC change monitoring</a> via <code>/v1/company/changes</code> after onboarding.</li>
+<li>See <a href="/guides/uk-psc-check-limits">PSC check limits</a> — register PSC is not beneficial-ownership certainty or sanctions screening.</li>
+<li>Combine with <a href="/guides/uk-company-officers-api">officers</a> and <a href="/guides/uk-company-decision-api">decision</a> for a fuller gate.</li>
+<li>Not affiliated with Companies House. Free during beta.</li>
+</ul>`,
+  }),
 };
 
 export const SITEMAP_XML = `<?xml version="1.0" encoding="UTF-8"?>
