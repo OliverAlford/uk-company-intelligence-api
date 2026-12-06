@@ -4,8 +4,9 @@
 **Live tip:** `https://api.ukcompanyintelligence.com` **and** `https://ukcompanyintelligence.com` — OpenAPI **1.2.0**; landers, sitemap, `/metrics`, `/changes` verified  
 **Deploy:** Succeeded (Worker `company-api`)  
 **Apex/www:** **Live** (www → 301 apex) — verified 4 Dec 2026 ~16:00 UTC  
-**Priority lock (Owner order):** GSC → WA beacon → publish → organic → conversion  
-**PR #26 tip:** wave-3/4 landers + conversion CTAs ready; merge+redeploy before expecting newest paths live
+**Priority lock (Owner order):** GSC → WA secret + redeploy `company-api` → publish → organic → conversion  
+**PR #26:** **Merged** (`d5651ae`). **PR #28 CTA fix:** **Merged** (`358c16c`). Live still needs Owner redeploy for #26 landers + #28 CTA (probed 404 / self-link until then).  
+**Auto growth:** PR #27 `cursor/auto-queue-growth-post26-11b4` restacked onto `main` (do not push closed SEO/CTA fix branches)
 
 ---
 
@@ -14,13 +15,14 @@
 | # | Priority | Action | Exact next step | Done when |
 |---|---|---|---|---|
 | ~~1~~ | ~~Apex + www~~ | ~~Attach custom domains~~ | **Done** | Apex/www **200**; www→apex 301 |
+| ~~Merge #26~~ | ~~Growth landers~~ | ~~Merge PR #26~~ | **Done** (`d5651ae`) | On `main` |
 | **1** | Search Console | Domain property + sitemap | Google Search Console → add `ukcompanyintelligence.com` (DNS TXT) → submit `https://ukcompanyintelligence.com/sitemap.xml` (also api. sitemap OK) | Property verified; sitemap **Success** |
-| **2** | WA beacon | Put Worker secret + redeploy | `npx wrangler secret put CF_WEB_ANALYTICS_TOKEN` then `npx wrangler deploy` from `uk-company-intelligence-api` `main` | View-source apex/api homepage shows `cloudflareinsights.com/beacon.min.js` |
+| **2** | WA + redeploy | Put Worker secret + deploy `main` | `npx wrangler secret put CF_WEB_ANALYTICS_TOKEN` then `npx wrangler deploy` Worker `company-api` from `main` (lands #26 landers + #28 CTA fix + beacon) | `beacon.min.js` in view-source; #26 inventory curls **200**; monitoring CTA → changes guide |
 | **3** | Publish acquisition | Go-live posts/listings | Prefer apex CTAs: [`marketing/DEVTO_ARTICLE_DRAFT.md`](../marketing/DEVTO_ARTICLE_DRAFT.md) + [`marketing/ACQUISITION_PASTE_PACKS.md`](../marketing/ACQUISITION_PASTE_PACKS.md) + Show HN | Live URL + UTM hits |
 | **4** | Organic (Owner part) | After GSC | Weekly GSC; approve further listing/HN go | Impressions/clicks rising |
 | **5** | Conversion (Owner part) | Optional | Share WA top pages so Auto can tune CTAs | One conversion fix per week from WA |
 
-**Also Owner (optional):** merge PR #26 (extra landers); Allow auto-merge + `AUTOMERGE_TOKEN`; never deploy `wild-glade-df70`.
+**Also Owner (optional):** Allow auto-merge + `AUTOMERGE_TOKEN`; never deploy `wild-glade-df70`.
 
 **One-pager:** [`../marketing/OWNER_PUBLISH_NOW.md`](../marketing/OWNER_PUBLISH_NOW.md) · Companion: [`DOMAIN_ACTIVE_IMPLEMENTATION.md`](./DOMAIN_ACTIVE_IMPLEMENTATION.md) §1–3 · [`engineering/DEPLOY_RUNBOOK.md`](../engineering/DEPLOY_RUNBOOK.md)
 
@@ -40,10 +42,11 @@
 
 ```text
 [✓] Apex+www attach → SSL Active
+[✓] Merge PR #26 to main
         ↓
 [1] GSC domain verify + sitemap (apex)
         ↓
-[2] WA token secret + redeploy   (can run parallel with 1)
+[2] WA token secret + redeploy company-api   (lands #26 + beacon; can parallel with 1)
         ↓
 [3] Publish Dev.to + listings + Show HN (prefer apex)
         ↓

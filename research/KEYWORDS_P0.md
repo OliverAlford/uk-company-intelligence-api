@@ -83,6 +83,8 @@
 | 75 | uk legal entity verification api | product | Transactional | `/use-cases/legal-entity-verification` |
 | 76 | bank account opening kyb uk company api | fintech | Commercial | `/use-cases/bank-account-opening-kyb` |
 | 77 | kompany alternative uk company api | competitive | Commercial | `/compare/kompany-alternative` |
+| 78 | lending counterparty uk company screen api | lending | Commercial | `/use-cases/lending-counterparty-screen` |
+| 79 | construction subcontractor uk company screen api | construction | Commercial | `/use-cases/construction-subcontractor-screen` |
 
 ## Next Research actions
 1. Manual SERP spot-check wave-3 keywords after GSC impressions appear  
