@@ -1100,6 +1100,20 @@ export const LANDERS: Record<string, string> = {
 <li>Not affiliated with Companies House. Free during beta.</li>
 </ul>`,
   }),
+  "/guides/uk-company-page-api": page({
+    path: "/guides/uk-company-page-api",
+    title: "UK company HTML page API | UK Company Intelligence",
+    description:
+      "Human-readable HTML company page from Companies House register data — also available as /company/{number} for shareable links.",
+    h1: "HTML company pages",
+    body: `<ul>
+<li><code>GET /company-page?number=…</code> returns a human-readable HTML company page. Also available as <code>/company/{number}</code>.</li>
+<li>Prefer JSON endpoints for agents: <a href="/guides/uk-company-summary-api"><code>/summary</code></a>, <a href="/guides/uk-company-report-api"><code>/report</code></a>, or <code>/v1/company/risk</code>.</li>
+<li>Use HTML pages when a human needs a quick browseable view after a screen or watchlist handoff.</li>
+<li>Honest limits: register/filing presentation only — not a credit report or KYB certificate.</li>
+<li>Not affiliated with Companies House. Free during beta.</li>
+</ul>`,
+  }),
 };
 
 export const SITEMAP_XML = `<?xml version="1.0" encoding="UTF-8"?>

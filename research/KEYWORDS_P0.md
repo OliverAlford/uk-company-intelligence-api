@@ -73,6 +73,7 @@
 | 65 | uk company directors api | product | Transactional | `/guides/uk-company-directors-api` |
 | 66 | uk company watchlist csv api | product | Transactional | `/guides/uk-company-watchlist-csv-api` |
 | 67 | uk company watchlist report api | product | Transactional | `/guides/uk-company-watchlist-report-api` |
+| 68 | uk company html page api | product | Transactional | `/guides/uk-company-page-api` |
 
 ## Next Research actions
 1. Manual SERP spot-check wave-3 keywords after GSC impressions appear  
