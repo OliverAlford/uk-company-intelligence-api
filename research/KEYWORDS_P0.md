@@ -92,6 +92,7 @@
 | 84 | ecommerce merchant vetting uk company api | ecommerce | Commercial | `/use-cases/ecommerce-merchant-vetting` |
 | 85 | franchisee uk company check api | franchise | Commercial | `/use-cases/franchisee-company-check` |
 | 86 | hospitality supplier uk company screen api | hospitality | Commercial | `/use-cases/hospitality-supplier-screen` |
+| 87 | facilities management vendor uk company screen api | facilities | Commercial | `/use-cases/facilities-management-vendor` |
 
 ## Next Research actions
 1. Manual SERP spot-check wave-3 keywords after GSC impressions appear  

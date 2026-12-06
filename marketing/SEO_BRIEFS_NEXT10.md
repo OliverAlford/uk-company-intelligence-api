@@ -102,4 +102,5 @@ Each page: one H1, one promise, CTA to risk/changes, honesty footer, host-agnost
 | 83 | Recruitment agency vetting | `/use-cases/recruitment-agency-vetting` | recruitment agency vetting uk company api | Shipped (PR #32) |
 | 84 | Ecommerce merchant vetting | `/use-cases/ecommerce-merchant-vetting` | ecommerce merchant vetting uk company api | Shipped (PR #35) |
 | 85 | Franchisee company check | `/use-cases/franchisee-company-check` | franchisee uk company check api | Shipped (PR #36) |
-| 86 | Hospitality supplier screen | `/use-cases/hospitality-supplier-screen` | hospitality supplier uk company screen api | Shipped (this PR) |
+| 86 | Hospitality supplier screen | `/use-cases/hospitality-supplier-screen` | hospitality supplier uk company screen api | Shipped (PR #37) |
+| 87 | Facilities management vendor | `/use-cases/facilities-management-vendor` | facilities management vendor uk company screen api | Shipped (this PR) |
