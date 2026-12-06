@@ -84,7 +84,8 @@
 | `/use-cases/energy-supplier-screen` | Energy supplier register screen (PR #41; live after 2026-12-06 redeploy) |
 | `/use-cases/cleaning-contractor-screen` | Cleaning contractor register screen (PR #42; live after 2026-12-06 redeploy) |
 | `/use-cases/manufacturing-supplier-screen` | Manufacturing supplier register screen (PR #43; live after 2026-12-06 redeploy) |
-| `/use-cases/charity-grantee-screen` | Charity grantee register screen (post-#43 growth PR) |
+| `/use-cases/charity-grantee-screen` | Charity grantee register screen (PR #44; live after 2026-12-06 redeploy) |
+| `/use-cases/waste-management-contractor` | Waste management contractor register screen (post-#44 growth PR) |
 
 ## Owner verify after redeploy
 
