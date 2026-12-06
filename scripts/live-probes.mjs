@@ -211,6 +211,7 @@ async function main() {
       "/use-cases/hvac-contractor-screen",
       "/use-cases/landscaping-contractor-screen",
       "/use-cases/groundworks-contractor-screen",
+      "/use-cases/joinery-contractor-screen",
       "/privacy",
       "/terms",
     ];

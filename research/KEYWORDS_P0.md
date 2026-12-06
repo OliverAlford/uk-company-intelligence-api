@@ -116,6 +116,7 @@
 | 108 | hvac contractor uk company screen api | hvac | Commercial | `/use-cases/hvac-contractor-screen` |
 | 109 | landscaping contractor uk company screen api | landscaping | Commercial | `/use-cases/landscaping-contractor-screen` |
 | 110 | groundworks contractor uk company screen api | groundworks | Commercial | `/use-cases/groundworks-contractor-screen` |
+| 111 | joinery contractor uk company screen api | joinery | Commercial | `/use-cases/joinery-contractor-screen` |
 
 ## Next Research actions
 1. Manual SERP spot-check wave-3 keywords after GSC impressions appear  
