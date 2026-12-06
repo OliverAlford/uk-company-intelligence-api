@@ -121,4 +121,5 @@ Each page: one H1, one promise, CTA to risk/changes, honesty footer, host-agnost
 | 102 | Plumbing contractor screen | `/use-cases/plumbing-contractor-screen` | plumbing contractor uk company screen api | Shipped (PR #60) |
 | 103 | Scaffolding contractor screen | `/use-cases/scaffolding-contractor-screen` | scaffolding contractor uk company screen api | Shipped (PR #61) |
 | 104 | Roofing contractor screen | `/use-cases/roofing-contractor-screen` | roofing contractor uk company screen api | Shipped (PR #62) |
-| 105 | Fire protection contractor screen | `/use-cases/fire-protection-contractor-screen` | fire protection contractor uk company screen api | Shipped (this PR) |
+| 105 | Fire protection contractor screen | `/use-cases/fire-protection-contractor-screen` | fire protection contractor uk company screen api | Shipped (PR #63) |
+| 106 | Painting decorating contractor screen | `/use-cases/painting-decorating-contractor-screen` | painting decorating contractor uk company screen api | Shipped (this PR) |
