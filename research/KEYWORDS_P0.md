@@ -87,6 +87,7 @@
 | 79 | construction subcontractor uk company screen api | construction | Commercial | `/use-cases/construction-subcontractor-screen` |
 | 80 | logistics carrier vetting uk company api | logistics | Commercial | `/use-cases/logistics-carrier-vetting` |
 | 81 | trade credit uk company screen api | credit | Commercial | `/use-cases/trade-credit-screen` |
+| 82 | saas vendor risk uk company api | saas | Commercial | `/use-cases/saas-vendor-risk` |
 
 ## Next Research actions
 1. Manual SERP spot-check wave-3 keywords after GSC impressions appear  

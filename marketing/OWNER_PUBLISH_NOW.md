@@ -9,10 +9,10 @@
 | # | Action | Exact next step | Done when |
 |---|---|---|---|
 | 1 | **GSC** | Domain property `ukcompanyintelligence.com` + TXT · submit `https://ukcompanyintelligence.com/sitemap.xml` | Verified + sitemap Success |
-| 2 | **WA + redeploy** | `npx wrangler secret put CF_WEB_ANALYTICS_TOKEN` then deploy Worker `company-api` from `main` (lands #26/#27/#29 landers + #28 CTA + HTML beacon) | View-source shows `beacon.min.js`; inventory curls 200; monitoring CTA no longer self-links |
+| 2 | **WA secret (optional)** | `npx wrangler secret put CF_WEB_ANALYTICS_TOKEN` then redeploy if beacon still missing | View-source shows `beacon.min.js` |
 | 3 | **Publish** | Prefer apex UTMs from paste packs | Live URLs |
 
-**Done:** PR #26 (`d5651ae`, UCI-32). PR #27 (`a57cd92`, UCI-38). PR #28 CTA (`358c16c`, UCI-39). PR #29 logistics (`cced51d`, UCI-40). Auto no longer pushes closed post26/post27 branches; continues on `cursor/auto-queue-growth-post29-11b4`. Live still needs Owner redeploy for merged landers + #28 CTA.
+**Done:** PRs #26–#30 merged. Worker `company-api` redeployed from `main` `908dddd` (version `06f99cc0…`, 2026-12-06). Tip landers **200**; monitoring CTA → changes guide. Auto continues on `cursor/auto-queue-growth-post30-11b4`. Optional: WA beacon secret still if not set.
 
 ## Paste pack index
 
@@ -75,6 +75,7 @@ curl -sS -o /dev/null -w "%{http_code}\n" https://api.ukcompanyintelligence.com/
 curl -sS -o /dev/null -w "%{http_code}\n" https://api.ukcompanyintelligence.com/use-cases/construction-subcontractor-screen
 curl -sS -o /dev/null -w "%{http_code}\n" https://api.ukcompanyintelligence.com/use-cases/logistics-carrier-vetting
 curl -sS -o /dev/null -w "%{http_code}\n" https://api.ukcompanyintelligence.com/use-cases/trade-credit-screen
+curl -sS -o /dev/null -w "%{http_code}\n" https://api.ukcompanyintelligence.com/use-cases/saas-vendor-risk
 ```
 
-Expect `200` on #26/#27/#29 tip paths after redeploy. Trade-credit lands when the follow-on growth PR merges + redeploy. After #28 redeploy, `/use-cases/uk-company-monitoring-api` secondary CTA → `/guides/uk-company-changes-api` (not self).
+**Verified 2026-12-06 ~22:07 UTC after redeploy:** tip landers **200**; `/use-cases/uk-company-monitoring-api` secondary CTA → `/guides/uk-company-changes-api`. SaaS path lands when follow-on growth PR merges + redeploy.
