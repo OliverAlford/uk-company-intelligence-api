@@ -8,11 +8,10 @@
 
 | Item | Why |
 |---|---|
-| Merge PR #25 (+ other greens) + `wrangler deploy` | Unlocks `/metrics`, landers, `/changes` on api. |
-| Attach apex (+ www) Worker custom domains | Apex currently 521 |
-| WA token / GSC verify / secrets / billing | Owner §3 credentials |
+| Search Console verify + sitemap | Owner Google — post-launch #1 now (apex live) |
+| `CF_WEB_ANALYTICS_TOKEN` + redeploy | HTML beacon — post-launch #2 |
+| Live Dev.to / directory / HN / PH publish | Owner accounts — post-launch #3 (prefer apex URLs) |
 | Pricing, x402 | Owner §3 |
-| Live directory submit | After deploy (+ prefer apex) |
 | Allow auto-merge + AUTOMERGE_TOKEN | Owner settings |
 
 ## Active queue (Auto) — ordered by ROI then dept
@@ -82,15 +81,186 @@
 | 61 | Eng | Engineering | Engineering | Measurement stack docs + api. probe guide | Done (this wake) |
 | 62 | SEO | Marketing+Eng | Engineering | PSC limits + OpenAPI SEO landers | Done (this wake) |
 | 63 | SEO | Marketing+Eng | Engineering | Beyond first-10: risk-API + MCP compare landers | Done |
-| 64 | QA | QA | QA | Strict probes on api. after Owner deploy | Blocked (deploy) |
+| 64 | QA | QA | QA | Strict probes on api. after Owner deploy | Done (strict PASS post-deploy) |
 | 65 | Growth | CEO | Research | Growth exec briefing + funnel (WA collecting) | Done |
 | 66 | SEO | Marketing+Eng | Engineering | Filing-changes + product-overview landers + related nav | Done (this commit) |
 | 67 | Analytics | Engineering | Engineering | WA weekly read SOP | Done |
 | 68 | Product | Eng+Mkt | Engineering | Homepage workflows expand (8 entry points) | Done |
 | 69 | QA | QA | QA | Lander a11y invariants across all SEO pages | Done |
-| 70 | Mkt | Marketing | Marketing | Acquisition paste packs + Dev.to draft | Done (hold publish) |
-| 71 | SEO | Marketing+Eng | Engineering | Next SERP-gap lander (post WA weekly) | Next |
-| 72 | QA | QA | QA | Strict probes + beacon grep after Owner deploy | Blocked (deploy) |
+| 70 | Mkt | Marketing | Marketing | Acquisition paste packs + Dev.to draft | Done (Owner publish) |
+| 71 | SEO | Marketing+Eng | Engineering | Next SERP-gap lander (post WA weekly) | Done (counterparty + KYB guides) |
+| 72 | QA | QA | QA | Strict probes + beacon grep after Owner deploy | Probes Done; beacon grep Blocked (secret) |
+| 73 | Mkt | Marketing | Marketing | Hashnode article draft (hold publish) | Done (this PR) |
+| 74 | CEO | Research | Research | Hard-stop: #25 merged; deploy is bottleneck | Done (this PR) |
+| 75 | SEO | Marketing+Eng | Engineering | Next SERP-gap lander after deploy + WA weekly | Done (monitoring + invoice guides) |
+| 76 | CEO | Research | Research | Post-launch execution plan (Owner priority order) | Done (this PR) |
+| 77 | Product | Eng+Mkt | Engineering | Demo → convert: changes + OpenAPI + monitor links | Done (this PR) |
+| 78 | Mkt | Marketing | Marketing | Acquisition packs: tip-live; Owner publish checklist | Done (this PR) |
+| 79 | SEO | Marketing+Eng | Engineering | Next organic lander (post-GSC) | Done (AI agent check guide; GSC still Owner) |
+| 80 | Research | Research | Research | Weekly competitor delta (post-launch) | Done (this wake) |
+| 81 | Product | Eng+Mkt | Engineering | Homepage workflows + monitoring/agent guides | Done (this wake) |
+| 82 | SEO | Marketing+Eng | Engineering | Next organic lander after Owner GSC/apex | Done (apex live; Show HN tip-ready) |
+| 83 | DOM | Eng+Research | Research | Verify apex/www live; flip post-launch hard-stops | Done (this wake) |
+| 84 | Mkt | Marketing | Marketing | Brand/UTM/Show HN prefer apex host | Done (this wake) |
+| 85 | SEO | Marketing+Eng | Engineering | Next organic lander / conversion after GSC | Done (related-nav + X draft + GSC checklist) |
+| 86 | Research | Research | Research | GSC apex-ready checklist | Done (this wake) |
+| 87 | Mkt | Marketing | Marketing | X launch post + UTM apex conventions | Done (this wake) |
+| 88 | SEO | Marketing+Eng | Engineering | Next conversion/organic after Owner GSC/publish | Done (dissolved + director + webhook landers) |
+| 89 | Mkt | Marketing | Marketing | Wave-3 SEO briefs recorded | Done (this wake) |
+| 90 | Product | Eng+Mkt | Engineering | Homepage workflows → wave-3 landers | Done (this wake) |
+| 91 | SEO | Marketing+Eng | Engineering | Next organic/conversion while Owner on GSC/WA/publish | Done (charges + office landers + demo agent link) |
+| 92 | QA | QA | QA | Live probes: sample lander + strict sitemap wave-3 | Done (this wake) |
+| 93 | Research | Research | Research | SERP post-cutover refresh (apex live + wave-3) | Done (this wake) |
+| 94 | Mkt | Marketing | Marketing | IndieHackers/Reddit paste pack | Done (this wake) |
+| 95 | SEO | Marketing+Eng | Engineering | Next organic/conversion after Owner GSC/WA/publish | Done (name-change + due-diligence landers) |
+| 96 | Mkt | Marketing | Marketing | Growth funnel refresh (apex+tip live) | Done (this wake) |
+| 97 | SEO | Marketing+Eng | Engineering | Next organic/conversion while Owner on GSC/WA/publish | Done (administration lander + demo conversion test) |
+| 98 | Mkt | Marketing | Marketing | Owner publish one-pager | Done (OWNER_PUBLISH_NOW.md) |
+| 99 | Research | Research | Research | Competitor delta + ROADMAP Wave1 sync | Done (this wake) |
+| 100 | SEO | Marketing+Eng | Engineering | Next organic/conversion after Owner GSC/WA/publish | Done (insolvency conversion links + launch verify checks) |
+| 101 | QA | QA | QA | Strict probes: admin lander + sitemap checks | Done (this wake) |
+| 102 | SEO | Marketing+Eng | Engineering | Next organic/conversion while Owner on GSC/WA/publish | Done (receivership + related-nav refresh) |
+| 103 | Research | Research | Research | PR #26 lander inventory for Owner merge | Done (this wake) |
+| 104 | QA | QA | QA | Backlog T051/T094 status sync | Done (this wake) |
+| 105 | SEO | Marketing+Eng | Engineering | Next organic/conversion after Owner GSC/WA/publish | Done (homepage curated + voluntary strike-off) |
+| 106 | Mkt | Marketing | Marketing | Social threads apex UTM refresh | Done (this wake) |
+| 107 | QA | QA | QA | Strict probes: receivership sitemap + samples | Done (this wake) |
+| 108 | SEO | Marketing+Eng | Engineering | Next organic/conversion while Owner on GSC/WA/publish | Done (status lander + hero agent CTA) |
+| 109 | Research | Research | Research | GDPR network checklist file (Fail until Owner) | Done (this wake) |
+| 110 | QA | QA | QA | Homepage curated-workflow a11y assertion | Done (this wake) |
+| 111 | SEO | Marketing+Eng | Engineering | Next organic/conversion after Owner GSC/WA/publish | Done (Creditsafe compare + Wave2 sync) |
+| 112 | Research | Research | Research | Domain fork A/B refresh (apex live) | Done (this wake) |
+| 113 | QA | QA | QA | Strict probes: status-check sample + sitemap | Done (this wake) |
+| 114 | SEO | Marketing+Eng | Engineering | Next organic/conversion while Owner on GSC/WA/publish | Done (insolvency + D&B landers + related-nav) |
+| 115 | Product | Eng+Mkt | Engineering | Demo insolvency CTA → dedicated guide; homepage compare links | Done (this wake) |
+| 116 | QA | QA | QA | Strict probes: insolvency sample + sitemap | Done (this wake) |
+| 117 | SEO | Marketing+Eng | Engineering | Next organic/conversion while Owner on GSC/WA/publish | Done (Experian + free API + bulk screening) |
+| 118 | Mkt | Marketing | Marketing | Owner publish verify curls for newest landers | Done (this wake) |
+| 119 | QA | QA | QA | Strict probes: free API + Experian samples | Done (this wake) |
+| 120 | SEO | Marketing+Eng | Engineering | Next organic/conversion while Owner on GSC/WA/publish | Done (OC + compulsory SO + CH-for-agents) |
+| 121 | Research | Research | Research | SERP post-cutover inventory refresh (wave-4) | Done (this wake) |
+| 122 | QA | QA | QA | Strict probes: compulsory SO + CH-for-agents samples | Done (this wake) |
+| 123 | SEO | Marketing+Eng | Engineering | Next organic/conversion while Owner on GSC/WA/publish | Done (search lander + related-nav/demo CTAs) |
+| 124 | Mkt | Marketing | Marketing | Acquisition paste packs refresh (wave-4 deep links) | Done (this wake) |
+| 125 | Research | Research | Research | Weekly competitor delta (bureau + OC rows) | Done (this wake) |
+| 126 | QA | QA | QA | Lander↔OpenAPI path parity test | Done (this wake) |
+| 127 | Product | Eng+Mkt | Engineering | Homepage hero Free API CTA + llms search guide | Done (this wake) |
+| 128 | Mkt | Marketing | Marketing | Social threads D/E (free API + search→verdict) | Done (this wake) |
+| 129 | QA | QA | QA | Backlog T017 /metrics probes → Done; post-launch tip note | Done (this wake) |
+| 130 | Eng | Engineering | Engineering | README: apex live + changes/metrics quickstart | Done (this wake) |
+| 131 | SEO | Marketing+Eng | Engineering | PSC change monitoring lander | Done (this wake) |
+| 132 | Research | Research | Research | PR #26 inventory merge-ready note | Done (this wake) |
+| 133 | Eng | Engineering | Engineering | MCP default base → live api. host | Done (this wake) |
+| 134 | Mkt | Marketing | Marketing | Agent tool snippets + growth funnel refresh | Done (this wake) |
+| 135 | Eng | Engineering | Engineering | WA weekly read: #26 + apex beacon checks | Done (this wake) |
+| 136 | SEO | Marketing+Eng | Engineering | Next organic/conversion while Owner on GSC/WA/publish | Done (officer appointment lander) |
+| 137 | Research | Research | Research | Refresh GROWTH/DOMAIN/EXEC briefings (apex live) | Done (this wake) |
+| 138 | QA | QA | QA | Strict probes: officer appointment sample | Done (this wake) |
+| 139 | Product | Eng+Mkt | Engineering | Homepage hero monitoring/free-API microcopy | Done (this wake) |
+| 140 | Mkt | Marketing | Marketing | Dev.to + Show HN drafts tip-ready refresh | Done (this wake) |
+| 141 | Research | Research | Research | Immediate vs Owner top-10 post-launch rewrite | Done (this wake) |
+| 142 | SEO | Marketing+Eng | Engineering | Next organic/conversion while Owner on GSC/WA/publish | Done (liquidation-never-low lander) |
+| 143 | Eng | Engineering | Engineering | Deploy runbook post-launch refresh | Done (this wake) |
+| 144 | Product | Eng+QA | Engineering | Backlog tip-Done status sync (T004/T013/T016/…) | Done (this wake) |
+| 145 | SEO | Marketing+Eng | Engineering | Next organic/conversion while Owner on GSC/WA/publish | Done (CH raw vs verdict + demo Never Low link) |
+| 146 | Product | Eng+QA | Engineering | Backlog secondary tables tip-Done sync | Done (this wake) |
+| 147 | QA | QA | QA | Strict probes: CH raw-vs-verdict sample | Done (this wake) |
+| 148 | SEO | Marketing+Eng | Engineering | Next organic/conversion while Owner on GSC/WA/publish | Done (incorporation lander + related-nav) |
+| 149 | QA | QA | QA | Release checklist post-#26 verify + lander floor ≥50 | Done (this wake) |
+| 150 | SEO | Marketing+Eng | Engineering | Next organic/conversion while Owner on GSC/WA/publish | Done (not-active lander + llms high-intent) |
+| 151 | Eng | Engineering | Engineering | Traffic measurement stack post-launch refresh | Done (this wake) |
+| 152 | Research | Research | Research | POST_BIND plan superseded → post-launch pointer | Done (this wake) |
+| 153 | SEO | Marketing+Eng | Engineering | Next organic/conversion while Owner on GSC/WA/publish | Done (watchlist lander + homepage link) |
+| 154 | QA | QA | QA | a11y + live-probe sample for watchlist lander | Done (this wake) |
+| 155 | Research | Research | Research | Keywords + SEO briefs + PR #26 inventory for watchlist | Done (this wake) |
+| 156 | SEO | Marketing+Eng | Engineering | Next organic/conversion while Owner on GSC/WA/publish | Done (compare lander + demo CTAs) |
+| 157 | QA | QA | QA | a11y + live-probe sample for compare lander | Done (this wake) |
+| 158 | Research | Research | Research | Keywords + SEO briefs + inventory for compare | Done (this wake) |
+| 159 | SEO | Marketing+Eng | Engineering | Next organic/conversion while Owner on GSC/WA/publish | Done (red-flags lander + homepage link) |
+| 160 | QA | QA | QA | a11y + live-probe sample for red-flags lander | Done (this wake) |
+| 161 | Research | Research | Research | Keywords + SEO briefs + inventory for red-flags | Done (this wake) |
+| 162 | SEO | Marketing+Eng | Engineering | Next organic/conversion while Owner on GSC/WA/publish | Done (dormant lander + llms) |
+| 163 | QA | QA | QA | a11y + live-probe sample for dormant lander | Done (this wake) |
+| 164 | Research | Research | Research | Keywords + SEO briefs + inventory for dormant | Done (this wake) |
+| 165 | SEO | Marketing+Eng | Engineering | Next organic/conversion while Owner on GSC/WA/publish | Done (decision lander + llms) |
+| 166 | QA | QA | QA | a11y + live-probe sample for decision lander | Done (this wake) |
+| 167 | Research | Research | Research | Keywords + SEO briefs + inventory for decision | Done (this wake) |
+| 168 | SEO | Marketing+Eng | Engineering | Next organic/conversion while Owner on GSC/WA/publish | Done (alerts lander + llms) |
+| 169 | QA | QA | QA | a11y + live-probe sample for alerts lander | Done (this wake) |
+| 170 | Research | Research | Research | Keywords + SEO briefs + inventory for alerts | Done (this wake) |
+| 171 | SEO | Marketing+Eng | Engineering | Next organic/conversion while Owner on GSC/WA/publish | Done (filing-history lander + llms) |
+| 172 | QA | QA | QA | a11y + live-probe sample for filing-history lander | Done (this wake) |
+| 173 | Research | Research | Research | Keywords + SEO briefs + inventory for filing-history | Done (this wake) |
+| 174 | SEO | Marketing+Eng | Engineering | Next organic/conversion while Owner on GSC/WA/publish | Done (health lander + llms) |
+| 175 | QA | QA | QA | a11y + live-probe sample for health lander | Done (this wake) |
+| 176 | Research | Research | Research | Keywords + SEO briefs + inventory for health | Done (this wake) |
+| 177 | SEO | Marketing+Eng | Engineering | Next organic/conversion while Owner on GSC/WA/publish | Done (report lander + llms) |
+| 178 | QA | QA | QA | a11y + live-probe sample for report lander | Done (this wake) |
+| 179 | Research | Research | Research | Keywords + SEO briefs + inventory for report | Done (this wake) |
+| 180 | SEO | Marketing+Eng | Engineering | Next organic/conversion while Owner on GSC/WA/publish | Done (officers lander + llms) |
+| 181 | QA | QA | QA | a11y + live-probe sample for officers lander | Done (this wake) |
+| 182 | Research | Research | Research | Keywords + SEO briefs + inventory for officers | Done (this wake) |
+| 183 | SEO | Marketing+Eng | Engineering | Next organic/conversion while Owner on GSC/WA/publish | Done (timeline lander + llms) |
+| 184 | QA | QA | QA | a11y + live-probe sample for timeline lander | Done (this wake) |
+| 185 | Research | Research | Research | Keywords + SEO briefs + inventory for timeline | Done (this wake) |
+| 186 | SEO | Marketing+Eng | Engineering | Next organic/conversion while Owner on GSC/WA/publish | Done (summary lander + llms) |
+| 187 | QA | QA | QA | a11y + live-probe sample for summary lander | Done (this wake) |
+| 188 | Research | Research | Research | Keywords + SEO briefs + inventory for summary | Done (this wake) |
+| 189 | SEO | Marketing+Eng | Engineering | Next organic/conversion while Owner on GSC/WA/publish | Done (analysis lander + llms) |
+| 190 | QA | QA | QA | a11y + live-probe sample for analysis lander | Done (this wake) |
+| 191 | Research | Research | Research | Keywords + SEO briefs + inventory for analysis | Done (this wake) |
+| 192 | SEO | Marketing+Eng | Engineering | Next organic/conversion while Owner on GSC/WA/publish | Done (strengths lander + llms) |
+| 193 | QA | QA | QA | a11y + live-probe sample for strengths lander | Done (this wake) |
+| 194 | Research | Research | Research | Keywords + SEO briefs + inventory for strengths | Done (this wake) |
+| 195 | SEO | Marketing+Eng | Engineering | Next organic/conversion while Owner on GSC/WA/publish | Done (active-check lander + llms) |
+| 196 | QA | QA | QA | a11y + live-probe sample for active-check lander | Done (this wake) |
+| 197 | Research | Research | Research | Keywords + SEO briefs + inventory for active-check | Done (this wake) |
+| 198 | SEO | Marketing+Eng | Engineering | Next organic/conversion while Owner on GSC/WA/publish | Done (bulk-csv lander + llms) |
+| 199 | QA | QA | QA | a11y + live-probe sample for bulk-csv lander | Done (this wake) |
+| 200 | Research | Research | Research | Keywords + SEO briefs + inventory for bulk-csv | Done (this wake) |
+| 201 | SEO | Marketing+Eng | Engineering | Next organic/conversion while Owner on GSC/WA/publish | Done (psc lander + llms) |
+| 202 | QA | QA | QA | a11y + live-probe sample for psc lander | Done (this wake) |
+| 203 | Research | Research | Research | Keywords + SEO briefs + inventory for psc | Done (this wake) |
+| 204 | SEO | Marketing+Eng | Engineering | Next organic/conversion while Owner on GSC/WA/publish | Done (directors lander + llms) |
+| 205 | QA | QA | QA | a11y + live-probe sample for directors lander | Done (this wake) |
+| 206 | Research | Research | Research | Keywords + SEO briefs + inventory for directors | Done (this wake) |
+| 207 | SEO | Marketing+Eng | Engineering | Next organic/conversion while Owner on GSC/WA/publish | Done (watchlist-csv lander + llms) |
+| 208 | QA | QA | QA | a11y + live-probe sample for watchlist-csv lander | Done (this wake) |
+| 209 | Research | Research | Research | Keywords + SEO briefs + inventory for watchlist-csv | Done (this wake) |
+| 210 | SEO | Marketing+Eng | Engineering | Next organic/conversion while Owner on GSC/WA/publish | Done (watchlist-report lander + llms) |
+| 211 | QA | QA | QA | a11y + live-probe sample for watchlist-report lander | Done (this wake) |
+| 212 | Research | Research | Research | Keywords + SEO briefs + inventory for watchlist-report | Done (this wake) |
+| 213 | SEO | Marketing+Eng | Engineering | Next organic/conversion while Owner on GSC/WA/publish | Done (company-page lander + llms) |
+| 214 | QA | QA | QA | a11y + live-probe sample for company-page lander | Done (this wake) |
+| 215 | Research | Research | Research | Keywords + SEO briefs + inventory for company-page | Done (this wake) |
+| 216 | SEO | Marketing+Eng | Engineering | Next organic/conversion while Owner on GSC/WA/publish | Done (changes lander + llms) |
+| 217 | QA | QA | QA | a11y + live-probe sample for changes lander | Done (this wake) |
+| 218 | Research | Research | Research | Keywords + SEO briefs + inventory for changes | Done (this wake) |
+| 219 | SEO | Marketing+Eng | Engineering | Next organic/conversion while Owner on GSC/WA/publish | Done (fintech-kyb use-case + llms) |
+| 220 | QA | QA | QA | a11y + live-probe sample for fintech-kyb use-case | Done (this wake) |
+| 221 | Research | Research | Research | Keywords + SEO briefs + inventory for fintech-kyb | Done (this wake) |
+| 222 | SEO | Marketing+Eng | Engineering | Next organic/conversion while Owner on GSC/WA/publish | Done (marketplace-seller use-case + llms) |
+| 223 | QA | QA | QA | a11y + live-probe sample for marketplace-seller use-case | Done (this wake) |
+| 224 | Research | Research | Research | Keywords + SEO briefs + inventory for marketplace-seller | Done (this wake) |
+| 225 | SEO | Marketing+Eng | Engineering | Next organic/conversion while Owner on GSC/WA/publish | Done (procurement-vendor use-case + llms) |
+| 226 | QA | QA | QA | a11y + live-probe sample for procurement-vendor use-case | Done (this wake) |
+| 227 | Research | Research | Research | Keywords + SEO briefs + inventory for procurement-vendor | Done (this wake) |
+| 228 | SEO | Marketing+Eng | Engineering | Next organic/conversion while Owner on GSC/WA/publish | Done (insurance-underwriting use-case + llms) |
+| 229 | QA | QA | QA | a11y + live-probe sample for insurance-underwriting use-case | Done (this wake) |
+| 230 | Research | Research | Research | Keywords + SEO briefs + inventory for insurance-underwriting | Done (this wake) |
+| 231 | SEO | Marketing+Eng | Engineering | Next organic/conversion while Owner on GSC/WA/publish | Done (property-landlord use-case + llms) |
+| 232 | QA | QA | QA | a11y + live-probe sample for property-landlord use-case | Done (this wake) |
+| 233 | Research | Research | Research | Keywords + SEO briefs + inventory for property-landlord | Done (this wake) |
+| 234 | SEO | Marketing+Eng | Engineering | Next organic/conversion while Owner on GSC/WA/publish | Done (legal-entity-verification use-case + llms) |
+| 235 | QA | QA | QA | a11y + live-probe sample for legal-entity-verification use-case | Done (this wake) |
+| 236 | Research | Research | Research | Keywords + SEO briefs + inventory for legal-entity-verification | Done (this wake) |
+| 237 | SEO | Marketing+Eng | Engineering | Next organic/conversion while Owner on GSC/WA/publish | Done (bank-account-opening-kyb use-case + llms) |
+| 238 | QA | QA | QA | a11y + live-probe sample for bank-account-opening-kyb use-case | Done (this wake) |
+| 239 | Research | Research | Research | Keywords + SEO briefs + inventory for bank-account-opening-kyb | Done (this wake) |
+| 240 | SEO | Marketing+Eng | Engineering | Next organic/conversion while Owner on GSC/WA/publish | Done (kompany-alternative compare + llms) |
+| 241 | QA | QA | QA | a11y + live-probe sample for kompany-alternative compare | Done (this wake) |
+| 242 | Research | Research | Research | Keywords + SEO briefs + inventory for kompany-alternative | Done (this wake) |
+| 243 | SEO | Marketing+Eng | Engineering | Next organic/conversion while Owner on GSC/WA/publish | Next |
 
 ## Loop
 
@@ -101,5 +271,5 @@
 
 ## Blocked for Owner (not in active queue)
 
-Merge/deploy PR #25 · Worker `CF_WEB_ANALYTICS_TOKEN` · apex bind · GSC verify · live listing/HN/PH submit · payment enablement · automerge settings.  
-Zone WA collecting does **not** unblock tip landers/`/metrics` — still need deploy.
+GSC verify · Worker `CF_WEB_ANALYTICS_TOKEN` + redeploy · live listing/HN/PH/Dev.to publish · payment enablement · automerge settings · merge PR #26 + redeploy.  
+Tip deployed; **apex + www live** (www→apex 301); zone WA collecting; HTML beacon still needs secret.

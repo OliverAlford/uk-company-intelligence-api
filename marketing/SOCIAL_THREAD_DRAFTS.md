@@ -1,7 +1,7 @@
 # Social thread drafts (X / LinkedIn)
 
-**Dept:** Marketing · **Backlog:** T081 · **Auto:** Yes · **Status:** Drafts only — hold publish  
-**Voice:** [`BRAND_VOICE.md`](./BRAND_VOICE.md)
+**Dept:** Marketing · **Backlog:** T081 · **Auto:** Yes · **Status:** Drafts only — Owner publish  
+**Voice:** [`BRAND_VOICE.md`](./BRAND_VOICE.md) · Prefer apex CTAs
 
 ## Hard bans
 
@@ -19,7 +19,7 @@ No payment / x402 / “buy” / credit score / “official Companies House” / 
 Monitoring: poll `GET /v1/company/changes` (no webhooks).
 
 4/ Free during beta. OGL v3.0 data. Not a credit score. Not affiliated with Companies House.  
-Demo + OpenAPI: https://api.ukcompanyintelligence.com
+Demo: https://ukcompanyintelligence.com/?utm_source=x&utm_medium=social&utm_campaign=growth_wa&utm_content=cta_try
 
 ---
 
@@ -33,12 +33,35 @@ Built for automated onboarding and agent tools — not a human BI suite. Liquida
 
 Free beta · OpenAPI · llms.txt · poll-based monitoring · no payment protocol yet.
 
+Try: https://ukcompanyintelligence.com/?utm_source=linkedin&utm_medium=social&utm_campaign=growth_wa&utm_content=cta_try
+
 ---
 
 ## Thread C — single post (Show HN echo)
 
-“Show HN-style: UK counterparty risk API for agents — evidence-linked flags, honest coverage, liquidation never Low. Free beta, no payments. https://api.ukcompanyintelligence.com”
+“Show HN-style: UK counterparty risk API for agents — evidence-linked flags, honest coverage, liquidation never Low. Free beta, no payments. https://ukcompanyintelligence.com/?utm_source=hn&utm_medium=social&utm_campaign=growth_wa”
 
-## UTM
+---
 
-Append listing UTMs per [`UTM_CONVENTIONS.md`](./UTM_CONVENTIONS.md) when publishing.
+## Thread D — X (free API / not a bureau)
+
+1/ Looking for a free UK company API for agents — not another credit bureau?
+
+2/ UKCI: one call → concern + action + evidence-linked flags from Companies House. Honest coverage of what was not checked. No credit score claims.
+
+3/ Guide: https://ukcompanyintelligence.com/guides/free-uk-company-api?utm_source=x&utm_medium=social&utm_campaign=growth_wa&utm_content=free_api  
+Compare (not Creditsafe/D&B/Experian): https://ukcompanyintelligence.com/compare/creditsafe-alternative?utm_source=x&utm_medium=social&utm_campaign=growth_wa
+
+*(After PR #26 merge+redeploy — until then use homepage CTA.)*
+
+---
+
+## Thread E — LinkedIn (search → verdict)
+
+**Hook:** Agents often search by name, then forget to gate on register status.
+
+UK Company Intelligence: resolve with `/search`, then gate with `/v1/company/risk`. Liquidation and other not-active statuses are never Low.
+
+Free beta · OpenAPI · poll `/changes` for monitoring.
+
+Try: https://ukcompanyintelligence.com/?utm_source=linkedin&utm_medium=social&utm_campaign=growth_wa&utm_content=search_verdict

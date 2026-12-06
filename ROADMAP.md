@@ -27,18 +27,18 @@ Ship without Owner pricing/x402/domain decisions.
 
 | ID | Task | Owner | Status |
 |---|---|---|---|
-| W1-01 | `GET /v1/company/changes` (+ tests, OpenAPI, llms) | Engineering | In PR (#7 / follow-up) |
-| W1-02 | GitHub Actions CI (typecheck + test + honesty + dry-run) | Engineering | In PR (#5/#7 / follow-up) |
-| W1-03 | Live probes + release checklist | Quality | In PR (#7) |
-| W1-04 | Flag coverage (charges, churn, strike-off) | Quality | In PR / expand |
-| W1-05 | Host-agnostic SEO landers (20+) + sitemap + related links | Engineering + Marketing | In PR (#25; expanding) |
-| W1-06 | Product README + CHANGES contract notes | Engineering | In PR |
-| W1-07 | Directory / MCP listing drafts + UTM + tool snippets | Marketing | In PR (#7/#11) |
-| W1-08 | Company OS docs (vision, plan, roadmap, backlog-100) | CEO | In PR (#8) |
-| W1-09 | Weekly competitor delta (CompanyStack first) | Research + Marketing | Done week-0 (refresh weekly) |
-| W1-10 | Merge execution PR → deploy → probes --strict | CEO / Quality | Next (merge stack) |
-| W1-11 | Usage analytics hooks (privacy-safe `/metrics`) | Engineering | In PR (#9/#11 probes) |
-| W1-12 | Honesty crawler / lint for payment/affiliation claims | Quality + Eng | In PR (#9) |
+| W1-01 | `GET /v1/company/changes` (+ tests, OpenAPI, llms) | Engineering | Done (live tip) |
+| W1-02 | GitHub Actions CI (typecheck + test + honesty + dry-run) | Engineering | Done |
+| W1-03 | Live probes + release checklist | Quality | Done |
+| W1-04 | Flag coverage (charges, churn, strike-off) | Quality | Done / expand |
+| W1-05 | Host-agnostic SEO landers (20+) + sitemap + related links | Engineering + Marketing | Done tip; #26 expanding |
+| W1-06 | Product README + CHANGES contract notes | Engineering | Done |
+| W1-07 | Directory / MCP listing drafts + UTM + tool snippets | Marketing | Done drafts (Owner publish) |
+| W1-08 | Company OS docs (vision, plan, roadmap, backlog-100) | CEO | Done |
+| W1-09 | Weekly competitor delta (CompanyStack first) | Research + Marketing | Done (refresh weekly) |
+| W1-10 | Merge execution PR → deploy → probes --strict | CEO / Quality | Done tip; #26 merge Next |
+| W1-11 | Usage analytics hooks (privacy-safe `/metrics`) | Engineering | Done (`/metrics` live) |
+| W1-12 | Honesty crawler / lint for payment/affiliation claims | Quality + Eng | Done |
 | W1-13 | Positioning + ICP freeze (payment-honest) | Marketing | Done (POSITIONING_ICP) |
 | W1-14 | Facilitator landscape + GDPR note for network | Research | Done drafts |
 | W1-15 | Agent tool snippets + changes agent guide | Marketing + Eng | In PR (#11) |
@@ -52,18 +52,18 @@ Ship without Owner pricing/x402/domain decisions.
 
 | ID | Task | Owner | Status |
 |---|---|---|---|
-| W2-01 | Apex (+ www) on Worker (end 521) | Engineering | Blocked (Owner DNS) — `api.` already live |
+| W2-01 | Apex (+ www) on Worker (end 521) | Engineering | Done (apex+www live) |
 | W2-02 | Per-client rate limiting | Engineering | Later → after domain/auth |
 | W2-03 | x402 preview on risk + changes | Engineering | Blocked (price/wallet/facilitator) |
 | W2-04 | Full payment E2E pack (success/fail/replay) | Quality | Blocked (payments) |
-| W2-05 | Publish approved directory / MCP listings | Marketing | Paste packs ready; live submit after tip deploy |
-| W2-06 | SEO landers → CTA to risk/changes + related nav | Marketing | In PR #25 (20+ pages) |
-| W2-07 | Comparison pages (CH / Endole / CompanyStack / risk / MCP) | Marketing + Research | In PR #25 |
-| W2-08 | MCP server wrapping risk (+ changes) | Engineering | Later |
-| W2-09 | Demote raw CH-proxy routes in homepage/docs | Engineering + Marketing | In PR (follow-up) |
-| W2-10 | OpenAPI↔router drift check in CI | Quality | Done in test suite / keep green |
-| W2-11 | Live strike-off / Gazette verification pack | Quality | Notes in RELEASE_CHECKLIST; live sample Next |
-| W2-12 | Domain fork A/B recommendation pack | Research | Next (advice only) |
+| W2-05 | Publish approved directory / MCP listings | Marketing | Packs ready; Owner publish |
+| W2-06 | SEO landers → CTA to risk/changes + related nav | Marketing | Tip live; #26 expands |
+| W2-07 | Comparison pages (CH / Endole / CompanyStack / risk / MCP / Creditsafe) | Marketing + Research | Tip + #26 |
+| W2-08 | MCP server wrapping risk (+ changes) | Engineering | Scaffold done (`mcp/`) |
+| W2-09 | Demote raw CH-proxy routes in homepage/docs | Engineering + Marketing | Done tip |
+| W2-10 | OpenAPI↔router drift check in CI | Quality | Done / keep green |
+| W2-11 | Live strike-off / Gazette verification pack | Quality | Done notes; refresh after #26 |
+| W2-12 | Domain fork A/B recommendation pack | Research | Done (Fork A live) |
 
 ---
 
@@ -97,16 +97,16 @@ Each item must re-pass the decision framework before build.
 
 | ID | Task | Owner | Status |
 |---|---|---|---|
-| G-01 | Merge PR #25 + deploy tip to api. | Owner / Eng | Blocked (Owner merge+deploy) |
+| G-01 | Merge PR #25 + deploy tip to api. | Owner / Eng | **Done** (OpenAPI 1.2.0 live) |
 | G-02 | WA Worker beacon secret + redeploy | Owner / Eng | Blocked (credential) — zone WA collecting |
-| G-03 | Apex attach + GSC verify | Owner | Blocked (§3 / Google) |
+| G-03 | Apex attach + GSC verify | Owner | Apex **Done**; GSC still Owner |
 | G-04 | Weekly WA read → one growth fix | Mkt+Eng+Research | Auto — [`engineering/WA_WEEKLY_READ.md`](./engineering/WA_WEEKLY_READ.md) |
-| G-05 | Expand SEO landers from SERP gaps | Mkt+Eng | Auto / In PR #25 |
-| G-06 | Acquisition paste packs + Dev.to draft | Marketing | Done (hold live submit) |
-| G-07 | Homepage workflows + conversion CTAs | Eng+Mkt | In PR #25 |
-| G-08 | `/metrics` + strict probes post-deploy | Eng+QA | Blocked (deploy) |
+| G-05 | Expand SEO landers from SERP gaps | Mkt+Eng | Auto / PR #26 |
+| G-06 | Acquisition paste packs + Dev.to draft | Marketing | **Ready to publish** (Owner go) |
+| G-07 | Homepage workflows + conversion CTAs | Eng+Mkt | Live + further Auto polish |
+| G-08 | `/metrics` + strict probes post-deploy | Eng+QA | **Done** (strict PASS) |
 
-Brief: [`research/GROWTH_EXEC_BRIEFING.md`](./research/GROWTH_EXEC_BRIEFING.md)
+Post-launch plan: [`research/POST_LAUNCH_EXECUTION_PLAN.md`](./research/POST_LAUNCH_EXECUTION_PLAN.md)
 
 ## Immediate CEO coordination focus
 

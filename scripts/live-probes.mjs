@@ -117,6 +117,71 @@ async function main() {
     } else {
       check("sitemap is 200", res.status === 200);
       check("sitemap lists landers", typeof body === "string" && body.includes("/use-cases/supplier-vetting"));
+      if (STRICT && typeof body === "string") {
+        check("sitemap lists wave-3 dissolved", body.includes("/guides/uk-company-dissolved-check"));
+        check("sitemap lists charges guide", body.includes("/guides/uk-company-charges-api"));
+        check("sitemap lists administration guide", body.includes("/guides/uk-company-administration-check"));
+        check("sitemap lists receivership guide", body.includes("/guides/uk-company-receivership-check"));
+        check("sitemap lists status guide", body.includes("/guides/uk-company-status-check-api"));
+        check("sitemap lists insolvency guide", body.includes("/guides/uk-company-insolvency-check"));
+        check("sitemap lists free UK company API guide", body.includes("/guides/free-uk-company-api"));
+        check("sitemap lists compulsory strike-off guide", body.includes("/guides/uk-compulsory-strike-off-check"));
+      }
+    }
+  }
+
+  {
+    const samples = [
+      "/use-cases/agent-tools",
+      "/guides/uk-company-administration-check",
+      "/guides/uk-company-receivership-check",
+      "/guides/uk-company-status-check-api",
+      "/guides/uk-company-insolvency-check",
+      "/guides/free-uk-company-api",
+      "/compare/experian-alternative",
+      "/guides/uk-compulsory-strike-off-check",
+      "/guides/companies-house-api-for-agents",
+      "/guides/uk-company-search-api",
+      "/guides/uk-psc-change-monitoring",
+      "/guides/uk-officer-appointment-api",
+      "/guides/liquidation-never-low-risk",
+      "/compare/companies-house-raw-vs-verdict",
+      "/guides/uk-company-incorporation-check",
+      "/guides/uk-company-not-active-check",
+      "/guides/uk-company-watchlist-api",
+      "/guides/uk-company-compare-api",
+      "/guides/uk-company-red-flags-api",
+      "/guides/uk-company-dormant-check",
+      "/guides/uk-company-decision-api",
+      "/guides/uk-company-alerts-api",
+      "/guides/uk-company-filing-history-api",
+      "/guides/uk-company-health-api",
+      "/guides/uk-company-report-api",
+      "/guides/uk-company-officers-api",
+      "/guides/uk-company-timeline-api",
+      "/guides/uk-company-summary-api",
+      "/guides/uk-company-analysis-api",
+      "/guides/uk-company-strengths-api",
+      "/guides/uk-company-active-check",
+      "/guides/uk-company-bulk-csv-api",
+      "/guides/uk-company-psc-api",
+      "/guides/uk-company-directors-api",
+      "/guides/uk-company-watchlist-csv-api",
+      "/guides/uk-company-watchlist-report-api",
+      "/guides/uk-company-page-api",
+      "/guides/uk-company-changes-api",
+      "/use-cases/fintech-kyb-onboarding",
+      "/use-cases/marketplace-seller-vetting",
+      "/use-cases/procurement-vendor-screening",
+      "/use-cases/insurance-underwriting-screen",
+      "/use-cases/property-landlord-company-check",
+      "/use-cases/legal-entity-verification",
+      "/use-cases/bank-account-opening-kyb",
+      "/compare/kompany-alternative",
+    ];
+    for (const sample of samples) {
+      const { res } = await get(sample);
+      check(`lander ${sample} is 200`, res.status === 200);
     }
   }
 

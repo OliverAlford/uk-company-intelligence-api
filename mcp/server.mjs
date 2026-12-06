@@ -5,7 +5,7 @@
  */
 import { createInterface } from "node:readline";
 
-const BASE = (process.env.UKCI_BASE_URL || "https://company-api.ukcompanyintel.workers.dev").replace(/\/$/, "");
+const BASE = (process.env.UKCI_BASE_URL || "https://api.ukcompanyintelligence.com").replace(/\/$/, "");
 
 const TOOLS = [
   {
