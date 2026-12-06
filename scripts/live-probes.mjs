@@ -180,6 +180,7 @@ async function main() {
       "/compare/kompany-alternative",
       "/use-cases/lending-counterparty-screen",
       "/use-cases/construction-subcontractor-screen",
+      "/use-cases/logistics-carrier-vetting",
     ];
     for (const sample of samples) {
       const { res } = await get(sample);
