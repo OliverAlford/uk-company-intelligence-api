@@ -14,7 +14,7 @@
 | 4 | **LinkedIn Insight** | `npx wrangler secret put LINKEDIN_PARTNER_ID` (digits) → redeploy | `/status` → `linkedin_insight_configured: true` |
 | 5 | **Publish** | Prefer apex UTMs from paste packs | Live URLs |
 
-**Done:** Launch readiness ≥95 (`/privacy`, `/terms` + footers; tip after #53–#59). Auto growth on `cursor/auto-queue-growth-post62-11b4` (fire-protection). Confirm WA dashboard hits. Ads secrets optional (out of growth path).
+**Done:** Launch readiness ≥95 (`/privacy`, `/terms` + footers; tip after #53–#59). Auto growth on `cursor/auto-queue-growth-post63-11b4` (painting-decorating). Confirm WA dashboard hits. Ads secrets optional (out of growth path).
 
 ## Paste pack index
 
@@ -101,6 +101,7 @@ curl -sS -o /dev/null -w "%{http_code}\n" https://api.ukcompanyintelligence.com/
 curl -sS -o /dev/null -w "%{http_code}\n" https://api.ukcompanyintelligence.com/use-cases/scaffolding-contractor-screen
 curl -sS -o /dev/null -w "%{http_code}\n" https://api.ukcompanyintelligence.com/use-cases/roofing-contractor-screen
 curl -sS -o /dev/null -w "%{http_code}\n" https://api.ukcompanyintelligence.com/use-cases/fire-protection-contractor-screen
+curl -sS -o /dev/null -w "%{http_code}\n" https://api.ukcompanyintelligence.com/use-cases/painting-decorating-contractor-screen
 ```
 
-**Verified 2026-12-06 ~23:36 UTC after #62 redeploy:** tip landers incl. roofing-contractor-screen **200**; monitoring CTA → changes guide; CSP Insights allowed; nav “How it decides” → unique `#verdict`. Fire-protection path lands when follow-on growth PR merges + redeploy.
+**Verified 2026-12-06 ~23:37 UTC after #63 redeploy:** tip landers incl. fire-protection-contractor-screen **200**; monitoring CTA → changes guide; CSP Insights allowed; nav “How it decides” → unique `#verdict`. Painting-decorating path lands when follow-on growth PR merges + redeploy.
