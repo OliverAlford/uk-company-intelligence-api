@@ -266,6 +266,7 @@ footer{border-top:1px solid var(--line);background:#fff;padding:28px 0;color:var
 <footer><div class="wrap">
   <p>Contains public sector information from Companies House licensed under the <a href="https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/">Open Government Licence v3.0</a>. Not affiliated with Companies House. Register and filing-compliance signals only; not a credit assessment and not financial advice.</p>
   <p>All endpoints are free during beta. No payment protocol is implemented yet.</p>
+  <p class="links"><a href="/privacy">Privacy Policy</a><a href="/terms">Terms of Service</a></p>
 </div></footer>
 <script src="/app.js" defer></script>
 </body>
