@@ -213,6 +213,7 @@ async function main() {
       "/use-cases/groundworks-contractor-screen",
       "/use-cases/joinery-contractor-screen",
       "/use-cases/plastering-contractor-screen",
+      "/use-cases/tiling-contractor-screen",
       "/privacy",
       "/terms",
     ];
