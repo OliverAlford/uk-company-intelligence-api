@@ -179,6 +179,7 @@ async function main() {
       "/use-cases/bank-account-opening-kyb",
       "/compare/kompany-alternative",
       "/use-cases/lending-counterparty-screen",
+      "/use-cases/construction-subcontractor-screen",
     ];
     for (const sample of samples) {
       const { res } = await get(sample);

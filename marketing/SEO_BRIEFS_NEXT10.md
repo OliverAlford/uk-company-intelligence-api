@@ -95,3 +95,4 @@ Each page: one H1, one promise, CTA to risk/changes, honesty footer, host-agnost
 | 76 | Bank account opening KYB | `/use-cases/bank-account-opening-kyb` | bank account opening kyb uk company api | Shipped (this PR) |
 | 77 | Kompany alternative | `/compare/kompany-alternative` | kompany alternative uk company api | Shipped (PR #26) |
 | 78 | Lending counterparty screen | `/use-cases/lending-counterparty-screen` | lending counterparty uk company screen api | Shipped (this PR) |
+| 79 | Construction subcontractor screen | `/use-cases/construction-subcontractor-screen` | construction subcontractor uk company screen api | Shipped (this PR) |

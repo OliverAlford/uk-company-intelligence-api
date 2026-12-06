@@ -1271,6 +1271,20 @@ export const LANDERS: Record<string, string> = {
 <li>Not affiliated with Companies House. Free during beta.</li>
 </ul>`,
   }),
+  "/use-cases/construction-subcontractor-screen": page({
+    path: "/use-cases/construction-subcontractor-screen",
+    title: "Construction subcontractor UK company screen API | UK Company Intelligence",
+    description:
+      "Screen UK construction subcontractors on Companies House before award — status, insolvency and filing risk, then poll for changes.",
+    h1: "Construction subcontractor register screens",
+    body: `<ul>
+<li>Gate awards with <code>GET /v1/company/risk?number=…</code> — liquidation, strike-off and not-active statuses never score Low.</li>
+<li>Pull <a href="/guides/uk-company-red-flags-api">red flags</a>, <a href="/guides/uk-company-charges-api">charges</a>, and <a href="/guides/uk-company-directors-api">directors</a> into the contractor pack.</li>
+<li>During the job, poll <a href="/guides/uk-company-changes-api"><code>/v1/company/changes</code></a> for insolvency steps and office moves.</li>
+<li>Related: <a href="/use-cases/procurement-vendor-screening">procurement vendor screening</a>. Honest limits: register/filing only — not CIS, insurance certificates, or site H&amp;S.</li>
+<li>Not affiliated with Companies House. Free during beta.</li>
+</ul>`,
+  }),
 };
 
 export const SITEMAP_XML = `<?xml version="1.0" encoding="UTF-8"?>

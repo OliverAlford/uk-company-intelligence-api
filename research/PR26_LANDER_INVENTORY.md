@@ -70,6 +70,7 @@
 | `/use-cases/bank-account-opening-kyb` | business bank KYB gate |
 | `/compare/kompany-alternative` | UK-scope vs multi-jurisdiction KYB |
 | `/use-cases/lending-counterparty-screen` | pre-lend register screen (post-#26 growth PR) |
+| `/use-cases/construction-subcontractor-screen` | construction subcontractor register screen (post-#26 growth PR) |
 
 ## Owner verify after redeploy
 

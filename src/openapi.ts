@@ -270,6 +270,7 @@ export const OPENAPI_SPEC = {
     "/use-cases/bank-account-opening-kyb": { get: { tags: ["Meta"], operationId: "getUseCaseBankAccountOpeningKyb", summary: "SEO use-case: bank account opening KYB", responses: { "200": ok("HTML", { type: "string" }, "text/html") } } },
     "/compare/kompany-alternative": { get: { tags: ["Meta"], operationId: "getCompareKompanyAlternative", summary: "SEO compare: Kompany alternative positioning", responses: { "200": ok("HTML", { type: "string" }, "text/html") } } },
     "/use-cases/lending-counterparty-screen": { get: { tags: ["Meta"], operationId: "getUseCaseLendingCounterpartyScreen", summary: "SEO use-case: lending counterparty screen", responses: { "200": ok("HTML", { type: "string" }, "text/html") } } },
+    "/use-cases/construction-subcontractor-screen": { get: { tags: ["Meta"], operationId: "getUseCaseConstructionSubcontractorScreen", summary: "SEO use-case: construction subcontractor screen", responses: { "200": ok("HTML", { type: "string" }, "text/html") } } },
   },
   components: {
     parameters: {

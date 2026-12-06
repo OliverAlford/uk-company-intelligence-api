@@ -263,7 +263,10 @@
 | 243 | SEO | Marketing+Eng | Engineering | Next organic/conversion while Owner on GSC/WA/publish | Done (lending-counterparty use-case + llms; new growth PR) |
 | 244 | QA | QA | QA | a11y + live-probe sample for lending-counterparty use-case | Done (this wake) |
 | 245 | Research | Research | Research | Keywords + SEO briefs + inventory for lending-counterparty | Done (this wake) |
-| 246 | SEO | Marketing+Eng | Engineering | Next organic/conversion while Owner on GSC/WA/publish | Next |
+| 246 | SEO | Marketing+Eng | Engineering | Next organic/conversion while Owner on GSC/WA/publish | Done (construction-subcontractor use-case + llms; restack on #28) |
+| 247 | QA | QA | QA | a11y + live-probe sample for construction-subcontractor use-case | Done (this wake) |
+| 248 | Research | Research | Research | Keywords + SEO briefs + inventory for construction-subcontractor | Done (this wake) |
+| 249 | SEO | Marketing+Eng | Engineering | Next organic/conversion while Owner on GSC/WA/publish | Next |
 
 ## Loop
 
@@ -275,13 +278,14 @@
 ## Execution branch (post-#26)
 
 - **Closed:** `cursor/auto-queue-growth-seo-11b4` (PR #26 merged `d5651ae`) — do not push.  
-- **Active:** `cursor/auto-queue-growth-post26-11b4` (continue from Q243+).
+- **Closed fix:** `cursor/fix-monitoring-cta-self-link-11b4` (PR #28 merged `358c16c`) — CTA self-link fix on `main`.  
+- **Active:** `cursor/auto-queue-growth-post26-11b4` (PR #27; restacked onto `main` incl #28; Next Q249).
 
 ## Blocked for Owner (not in active queue)
 
 1. **GSC** domain verify + submit sitemap  
-2. **WA** `CF_WEB_ANALYTICS_TOKEN` + **redeploy** Worker `company-api` from `main` (lands #26 + beacon)  
+2. **WA** `CF_WEB_ANALYTICS_TOKEN` + **redeploy** Worker `company-api` from `main` (lands #26 landers + #28 CTA fix + beacon)  
 3. **Publish** Dev.to / listings / Show HN (apex UTMs)  
 
 Also: payment enablement · automerge settings.  
-**Done:** merge PR #26. Apex + www live (www→apex 301); zone WA collecting; HTML beacon still needs secret + redeploy.
+**Done:** merge PR #26 + PR #28. Apex + www live (www→apex 301); zone WA collecting; HTML beacon still needs secret + redeploy.
