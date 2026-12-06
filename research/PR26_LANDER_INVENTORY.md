@@ -75,7 +75,8 @@
 | `/use-cases/trade-credit-screen` | trade credit register screen (PR #30; live after 2026-12-06 redeploy) |
 | `/use-cases/saas-vendor-risk` | SaaS vendor register risk (PR #31; live after 2026-12-06 redeploy) |
 | `/use-cases/recruitment-agency-vetting` | Recruitment agency register vetting (PR #32; live after 2026-12-06 redeploy) |
-| `/use-cases/ecommerce-merchant-vetting` | Ecommerce merchant register vetting (post-#32 growth PR) |
+| `/use-cases/ecommerce-merchant-vetting` | Ecommerce merchant register vetting (PR #35; live after 2026-12-06 redeploy) |
+| `/use-cases/franchisee-company-check` | Franchisee register company check (post-#35 growth PR) |
 
 ## Owner verify after redeploy
 

@@ -90,6 +90,7 @@
 | 82 | saas vendor risk uk company api | saas | Commercial | `/use-cases/saas-vendor-risk` |
 | 83 | recruitment agency vetting uk company api | recruitment | Commercial | `/use-cases/recruitment-agency-vetting` |
 | 84 | ecommerce merchant vetting uk company api | ecommerce | Commercial | `/use-cases/ecommerce-merchant-vetting` |
+| 85 | franchisee uk company check api | franchise | Commercial | `/use-cases/franchisee-company-check` |
 
 ## Next Research actions
 1. Manual SERP spot-check wave-3 keywords after GSC impressions appear  
