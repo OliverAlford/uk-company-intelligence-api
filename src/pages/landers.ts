@@ -1505,6 +1505,20 @@ export const LANDERS: Record<string, string> = {
 <li>Not affiliated with Companies House. Free during beta.</li>
 </ul>`,
   }),
+  "/use-cases/it-msp-vendor": page({
+    path: "/use-cases/it-msp-vendor",
+    title: "IT MSP vendor UK company screen API | UK Company Intelligence",
+    description:
+      "Screen UK IT managed service providers on Companies House before onboarding — status, insolvency and filing risk, then poll for changes.",
+    h1: "IT MSP vendor register screens",
+    body: `<ul>
+<li>Gate MSP onboarding with <code>GET /v1/company/risk?number=…</code> — not-active and insolvency-history companies never score Low.</li>
+<li>Bundle <a href="/guides/uk-company-red-flags-api">red flags</a>, <a href="/guides/uk-company-status-check-api">status</a>, and <a href="/guides/uk-company-health-api">filing health</a> for the vendor pack.</li>
+<li>After go-live, poll <a href="/guides/uk-company-changes-api"><code>/v1/company/changes</code></a> for insolvency steps and overdue filings.</li>
+<li>Related: <a href="/use-cases/saas-vendor-risk">SaaS vendor risk</a>, <a href="/use-cases/procurement-vendor-screening">procurement</a>. Honest limits: register/filing only — not cyber certifications, uptime SLAs, or data-processing assurance.</li>
+<li>Not affiliated with Companies House. Free during beta.</li>
+</ul>`,
+  }),
 };
 
 export const SITEMAP_XML = `<?xml version="1.0" encoding="UTF-8"?>
