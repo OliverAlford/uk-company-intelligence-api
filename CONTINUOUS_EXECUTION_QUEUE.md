@@ -323,7 +323,10 @@
 | 303 | SEO | Marketing+Eng | Engineering | Next organic/conversion while Owner on GSC/WA/publish | Done (security-guarding-contractor use-case + llms; new growth PR) |
 | 304 | QA | QA | QA | a11y + live-probe sample for security-guarding-contractor use-case | Done (this wake) |
 | 305 | Research | Research | Research | Keywords + SEO briefs + inventory for security-guarding-contractor | Done (this wake) |
-| 306 | SEO | Marketing+Eng | Engineering | Next organic/conversion while Owner on GSC/WA/publish | Next |
+| 306 | SEO | Marketing+Eng | Engineering | Next organic/conversion while Owner on GSC/WA/publish | Done (catering-supplier-screen use-case + llms; new growth PR) |
+| 307 | QA | QA | QA | a11y + live-probe sample for catering-supplier-screen use-case | Done (this wake) |
+| 308 | Research | Research | Research | Keywords + SEO briefs + inventory for catering-supplier-screen | Done (this wake) |
+| 309 | SEO | Marketing+Eng | Engineering | Next organic/conversion while Owner on GSC/WA/publish | Next |
 
 ## Loop
 
@@ -332,11 +335,11 @@
 3. Update `BACKLOG_100` + this queue  
 4. Stop only at Hard stop table  
 
-## Execution branch (post-#48)
+## Execution branch (post-#49)
 
-- **Closed:** growth `post26`–`post47` / #33 superseded · launch-readiness #34 — do not push.  
-- **Active:** `cursor/auto-queue-growth-post48-11b4` (from `main`; Q303–Q305 security; Next Q306).  
-- **Prod redeploy:** Worker `company-api` from `main` `3f9ab3b` (2026-12-06 ~22:58 UTC). Legal lander **200**; launch CSP/nav/CTA fixes still live.
+- **Closed:** growth `post26`–`post48` / #33 superseded · launch-readiness #34 — do not push.  
+- **Active:** `cursor/auto-queue-growth-post49-11b4` (from `main`; Q306–Q308 catering; Next Q309).  
+- **Prod redeploy:** Worker `company-api` from `main` `cf92d0e` (2026-12-06 ~23:00 UTC). Security lander **200**; launch CSP/nav/CTA fixes still live.
 
 ## Blocked for Owner (not in active queue)
 
@@ -345,4 +348,4 @@
 3. **Publish** Dev.to / listings / Show HN (apex UTMs)  
 
 Also: payment enablement · automerge settings.  
-**Done:** merge #26–#32 + #34–#48 + Worker redeploy. Apex + www live.
+**Done:** merge #26–#32 + #34–#49 + Worker redeploy. Apex + www live.

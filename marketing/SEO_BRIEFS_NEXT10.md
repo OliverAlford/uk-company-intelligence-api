@@ -114,4 +114,5 @@ Each page: one H1, one promise, CTA to risk/changes, honesty footer, host-agnost
 | 95 | IT MSP vendor | `/use-cases/it-msp-vendor` | it msp vendor uk company screen api | Shipped (PR #46) |
 | 96 | Accounting practice screen | `/use-cases/accounting-practice-screen` | accounting practice uk company screen api | Shipped (PR #47) |
 | 97 | Legal practice screen | `/use-cases/legal-practice-screen` | legal practice uk company screen api | Shipped (PR #48) |
-| 98 | Security guarding contractor | `/use-cases/security-guarding-contractor` | security guarding contractor uk company screen api | Shipped (this PR) |
+| 98 | Security guarding contractor | `/use-cases/security-guarding-contractor` | security guarding contractor uk company screen api | Shipped (PR #49) |
+| 99 | Catering supplier screen | `/use-cases/catering-supplier-screen` | catering supplier uk company screen api | Shipped (this PR) |

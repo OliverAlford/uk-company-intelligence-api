@@ -12,7 +12,7 @@
 | 2 | **WA secret (optional)** | `npx wrangler secret put CF_WEB_ANALYTICS_TOKEN` then redeploy if beacon still missing | View-source shows `beacon.min.js` |
 | 3 | **Publish** | Prefer apex UTMs from paste packs | Live URLs |
 
-**Done:** PRs #26–#32 + #34–#48 merged. Worker `company-api` redeployed from `main` `3f9ab3b` (2026-12-06 ~22:58 UTC). Legal lander **200**; CSP Insights allowed. Auto continues on `cursor/auto-queue-growth-post48-11b4`. Confirm WA dashboard hits.
+**Done:** PRs #26–#32 + #34–#49 merged. Worker `company-api` redeployed from `main` `cf92d0e` (2026-12-06 ~23:00 UTC). Security lander **200**; CSP Insights allowed. Auto continues on `cursor/auto-queue-growth-post49-11b4`. Confirm WA dashboard hits.
 
 ## Paste pack index
 
@@ -92,6 +92,7 @@ curl -sS -o /dev/null -w "%{http_code}\n" https://api.ukcompanyintelligence.com/
 curl -sS -o /dev/null -w "%{http_code}\n" https://api.ukcompanyintelligence.com/use-cases/accounting-practice-screen
 curl -sS -o /dev/null -w "%{http_code}\n" https://api.ukcompanyintelligence.com/use-cases/legal-practice-screen
 curl -sS -o /dev/null -w "%{http_code}\n" https://api.ukcompanyintelligence.com/use-cases/security-guarding-contractor
+curl -sS -o /dev/null -w "%{http_code}\n" https://api.ukcompanyintelligence.com/use-cases/catering-supplier-screen
 ```
 
-**Verified 2026-12-06 ~22:58 UTC after #48 redeploy:** tip landers incl. legal-practice-screen **200**; monitoring CTA → changes guide; CSP Insights allowed; nav “How it decides” → unique `#verdict`. Security path lands when follow-on growth PR merges + redeploy.
+**Verified 2026-12-06 ~23:00 UTC after #49 redeploy:** tip landers incl. security-guarding-contractor **200**; monitoring CTA → changes guide; CSP Insights allowed; nav “How it decides” → unique `#verdict`. Catering path lands when follow-on growth PR merges + redeploy.
