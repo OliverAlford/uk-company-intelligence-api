@@ -104,6 +104,7 @@
 | 96 | accounting practice uk company screen api | accounting | Commercial | `/use-cases/accounting-practice-screen` |
 | 97 | legal practice uk company screen api | legal | Commercial | `/use-cases/legal-practice-screen` |
 | 98 | security guarding contractor uk company screen api | security | Commercial | `/use-cases/security-guarding-contractor` |
+| 99 | catering supplier uk company screen api | catering | Commercial | `/use-cases/catering-supplier-screen` |
 
 ## Next Research actions
 1. Manual SERP spot-check wave-3 keywords after GSC impressions appear  
