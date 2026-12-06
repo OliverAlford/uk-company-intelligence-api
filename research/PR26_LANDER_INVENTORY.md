@@ -108,7 +108,8 @@
 | `/use-cases/bricklaying-contractor-screen` | Bricklaying contractor register screen (PR #72; live after 2026-12-06 redeploy) |
 | `/use-cases/floor-fitting-contractor-screen` | Floor fitting contractor register screen (PR #73; live after 2026-12-06 redeploy) |
 | `/use-cases/drylining-contractor-screen` | Drylining contractor register screen (PR #74; live after 2026-12-06 redeploy) |
-| `/use-cases/carpentry-contractor-screen` | Carpentry contractor register screen (post-#74 growth PR) |
+| `/use-cases/carpentry-contractor-screen` | Carpentry contractor register screen (PR #75; live after 2026-12-06 redeploy) |
+| `/use-cases/demolition-contractor-screen` | Demolition contractor register screen (post-#75 growth PR) |
 
 ## Owner verify after redeploy
 

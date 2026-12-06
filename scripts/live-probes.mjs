@@ -218,6 +218,7 @@ async function main() {
       "/use-cases/floor-fitting-contractor-screen",
       "/use-cases/drylining-contractor-screen",
       "/use-cases/carpentry-contractor-screen",
+      "/use-cases/demolition-contractor-screen",
       "/privacy",
       "/terms",
     ];
