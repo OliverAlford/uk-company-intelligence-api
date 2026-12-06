@@ -63,6 +63,7 @@
 | `/guides/uk-company-changes-api` | /v1/company/changes digest |
 | `/use-cases/fintech-kyb-onboarding` | fintech/payments KYB gate flow |
 | `/use-cases/marketplace-seller-vetting` | marketplace seller activation gate |
+| `/use-cases/procurement-vendor-screening` | procurement shortlist + post-award poll |
 
 ## Owner verify after redeploy
 

@@ -1156,6 +1156,20 @@ export const LANDERS: Record<string, string> = {
 <li>Not affiliated with Companies House. Free during beta.</li>
 </ul>`,
   }),
+  "/use-cases/procurement-vendor-screening": page({
+    path: "/use-cases/procurement-vendor-screening",
+    title: "Procurement vendor screening UK company API | UK Company Intelligence",
+    description:
+      "Screen UK procurement vendors on Companies House register risk before award — bulk CSV for shortlists, change polls after contract start.",
+    h1: "Procurement vendor screening",
+    body: `<ul>
+<li>Gate shortlists with <code>GET /v1/company/risk?number=…</code> — liquidations and not-active statuses never score Low or Proceed.</li>
+<li>Export panels with <a href="/guides/uk-company-bulk-csv-api"><code>/bulk-csv</code></a>; hand off via <a href="/guides/uk-company-watchlist-report-api">watchlist report</a>.</li>
+<li>After award, poll <a href="/guides/uk-company-changes-api"><code>/v1/company/changes</code></a> for insolvency and filing events.</li>
+<li>Related: <a href="/use-cases/supplier-vetting">supplier vetting</a>, <a href="/use-cases/uk-due-diligence-api">due diligence</a>. Not a credit bureau or full KYB stack.</li>
+<li>Not affiliated with Companies House. Free during beta.</li>
+</ul>`,
+  }),
 };
 
 export const SITEMAP_XML = `<?xml version="1.0" encoding="UTF-8"?>

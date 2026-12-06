@@ -263,6 +263,7 @@ export const OPENAPI_SPEC = {
     "/guides/uk-company-changes-api": { get: { tags: ["Meta"], operationId: "getGuideUkCompanyChangesApi", summary: "SEO guide: UK company changes API", responses: { "200": ok("HTML", { type: "string" }, "text/html") } } },
     "/use-cases/fintech-kyb-onboarding": { get: { tags: ["Meta"], operationId: "getUseCaseFintechKybOnboarding", summary: "SEO use-case: fintech KYB onboarding", responses: { "200": ok("HTML", { type: "string" }, "text/html") } } },
     "/use-cases/marketplace-seller-vetting": { get: { tags: ["Meta"], operationId: "getUseCaseMarketplaceSellerVetting", summary: "SEO use-case: marketplace seller vetting", responses: { "200": ok("HTML", { type: "string" }, "text/html") } } },
+    "/use-cases/procurement-vendor-screening": { get: { tags: ["Meta"], operationId: "getUseCaseProcurementVendorScreening", summary: "SEO use-case: procurement vendor screening", responses: { "200": ok("HTML", { type: "string" }, "text/html") } } },
   },
   components: {
     parameters: {
