@@ -1477,6 +1477,20 @@ export const LANDERS: Record<string, string> = {
 <li>Not affiliated with Companies House. Free during beta.</li>
 </ul>`,
   }),
+  "/use-cases/charity-grantee-screen": page({
+    path: "/use-cases/charity-grantee-screen",
+    title: "Charity grantee UK company screen API | UK Company Intelligence",
+    description:
+      "Screen UK company grantees on Companies House before award — status, insolvency and filing risk, then poll for changes.",
+    h1: "Charity grantee register screens",
+    body: `<ul>
+<li>Gate company grantee awards with <code>GET /v1/company/risk?number=…</code> — not-active and insolvency-history companies never score Low.</li>
+<li>Bundle <a href="/guides/uk-company-red-flags-api">red flags</a>, <a href="/guides/uk-company-status-check-api">status</a>, and <a href="/guides/uk-company-officers-api">officers</a> for the grant pack.</li>
+<li>After award, poll <a href="/guides/uk-company-changes-api"><code>/v1/company/changes</code></a> for insolvency steps and office moves.</li>
+<li>Related: <a href="/use-cases/legal-entity-verification">legal entity verification</a>, <a href="/use-cases/uk-due-diligence-api">due diligence</a>. Honest limits: Companies House register/filing only — not Charity Commission filings, trustee checks, or grant-outcome assurance.</li>
+<li>Not affiliated with Companies House. Free during beta.</li>
+</ul>`,
+  }),
 };
 
 export const SITEMAP_XML = `<?xml version="1.0" encoding="UTF-8"?>
