@@ -85,6 +85,7 @@
 | 77 | kompany alternative uk company api | competitive | Commercial | `/compare/kompany-alternative` |
 | 78 | lending counterparty uk company screen api | lending | Commercial | `/use-cases/lending-counterparty-screen` |
 | 79 | construction subcontractor uk company screen api | construction | Commercial | `/use-cases/construction-subcontractor-screen` |
+| 80 | logistics carrier vetting uk company api | logistics | Commercial | `/use-cases/logistics-carrier-vetting` |
 
 ## Next Research actions
 1. Manual SERP spot-check wave-3 keywords after GSC impressions appear  

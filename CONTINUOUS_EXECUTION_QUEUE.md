@@ -266,7 +266,10 @@
 | 246 | SEO | Marketing+Eng | Engineering | Next organic/conversion while Owner on GSC/WA/publish | Done (construction-subcontractor use-case + llms; restack on #28) |
 | 247 | QA | QA | QA | a11y + live-probe sample for construction-subcontractor use-case | Done (this wake) |
 | 248 | Research | Research | Research | Keywords + SEO briefs + inventory for construction-subcontractor | Done (this wake) |
-| 249 | SEO | Marketing+Eng | Engineering | Next organic/conversion while Owner on GSC/WA/publish | Next |
+| 249 | SEO | Marketing+Eng | Engineering | Next organic/conversion while Owner on GSC/WA/publish | Done (logistics-carrier-vetting use-case + llms) |
+| 250 | QA | QA | QA | a11y + live-probe sample for logistics-carrier-vetting use-case | Done (this wake) |
+| 251 | Research | Research | Research | Keywords + SEO briefs + inventory for logistics-carrier-vetting | Done (this wake) |
+| 252 | SEO | Marketing+Eng | Engineering | Next organic/conversion while Owner on GSC/WA/publish | Next |
 
 ## Loop
 
@@ -279,7 +282,7 @@
 
 - **Closed:** `cursor/auto-queue-growth-seo-11b4` (PR #26 merged `d5651ae`) — do not push.  
 - **Closed fix:** `cursor/fix-monitoring-cta-self-link-11b4` (PR #28 merged `358c16c`) — CTA self-link fix on `main`.  
-- **Active:** `cursor/auto-queue-growth-post26-11b4` (PR #27; restacked onto `main` incl #28; Next Q249).
+- **Active:** `cursor/auto-queue-growth-post26-11b4` (PR #27; restacked onto `main` incl #28; Next Q252).
 
 ## Blocked for Owner (not in active queue)
 
