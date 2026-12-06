@@ -362,7 +362,10 @@
 | 342 | SEO | Marketing+Eng | Engineering | Next organic/conversion while Owner on GSC/WA/publish | Done (joinery-contractor-screen use-case + llms; new growth PR) |
 | 343 | QA | QA | QA | a11y + live-probe sample for joinery-contractor-screen use-case | Done (this wake) |
 | 344 | Research | Research | Research | Keywords + SEO briefs + inventory for joinery-contractor-screen | Done (this wake) |
-| 345 | SEO | Marketing+Eng | Engineering | Next organic/conversion while Owner on GSC/WA/publish | Next |
+| 345 | SEO | Marketing+Eng | Engineering | Next organic/conversion while Owner on GSC/WA/publish | Done (plastering-contractor-screen use-case + llms; new growth PR) |
+| 346 | QA | QA | QA | a11y + live-probe sample for plastering-contractor-screen use-case | Done (this wake) |
+| 347 | Research | Research | Research | Keywords + SEO briefs + inventory for plastering-contractor-screen | Done (this wake) |
+| 348 | SEO | Marketing+Eng | Engineering | Next organic/conversion while Owner on GSC/WA/publish | Next |
 
 ## Loop
 
@@ -371,11 +374,11 @@
 3. Update `BACKLOG_100` + this queue  
 4. Stop only at Hard stop table  
 
-## Execution branch (post-#68)
+## Execution branch (post-#69)
 
-- **Closed:** growth `post26`–`post67` / #33 superseded · launch-readiness #34 — do not push.  
-- **Active:** `cursor/auto-queue-growth-post68-11b4` (from `main`; Q342–Q344 joinery; Next Q345).  
-- **Prod redeploy:** Worker `company-api` from `main` `df628bb` (2026-12-06 ~23:44 UTC). Groundworks lander **200**; launch readiness ≥95.
+- **Closed:** growth `post26`–`post68` / #33 superseded · launch-readiness #34 — do not push.  
+- **Active:** `cursor/auto-queue-growth-post69-11b4` (from `main`; Q345–Q347 plastering; Next Q348).  
+- **Prod redeploy:** Worker `company-api` from `main` `9a43d77` (2026-12-06 ~23:46 UTC). Joinery lander **200**; launch readiness ≥95.
 
 ## Blocked for Owner (not in active queue)
 
@@ -384,4 +387,4 @@
 3. **Publish** Dev.to / listings / Show HN (apex UTMs)  
 
 Also: payment enablement · automerge settings.  
-**Done:** merge #26–#32 + #34–#52 + #60–#68 + launch #53–#59 + Worker redeploy. Apex + www live. Readiness ≥95. Ads-secret Owner asks stay out of growth path.
+**Done:** merge #26–#32 + #34–#52 + #60–#69 + launch #53–#59 + Worker redeploy. Apex + www live. Readiness ≥95. Ads-secret Owner asks stay out of growth path.

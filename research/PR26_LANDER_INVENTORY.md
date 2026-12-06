@@ -102,7 +102,8 @@
 | `/use-cases/hvac-contractor-screen` | HVAC contractor register screen (PR #66; live after 2026-12-06 redeploy) |
 | `/use-cases/landscaping-contractor-screen` | Landscaping contractor register screen (PR #67; live after 2026-12-06 redeploy) |
 | `/use-cases/groundworks-contractor-screen` | Groundworks contractor register screen (PR #68; live after 2026-12-06 redeploy) |
-| `/use-cases/joinery-contractor-screen` | Joinery contractor register screen (post-#68 growth PR) |
+| `/use-cases/joinery-contractor-screen` | Joinery contractor register screen (PR #69; live after 2026-12-06 redeploy) |
+| `/use-cases/plastering-contractor-screen` | Plastering contractor register screen (post-#69 growth PR) |
 
 ## Owner verify after redeploy
 

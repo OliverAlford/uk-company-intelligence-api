@@ -14,7 +14,7 @@
 | 4 | **LinkedIn Insight** | `npx wrangler secret put LINKEDIN_PARTNER_ID` (digits) → redeploy | `/status` → `linkedin_insight_configured: true` |
 | 5 | **Publish** | Prefer apex UTMs from paste packs | Live URLs |
 
-**Done:** Launch readiness ≥95 (`/privacy`, `/terms` + footers; tip after #53–#59). Auto growth on `cursor/auto-queue-growth-post68-11b4` (joinery). Confirm WA dashboard hits. Ads secrets optional (out of growth path).
+**Done:** Launch readiness ≥95 (`/privacy`, `/terms` + footers; tip after #53–#59). Auto growth on `cursor/auto-queue-growth-post69-11b4` (plastering). Confirm WA dashboard hits. Ads secrets optional (out of growth path).
 
 ## Paste pack index
 
@@ -107,6 +107,7 @@ curl -sS -o /dev/null -w "%{http_code}\n" https://api.ukcompanyintelligence.com/
 curl -sS -o /dev/null -w "%{http_code}\n" https://api.ukcompanyintelligence.com/use-cases/landscaping-contractor-screen
 curl -sS -o /dev/null -w "%{http_code}\n" https://api.ukcompanyintelligence.com/use-cases/groundworks-contractor-screen
 curl -sS -o /dev/null -w "%{http_code}\n" https://api.ukcompanyintelligence.com/use-cases/joinery-contractor-screen
+curl -sS -o /dev/null -w "%{http_code}\n" https://api.ukcompanyintelligence.com/use-cases/plastering-contractor-screen
 ```
 
-**Verified 2026-12-06 ~23:44 UTC after #68 redeploy:** tip landers incl. groundworks-contractor-screen **200**; monitoring CTA → changes guide; CSP Insights allowed; nav “How it decides” → unique `#verdict`. Joinery path lands when follow-on growth PR merges + redeploy.
+**Verified 2026-12-06 ~23:46 UTC after #69 redeploy:** tip landers incl. joinery-contractor-screen **200**; monitoring CTA → changes guide; CSP Insights allowed; nav “How it decides” → unique `#verdict`. Plastering path lands when follow-on growth PR merges + redeploy.
