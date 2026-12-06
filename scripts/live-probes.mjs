@@ -182,6 +182,7 @@ async function main() {
       "/use-cases/construction-subcontractor-screen",
       "/use-cases/logistics-carrier-vetting",
       "/use-cases/trade-credit-screen",
+      "/use-cases/saas-vendor-risk",
     ];
     for (const sample of samples) {
       const { res } = await get(sample);

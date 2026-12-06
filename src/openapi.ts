@@ -273,6 +273,7 @@ export const OPENAPI_SPEC = {
     "/use-cases/construction-subcontractor-screen": { get: { tags: ["Meta"], operationId: "getUseCaseConstructionSubcontractorScreen", summary: "SEO use-case: construction subcontractor screen", responses: { "200": ok("HTML", { type: "string" }, "text/html") } } },
     "/use-cases/logistics-carrier-vetting": { get: { tags: ["Meta"], operationId: "getUseCaseLogisticsCarrierVetting", summary: "SEO use-case: logistics carrier vetting", responses: { "200": ok("HTML", { type: "string" }, "text/html") } } },
     "/use-cases/trade-credit-screen": { get: { tags: ["Meta"], operationId: "getUseCaseTradeCreditScreen", summary: "SEO use-case: trade credit screen", responses: { "200": ok("HTML", { type: "string" }, "text/html") } } },
+    "/use-cases/saas-vendor-risk": { get: { tags: ["Meta"], operationId: "getUseCaseSaasVendorRisk", summary: "SEO use-case: SaaS vendor risk", responses: { "200": ok("HTML", { type: "string" }, "text/html") } } },
   },
   components: {
     parameters: {

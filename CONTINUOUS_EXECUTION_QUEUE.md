@@ -272,7 +272,10 @@
 | 252 | SEO | Marketing+Eng | Engineering | Next organic/conversion while Owner on GSC/WA/publish | Done (trade-credit-screen use-case + llms; new growth PR) |
 | 253 | QA | QA | QA | a11y + live-probe sample for trade-credit-screen use-case | Done (this wake) |
 | 254 | Research | Research | Research | Keywords + SEO briefs + inventory for trade-credit-screen | Done (this wake) |
-| 255 | SEO | Marketing+Eng | Engineering | Next organic/conversion while Owner on GSC/WA/publish | Next |
+| 255 | SEO | Marketing+Eng | Engineering | Next organic/conversion while Owner on GSC/WA/publish | Done (saas-vendor-risk use-case + llms; new growth PR) |
+| 256 | QA | QA | QA | a11y + live-probe sample for saas-vendor-risk use-case | Done (this wake) |
+| 257 | Research | Research | Research | Keywords + SEO briefs + inventory for saas-vendor-risk | Done (this wake) |
+| 258 | SEO | Marketing+Eng | Engineering | Next organic/conversion while Owner on GSC/WA/publish | Next |
 
 ## Loop
 
@@ -281,19 +284,18 @@
 3. Update `BACKLOG_100` + this queue  
 4. Stop only at Hard stop table  
 
-## Execution branch (post-#29)
+## Execution branch (post-#30)
 
-- **Closed:** `cursor/auto-queue-growth-seo-11b4` (PR #26 merged `d5651ae`) — do not push.  
-- **Closed:** `cursor/auto-queue-growth-post26-11b4` (PR #27 merged `a57cd92`) — do not push.  
-- **Closed:** `cursor/auto-queue-growth-post27-11b4` (PR #29 merged `cced51d`) — do not push.  
-- **Closed fix:** `cursor/fix-monitoring-cta-self-link-11b4` (PR #28 merged `358c16c`).  
-- **Active:** `cursor/auto-queue-growth-post29-11b4` (from `main`; Q252–Q254 trade-credit; Next Q255).
+- **Closed:** `cursor/auto-queue-growth-seo-11b4` (PR #26) · `post26` (#27) · `post27` (#29) · `post29` (#30 merged `908dddd`) — do not push.  
+- **Closed fix:** `cursor/fix-monitoring-cta-self-link-11b4` (PR #28).  
+- **Active:** `cursor/auto-queue-growth-post30-11b4` (from `main`; Q255–Q257 saas-vendor; Next Q258).  
+- **Prod redeploy:** Worker `company-api` version `06f99cc0…` from `main` `908dddd` (2026-12-06 ~22:07 UTC). Tip landers **200**; monitoring CTA → `/guides/uk-company-changes-api`.
 
 ## Blocked for Owner (not in active queue)
 
 1. **GSC** domain verify + submit sitemap  
-2. **WA** `CF_WEB_ANALYTICS_TOKEN` + **redeploy** Worker `company-api` from `main` (lands #26/#27/#29 landers + #28 CTA + beacon)  
+2. **WA** `CF_WEB_ANALYTICS_TOKEN` (beacon still optional; code redeploy done without new secret)  
 3. **Publish** Dev.to / listings / Show HN (apex UTMs)  
 
 Also: payment enablement · automerge settings.  
-**Done:** merge PR #26 + #27 + #28 + #29. Apex + www live (www→apex 301); zone WA collecting; HTML beacon still needs secret + redeploy.
+**Done:** merge #26–#30 + Worker redeploy of `main` landers/#28 CTA. Apex + www live.
