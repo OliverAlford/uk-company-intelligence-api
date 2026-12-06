@@ -353,7 +353,10 @@
 | 333 | SEO | Marketing+Eng | Engineering | Next organic/conversion while Owner on GSC/WA/publish | Done (hvac-contractor-screen use-case + llms; new growth PR) |
 | 334 | QA | QA | QA | a11y + live-probe sample for hvac-contractor-screen use-case | Done (this wake) |
 | 335 | Research | Research | Research | Keywords + SEO briefs + inventory for hvac-contractor-screen | Done (this wake) |
-| 336 | SEO | Marketing+Eng | Engineering | Next organic/conversion while Owner on GSC/WA/publish | Next |
+| 336 | SEO | Marketing+Eng | Engineering | Next organic/conversion while Owner on GSC/WA/publish | Done (landscaping-contractor-screen use-case + llms; new growth PR) |
+| 337 | QA | QA | QA | a11y + live-probe sample for landscaping-contractor-screen use-case | Done (this wake) |
+| 338 | Research | Research | Research | Keywords + SEO briefs + inventory for landscaping-contractor-screen | Done (this wake) |
+| 339 | SEO | Marketing+Eng | Engineering | Next organic/conversion while Owner on GSC/WA/publish | Next |
 
 ## Loop
 
@@ -362,11 +365,11 @@
 3. Update `BACKLOG_100` + this queue  
 4. Stop only at Hard stop table  
 
-## Execution branch (post-#65)
+## Execution branch (post-#66)
 
-- **Closed:** growth `post26`–`post64` / #33 superseded · launch-readiness #34 — do not push.  
-- **Active:** `cursor/auto-queue-growth-post65-11b4` (from `main`; Q333–Q335 hvac; Next Q336).  
-- **Prod redeploy:** Worker `company-api` from `main` `f915bbc` (2026-12-06 ~23:40 UTC). Glazing lander **200**; launch readiness ≥95.
+- **Closed:** growth `post26`–`post65` / #33 superseded · launch-readiness #34 — do not push.  
+- **Active:** `cursor/auto-queue-growth-post66-11b4` (from `main`; Q336–Q338 landscaping; Next Q339).  
+- **Prod redeploy:** Worker `company-api` from `main` `75341dc` (2026-12-06 ~23:42 UTC). HVAC lander **200**; launch readiness ≥95.
 
 ## Blocked for Owner (not in active queue)
 
@@ -375,4 +378,4 @@
 3. **Publish** Dev.to / listings / Show HN (apex UTMs)  
 
 Also: payment enablement · automerge settings.  
-**Done:** merge #26–#32 + #34–#52 + #60–#65 + launch #53–#59 + Worker redeploy. Apex + www live. Readiness ≥95. Ads-secret Owner asks stay out of growth path.
+**Done:** merge #26–#32 + #34–#52 + #60–#66 + launch #53–#59 + Worker redeploy. Apex + www live. Readiness ≥95. Ads-secret Owner asks stay out of growth path.
