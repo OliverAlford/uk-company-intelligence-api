@@ -110,6 +110,7 @@
 | 102 | plumbing contractor uk company screen api | plumbing | Commercial | `/use-cases/plumbing-contractor-screen` |
 | 103 | scaffolding contractor uk company screen api | scaffolding | Commercial | `/use-cases/scaffolding-contractor-screen` |
 | 104 | roofing contractor uk company screen api | roofing | Commercial | `/use-cases/roofing-contractor-screen` |
+| 105 | fire protection contractor uk company screen api | fire-protection | Commercial | `/use-cases/fire-protection-contractor-screen` |
 
 ## Next Research actions
 1. Manual SERP spot-check wave-3 keywords after GSC impressions appear  
