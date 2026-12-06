@@ -4,7 +4,7 @@ export const APP_JS = String.raw`(function(){
 "use strict";
 var F=document.getElementById("try-form"),I=document.getElementById("q"),B=document.getElementById("go"),
 M=document.getElementById("message"),R=document.getElementById("results"),L=document.getElementById("results-list"),
-V=document.getElementById("verdict");
+V=document.getElementById("demo-result");
 function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=String(x);return e}
 function set(id,v){document.getElementById(id).textContent=v==null?"":String(v)}
 function clr(n){while(n.firstChild)n.removeChild(n.firstChild)}
@@ -64,15 +64,10 @@ async function check(n){
     var since=new Date();since.setFullYear(since.getFullYear()-1);
     var sinceStr=since.toISOString().slice(0,10);
     links.appendChild(link("/v1/company/changes?number="+encodeURIComponent(c.company_number)+"&since="+sinceStr,"Changes (1y)"));
+    links.appendChild(link("/use-cases/uk-company-monitoring-api","Monitor next"));
     links.appendChild(link("/openapi.json","OpenAPI"));
-    links.appendChild(link("/guides/uk-company-filing-changes-api","Monitor next"));
-    links.appendChild(link("/guides/ai-agent-uk-company-check","Agent guide"));
     links.appendChild(link("/guides/free-uk-company-api","Free API guide"));
-    links.appendChild(link("/guides/uk-company-insolvency-check","Insolvency guide"));
-    links.appendChild(link("/guides/liquidation-never-low-risk","Never Low rule"));
-    links.appendChild(link("/guides/uk-company-compare-api","Compare API"));
-    links.appendChild(link("/guides/uk-company-watchlist-api","Watchlist API"));
-    links.appendChild(link("/guides/uk-company-search-api","Search guide"));
+    links.appendChild(link("/guides/ai-agent-uk-company-check","Agent guide"));
     links.appendChild(link("/company/"+encodeURIComponent(c.company_number),"Company page"));
     if(d.sources&&/^https:\/\/find-and-update\.company-information\.service\.gov\.uk\//.test(d.sources.register_page))
       links.appendChild(link(d.sources.register_page,"Companies House register"));

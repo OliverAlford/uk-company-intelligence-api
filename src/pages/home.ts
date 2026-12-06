@@ -52,6 +52,8 @@ export const HOME_HTML = `<!DOCTYPE html>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>UK Company Intelligence: counterparty risk verdicts for AI agents</title>
 <meta name="description" content="One API call turns the Companies House register into a counterparty verdict with evidence-linked flags. Built for AI agents and automated workflows.">
+<link rel="canonical" href="https://ukcompanyintelligence.com/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="alternate" type="text/plain" href="/llms.txt" title="llms.txt">
 <link rel="alternate" type="application/json" href="/openapi.json" title="OpenAPI">
 <style>
@@ -73,7 +75,8 @@ nav a{margin-left:18px;color:var(--muted);text-decoration:none;font-size:15px}na
 section{padding:54px 0}section h2{font-size:28px;letter-spacing:-.02em;margin:0 0 8px}section p.sub{color:var(--muted);margin:0 0 26px;max-width:760px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px}
 .grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}.grid2>*{min-width:0}.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-@media(max-width:820px){.grid2,.grid3{grid-template-columns:1fr}.hero h1{font-size:34px}}
+@media(max-width:820px){.grid2,.grid3{grid-template-columns:1fr}.hero h1{font-size:34px}nav a{margin-left:12px;font-size:14px}}
+.table-scroll{width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
 form.try{display:flex;gap:10px;flex-wrap:wrap}form.try input{flex:1;min-width:220px;padding:13px 14px;border:1px solid var(--line);border-radius:10px;font-size:16px}
 form.try button{padding:13px 20px;border:0;border-radius:10px;background:var(--brand);color:#fff;font-weight:600;font-size:16px;cursor:pointer}
 form.try button:disabled{opacity:.6;cursor:wait}
@@ -145,7 +148,7 @@ footer{border-top:1px solid var(--line);background:#fff;padding:28px 0;color:var
     <p id="message" role="status" aria-live="polite"></p>
     <div id="results" hidden><ul id="results-list"></ul></div>
 
-    <div class="verdict" id="verdict" aria-live="polite">
+    <div class="verdict" id="demo-result" aria-live="polite">
       <div class="vhead">
         <div><h3 id="v-name"></h3><div class="meta" id="v-meta"></div></div>
         <span class="badge" id="v-badge"></span>
@@ -217,7 +220,7 @@ footer{border-top:1px solid var(--line);background:#fff;padding:28px 0;color:var
           <tr><td><code>/health</code>, <code>/decision</code>, <code>/report</code></td><td>Same <code>assess()</code> brain; kept for existing callers</td></tr>
           <tr><td><code>/summary</code>, <code>/filings</code>, <code>/officers</code>, <code>/psc</code></td><td>Closer to a Companies House proxy — use only when you need raw slices</td></tr>
         </table>
-        <p class="links" style="margin-top:14px"><a href="/openapi.json">OpenAPI 3.1</a><a href="/llms.txt">llms.txt</a><a href="/sitemap.xml">Sitemap</a><a href="/metrics">Usage metrics</a></p>
+        <p class="links" style="margin-top:14px"><a href="/openapi.json">OpenAPI 3.1</a><a href="/llms.txt">llms.txt</a><a href="/sitemap.xml">Sitemap</a><a href="/guides/free-uk-company-api">Free API guide</a></p>
       </div>
       <h3>Give it to your agent as a tool</h3>
       <pre>${esc(TOOL_DEF)}</pre>
@@ -245,6 +248,7 @@ footer{border-top:1px solid var(--line);background:#fff;padding:28px 0;color:var
 <section id="verdict" style="background:#fff;border-top:1px solid var(--line)"><div class="wrap">
   <h2>How the verdict works</h2>
   <p class="sub">Every endpoint uses one assessment function, so <code>/compare</code>, <code>/bulk</code>, <code>/health</code>, <code>/decision</code>, <code>/report</code> and <code>/v1/company/risk</code> never disagree.</p>
+  <div class="table-scroll">
   <table>
     <tr><th>Concern</th><th>When</th><th>Action</th></tr>
     <tr><td><span class="badge c-low">low</span></td><td>Active company, no medium-or-worse findings in the data examined</td><td><code>standard_checks</code></td></tr>
@@ -253,7 +257,9 @@ footer{border-top:1px solid var(--line);background:#fff;padding:28px 0;color:var
     <tr><td><span class="badge c-severe">severe</span></td><td>In liquidation, administration or receivership, a strike-off proposal, or a compulsory strike-off notice</td><td><code>escalate</code></td></tr>
     <tr><td><span class="badge c-not_trading">not_trading</span></td><td>Dissolved or closed: not scored, because filing rules no longer apply</td><td><code>escalate</code></td></tr>
   </table>
+  </div>
   <p class="note" style="margin-top:18px">A company that is not active on the register is never rated Low risk or Proceed. Its compliance score is <code>null</code> (not assessed) rather than a misleading number.</p>
+  <p class="links" style="margin-top:18px"><a href="#try">Try the live demo</a><a href="/openapi.json">OpenAPI</a><a href="/guides/free-uk-company-api">Free API guide</a></p>
 </div></section>
 </main>
 

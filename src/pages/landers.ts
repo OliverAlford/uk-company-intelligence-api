@@ -5,6 +5,16 @@
 export const MONITORING_LANDER_PATH = "/use-cases/uk-company-monitoring-api";
 /** When already on the monitoring lander, send "Monitor with changes" to the changes API guide. */
 export const CHANGES_GUIDE_PATH = "/guides/uk-company-changes-api";
+/** Escape hatch when already on the changes guide (avoids monitoring ↔ changes ping-pong). */
+export const FILING_CHANGES_GUIDE_PATH = "/guides/uk-company-filing-changes-api";
+export const BRAND_CANONICAL_ORIGIN = "https://ukcompanyintelligence.com";
+
+/** Secondary "Monitor with changes" href — never self, never a 2-hop loop. */
+export function secondaryMonitorHref(path: string): string {
+  if (path === MONITORING_LANDER_PATH) return CHANGES_GUIDE_PATH;
+  if (path === CHANGES_GUIDE_PATH) return FILING_CHANGES_GUIDE_PATH;
+  return MONITORING_LANDER_PATH;
+}
 
 const RELATED_LINKS: ReadonlyArray<{ href: string; label: string }> = [
   { href: "/guides/companies-house-risk-api", label: "Risk API guide" },
@@ -17,8 +27,7 @@ const RELATED_LINKS: ReadonlyArray<{ href: string; label: string }> = [
 
 function page(opts: { path: string; title: string; description: string; h1: string; body: string }): string {
   const { path, title, description, h1, body } = opts;
-  // Avoid a no-op secondary CTA when this page *is* the monitoring lander.
-  const monitorHref = path === MONITORING_LANDER_PATH ? CHANGES_GUIDE_PATH : MONITORING_LANDER_PATH;
+  const monitorHref = secondaryMonitorHref(path);
   const related = RELATED_LINKS.filter((r) => r.href !== path)
     .map(
       (r) =>
@@ -32,7 +41,8 @@ function page(opts: { path: string; title: string; description: string; h1: stri
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${title}</title>
 <meta name="description" content="${description}">
-<link rel="canonical" href="${path}">
+<link rel="canonical" href="${BRAND_CANONICAL_ORIGIN}${path}">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <meta name="robots" content="index,follow">
 <style>
 :root{--ink:#0f1b2d;--muted:#55657a;--line:#dde4ee;--bg:#f6f8fb;--brand:#1d4ed8}

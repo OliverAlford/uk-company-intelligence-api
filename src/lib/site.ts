@@ -60,11 +60,12 @@ export function withOptionalWaBeacon(html: string, token: string | undefined): s
   return html.slice(0, idx) + snippet + html.slice(idx);
 }
 
-export function htmlCspWithOptionalWa(token: string | undefined): string {
-  const base =
-    "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'";
-  const t = typeof token === "string" ? token.trim() : "";
-  if (!t) return base;
+/**
+ * HTML CSP for product pages.
+ * Always allow Cloudflare Web Analytics hosts: the zone may inject
+ * `beacon.min.js` even when `CF_WEB_ANALYTICS_TOKEN` is unset on the Worker.
+ */
+export function htmlCspWithOptionalWa(_token?: string): string {
   return (
     "default-src 'self'; script-src 'self' https://static.cloudflareinsights.com; " +
     "style-src 'self' 'unsafe-inline'; img-src 'self' data:; " +

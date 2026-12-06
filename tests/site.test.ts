@@ -35,7 +35,14 @@ describe("site helpers", () => {
     const withTok = withOptionalWaBeacon(html, "abc_TOKEN-1");
     expect(withTok).toContain("cloudflareinsights.com/beacon.min.js");
     expect(withTok).toContain("abc_TOKEN-1");
-    expect(htmlCspWithOptionalWa("abc_TOKEN-1")).toContain("static.cloudflareinsights.com");
+  });
+
+  it("HTML CSP always allows Cloudflare Insights (zone or Worker beacon)", () => {
+    for (const token of [undefined, "", "abc_TOKEN-1"]) {
+      const csp = htmlCspWithOptionalWa(token);
+      expect(csp).toContain("static.cloudflareinsights.com");
+      expect(csp).toContain("cloudflareinsights.com");
+    }
   });
 });
 
