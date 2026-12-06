@@ -101,6 +101,7 @@
 | 93 | charity grantee uk company screen api | charity | Commercial | `/use-cases/charity-grantee-screen` |
 | 94 | waste management contractor uk company screen api | waste | Commercial | `/use-cases/waste-management-contractor` |
 | 95 | it msp vendor uk company screen api | it-msp | Commercial | `/use-cases/it-msp-vendor` |
+| 96 | accounting practice uk company screen api | accounting | Commercial | `/use-cases/accounting-practice-screen` |
 
 ## Next Research actions
 1. Manual SERP spot-check wave-3 keywords after GSC impressions appear  
