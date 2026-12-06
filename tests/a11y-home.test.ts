@@ -28,5 +28,7 @@ describe("homepage accessibility smoke", () => {
     expect(HOME_HTML).toContain('href="/use-cases/agent-tools">Agent tools</a>');
     expect(HOME_HTML).toContain('href="/guides/uk-company-filing-changes-api"');
     expect(HOME_HTML).toContain('href="/sitemap.xml">All pages</a>');
+    expect(HOME_HTML).toContain('href="/privacy">Privacy Policy</a>');
+    expect(HOME_HTML).toContain('href="/terms">Terms of Service</a>');
   });
 });

@@ -241,4 +241,12 @@ describe("lander accessibility smoke", () => {
       expect(openapiPaths.has(path), `missing OpenAPI path for ${path}`).toBe(true);
     }
   });
+
+  it("every lander footer links Privacy and Terms", () => {
+    for (const path of paths) {
+      const html = LANDERS[path]!;
+      expect(html, path).toContain('href="/privacy"');
+      expect(html, path).toContain('href="/terms"');
+    }
+  });
 });
