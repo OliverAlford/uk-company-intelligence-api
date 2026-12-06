@@ -200,6 +200,7 @@ async function main() {
       "/use-cases/legal-practice-screen",
       "/use-cases/security-guarding-contractor",
       "/use-cases/catering-supplier-screen",
+      "/use-cases/pest-control-contractor",
     ];
     for (const sample of samples) {
       const { res } = await get(sample);
