@@ -87,7 +87,8 @@
 | `/use-cases/charity-grantee-screen` | Charity grantee register screen (PR #44; live after 2026-12-06 redeploy) |
 | `/use-cases/waste-management-contractor` | Waste management contractor register screen (PR #45; live after 2026-12-06 redeploy) |
 | `/use-cases/it-msp-vendor` | IT MSP vendor register screen (PR #46; live after 2026-12-06 redeploy) |
-| `/use-cases/accounting-practice-screen` | Accounting practice register screen (post-#46 growth PR) |
+| `/use-cases/accounting-practice-screen` | Accounting practice register screen (PR #47; live after 2026-12-06 redeploy) |
+| `/use-cases/legal-practice-screen` | Legal practice register screen (post-#47 growth PR) |
 
 ## Owner verify after redeploy
 
