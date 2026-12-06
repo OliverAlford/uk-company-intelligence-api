@@ -1575,6 +1575,20 @@ export const LANDERS: Record<string, string> = {
 <li>Not affiliated with Companies House. Free during beta.</li>
 </ul>`,
   }),
+  "/use-cases/pest-control-contractor": page({
+    path: "/use-cases/pest-control-contractor",
+    title: "Pest control contractor UK company screen API | UK Company Intelligence",
+    description:
+      "Screen UK pest control contractors on Companies House before contract award — status, insolvency and filing risk, then poll for changes.",
+    h1: "Pest control contractor register screens",
+    body: `<ul>
+<li>Gate contractor award with <code>GET /v1/company/risk?number=…</code> — not-active and insolvency-history companies never score Low.</li>
+<li>Bundle <a href="/guides/uk-company-red-flags-api">red flags</a>, <a href="/guides/uk-company-status-check-api">status</a>, and <a href="/guides/uk-company-charges-api">charges</a> for the contractor pack.</li>
+<li>After award, poll <a href="/guides/uk-company-changes-api"><code>/v1/company/changes</code></a> for insolvency steps, charges and office moves.</li>
+<li>Related: <a href="/use-cases/facilities-management-vendor">facilities management</a>, <a href="/use-cases/cleaning-contractor-screen">cleaning contractor</a>. Honest limits: register/filing only — not BPCA membership, pesticide licences, or site treatment SLAs.</li>
+<li>Not affiliated with Companies House. Free during beta.</li>
+</ul>`,
+  }),
 };
 
 export const SITEMAP_XML = `<?xml version="1.0" encoding="UTF-8"?>

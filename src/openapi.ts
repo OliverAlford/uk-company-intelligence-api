@@ -291,6 +291,7 @@ export const OPENAPI_SPEC = {
     "/use-cases/legal-practice-screen": { get: { tags: ["Meta"], operationId: "getUseCaseLegalPracticeScreen", summary: "SEO use-case: legal practice screen", responses: { "200": ok("HTML", { type: "string" }, "text/html") } } },
     "/use-cases/security-guarding-contractor": { get: { tags: ["Meta"], operationId: "getUseCaseSecurityGuardingContractor", summary: "SEO use-case: security guarding contractor", responses: { "200": ok("HTML", { type: "string" }, "text/html") } } },
     "/use-cases/catering-supplier-screen": { get: { tags: ["Meta"], operationId: "getUseCaseCateringSupplierScreen", summary: "SEO use-case: catering supplier screen", responses: { "200": ok("HTML", { type: "string" }, "text/html") } } },
+    "/use-cases/pest-control-contractor": { get: { tags: ["Meta"], operationId: "getUseCasePestControlContractor", summary: "SEO use-case: pest control contractor", responses: { "200": ok("HTML", { type: "string" }, "text/html") } } },
   },
   components: {
     parameters: {

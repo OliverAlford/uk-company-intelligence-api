@@ -12,7 +12,7 @@
 | 2 | **WA secret (optional)** | `npx wrangler secret put CF_WEB_ANALYTICS_TOKEN` then redeploy if beacon still missing | View-source shows `beacon.min.js` |
 | 3 | **Publish** | Prefer apex UTMs from paste packs | Live URLs |
 
-**Done:** PRs #26–#32 + #34–#49 merged. Worker `company-api` redeployed from `main` `cf92d0e` (2026-12-06 ~23:00 UTC). Security lander **200**; CSP Insights allowed. Auto continues on `cursor/auto-queue-growth-post49-11b4`. Confirm WA dashboard hits.
+**Done:** PRs #26–#32 + #34–#50 merged. Worker `company-api` redeployed from `main` `ff255c1` (2026-12-06 ~23:03 UTC). Catering lander **200**; CSP Insights allowed. Auto continues on `cursor/auto-queue-growth-post50-11b4`. Confirm WA dashboard hits.
 
 ## Paste pack index
 

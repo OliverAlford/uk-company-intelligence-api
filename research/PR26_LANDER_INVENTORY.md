@@ -90,7 +90,8 @@
 | `/use-cases/accounting-practice-screen` | Accounting practice register screen (PR #47; live after 2026-12-06 redeploy) |
 | `/use-cases/legal-practice-screen` | Legal practice register screen (PR #48; live after 2026-12-06 redeploy) |
 | `/use-cases/security-guarding-contractor` | Security guarding contractor register screen (PR #49; live after 2026-12-06 redeploy) |
-| `/use-cases/catering-supplier-screen` | Catering supplier register screen (post-#49 growth PR) |
+| `/use-cases/catering-supplier-screen` | Catering supplier register screen (PR #50; live after 2026-12-06 redeploy) |
+| `/use-cases/pest-control-contractor` | Pest control contractor register screen (post-#50 growth PR) |
 
 ## Owner verify after redeploy
 
