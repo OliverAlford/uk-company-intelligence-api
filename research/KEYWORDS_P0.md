@@ -96,6 +96,7 @@
 | 88 | healthcare supplier uk company screen api | healthcare | Commercial | `/use-cases/healthcare-supplier-screen` |
 | 89 | education supplier uk company screen api | education | Commercial | `/use-cases/education-supplier-screen` |
 | 90 | energy supplier uk company screen api | energy | Commercial | `/use-cases/energy-supplier-screen` |
+| 91 | cleaning contractor uk company screen api | cleaning | Commercial | `/use-cases/cleaning-contractor-screen` |
 
 ## Next Research actions
 1. Manual SERP spot-check wave-3 keywords after GSC impressions appear  
