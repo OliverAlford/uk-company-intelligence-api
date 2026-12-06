@@ -932,6 +932,20 @@ export const LANDERS: Record<string, string> = {
 <li>Not a credit score. Not affiliated with Companies House. Free during beta.</li>
 </ul>`,
   }),
+  "/guides/uk-company-report-api": page({
+    path: "/guides/uk-company-report-api",
+    title: "UK company report API | UK Company Intelligence",
+    description:
+      "One-call UK company report: verdict, assessment, flags, alerts, deadlines, recent filings, directors and PSCs — same assess() honesty rules.",
+    h1: "Combined UK company report for agents",
+    body: `<ul>
+<li><code>GET /report?number=…</code> bundles verdict, assessment, flags, alerts, deadlines, recent filings, directors and PSCs.</li>
+<li>Same scoring brain as <code>/v1/company/risk</code> — not-active companies are never Low or Proceed.</li>
+<li>Prefer risk when you only need concern/action + coverage; use report for a richer one-shot dossier.</li>
+<li>Related: <a href="/guides/uk-company-health-api">health</a>, <a href="/guides/uk-company-decision-api">decision</a>, <a href="/guides/uk-psc-check-limits">PSC limits</a>.</li>
+<li>Not a credit score. Not affiliated with Companies House. Free during beta.</li>
+</ul>`,
+  }),
 };
 
 export const SITEMAP_XML = `<?xml version="1.0" encoding="UTF-8"?>

@@ -47,6 +47,7 @@
 | `/guides/uk-company-alerts-api` | current alerts / strike-off + insolvency filings |
 | `/guides/uk-company-filing-history-api` | recent filing-history items (/filings) |
 | `/guides/uk-company-health-api` | filing-compliance health (/health) |
+| `/guides/uk-company-report-api` | combined report (/report) |
 
 ## Owner verify after redeploy
 

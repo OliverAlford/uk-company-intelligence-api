@@ -194,7 +194,10 @@
 | 174 | SEO | Marketing+Eng | Engineering | Next organic/conversion while Owner on GSC/WA/publish | Done (health lander + llms) |
 | 175 | QA | QA | QA | a11y + live-probe sample for health lander | Done (this wake) |
 | 176 | Research | Research | Research | Keywords + SEO briefs + inventory for health | Done (this wake) |
-| 177 | SEO | Marketing+Eng | Engineering | Next organic/conversion while Owner on GSC/WA/publish | Next |
+| 177 | SEO | Marketing+Eng | Engineering | Next organic/conversion while Owner on GSC/WA/publish | Done (report lander + llms) |
+| 178 | QA | QA | QA | a11y + live-probe sample for report lander | Done (this wake) |
+| 179 | Research | Research | Research | Keywords + SEO briefs + inventory for report | Done (this wake) |
+| 180 | SEO | Marketing+Eng | Engineering | Next organic/conversion while Owner on GSC/WA/publish | Next |
 
 ## Loop
 
