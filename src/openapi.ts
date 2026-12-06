@@ -280,6 +280,7 @@ export const OPENAPI_SPEC = {
     "/use-cases/hospitality-supplier-screen": { get: { tags: ["Meta"], operationId: "getUseCaseHospitalitySupplierScreen", summary: "SEO use-case: hospitality supplier screen", responses: { "200": ok("HTML", { type: "string" }, "text/html") } } },
     "/use-cases/facilities-management-vendor": { get: { tags: ["Meta"], operationId: "getUseCaseFacilitiesManagementVendor", summary: "SEO use-case: facilities management vendor", responses: { "200": ok("HTML", { type: "string" }, "text/html") } } },
     "/use-cases/healthcare-supplier-screen": { get: { tags: ["Meta"], operationId: "getUseCaseHealthcareSupplierScreen", summary: "SEO use-case: healthcare supplier screen", responses: { "200": ok("HTML", { type: "string" }, "text/html") } } },
+    "/use-cases/education-supplier-screen": { get: { tags: ["Meta"], operationId: "getUseCaseEducationSupplierScreen", summary: "SEO use-case: education supplier screen", responses: { "200": ok("HTML", { type: "string" }, "text/html") } } },
   },
   components: {
     parameters: {

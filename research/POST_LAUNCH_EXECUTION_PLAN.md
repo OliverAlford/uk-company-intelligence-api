@@ -5,8 +5,8 @@
 **Deploy:** Succeeded (Worker `company-api`)  
 **Apex/www:** **Live** (www → 301 apex) — verified 4 Dec 2026 ~16:00 UTC  
 **Priority lock (Owner order):** GSC → WA secret + redeploy `company-api` → publish → organic → conversion  
-**PR #26–#32 + #34–#38:** **Merged** (tip `9d25233`). **Worker redeploy:** **Done** 2026-12-06 ~22:35 UTC (`company-api`); facilities lander 200; launch CSP/nav/canonicals live.  
-**Auto growth:** `cursor/auto-queue-growth-post38-11b4` from updated `main` (do not push closed post26–post37 branches)
+**PR #26–#32 + #34–#39:** **Merged** (tip `c3ef564`). **Worker redeploy:** **Done** 2026-12-06 ~22:37 UTC (`company-api`); healthcare lander 200; launch CSP/nav/canonicals live.  
+**Auto growth:** `cursor/auto-queue-growth-post39-11b4` from updated `main` (do not push closed post26–post38 branches)
 
 ---
 
@@ -17,7 +17,7 @@
 | ~~1~~ | ~~Apex + www~~ | ~~Attach custom domains~~ | **Done** | Apex/www **200**; www→apex 301 |
 | ~~Merge #26~~ | ~~Growth landers~~ | ~~Merge PR #26~~ | **Done** (`d5651ae`) | On `main` |
 | **1** | Search Console | Domain property + sitemap | Google Search Console → add `ukcompanyintelligence.com` (DNS TXT) → submit `https://ukcompanyintelligence.com/sitemap.xml` (also api. sitemap OK) | Property verified; sitemap **Success** |
-| ~~**2**~~ | ~~WA + redeploy~~ | ~~Deploy `main`~~ | **Done** (code redeploy 2026-12-06 ~22:35 UTC after #38; confirm WA dashboard hits; optional Worker token) | Tip landers incl. facilities **200**; CSP allows Insights; CTA → changes guide |
+| ~~**2**~~ | ~~WA + redeploy~~ | ~~Deploy `main`~~ | **Done** (code redeploy 2026-12-06 ~22:37 UTC after #39; confirm WA dashboard hits; optional Worker token) | Tip landers incl. healthcare **200**; CSP allows Insights; CTA → changes guide |
 | **3** | Publish acquisition | Go-live posts/listings | Prefer apex CTAs: [`marketing/DEVTO_ARTICLE_DRAFT.md`](../marketing/DEVTO_ARTICLE_DRAFT.md) + [`marketing/ACQUISITION_PASTE_PACKS.md`](../marketing/ACQUISITION_PASTE_PACKS.md) + Show HN | Live URL + UTM hits |
 | **4** | Organic (Owner part) | After GSC | Weekly GSC; approve further listing/HN go | Impressions/clicks rising |
 | **5** | Conversion (Owner part) | Optional | Share WA top pages so Auto can tune CTAs | One conversion fix per week from WA |

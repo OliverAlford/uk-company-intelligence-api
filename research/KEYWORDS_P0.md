@@ -94,6 +94,7 @@
 | 86 | hospitality supplier uk company screen api | hospitality | Commercial | `/use-cases/hospitality-supplier-screen` |
 | 87 | facilities management vendor uk company screen api | facilities | Commercial | `/use-cases/facilities-management-vendor` |
 | 88 | healthcare supplier uk company screen api | healthcare | Commercial | `/use-cases/healthcare-supplier-screen` |
+| 89 | education supplier uk company screen api | education | Commercial | `/use-cases/education-supplier-screen` |
 
 ## Next Research actions
 1. Manual SERP spot-check wave-3 keywords after GSC impressions appear  
