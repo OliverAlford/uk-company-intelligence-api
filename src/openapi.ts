@@ -266,6 +266,7 @@ export const OPENAPI_SPEC = {
     "/use-cases/procurement-vendor-screening": { get: { tags: ["Meta"], operationId: "getUseCaseProcurementVendorScreening", summary: "SEO use-case: procurement vendor screening", responses: { "200": ok("HTML", { type: "string" }, "text/html") } } },
     "/use-cases/insurance-underwriting-screen": { get: { tags: ["Meta"], operationId: "getUseCaseInsuranceUnderwritingScreen", summary: "SEO use-case: insurance underwriting screen", responses: { "200": ok("HTML", { type: "string" }, "text/html") } } },
     "/use-cases/property-landlord-company-check": { get: { tags: ["Meta"], operationId: "getUseCasePropertyLandlordCompanyCheck", summary: "SEO use-case: property landlord company check", responses: { "200": ok("HTML", { type: "string" }, "text/html") } } },
+    "/use-cases/legal-entity-verification": { get: { tags: ["Meta"], operationId: "getUseCaseLegalEntityVerification", summary: "SEO use-case: UK legal entity verification", responses: { "200": ok("HTML", { type: "string" }, "text/html") } } },
   },
   components: {
     parameters: {

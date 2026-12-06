@@ -80,6 +80,7 @@
 | 72 | procurement vendor screening uk company api | procurement | Commercial | `/use-cases/procurement-vendor-screening` |
 | 73 | insurance underwriting uk company screen api | insurance | Commercial | `/use-cases/insurance-underwriting-screen` |
 | 74 | property landlord uk company check api | property | Commercial | `/use-cases/property-landlord-company-check` |
+| 75 | uk legal entity verification api | product | Transactional | `/use-cases/legal-entity-verification` |
 
 ## Next Research actions
 1. Manual SERP spot-check wave-3 keywords after GSC impressions appear  

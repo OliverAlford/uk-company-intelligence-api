@@ -1198,6 +1198,20 @@ export const LANDERS: Record<string, string> = {
 <li>Not affiliated with Companies House. Free during beta.</li>
 </ul>`,
   }),
+  "/use-cases/legal-entity-verification": page({
+    path: "/use-cases/legal-entity-verification",
+    title: "UK legal entity verification API | UK Company Intelligence",
+    description:
+      "Verify a UK legal entity against Companies House — name, status, incorporation and risk verdict for contracts and agent workflows.",
+    h1: "Legal entity verification for agents",
+    body: `<ul>
+<li>Resolve identity with <a href="/guides/uk-company-search-api"><code>/search</code></a> then <a href="/guides/uk-company-summary-api"><code>/summary</code></a>.</li>
+<li>Gate with <code>GET /v1/company/risk?number=…</code> — not-active companies are never Low or Proceed.</li>
+<li>Enrich with <a href="/guides/uk-company-officers-api">officers</a>, <a href="/guides/uk-company-psc-api">PSC</a>, and <a href="/guides/uk-company-decision-api">decision</a> for review packs.</li>
+<li>Honest limits: register/filing verification only — not identity proofing of natural persons or sanctions screening.</li>
+<li>Not affiliated with Companies House. Free during beta.</li>
+</ul>`,
+  }),
 };
 
 export const SITEMAP_XML = `<?xml version="1.0" encoding="UTF-8"?>

@@ -66,6 +66,7 @@
 | `/use-cases/procurement-vendor-screening` | procurement shortlist + post-award poll |
 | `/use-cases/insurance-underwriting-screen` | pre-bind register screen |
 | `/use-cases/property-landlord-company-check` | corporate landlord lease gate |
+| `/use-cases/legal-entity-verification` | search → summary → risk gate |
 
 ## Owner verify after redeploy
 
