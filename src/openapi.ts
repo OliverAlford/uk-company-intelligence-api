@@ -285,6 +285,7 @@ export const OPENAPI_SPEC = {
     "/use-cases/cleaning-contractor-screen": { get: { tags: ["Meta"], operationId: "getUseCaseCleaningContractorScreen", summary: "SEO use-case: cleaning contractor screen", responses: { "200": ok("HTML", { type: "string" }, "text/html") } } },
     "/use-cases/manufacturing-supplier-screen": { get: { tags: ["Meta"], operationId: "getUseCaseManufacturingSupplierScreen", summary: "SEO use-case: manufacturing supplier screen", responses: { "200": ok("HTML", { type: "string" }, "text/html") } } },
     "/use-cases/charity-grantee-screen": { get: { tags: ["Meta"], operationId: "getUseCaseCharityGranteeScreen", summary: "SEO use-case: charity grantee screen", responses: { "200": ok("HTML", { type: "string" }, "text/html") } } },
+    "/use-cases/waste-management-contractor": { get: { tags: ["Meta"], operationId: "getUseCaseWasteManagementContractor", summary: "SEO use-case: waste management contractor", responses: { "200": ok("HTML", { type: "string" }, "text/html") } } },
   },
   components: {
     parameters: {

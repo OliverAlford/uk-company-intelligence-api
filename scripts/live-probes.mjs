@@ -194,6 +194,7 @@ async function main() {
       "/use-cases/cleaning-contractor-screen",
       "/use-cases/manufacturing-supplier-screen",
       "/use-cases/charity-grantee-screen",
+      "/use-cases/waste-management-contractor",
     ];
     for (const sample of samples) {
       const { res } = await get(sample);
