@@ -63,6 +63,7 @@ curl -sS -o /dev/null -w "%{http_code}\n" https://api.ukcompanyintelligence.com/
 curl -sS -o /dev/null -w "%{http_code}\n" https://api.ukcompanyintelligence.com/guides/uk-company-page-api
 curl -sS -o /dev/null -w "%{http_code}\n" https://api.ukcompanyintelligence.com/guides/uk-company-changes-api
 curl -sS -o /dev/null -w "%{http_code}\n" https://api.ukcompanyintelligence.com/use-cases/fintech-kyb-onboarding
+curl -sS -o /dev/null -w "%{http_code}\n" https://api.ukcompanyintelligence.com/use-cases/marketplace-seller-vetting
 ```
 
-Expect `200` on all twenty-eight.
+Expect `200` on all twenty-nine.

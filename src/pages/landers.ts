@@ -1142,6 +1142,20 @@ export const LANDERS: Record<string, string> = {
 <li>Not affiliated with Companies House. Free during beta.</li>
 </ul>`,
   }),
+  "/use-cases/marketplace-seller-vetting": page({
+    path: "/use-cases/marketplace-seller-vetting",
+    title: "Marketplace seller vetting with UK company risk API | UK Company Intelligence",
+    description:
+      "Screen UK marketplace sellers on Companies House register status and filing risk before activation — then monitor with change polls.",
+    h1: "Marketplace seller vetting",
+    body: `<ul>
+<li>Gate new sellers with <code>GET /v1/company/risk?number=…</code> — dissolved, strike-off and insolvency never score Low.</li>
+<li>Batch candidates with <a href="/guides/uk-company-bulk-csv-api"><code>/bulk-csv</code></a> or <a href="/guides/uk-company-watchlist-api"><code>/watchlist</code></a> for ops review.</li>
+<li>After activation, poll <a href="/guides/uk-company-changes-api"><code>/v1/company/changes</code></a> for status and filing events.</li>
+<li>Related: <a href="/use-cases/supplier-vetting">supplier vetting</a>. Honest limits: register/filing only — not credit or fulfilment risk.</li>
+<li>Not affiliated with Companies House. Free during beta.</li>
+</ul>`,
+  }),
 };
 
 export const SITEMAP_XML = `<?xml version="1.0" encoding="UTF-8"?>

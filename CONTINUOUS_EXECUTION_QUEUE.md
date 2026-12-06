@@ -239,7 +239,10 @@
 | 219 | SEO | Marketing+Eng | Engineering | Next organic/conversion while Owner on GSC/WA/publish | Done (fintech-kyb use-case + llms) |
 | 220 | QA | QA | QA | a11y + live-probe sample for fintech-kyb use-case | Done (this wake) |
 | 221 | Research | Research | Research | Keywords + SEO briefs + inventory for fintech-kyb | Done (this wake) |
-| 222 | SEO | Marketing+Eng | Engineering | Next organic/conversion while Owner on GSC/WA/publish | Next |
+| 222 | SEO | Marketing+Eng | Engineering | Next organic/conversion while Owner on GSC/WA/publish | Done (marketplace-seller use-case + llms) |
+| 223 | QA | QA | QA | a11y + live-probe sample for marketplace-seller use-case | Done (this wake) |
+| 224 | Research | Research | Research | Keywords + SEO briefs + inventory for marketplace-seller | Done (this wake) |
+| 225 | SEO | Marketing+Eng | Engineering | Next organic/conversion while Owner on GSC/WA/publish | Next |
 
 ## Loop
 

@@ -62,6 +62,7 @@
 | `/guides/uk-company-page-api` | /company-page HTML + /company/{number} |
 | `/guides/uk-company-changes-api` | /v1/company/changes digest |
 | `/use-cases/fintech-kyb-onboarding` | fintech/payments KYB gate flow |
+| `/use-cases/marketplace-seller-vetting` | marketplace seller activation gate |
 
 ## Owner verify after redeploy
 

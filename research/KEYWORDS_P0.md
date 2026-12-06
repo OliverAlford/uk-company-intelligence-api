@@ -76,6 +76,7 @@
 | 68 | uk company html page api | product | Transactional | `/guides/uk-company-page-api` |
 | 69 | uk company changes api | product | Transactional | `/guides/uk-company-changes-api` |
 | 70 | fintech kyb onboarding uk company api | fintech | Commercial | `/use-cases/fintech-kyb-onboarding` |
+| 71 | marketplace seller vetting uk company api | marketplace | Commercial | `/use-cases/marketplace-seller-vetting` |
 
 ## Next Research actions
 1. Manual SERP spot-check wave-3 keywords after GSC impressions appear  
