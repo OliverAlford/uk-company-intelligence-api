@@ -83,3 +83,4 @@ Each page: one H1, one promise, CTA to risk/changes, honesty footer, host-agnost
 | 64 | Company PSC API | `/guides/uk-company-psc-api` | uk company psc api | Shipped (this PR) |
 | 65 | Company directors API | `/guides/uk-company-directors-api` | uk company directors api | Shipped (this PR) |
 | 66 | Watchlist CSV API | `/guides/uk-company-watchlist-csv-api` | uk company watchlist csv api | Shipped (this PR) |
+| 67 | Watchlist report API | `/guides/uk-company-watchlist-report-api` | uk company watchlist report api | Shipped (this PR) |

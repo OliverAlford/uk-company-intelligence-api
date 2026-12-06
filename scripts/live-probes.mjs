@@ -167,6 +167,7 @@ async function main() {
       "/guides/uk-company-psc-api",
       "/guides/uk-company-directors-api",
       "/guides/uk-company-watchlist-csv-api",
+      "/guides/uk-company-watchlist-report-api",
     ];
     for (const sample of samples) {
       const { res } = await get(sample);
