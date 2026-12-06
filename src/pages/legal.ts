@@ -37,12 +37,12 @@ footer{margin-top:40px;padding-top:18px;border-top:1px solid var(--line);font-fa
 </head>
 <body>
 <div class="wrap">
-<nav aria-label="Primary"><a href="/">Home</a><a href="/privacy">Privacy</a><a href="/openapi.json">OpenAPI</a></nav>
+<nav aria-label="Primary"><a href="/">Home</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="/openapi.json">OpenAPI</a></nav>
 <h1>${h1}</h1>
 <p class="lead">${description}</p>
 <p class="updated">Last updated: 6 December 2026 (Europe/London).</p>
 ${body}
-<footer>UK Company Intelligence · <a href="/privacy">Privacy</a> · Not affiliated with Companies House. This page is informational and not legal advice.</footer>
+<footer>UK Company Intelligence · <a href="/privacy">Privacy</a> · <a href="/terms">Terms</a> · Not affiliated with Companies House. This page is informational and not legal advice.</footer>
 </div>
 </body>
 </html>`;
@@ -84,7 +84,43 @@ export const PRIVACY_HTML = legalPage({
 <p>If you are in the UK/EEA and believe we process personal data about you beyond public company officer names returned by Companies House, contact us to exercise applicable rights (access, erasure, objection) where they apply.</p>`,
 });
 
+export const TERMS_HTML = legalPage({
+  path: "/terms",
+  title: "Terms of Service | UK Company Intelligence",
+  description:
+    "Terms for using the UK Company Intelligence free beta API and website — honest scope, no credit score, no payments yet.",
+  h1: "Terms of Service",
+  body: `<h2>Agreement</h2>
+<p>By using ukcompanyintelligence.com, api.ukcompanyintelligence.com, or the documented API endpoints, you agree to these Terms for the free beta. If you do not agree, do not use the service.</p>
+<h2>What the service is</h2>
+<p>We provide register and filing-compliance signals derived from Companies House public data, including concern/action verdicts and related JSON/HTML helpers. The service is free during beta.</p>
+<h2>What the service is not</h2>
+<ul>
+<li>Not a credit score, credit reference, solvency assessment, or financial advice.</li>
+<li>Not affiliated with, endorsed by, or connected to Companies House beyond use of public data under the Open Government Licence.</li>
+<li>Not a complete KYB/AML stack — coverage lists what was and was not checked.</li>
+<li>Payments, wallets, and x402 are not implemented; do not send payment headers.</li>
+</ul>
+<h2>Acceptable use</h2>
+<ul>
+<li>Use the API and pages lawfully and in line with Companies House and Open Government Licence terms.</li>
+<li>Do not attempt to disrupt the service, scrape in a way that harms availability, or misrepresent our verdicts as credit decisions.</li>
+<li>Do not claim affiliation with Companies House when redistributing outputs.</li>
+</ul>
+<h2>Availability and changes</h2>
+<p>Beta software may change, break, or be withdrawn without notice. We may rate-limit or block abusive traffic. Upstream Companies House outages can cause errors.</p>
+<h2>Disclaimer of warranties</h2>
+<p>The service is provided “as is” without warranties of any kind, express or implied, including fitness for a particular purpose and non-infringement. You are responsible for how you use verdicts in your workflows.</p>
+<h2>Limitation of liability</h2>
+<p>To the maximum extent permitted by law, we are not liable for indirect, incidental, special, consequential, or punitive damages, or for lost profits, data, or business, arising from use of the service. Our aggregate liability for claims relating to the beta is limited to £0 because the service is free.</p>
+<h2>Privacy</h2>
+<p>See the <a href="/privacy">Privacy Policy</a>.</p>
+<h2>Contact</h2>
+<p>Operator contact channels are listed on <a href="https://ukcompanyintelligence.com/">ukcompanyintelligence.com</a>.</p>`,
+});
+
 /** Paths served as legal HTML (also appear in sitemap). */
 export const LEGAL_PAGES: Record<string, string> = {
   "/privacy": PRIVACY_HTML,
+  "/terms": TERMS_HTML,
 };
