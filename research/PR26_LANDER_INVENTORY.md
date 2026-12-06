@@ -48,6 +48,7 @@
 | `/guides/uk-company-filing-history-api` | recent filing-history items (/filings) |
 | `/guides/uk-company-health-api` | filing-compliance health (/health) |
 | `/guides/uk-company-report-api` | combined report (/report) |
+| `/guides/uk-company-officers-api` | officers + directors list endpoints |
 
 ## Owner verify after redeploy
 

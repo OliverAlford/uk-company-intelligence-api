@@ -946,6 +946,20 @@ export const LANDERS: Record<string, string> = {
 <li>Not a credit score. Not affiliated with Companies House. Free during beta.</li>
 </ul>`,
   }),
+  "/guides/uk-company-officers-api": page({
+    path: "/guides/uk-company-officers-api",
+    title: "UK company officers API | UK Company Intelligence",
+    description:
+      "List UK company officers from Companies House for agents — paginated officers, or current/resigned directors — then gate with risk.",
+    h1: "Officers and directors for UK companies",
+    body: `<ul>
+<li><code>GET /officers?number=…</code> returns paginated officer records; <code>GET /directors?number=…</code> returns current and resigned directors from the first 100 officers.</li>
+<li>For appointment/resignation monitoring prefer <a href="/guides/uk-officer-appointment-api">officer appointment</a> and <a href="/guides/uk-company-director-changes-api">director changes</a> guides with <code>/v1/company/changes</code>.</li>
+<li>Officer lists alone are not a risk verdict — call <code>GET /v1/company/risk?number=…</code> for concern/action + evidence.</li>
+<li>Honest limits: not a cross-company director network or sanctions screen.</li>
+<li>Not affiliated with Companies House. Free during beta.</li>
+</ul>`,
+  }),
 };
 
 export const SITEMAP_XML = `<?xml version="1.0" encoding="UTF-8"?>

@@ -73,3 +73,4 @@ Each page: one H1, one promise, CTA to risk/changes, honesty footer, host-agnost
 | 54 | Filing history API | `/guides/uk-company-filing-history-api` | uk company filing history api | Shipped (this PR) |
 | 55 | Health / filing compliance API | `/guides/uk-company-health-api` | uk company health api | Shipped (this PR) |
 | 56 | Combined report API | `/guides/uk-company-report-api` | uk company report api | Shipped (this PR) |
+| 57 | Officers / directors API | `/guides/uk-company-officers-api` | uk company officers api | Shipped (this PR) |
