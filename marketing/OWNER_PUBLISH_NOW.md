@@ -12,7 +12,7 @@
 | 2 | **WA secret (optional)** | `npx wrangler secret put CF_WEB_ANALYTICS_TOKEN` then redeploy if beacon still missing | View-source shows `beacon.min.js` |
 | 3 | **Publish** | Prefer apex UTMs from paste packs | Live URLs |
 
-**Done:** PRs #26–#32 + #34–#37 merged. Worker `company-api` redeployed from `main` `1c8030b` (2026-12-06 ~22:32 UTC). Hospitality lander **200**; CSP Insights allowed. Auto continues on `cursor/auto-queue-growth-post37-11b4`. Confirm WA dashboard hits.
+**Done:** PRs #26–#32 + #34–#38 merged. Worker `company-api` redeployed from `main` `9d25233` (2026-12-06 ~22:35 UTC). Facilities lander **200**; CSP Insights allowed. Auto continues on `cursor/auto-queue-growth-post38-11b4`. Confirm WA dashboard hits.
 
 ## Paste pack index
 
@@ -81,6 +81,7 @@ curl -sS -o /dev/null -w "%{http_code}\n" https://api.ukcompanyintelligence.com/
 curl -sS -o /dev/null -w "%{http_code}\n" https://api.ukcompanyintelligence.com/use-cases/franchisee-company-check
 curl -sS -o /dev/null -w "%{http_code}\n" https://api.ukcompanyintelligence.com/use-cases/hospitality-supplier-screen
 curl -sS -o /dev/null -w "%{http_code}\n" https://api.ukcompanyintelligence.com/use-cases/facilities-management-vendor
+curl -sS -o /dev/null -w "%{http_code}\n" https://api.ukcompanyintelligence.com/use-cases/healthcare-supplier-screen
 ```
 
-**Verified 2026-12-06 ~22:32 UTC after #37 redeploy:** tip landers incl. hospitality-supplier-screen **200**; monitoring CTA → changes guide; CSP Insights allowed; nav “How it decides” → unique `#verdict`. Facilities path lands when follow-on growth PR merges + redeploy.
+**Verified 2026-12-06 ~22:35 UTC after #38 redeploy:** tip landers incl. facilities-management-vendor **200**; monitoring CTA → changes guide; CSP Insights allowed; nav “How it decides” → unique `#verdict`. Healthcare path lands when follow-on growth PR merges + redeploy.
