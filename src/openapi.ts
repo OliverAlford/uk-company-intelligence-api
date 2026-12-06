@@ -276,6 +276,7 @@ export const OPENAPI_SPEC = {
     "/use-cases/saas-vendor-risk": { get: { tags: ["Meta"], operationId: "getUseCaseSaasVendorRisk", summary: "SEO use-case: SaaS vendor risk", responses: { "200": ok("HTML", { type: "string" }, "text/html") } } },
     "/use-cases/recruitment-agency-vetting": { get: { tags: ["Meta"], operationId: "getUseCaseRecruitmentAgencyVetting", summary: "SEO use-case: recruitment agency vetting", responses: { "200": ok("HTML", { type: "string" }, "text/html") } } },
     "/use-cases/ecommerce-merchant-vetting": { get: { tags: ["Meta"], operationId: "getUseCaseEcommerceMerchantVetting", summary: "SEO use-case: ecommerce merchant vetting", responses: { "200": ok("HTML", { type: "string" }, "text/html") } } },
+    "/use-cases/franchisee-company-check": { get: { tags: ["Meta"], operationId: "getUseCaseFranchiseeCompanyCheck", summary: "SEO use-case: franchisee company check", responses: { "200": ok("HTML", { type: "string" }, "text/html") } } },
   },
   components: {
     parameters: {

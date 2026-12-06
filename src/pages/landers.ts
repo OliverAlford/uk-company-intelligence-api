@@ -1365,6 +1365,20 @@ export const LANDERS: Record<string, string> = {
 <li>Not affiliated with Companies House. Free during beta.</li>
 </ul>`,
   }),
+  "/use-cases/franchisee-company-check": page({
+    path: "/use-cases/franchisee-company-check",
+    title: "Franchisee UK company check API | UK Company Intelligence",
+    description:
+      "Screen UK franchisee companies on Companies House before awarding a territory — status, insolvency and filing risk, then poll for changes.",
+    h1: "Franchisee register company checks",
+    body: `<ul>
+<li>Gate franchise awards with <code>GET /v1/company/risk?number=…</code> — not-active and insolvency-history companies never score Low.</li>
+<li>Bundle <a href="/guides/uk-company-red-flags-api">red flags</a>, <a href="/guides/uk-company-officers-api">officers</a>, and <a href="/guides/uk-company-report-api">report</a> for the franchise pack.</li>
+<li>After open, poll <a href="/guides/uk-company-changes-api"><code>/v1/company/changes</code></a> for insolvency steps, charges and office moves.</li>
+<li>Related: <a href="/use-cases/lending-counterparty-screen">lending screen</a>, <a href="/use-cases/legal-entity-verification">legal entity verification</a>. Honest limits: register/filing only — not franchise disclosure docs, personal guarantees, or unit P&amp;L.</li>
+<li>Not affiliated with Companies House. Free during beta.</li>
+</ul>`,
+  }),
 };
 
 export const SITEMAP_XML = `<?xml version="1.0" encoding="UTF-8"?>
