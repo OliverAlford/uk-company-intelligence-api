@@ -1170,6 +1170,20 @@ export const LANDERS: Record<string, string> = {
 <li>Not affiliated with Companies House. Free during beta.</li>
 </ul>`,
   }),
+  "/use-cases/insurance-underwriting-screen": page({
+    path: "/use-cases/insurance-underwriting-screen",
+    title: "Insurance underwriting UK company screen API | UK Company Intelligence",
+    description:
+      "Pre-bind UK company register screens for insurance underwriting — status, insolvency and filing signals with honest coverage limits.",
+    h1: "Insurance underwriting register screens",
+    body: `<ul>
+<li>Call <code>GET /v1/company/risk?number=…</code> before bind — not-active and insolvency-history companies never score Low.</li>
+<li>Attach evidence via <a href="/guides/uk-company-red-flags-api">red flags</a>, <a href="/guides/uk-company-filing-history-api">filings</a>, and <a href="/guides/uk-company-report-api">report</a>.</li>
+<li>Revisit mid-term with <a href="/guides/uk-company-changes-api"><code>/v1/company/changes</code></a> polls.</li>
+<li>Honest limits: register/filing only — not loss history, credit scores, or actuarial pricing.</li>
+<li>Not affiliated with Companies House. Free during beta.</li>
+</ul>`,
+  }),
 };
 
 export const SITEMAP_XML = `<?xml version="1.0" encoding="UTF-8"?>

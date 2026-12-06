@@ -78,6 +78,7 @@
 | 70 | fintech kyb onboarding uk company api | fintech | Commercial | `/use-cases/fintech-kyb-onboarding` |
 | 71 | marketplace seller vetting uk company api | marketplace | Commercial | `/use-cases/marketplace-seller-vetting` |
 | 72 | procurement vendor screening uk company api | procurement | Commercial | `/use-cases/procurement-vendor-screening` |
+| 73 | insurance underwriting uk company screen api | insurance | Commercial | `/use-cases/insurance-underwriting-screen` |
 
 ## Next Research actions
 1. Manual SERP spot-check wave-3 keywords after GSC impressions appear  

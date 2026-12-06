@@ -64,6 +64,7 @@
 | `/use-cases/fintech-kyb-onboarding` | fintech/payments KYB gate flow |
 | `/use-cases/marketplace-seller-vetting` | marketplace seller activation gate |
 | `/use-cases/procurement-vendor-screening` | procurement shortlist + post-award poll |
+| `/use-cases/insurance-underwriting-screen` | pre-bind register screen |
 
 ## Owner verify after redeploy
 

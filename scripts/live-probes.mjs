@@ -173,6 +173,7 @@ async function main() {
       "/use-cases/fintech-kyb-onboarding",
       "/use-cases/marketplace-seller-vetting",
       "/use-cases/procurement-vendor-screening",
+      "/use-cases/insurance-underwriting-screen",
     ];
     for (const sample of samples) {
       const { res } = await get(sample);

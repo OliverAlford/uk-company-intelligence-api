@@ -245,7 +245,10 @@
 | 225 | SEO | Marketing+Eng | Engineering | Next organic/conversion while Owner on GSC/WA/publish | Done (procurement-vendor use-case + llms) |
 | 226 | QA | QA | QA | a11y + live-probe sample for procurement-vendor use-case | Done (this wake) |
 | 227 | Research | Research | Research | Keywords + SEO briefs + inventory for procurement-vendor | Done (this wake) |
-| 228 | SEO | Marketing+Eng | Engineering | Next organic/conversion while Owner on GSC/WA/publish | Next |
+| 228 | SEO | Marketing+Eng | Engineering | Next organic/conversion while Owner on GSC/WA/publish | Done (insurance-underwriting use-case + llms) |
+| 229 | QA | QA | QA | a11y + live-probe sample for insurance-underwriting use-case | Done (this wake) |
+| 230 | Research | Research | Research | Keywords + SEO briefs + inventory for insurance-underwriting | Done (this wake) |
+| 231 | SEO | Marketing+Eng | Engineering | Next organic/conversion while Owner on GSC/WA/publish | Next |
 
 ## Loop
 
