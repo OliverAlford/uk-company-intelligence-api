@@ -1,8 +1,30 @@
 // Host-agnostic SEO landing pages. Paths only — no final domain assumed.
 // Target: first 10 Marketing-ready landers; CTAs to /v1/company/risk (+ changes).
 
+/** Shared secondary CTA target for non-monitoring landers. */
+export const MONITORING_LANDER_PATH = "/use-cases/uk-company-monitoring-api";
+/** When already on the monitoring lander, send "Monitor with changes" to the changes API guide. */
+export const CHANGES_GUIDE_PATH = "/guides/uk-company-changes-api";
+
+const RELATED_LINKS: ReadonlyArray<{ href: string; label: string }> = [
+  { href: "/guides/companies-house-risk-api", label: "Risk API guide" },
+  { href: "/guides/uk-company-filing-changes-api", label: "Filing changes" },
+  { href: "/guides/free-uk-company-api", label: "Free API" },
+  { href: "/guides/liquidation-never-low-risk", label: "Never Low" },
+  { href: "/compare/companies-house-raw-vs-verdict", label: "Raw vs verdict" },
+  { href: "/guides/ai-agent-uk-company-check", label: "AI agents" },
+];
+
 function page(opts: { path: string; title: string; description: string; h1: string; body: string }): string {
   const { path, title, description, h1, body } = opts;
+  // Avoid a no-op secondary CTA when this page *is* the monitoring lander.
+  const monitorHref = path === MONITORING_LANDER_PATH ? CHANGES_GUIDE_PATH : MONITORING_LANDER_PATH;
+  const related = RELATED_LINKS.filter((r) => r.href !== path)
+    .map(
+      (r) =>
+        `<a href="${r.href}" style="margin-left:10px;color:var(--brand);text-decoration:none">${r.label}</a>`,
+    )
+    .join("");
   return `<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -35,17 +57,12 @@ footer{margin-top:40px;padding-top:18px;border-top:1px solid var(--line);font-fa
 ${body}
 <p class="cta-row" style="margin-top:28px" role="group" aria-label="Primary actions">
 <a class="cta" href="/#try">Try a risk check</a>
-<a class="cta secondary" href="/use-cases/uk-company-monitoring-api">Monitor with changes</a>
+<a class="cta secondary" href="${monitorHref}">Monitor with changes</a>
 <a class="cta tertiary" href="/openapi.json">OpenAPI</a>
 </p>
 <nav class="related" aria-label="Related pages" style="margin-top:22px;font-family:system-ui,sans-serif;font-size:14px;color:var(--muted)">
 <strong style="color:var(--ink)">Related</strong>
-<a href="/guides/companies-house-risk-api" style="margin-left:10px;color:var(--brand);text-decoration:none">Risk API guide</a>
-<a href="/guides/uk-company-filing-changes-api" style="margin-left:10px;color:var(--brand);text-decoration:none">Filing changes</a>
-<a href="/guides/free-uk-company-api" style="margin-left:10px;color:var(--brand);text-decoration:none">Free API</a>
-<a href="/guides/liquidation-never-low-risk" style="margin-left:10px;color:var(--brand);text-decoration:none">Never Low</a>
-<a href="/compare/companies-house-raw-vs-verdict" style="margin-left:10px;color:var(--brand);text-decoration:none">Raw vs verdict</a>
-<a href="/guides/ai-agent-uk-company-check" style="margin-left:10px;color:var(--brand);text-decoration:none">AI agents</a>
+${related}
 </nav>
 <footer>Contains public sector information from Companies House licensed under the <a href="https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/">Open Government Licence v3.0</a>. Not affiliated with Companies House. Register and filing-compliance signals only; not a credit score and not financial advice. Free during beta — no payment protocol is implemented yet.</footer>
 </div>

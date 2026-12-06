@@ -19,6 +19,7 @@ Callers can notice:
 | Related-page nav on every SEO lander | Internal linking for SEO + conversion |
 | Demo verdict links: changes JSON + OpenAPI + monitor guide | Post-demo conversion to integrate/monitor |
 | Lander dual CTAs (risk + changes monitoring) | Clearer conversion path on SEO pages |
+| Monitoring lander secondary CTA → changes guide (not self) | Fix no-op “Monitor with changes” on `/use-cases/uk-company-monitoring-api`; related chrome skips current path |
 | Host-aware OpenAPI / llms / sitemap / homepage curl | Request `Host` becomes the advertised base |
 | Documented production server | `https://api.ukcompanyintelligence.com` (custom domain live) |
 | Optional `CF_WEB_ANALYTICS_TOKEN` HTML beacon + CSP | Visitor analytics when Owner sets the secret; no-op without |
