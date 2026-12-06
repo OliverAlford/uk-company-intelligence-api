@@ -1,6 +1,10 @@
 // Lander accessibility + conversion invariants (all SEO pages).
 import { describe, expect, it } from "vitest";
-import { LANDERS } from "../src/pages/landers";
+import {
+  CHANGES_GUIDE_PATH,
+  LANDERS,
+  MONITORING_LANDER_PATH,
+} from "../src/pages/landers";
 import { OPENAPI_SPEC } from "../src/openapi";
 
 describe("lander accessibility smoke", () => {
@@ -21,11 +25,34 @@ describe("lander accessibility smoke", () => {
       expect(html, path).toContain("Try a risk check");
       expect(html, path).toContain('href="/#try"');
       expect(html, path).toContain("Monitor with changes");
-      expect(html, path).toContain('href="/use-cases/uk-company-monitoring-api"');
+      const monitorHref =
+        path === MONITORING_LANDER_PATH ? CHANGES_GUIDE_PATH : MONITORING_LANDER_PATH;
+      expect(html, path).toContain(`href="${monitorHref}"`);
       expect(html, path).toContain('href="/openapi.json"');
       expect(html, path).toMatch(/aria-label="Related pages"/);
       expect(html, path).toContain("Not affiliated with Companies House");
       expect(html, path).toContain("not a credit score");
+    }
+  });
+
+  it("CTA and related chrome never self-reference the current lander path", () => {
+    for (const path of paths) {
+      const html = LANDERS[path]!;
+      const ctaBlock = html.match(
+        /aria-label="Primary actions">([\s\S]*?)<\/p>/,
+      )?.[1];
+      expect(ctaBlock, path).toBeTruthy();
+      const ctaHrefs = [...ctaBlock!.matchAll(/href="([^"]+)"/g)].map((m) => m[1]);
+      for (const href of ctaHrefs) {
+        // Ignore hash-only home anchors like /#try — path comparison is pathname.
+        const pathname = href.split("#")[0] || "/";
+        expect(pathname, `${path} CTA ${href}`).not.toBe(path);
+      }
+      const relatedBlock = html.match(
+        /aria-label="Related pages"[^>]*>([\s\S]*?)<\/nav>/,
+      )?.[1];
+      expect(relatedBlock, path).toBeTruthy();
+      expect(relatedBlock, path).not.toContain(`href="${path}"`);
     }
   });
 
