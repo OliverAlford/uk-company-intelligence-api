@@ -9,10 +9,10 @@
 | # | Action | Exact next step | Done when |
 |---|---|---|---|
 | 1 | **GSC** | Domain property `ukcompanyintelligence.com` + TXT · submit `https://ukcompanyintelligence.com/sitemap.xml` | Verified + sitemap Success |
-| 2 | **WA + redeploy** | `npx wrangler secret put CF_WEB_ANALYTICS_TOKEN` then deploy Worker `company-api` from `main` (lands #26 landers + #28 CTA fix + HTML beacon) | View-source shows `beacon.min.js`; inventory curls 200; monitoring CTA no longer self-links |
+| 2 | **WA + redeploy** | `npx wrangler secret put CF_WEB_ANALYTICS_TOKEN` then deploy Worker `company-api` from `main` (lands #26/#27 landers + #28 CTA + HTML beacon) | View-source shows `beacon.min.js`; inventory curls 200; monitoring CTA no longer self-links |
 | 3 | **Publish** | Prefer apex UTMs from paste packs | Live URLs |
 
-**Done:** PR #26 merged (`d5651ae`, UCI-32). PR #28 CTA fix merged (`358c16c`, UCI-39). Auto growth continues on PR #27 (`cursor/auto-queue-growth-post26-11b4`). Live still needs Owner redeploy for #26 landers + #28 CTA.
+**Done:** PR #26 (`d5651ae`, UCI-32). PR #27 (`a57cd92`, tip `effff93`, UCI-38). PR #28 CTA (`358c16c`, UCI-39). Auto no longer pushes `cursor/auto-queue-growth-post26-11b4`; continues on `cursor/auto-queue-growth-post27-11b4`. Live still needs Owner redeploy for #26/#27 landers + #28 CTA.
 
 ## Paste pack index
 
@@ -76,4 +76,4 @@ curl -sS -o /dev/null -w "%{http_code}\n" https://api.ukcompanyintelligence.com/
 curl -sS -o /dev/null -w "%{http_code}\n" https://api.ukcompanyintelligence.com/use-cases/logistics-carrier-vetting
 ```
 
-Expect `200` on all #26 tip paths after redeploy. Lending / construction / logistics paths land when PR #27 merges + redeploy. After #28 redeploy, `/use-cases/uk-company-monitoring-api` secondary CTA should point at `/guides/uk-company-changes-api` (not self).
+Expect `200` on #26/#27 tip paths after redeploy (lending + construction on `main`; logistics on follow-on growth PR until that merges). After #28 redeploy, `/use-cases/uk-company-monitoring-api` secondary CTA → `/guides/uk-company-changes-api` (not self).

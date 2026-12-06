@@ -278,17 +278,18 @@
 3. Update `BACKLOG_100` + this queue  
 4. Stop only at Hard stop table  
 
-## Execution branch (post-#26)
+## Execution branch (post-#27)
 
 - **Closed:** `cursor/auto-queue-growth-seo-11b4` (PR #26 merged `d5651ae`) — do not push.  
-- **Closed fix:** `cursor/fix-monitoring-cta-self-link-11b4` (PR #28 merged `358c16c`) — CTA self-link fix on `main`.  
-- **Active:** `cursor/auto-queue-growth-post26-11b4` (PR #27; restacked onto `main` incl #28; Next Q252).
+- **Closed:** `cursor/auto-queue-growth-post26-11b4` (PR #27 merged `a57cd92`, tip was `effff93`) — do not push (`96621bb` logistics was post-merge on closed branch; carried to post27).  
+- **Closed fix:** `cursor/fix-monitoring-cta-self-link-11b4` (PR #28 merged `358c16c`).  
+- **Active:** `cursor/auto-queue-growth-post27-11b4` (from `main`; Q249–Q251 logistics; Next Q252).
 
 ## Blocked for Owner (not in active queue)
 
 1. **GSC** domain verify + submit sitemap  
-2. **WA** `CF_WEB_ANALYTICS_TOKEN` + **redeploy** Worker `company-api` from `main` (lands #26 landers + #28 CTA fix + beacon)  
+2. **WA** `CF_WEB_ANALYTICS_TOKEN` + **redeploy** Worker `company-api` from `main` (lands #26/#27 landers + #28 CTA + beacon)  
 3. **Publish** Dev.to / listings / Show HN (apex UTMs)  
 
 Also: payment enablement · automerge settings.  
-**Done:** merge PR #26 + PR #28. Apex + www live (www→apex 301); zone WA collecting; HTML beacon still needs secret + redeploy.
+**Done:** merge PR #26 + #27 + #28. Apex + www live (www→apex 301); zone WA collecting; HTML beacon still needs secret + redeploy.
