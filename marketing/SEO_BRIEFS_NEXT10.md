@@ -106,4 +106,5 @@ Each page: one H1, one promise, CTA to risk/changes, honesty footer, host-agnost
 | 87 | Facilities management vendor | `/use-cases/facilities-management-vendor` | facilities management vendor uk company screen api | Shipped (PR #38) |
 | 88 | Healthcare supplier screen | `/use-cases/healthcare-supplier-screen` | healthcare supplier uk company screen api | Shipped (PR #39) |
 | 89 | Education supplier screen | `/use-cases/education-supplier-screen` | education supplier uk company screen api | Shipped (PR #40) |
-| 90 | Energy supplier screen | `/use-cases/energy-supplier-screen` | energy supplier uk company screen api | Shipped (this PR) |
+| 90 | Energy supplier screen | `/use-cases/energy-supplier-screen` | energy supplier uk company screen api | Shipped (PR #41) |
+| 91 | Cleaning contractor screen | `/use-cases/cleaning-contractor-screen` | cleaning contractor uk company screen api | Shipped (this PR) |
