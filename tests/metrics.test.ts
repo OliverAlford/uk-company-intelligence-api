@@ -53,5 +53,10 @@ describe("GET /status", () => {
     expect(body.ok).toBe(true);
     expect(body.payments_enabled).toBe(false);
     expect(body.service).toBe("uk-company-intelligence-api");
+    expect(body.measurement).toEqual({
+      wa_beacon_configured: false,
+      google_ads_configured: false,
+      linkedin_insight_configured: false,
+    });
   });
 });

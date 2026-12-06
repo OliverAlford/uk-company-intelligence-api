@@ -9,10 +9,12 @@
 | # | Action | Exact next step | Done when |
 |---|---|---|---|
 | 1 | **GSC** | Domain property `ukcompanyintelligence.com` + TXT · submit `https://ukcompanyintelligence.com/sitemap.xml` | Verified + sitemap Success |
-| 2 | **WA secret (optional)** | `npx wrangler secret put CF_WEB_ANALYTICS_TOKEN` then redeploy if beacon still missing | View-source shows `beacon.min.js` |
-| 3 | **Publish** | Prefer apex UTMs from paste packs | Live URLs |
+| 2 | **WA secret** | Create WA site token → `npx wrangler secret put CF_WEB_ANALYTICS_TOKEN` → redeploy `company-api` | `GET /status` → `measurement.wa_beacon_configured: true` + view-source `beacon.min.js` |
+| 3 | **Google Ads ID** | `npx wrangler secret put GOOGLE_ADS_ID` (`AW-…`) · optional `GOOGLE_ADS_CONVERSION_LABEL` → redeploy | `/status` → `google_ads_configured: true` |
+| 4 | **LinkedIn Insight** | `npx wrangler secret put LINKEDIN_PARTNER_ID` (digits) → redeploy | `/status` → `linkedin_insight_configured: true` |
+| 5 | **Publish** | Prefer apex UTMs from paste packs | Live URLs |
 
-**Done:** PRs #26–#32 + #34–#50 merged. Worker `company-api` redeployed from `main` `ff255c1` (2026-12-06 ~23:03 UTC). Catering lander **200**; CSP Insights allowed. Auto continues on `cursor/auto-queue-growth-post50-11b4`. Confirm WA dashboard hits.
+**Done:** Launch legal pages live (`/privacy`, `/terms` + footers). Ads tag **code** live (secrets Owner). Tip `main` after #53–#58. Confirm WA dashboard hits + set secrets above for 95+ readiness.
 
 ## Paste pack index
 
