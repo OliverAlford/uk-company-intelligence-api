@@ -209,7 +209,10 @@
 | 189 | SEO | Marketing+Eng | Engineering | Next organic/conversion while Owner on GSC/WA/publish | Done (analysis lander + llms) |
 | 190 | QA | QA | QA | a11y + live-probe sample for analysis lander | Done (this wake) |
 | 191 | Research | Research | Research | Keywords + SEO briefs + inventory for analysis | Done (this wake) |
-| 192 | SEO | Marketing+Eng | Engineering | Next organic/conversion while Owner on GSC/WA/publish | Next |
+| 192 | SEO | Marketing+Eng | Engineering | Next organic/conversion while Owner on GSC/WA/publish | Done (strengths lander + llms) |
+| 193 | QA | QA | QA | a11y + live-probe sample for strengths lander | Done (this wake) |
+| 194 | Research | Research | Research | Keywords + SEO briefs + inventory for strengths | Done (this wake) |
+| 195 | SEO | Marketing+Eng | Engineering | Next organic/conversion while Owner on GSC/WA/publish | Next |
 
 ## Loop
 

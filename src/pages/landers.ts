@@ -1002,6 +1002,20 @@ export const LANDERS: Record<string, string> = {
 <li>Not a credit score. Not affiliated with Companies House. Free during beta.</li>
 </ul>`,
   }),
+  "/guides/uk-company-strengths-api": page({
+    path: "/guides/uk-company-strengths-api",
+    title: "UK company strengths API | UK Company Intelligence",
+    description:
+      "Positive register findings for active UK companies — strengths only when the company is active; pair with risk for the full verdict.",
+    h1: "Strengths from the UK company register",
+    body: `<ul>
+<li><code>GET /strengths?number=…</code> returns positive findings. Only produced for companies active on the register.</li>
+<li>Not-active companies do not get strengths — use <code>/v1/company/risk</code> (and <a href="/guides/uk-company-not-active-check">not-active</a>) for those gates.</li>
+<li>Pair with <a href="/guides/uk-company-red-flags-api">red flags</a> or <a href="/guides/uk-company-decision-api">decision</a> when you need both sides.</li>
+<li>Honest limits: register/filing signals only — not creditworthiness or financial strength.</li>
+<li>Not affiliated with Companies House. Free during beta.</li>
+</ul>`,
+  }),
 };
 
 export const SITEMAP_XML = `<?xml version="1.0" encoding="UTF-8"?>

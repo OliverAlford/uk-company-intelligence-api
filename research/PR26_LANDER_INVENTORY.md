@@ -52,6 +52,7 @@
 | `/guides/uk-company-timeline-api` | incorporation / PSC / officer / filing timeline |
 | `/guides/uk-company-summary-api` | profile summary (/summary) |
 | `/guides/uk-company-analysis-api` | health + plain-English analysis (/analysis) |
+| `/guides/uk-company-strengths-api` | positive findings for active companies (/strengths) |
 
 ## Owner verify after redeploy
 
