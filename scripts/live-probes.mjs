@@ -202,6 +202,7 @@ async function main() {
       "/use-cases/catering-supplier-screen",
       "/use-cases/pest-control-contractor",
       "/use-cases/electrical-contractor-screen",
+      "/use-cases/plumbing-contractor-screen",
       "/privacy",
       "/terms",
     ];
