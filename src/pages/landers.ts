@@ -1128,6 +1128,20 @@ export const LANDERS: Record<string, string> = {
 <li>Not affiliated with Companies House. Free during beta.</li>
 </ul>`,
   }),
+  "/use-cases/fintech-kyb-onboarding": page({
+    path: "/use-cases/fintech-kyb-onboarding",
+    title: "Fintech KYB onboarding with UK company risk API | UK Company Intelligence",
+    description:
+      "Gate fintech and payments onboarding with Companies House register risk — active status, insolvency and filing signals before account open.",
+    h1: "Fintech KYB onboarding gates",
+    body: `<ul>
+<li>Call <code>GET /v1/company/risk?number=…</code> before account open — not-active and liquidations never score Low or Proceed.</li>
+<li>Pull <a href="/guides/uk-company-decision-api">decision</a>, <a href="/guides/uk-company-red-flags-api">red flags</a>, and <a href="/guides/uk-company-psc-api">PSC</a> for review queues.</li>
+<li>After accept, poll <a href="/guides/uk-company-changes-api"><code>/v1/company/changes</code></a> for ongoing monitoring.</li>
+<li>Complement: <a href="/use-cases/aml-kyb-checks">AML/KYB register checks</a>. We do not claim sanctions, PEP, or credit bureau coverage.</li>
+<li>Not affiliated with Companies House. Free during beta.</li>
+</ul>`,
+  }),
 };
 
 export const SITEMAP_XML = `<?xml version="1.0" encoding="UTF-8"?>

@@ -86,3 +86,4 @@ Each page: one H1, one promise, CTA to risk/changes, honesty footer, host-agnost
 | 67 | Watchlist report API | `/guides/uk-company-watchlist-report-api` | uk company watchlist report api | Shipped (this PR) |
 | 68 | Company HTML page API | `/guides/uk-company-page-api` | uk company html page api | Shipped (this PR) |
 | 69 | Company changes API | `/guides/uk-company-changes-api` | uk company changes api | Shipped (this PR) |
+| 70 | Fintech KYB onboarding | `/use-cases/fintech-kyb-onboarding` | fintech kyb onboarding uk company api | Shipped (this PR) |

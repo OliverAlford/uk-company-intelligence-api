@@ -236,7 +236,10 @@
 | 216 | SEO | Marketing+Eng | Engineering | Next organic/conversion while Owner on GSC/WA/publish | Done (changes lander + llms) |
 | 217 | QA | QA | QA | a11y + live-probe sample for changes lander | Done (this wake) |
 | 218 | Research | Research | Research | Keywords + SEO briefs + inventory for changes | Done (this wake) |
-| 219 | SEO | Marketing+Eng | Engineering | Next organic/conversion while Owner on GSC/WA/publish | Next |
+| 219 | SEO | Marketing+Eng | Engineering | Next organic/conversion while Owner on GSC/WA/publish | Done (fintech-kyb use-case + llms) |
+| 220 | QA | QA | QA | a11y + live-probe sample for fintech-kyb use-case | Done (this wake) |
+| 221 | Research | Research | Research | Keywords + SEO briefs + inventory for fintech-kyb | Done (this wake) |
+| 222 | SEO | Marketing+Eng | Engineering | Next organic/conversion while Owner on GSC/WA/publish | Next |
 
 ## Loop
 
