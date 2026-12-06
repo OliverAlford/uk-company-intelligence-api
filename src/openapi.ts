@@ -281,6 +281,7 @@ export const OPENAPI_SPEC = {
     "/use-cases/facilities-management-vendor": { get: { tags: ["Meta"], operationId: "getUseCaseFacilitiesManagementVendor", summary: "SEO use-case: facilities management vendor", responses: { "200": ok("HTML", { type: "string" }, "text/html") } } },
     "/use-cases/healthcare-supplier-screen": { get: { tags: ["Meta"], operationId: "getUseCaseHealthcareSupplierScreen", summary: "SEO use-case: healthcare supplier screen", responses: { "200": ok("HTML", { type: "string" }, "text/html") } } },
     "/use-cases/education-supplier-screen": { get: { tags: ["Meta"], operationId: "getUseCaseEducationSupplierScreen", summary: "SEO use-case: education supplier screen", responses: { "200": ok("HTML", { type: "string" }, "text/html") } } },
+    "/use-cases/energy-supplier-screen": { get: { tags: ["Meta"], operationId: "getUseCaseEnergySupplierScreen", summary: "SEO use-case: energy supplier screen", responses: { "200": ok("HTML", { type: "string" }, "text/html") } } },
   },
   components: {
     parameters: {
