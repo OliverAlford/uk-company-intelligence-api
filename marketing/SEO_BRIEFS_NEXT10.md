@@ -108,4 +108,5 @@ Each page: one H1, one promise, CTA to risk/changes, honesty footer, host-agnost
 | 89 | Education supplier screen | `/use-cases/education-supplier-screen` | education supplier uk company screen api | Shipped (PR #40) |
 | 90 | Energy supplier screen | `/use-cases/energy-supplier-screen` | energy supplier uk company screen api | Shipped (PR #41) |
 | 91 | Cleaning contractor screen | `/use-cases/cleaning-contractor-screen` | cleaning contractor uk company screen api | Shipped (PR #42) |
-| 92 | Manufacturing supplier screen | `/use-cases/manufacturing-supplier-screen` | manufacturing supplier uk company screen api | Shipped (this PR) |
+| 92 | Manufacturing supplier screen | `/use-cases/manufacturing-supplier-screen` | manufacturing supplier uk company screen api | Shipped (PR #43) |
+| 93 | Charity grantee screen | `/use-cases/charity-grantee-screen` | charity grantee uk company screen api | Shipped (this PR) |
