@@ -60,16 +60,85 @@ export function withOptionalWaBeacon(html: string, token: string | undefined): s
   return html.slice(0, idx) + snippet + html.slice(idx);
 }
 
+export type MarketingTagEnv = {
+  GOOGLE_ADS_ID?: string;
+  GOOGLE_ADS_CONVERSION_LABEL?: string;
+};
+
+/** Normalise Owner-provided Google Ads ID to `AW-…` or null if unsafe/unset. */
+export function normalisedGoogleAdsId(raw: string | undefined): string | null {
+  const t = typeof raw === "string" ? raw.trim() : "";
+  if (!t) return null;
+  if (/^AW-[0-9]{6,12}$/.test(t)) return t;
+  if (/^[0-9]{6,12}$/.test(t)) return `AW-${t}`;
+  return null;
+}
+
+export function safeGoogleAdsConversionLabel(raw: string | undefined): string | null {
+  const t = typeof raw === "string" ? raw.trim() : "";
+  if (!t || !/^[A-Za-z0-9_-]{4,64}$/.test(t)) return null;
+  return t;
+}
+
+/** First-party JS config for gtag — avoids inline scripts under CSP. */
+export function marketingTagsJs(env: MarketingTagEnv): string | null {
+  const adsId = normalisedGoogleAdsId(env.GOOGLE_ADS_ID);
+  if (!adsId) return null;
+  const label = safeGoogleAdsConversionLabel(env.GOOGLE_ADS_CONVERSION_LABEL);
+  const lines = [
+    "window.dataLayer=window.dataLayer||[];",
+    "function gtag(){dataLayer.push(arguments);}",
+    "gtag('js',new Date());",
+    `gtag('config','${adsId}');`,
+  ];
+  if (label) {
+    lines.push(`gtag('event','conversion',{'send_to':'${adsId}/${label}'});`);
+  }
+  return lines.join("\n") + "\n";
+}
+
+/** Inject Google Ads gtag loader + /marketing-tags.js when GOOGLE_ADS_ID is set. */
+export function withOptionalGoogleAdsTags(html: string, env: MarketingTagEnv): string {
+  const adsId = normalisedGoogleAdsId(env.GOOGLE_ADS_ID);
+  if (!adsId || !marketingTagsJs(env)) return html;
+  if (html.includes("googletagmanager.com/gtag/js")) return html;
+  const snippet =
+    `<script async src="https://www.googletagmanager.com/gtag/js?id=${adsId}"></script>\n` +
+    `<script defer src="/marketing-tags.js"></script>\n`;
+  const idx = html.lastIndexOf("</body>");
+  if (idx === -1) return html + snippet;
+  return html.slice(0, idx) + snippet + html.slice(idx);
+}
+
+export type HtmlCspEnv = MarketingTagEnv & { CF_WEB_ANALYTICS_TOKEN?: string };
+
 /**
  * HTML CSP for product pages.
  * Always allow Cloudflare Web Analytics hosts: the zone may inject
  * `beacon.min.js` even when `CF_WEB_ANALYTICS_TOKEN` is unset on the Worker.
+ * When Google Ads ID is configured, allow gtag / doubleclick hosts.
  */
-export function htmlCspWithOptionalWa(_token?: string): string {
+export function htmlCspWithOptionalWa(envOrToken?: HtmlCspEnv | string): string {
+  const env: HtmlCspEnv =
+    typeof envOrToken === "string" || envOrToken === undefined
+      ? { CF_WEB_ANALYTICS_TOKEN: envOrToken }
+      : envOrToken;
+  const google = Boolean(normalisedGoogleAdsId(env.GOOGLE_ADS_ID));
+  const scriptExtra = google
+    ? " https://www.googletagmanager.com https://www.googleadservices.com https://www.google.com"
+    : "";
+  const imgExtra = google
+    ? " https://www.googletagmanager.com https://www.googleadservices.com https://www.google.com https://googleads.g.doubleclick.net"
+    : "";
+  const connectExtra = google
+    ? " https://www.googletagmanager.com https://www.googleadservices.com https://www.google.com https://googleads.g.doubleclick.net"
+    : "";
   return (
-    "default-src 'self'; script-src 'self' https://static.cloudflareinsights.com; " +
-    "style-src 'self' 'unsafe-inline'; img-src 'self' data:; " +
-    "connect-src 'self' https://cloudflareinsights.com https://*.cloudflareinsights.com; " +
+    "default-src 'self'; " +
+    `script-src 'self' https://static.cloudflareinsights.com${scriptExtra}; ` +
+    "style-src 'self' 'unsafe-inline'; " +
+    `img-src 'self' data:${imgExtra}; ` +
+    `connect-src 'self' https://cloudflareinsights.com https://*.cloudflareinsights.com${connectExtra}; ` +
     "base-uri 'none'; form-action 'self'; frame-ancestors 'none'"
   );
 }
