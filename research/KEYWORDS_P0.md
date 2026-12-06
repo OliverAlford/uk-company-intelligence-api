@@ -103,6 +103,7 @@
 | 95 | it msp vendor uk company screen api | it-msp | Commercial | `/use-cases/it-msp-vendor` |
 | 96 | accounting practice uk company screen api | accounting | Commercial | `/use-cases/accounting-practice-screen` |
 | 97 | legal practice uk company screen api | legal | Commercial | `/use-cases/legal-practice-screen` |
+| 98 | security guarding contractor uk company screen api | security | Commercial | `/use-cases/security-guarding-contractor` |
 
 ## Next Research actions
 1. Manual SERP spot-check wave-3 keywords after GSC impressions appear  

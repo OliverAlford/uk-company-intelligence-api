@@ -88,7 +88,8 @@
 | `/use-cases/waste-management-contractor` | Waste management contractor register screen (PR #45; live after 2026-12-06 redeploy) |
 | `/use-cases/it-msp-vendor` | IT MSP vendor register screen (PR #46; live after 2026-12-06 redeploy) |
 | `/use-cases/accounting-practice-screen` | Accounting practice register screen (PR #47; live after 2026-12-06 redeploy) |
-| `/use-cases/legal-practice-screen` | Legal practice register screen (post-#47 growth PR) |
+| `/use-cases/legal-practice-screen` | Legal practice register screen (PR #48; live after 2026-12-06 redeploy) |
+| `/use-cases/security-guarding-contractor` | Security guarding contractor register screen (post-#48 growth PR) |
 
 ## Owner verify after redeploy
 
