@@ -192,6 +192,7 @@ async function main() {
       "/use-cases/education-supplier-screen",
       "/use-cases/energy-supplier-screen",
       "/use-cases/cleaning-contractor-screen",
+      "/use-cases/manufacturing-supplier-screen",
     ];
     for (const sample of samples) {
       const { res } = await get(sample);

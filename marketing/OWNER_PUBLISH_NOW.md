@@ -12,7 +12,7 @@
 | 2 | **WA secret (optional)** | `npx wrangler secret put CF_WEB_ANALYTICS_TOKEN` then redeploy if beacon still missing | View-source shows `beacon.min.js` |
 | 3 | **Publish** | Prefer apex UTMs from paste packs | Live URLs |
 
-**Done:** PRs #26–#32 + #34–#41 merged. Worker `company-api` redeployed from `main` `d4ae27a` (2026-12-06 ~22:42 UTC). Energy lander **200**; CSP Insights allowed. Auto continues on `cursor/auto-queue-growth-post41-11b4`. Confirm WA dashboard hits.
+**Done:** PRs #26–#32 + #34–#42 merged. Worker `company-api` redeployed from `main` `b77a3cb` (2026-12-06 ~22:44 UTC). Cleaning lander **200**; CSP Insights allowed. Auto continues on `cursor/auto-queue-growth-post42-11b4`. Confirm WA dashboard hits.
 
 ## Paste pack index
 
@@ -85,6 +85,7 @@ curl -sS -o /dev/null -w "%{http_code}\n" https://api.ukcompanyintelligence.com/
 curl -sS -o /dev/null -w "%{http_code}\n" https://api.ukcompanyintelligence.com/use-cases/education-supplier-screen
 curl -sS -o /dev/null -w "%{http_code}\n" https://api.ukcompanyintelligence.com/use-cases/energy-supplier-screen
 curl -sS -o /dev/null -w "%{http_code}\n" https://api.ukcompanyintelligence.com/use-cases/cleaning-contractor-screen
+curl -sS -o /dev/null -w "%{http_code}\n" https://api.ukcompanyintelligence.com/use-cases/manufacturing-supplier-screen
 ```
 
-**Verified 2026-12-06 ~22:42 UTC after #41 redeploy:** tip landers incl. energy-supplier-screen **200**; monitoring CTA → changes guide; CSP Insights allowed; nav “How it decides” → unique `#verdict`. Cleaning path lands when follow-on growth PR merges + redeploy.
+**Verified 2026-12-06 ~22:44 UTC after #42 redeploy:** tip landers incl. cleaning-contractor-screen **200**; monitoring CTA → changes guide; CSP Insights allowed; nav “How it decides” → unique `#verdict`. Manufacturing path lands when follow-on growth PR merges + redeploy.

@@ -1463,6 +1463,20 @@ export const LANDERS: Record<string, string> = {
 <li>Not affiliated with Companies House. Free during beta.</li>
 </ul>`,
   }),
+  "/use-cases/manufacturing-supplier-screen": page({
+    path: "/use-cases/manufacturing-supplier-screen",
+    title: "Manufacturing supplier UK company screen API | UK Company Intelligence",
+    description:
+      "Screen UK manufacturing suppliers on Companies House before onboarding — status, insolvency and filing risk, then poll for changes.",
+    h1: "Manufacturing supplier register screens",
+    body: `<ul>
+<li>Gate supplier onboarding with <code>GET /v1/company/risk?number=…</code> — not-active and insolvency-history companies never score Low.</li>
+<li>Bundle <a href="/guides/uk-company-red-flags-api">red flags</a>, <a href="/guides/uk-company-status-check-api">status</a>, and <a href="/guides/uk-company-charges-api">charges</a> for the supplier pack.</li>
+<li>After go-live, poll <a href="/guides/uk-company-changes-api"><code>/v1/company/changes</code></a> for insolvency steps, charges and office moves.</li>
+<li>Related: <a href="/use-cases/procurement-vendor-screening">procurement</a>, <a href="/use-cases/trade-credit-screen">trade credit</a>. Honest limits: register/filing only — not ISO certs, quality audits, or capacity planning.</li>
+<li>Not affiliated with Companies House. Free during beta.</li>
+</ul>`,
+  }),
 };
 
 export const SITEMAP_XML = `<?xml version="1.0" encoding="UTF-8"?>
