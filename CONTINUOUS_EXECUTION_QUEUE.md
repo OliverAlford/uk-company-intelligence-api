@@ -278,7 +278,10 @@
 | 258 | SEO | Marketing+Eng | Engineering | Next organic/conversion while Owner on GSC/WA/publish | Done (recruitment-agency-vetting use-case + llms; new growth PR) |
 | 259 | QA | QA | QA | a11y + live-probe sample for recruitment-agency-vetting use-case | Done (this wake) |
 | 260 | Research | Research | Research | Keywords + SEO briefs + inventory for recruitment-agency-vetting | Done (this wake) |
-| 261 | SEO | Marketing+Eng | Engineering | Next organic/conversion while Owner on GSC/WA/publish | Next |
+| 261 | SEO | Marketing+Eng | Engineering | Next organic/conversion while Owner on GSC/WA/publish | Done (ecommerce-merchant-vetting use-case + llms; new growth PR) |
+| 262 | QA | QA | QA | a11y + live-probe sample for ecommerce-merchant-vetting use-case | Done (this wake) |
+| 263 | Research | Research | Research | Keywords + SEO briefs + inventory for ecommerce-merchant-vetting | Done (this wake) |
+| 264 | SEO | Marketing+Eng | Engineering | Next organic/conversion while Owner on GSC/WA/publish | Next |
 
 ## Loop
 
@@ -287,18 +290,18 @@
 3. Update `BACKLOG_100` + this queue  
 4. Stop only at Hard stop table  
 
-## Execution branch (post-#31)
+## Execution branch (post-#34)
 
-- **Closed:** `cursor/auto-queue-growth-seo-11b4` (PR #26) · `post26` (#27) · `post27` (#29) · `post29` (#30) · `post30` (#31 merged `2e03257`) — do not push.  
-- **Closed fix:** `cursor/fix-monitoring-cta-self-link-11b4` (PR #28).  
-- **Active:** `cursor/auto-queue-growth-post31-11b4` (from `main`; Q258–Q260 recruitment-agency; Next Q261).  
-- **Prod redeploy:** Worker `company-api` version `dcabca68…` / deployment `edd27884…` from `main` `2e03257` (2026-12-06 ~22:11 UTC). Tip landers incl. saas-vendor-risk **200**; monitoring CTA → `/guides/uk-company-changes-api`.
+- **Closed:** `cursor/auto-queue-growth-seo-11b4` (PR #26) · `post26` (#27) · `post27` (#29) · `post29` (#30) · `post30` (#31) · `post31` (#32) · `post32` (#33 conflicting — superseded) — do not push.  
+- **Closed fix:** `cursor/fix-monitoring-cta-self-link-11b4` (PR #28) · `cursor/launch-readiness-fixes-11b4` (PR #34 merged `e20f862`).  
+- **Active:** `cursor/auto-queue-growth-post34-11b4` (from `main` after #34; Q261–Q263 ecommerce-merchant; Next Q264).  
+- **Prod redeploy:** Worker `company-api` from `main` `e20f862` (2026-12-06 ~22:24 UTC). Launch fixes live (CSP Insights, unique `#verdict`, CTA loop fixed); tip landers **200**.
 
 ## Blocked for Owner (not in active queue)
 
-1. **GSC** domain verify + submit sitemap  
-2. **WA** `CF_WEB_ANALYTICS_TOKEN` (beacon still optional; code redeploy done without new secret)  
+1. **GSC** domain verify + submit sitemap *(Owner: already verified)*  
+2. **WA** confirm Insights hits in dashboard after #34 CSP fix (optional Worker `CF_WEB_ANALYTICS_TOKEN`)  
 3. **Publish** Dev.to / listings / Show HN (apex UTMs)  
 
 Also: payment enablement · automerge settings.  
-**Done:** merge #26–#31 + Worker redeploy of `main` landers/#28 CTA. Apex + www live.
+**Done:** merge #26–#32 + #34 launch readiness + Worker redeploy. Apex + www live.
