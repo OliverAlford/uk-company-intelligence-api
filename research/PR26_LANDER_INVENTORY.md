@@ -53,6 +53,7 @@
 | `/guides/uk-company-summary-api` | profile summary (/summary) |
 | `/guides/uk-company-analysis-api` | health + plain-English analysis (/analysis) |
 | `/guides/uk-company-strengths-api` | positive findings for active companies (/strengths) |
+| `/guides/uk-company-active-check` | active register status + risk gate |
 
 ## Owner verify after redeploy
 

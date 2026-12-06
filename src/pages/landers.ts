@@ -1016,6 +1016,20 @@ export const LANDERS: Record<string, string> = {
 <li>Not affiliated with Companies House. Free during beta.</li>
 </ul>`,
   }),
+  "/guides/uk-company-active-check": page({
+    path: "/guides/uk-company-active-check",
+    title: "UK company active check API | UK Company Intelligence",
+    description:
+      "Confirm a UK company is active on the Companies House register before onboarding — then apply filing-compliance risk with honest coverage.",
+    h1: "Active company checks for agents",
+    body: `<ul>
+<li>Call <code>GET /v1/company/risk?number=…</code> — active companies receive a scored verdict; not-active statuses are never Low or Proceed.</li>
+<li>Active alone is not clearance: overdue accounts, strike-off notices and insolvency history still raise concern.</li>
+<li>Complement: <a href="/guides/uk-company-not-active-check">not-active</a>, <a href="/guides/uk-company-status-check-api">status check</a>, <a href="/guides/uk-company-dormant-check">dormant</a>.</li>
+<li>After accept, poll <code>/v1/company/changes</code> for status and filing changes.</li>
+<li>Not affiliated with Companies House. Free during beta.</li>
+</ul>`,
+  }),
 };
 
 export const SITEMAP_XML = `<?xml version="1.0" encoding="UTF-8"?>
