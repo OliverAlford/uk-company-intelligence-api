@@ -44,6 +44,10 @@ UKCI_BASE_URL=http://127.0.0.1:8787 node mcp/server.mjs
 }
 ```
 
+## License
+
+Same as the repository root: [MIT](../LICENSE). Companies House data remains under OGL v3.0.
+
 ## Honesty
 
 - Does not claim payments, x402, or affiliation with Companies House.
