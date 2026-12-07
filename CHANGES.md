@@ -6,6 +6,7 @@ Callers can notice:
 
 | Addition | Why |
 |---|---|
+| `marketing/LAUNCH_OWNER_PACK.md` + refreshed paste packs (`launch_w1`) | Owner-ready acquisition pack; SEO lander Auto parked post-audit |
 | `GET /privacy` | Privacy Policy HTML for ads/policy readiness |
 | `GET /terms` | Terms of Service HTML for ads/policy readiness |
 | Homepage + lander footers link Privacy and Terms | Ads/policy discoverability sitewide |

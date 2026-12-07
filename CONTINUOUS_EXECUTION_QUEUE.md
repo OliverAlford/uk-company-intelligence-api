@@ -380,7 +380,11 @@
 | 360 | SEO | Marketing+Eng | Engineering | Next organic/conversion while Owner on GSC/WA/publish | Done (carpentry-contractor-screen use-case + llms; new growth PR) |
 | 361 | QA | QA | QA | a11y + live-probe sample for carpentry-contractor-screen use-case | Done (this wake) |
 | 362 | Research | Research | Research | Keywords + SEO briefs + inventory for carpentry-contractor-screen | Done (this wake) |
-| 363 | SEO | Marketing+Eng | Engineering | Next organic/conversion while Owner on GSC/WA/publish | Next |
+| 363 | SEO | Marketing+Eng | Engineering | Next organic/conversion while Owner on GSC/WA/publish | Done (demolition lander on #76 — **parked**, not merged) |
+| 364 | Mkt | Marketing | Marketing | Owner launch pack (PH/HN/LI/Reddit/dirs + UTMs + 7-day) | Done (`marketing/LAUNCH_OWNER_PACK.md`; hold publish) |
+| 365 | Mkt | Marketing | Marketing | Refresh paste packs + funnel for tip-live + `launch_w1` | Done (this wake) |
+| 366 | Ops | Engineering | Engineering | Park SEO lander Auto; acquisition focus while Owner offline | Done (this wake) |
+| 367 | SEO | Marketing+Eng | Engineering | Resume landers only after CEO clears distribution review | Next (gated) |
 
 ## Loop
 
@@ -389,17 +393,20 @@
 3. Update `BACKLOG_100` + this queue  
 4. Stop only at Hard stop table  
 
-## Execution branch (post-#72)
+## Execution branch (post-audit)
 
-- **Closed:** growth `post26`–`post71` / #33 superseded · launch-readiness #34 — do not push.  
-- **Active:** `cursor/auto-queue-growth-post74-11b4` (from `main`; Q360–Q362 carpentry; Next Q363).  
-- **Prod redeploy:** Worker `company-api` from `main` `70cc810` (2026-12-06 ~23:56 UTC). Drylining lander **200**; launch readiness ≥95.
+- **Closed / do not push:** growth lander spray branches while CEO lock holds.  
+- **Parked PR:** #76 demolition — CI green; **do not merge** until CEO unpauses.  
+- **Active:** `cursor/auto-queue-acquisition-pause-11b4` — acquisition docs only (no landers).  
+- **Prod tip:** Worker `company-api` · carpentry live **200**; audit accepted; readiness ≥95.
 
 ## Blocked for Owner (not in active queue)
 
-1. **GSC** domain verify + submit sitemap *(Owner: already verified)*  
-2. **WA** confirm Insights hits in dashboard after #34 CSP fix (optional Worker `CF_WEB_ANALYTICS_TOKEN`)  
-3. **Publish** Dev.to / listings / Show HN (apex UTMs)  
+1. **GSC** confirm sitemap Success  
+2. **WA** confirm Insights hits (optional Worker token)  
+3. **Publish** from `LAUNCH_OWNER_PACK.md` (HN Day 1 · LinkedIn/DMs Day 2 · Dev.to Day 3)  
+4. **Ads secrets** optional — skip conversion label  
+5. **CEO clear** before resume landers / merge #76  
 
 Also: payment enablement · automerge settings.  
-**Done:** merge #26–#32 + #34–#52 + #60–#74 + launch #53–#59 + Worker redeploy. Apex + www live. Readiness ≥95. Ads-secret Owner asks stay out of growth path.
+**Done:** merge #26–#32 + #34–#52 + #60–#75 + launch #53–#59 + Worker redeploy. Apex + www live. Lander Auto parked.

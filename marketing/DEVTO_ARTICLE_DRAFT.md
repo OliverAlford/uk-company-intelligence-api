@@ -2,7 +2,7 @@
 
 **Status:** Ready to publish — tip + apex live (Owner publishes)  
 **Prefer after:** GSC started; ideally after PR #26 merge so newest guides resolve on prod  
-**UTM CTA:** `https://ukcompanyintelligence.com/?utm_source=devto&utm_medium=article&utm_campaign=growth_wa&utm_content=cta_try`
+**UTM CTA:** `https://ukcompanyintelligence.com/?utm_source=devto&utm_medium=article&utm_campaign=launch_w1&utm_content=cta_try` · Pack: [`LAUNCH_OWNER_PACK.md`](./LAUNCH_OWNER_PACK.md)
 
 ---
 
@@ -40,8 +40,8 @@ Not a credit score. Not affiliated with Companies House. Filed accounts figures,
 
 ## Links
 
-- Live demo: https://ukcompanyintelligence.com/?utm_source=devto&utm_medium=article&utm_campaign=growth_wa&utm_content=cta_try  
-- Free API guide: https://ukcompanyintelligence.com/guides/free-uk-company-api?utm_source=devto&utm_medium=article&utm_campaign=growth_wa  
+- Live demo: https://ukcompanyintelligence.com/?utm_source=devto&utm_medium=article&utm_campaign=launch_w1&utm_content=cta_try  
+- Free API guide: https://ukcompanyintelligence.com/guides/free-uk-company-api?utm_source=devto&utm_medium=article&utm_campaign=launch_w1  
 - API: https://api.ukcompanyintelligence.com/  
 - Guide: `/guides/companies-house-risk-api`  
 - MCP vs risk: `/compare/companies-house-mcp-vs-risk-api`  

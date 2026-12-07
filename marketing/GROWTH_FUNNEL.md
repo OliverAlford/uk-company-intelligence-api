@@ -1,9 +1,10 @@
 # Growth funnel (WA era)
 
-**Dept:** Marketing + Engineering + Research · **Date:** 5 December 2026 (Europe/London) · **Updated:** 09:00 UTC  
+**Dept:** Marketing + Engineering + Research · **Date:** 7 December 2026 (Europe/London)  
 **Objective:** Growth — traffic → measurement → search → acquisition → conversion  
-**WA:** Zone collecting for `ukcompanyintelligence.com`; HTML beacon still needs Owner `CF_WEB_ANALYTICS_TOKEN` + redeploy  
-**API tip:** apex + `api.` live (OpenAPI 1.2.0); PR #26 landers wait on merge+redeploy
+**CEO lock:** SEO lander generation paused; Owner launch pack = [`LAUNCH_OWNER_PACK.md`](./LAUNCH_OWNER_PACK.md)  
+**WA:** Zone beacon live; optional Worker `CF_WEB_ANALYTICS_TOKEN`  
+**API tip:** apex + `api.` live (OpenAPI 1.2.0); landers through carpentry live
 
 ---
 

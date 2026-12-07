@@ -9,7 +9,7 @@
 |---|---|
 | `utm_source` | `rapidapi`, `awesome_agents`, `mcp_dir`, `devto`, `hashnode`, `hn`, `ph`, `linkedin`, `x`, `manual` |
 | `utm_medium` | `listing`, `article`, `social`, `referral`, `email` |
-| `utm_campaign` | `growth_wa`, `wave1_beta`, `seo_<slug>`, `launch_<channel>` |
+| `utm_campaign` | `launch_w1` **(current)**, `growth_wa` (legacy), `wave1_beta`, `seo_<slug>`, `launch_<channel>` |
 
 Optional: `utm_content` for A/B creatives (`cta_try`, `cta_openapi`, `cta_changes`).
 
