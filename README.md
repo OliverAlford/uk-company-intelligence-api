@@ -38,6 +38,12 @@ npm run probes -- --base https://api.ukcompanyintelligence.com
 
 Worker name: `company-api`. Companies House key is the Cloudflare secret binding `CH_API_KEY` (never commit it). Optional: `CF_WEB_ANALYTICS_TOKEN` for Web Analytics (Owner puts secret + redeploys).
 
+## License
+
+Software in this repository is licensed under the [MIT License](./LICENSE).
+
+Companies House register data used by the API remains public sector information under the [Open Government Licence v3.0](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/). Not affiliated with Companies House.
+
 ## Owner soft-gates (not Auto)
 
 1. Google Search Console domain verify + sitemap  
