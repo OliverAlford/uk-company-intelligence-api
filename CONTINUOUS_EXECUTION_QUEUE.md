@@ -397,6 +397,9 @@
 | 377 | Ops | Engineering | Engineering | Wake: #22064 still missing-glama/emoji; landers parked | Done (blocked on Owner) |
 | 378 | Mkt | Marketing | Marketing | Sync leftover draft UTMs `growth_wa` → `launch_w1` | Done (Hashnode/Social/BRAND_URLS/examples) |
 | 379 | Mkt | Marketing | Marketing | Owner: fix awesome-mcp #22064 then API dirs + Show HN | Next (Owner) |
+| 380 | QA | QA | QA | Wake tip pulse (home/status); #22064 unchanged; #76 parked | Done (blocked on Owner) |
+| 381 | Mkt | Marketing | Marketing | Day 2 Owner paste pack (LI / DMs / SideProject) + PulseMCP pause note | Done (`DAY2_OWNER_ACTIONS.md`) |
+| 382 | Mkt | Marketing | Marketing | Owner: Day1 publish then Day2 `DAY2_OWNER_ACTIONS.md` | Next (Owner) |
 
 ## Loop
 
@@ -409,9 +412,9 @@
 
 - **Closed / do not push:** growth lander spray branches while CEO lock holds.  
 - **Parked PR:** #76 demolition — CI green; **do not merge** until CEO unpauses.  
-- **Active:** acquisition / Owner-publish support only (no landers). Latest: `cursor/auto-queue-awesome-mcp-fix-11b4`.  
-- **External:** awesome-mcp [#22064](https://github.com/punkpeye/awesome-mcp-servers/pull/22064) open — Owner must fix Glama badge + emojis.  
-- **Prod tip:** Worker `company-api` · carpentry live **200**; audit accepted; readiness ≥95; tip probe OK this wake.
+- **Active:** acquisition / Owner-publish support only (no landers). Latest: `cursor/auto-queue-day2-paste-11b4`.  
+- **External:** awesome-mcp [#22064](https://github.com/punkpeye/awesome-mcp-servers/pull/22064) open — Owner must fix Glama badge + emojis. PulseMCP submissions paused.  
+- **Prod tip:** Worker `company-api` · tip **200**; audit accepted; readiness ≥95; tip probe OK this wake.
 
 ## Blocked for Owner (not in active queue)
 
