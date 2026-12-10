@@ -27,7 +27,7 @@
 | Pri | Directory | Submit URL | Status |
 |---|---|---|---|
 | **1** | Glama MCP Registry | https://glama.ai/mcp/servers/OliverAlford/uk-company-intelligence-api | **Done (approved)** |
-| **2** | awesome-mcp-servers | https://github.com/punkpeye/awesome-mcp-servers | **Owner:** open PR — see [`AWESOME_MCP_PR_READY.md`](./AWESOME_MCP_PR_READY.md) |
+| **2** | awesome-mcp-servers | https://github.com/punkpeye/awesome-mcp-servers/pull/22064 | **Open — needs Owner fix** (`missing-glama` / `missing-emoji`) — see [`AWESOME_MCP_PR_READY.md`](./AWESOME_MCP_PR_READY.md) |
 | 3 | Official MCP Registry | https://registry.modelcontextprotocol.io/ | Skip Day 1 unless CLI + domain proof ready |
 | — | Smithery / awesome-remote-mcp | https://smithery.ai/ · https://github.com/punkpeye/awesome-remote-mcp-servers | **Defer** (needs remote MCP HTTP) |
 
@@ -53,7 +53,7 @@ Suggested `public-apis` row (drop UTMs if the list rejects query strings):
 ## C. Checklist (directories only)
 
 - [x] Glama listing approved  
-- [ ] awesome-mcp-servers PR ([`AWESOME_MCP_PR_READY.md`](./AWESOME_MCP_PR_READY.md))  
+- [ ] Fix awesome-mcp PR #22064 ([`AWESOME_MCP_PR_READY.md`](./AWESOME_MCP_PR_READY.md))  
 - [ ] freepublicapis.com/new  
 - [ ] (optional) public-apis PR  
 - [ ] Then Show HN from launch pack  

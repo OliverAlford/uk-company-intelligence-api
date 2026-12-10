@@ -1,50 +1,36 @@
-# awesome-mcp-servers — Owner PR pack
+# awesome-mcp-servers — Owner PR fix
 
 **Dept:** Marketing · **Date:** 10 December 2026 (Europe/London)  
-**Upstream:** https://github.com/punkpeye/awesome-mcp-servers  
-**Rules:** https://github.com/punkpeye/awesome-mcp-servers/blob/main/CONTRIBUTING.md  
-**Glama listing:** https://glama.ai/mcp/servers/OliverAlford/uk-company-intelligence-api  
+**Upstream PR (open):** https://github.com/punkpeye/awesome-mcp-servers/pull/22064  
+**Fork branch:** `OliverAlford/awesome-mcp-servers` → `patch-1`  
+**Glama listing (approved):** https://glama.ai/mcp/servers/OliverAlford/uk-company-intelligence-api  
 
-Auto cannot fork external repos with the GitHub App token. Owner opens the PR (web edit auto-forks).
+## Bot status (needs Owner edit)
 
-## Category
+Labels on #22064: `missing-glama` · `missing-emoji` · `valid-name`
 
-**Finance & Fintech** — alphabetically after `olgasafonova/gleif-mcp-server`, before `omni-fun-mcp-server`.
+Current bad line (double bullet, no badge, no emojis, wrong alphabetical neighbourhood):
 
-## Exact README line
+```markdown
+- - [OliverAlford/uk-company-intelligence-api](https://github.com/OliverAlford/uk-company-intelligence-api) - UK company risk API …
+```
+
+## Exact replacement line
+
+Put this under **Finance & Fintech**, after `olgasafonova/gleif-mcp-server`, before `omni-fun-mcp-server`:
 
 ```markdown
 - [OliverAlford/uk-company-intelligence-api](https://github.com/OliverAlford/uk-company-intelligence-api) [![OliverAlford/uk-company-intelligence-api MCP server](https://glama.ai/mcp/servers/OliverAlford/uk-company-intelligence-api/badges/score.svg)](https://glama.ai/mcp/servers/OliverAlford/uk-company-intelligence-api) 📇 ☁️ 🍎 🪟 🐧 - UK company risk API for automated counterparty checks, AI agents and onboarding workflows.
 ```
 
-## Owner steps
+## Owner steps (≈2 minutes)
 
-1. Sign in as OliverAlford.  
-2. Open https://github.com/punkpeye/awesome-mcp-servers/edit/main/README.md  
-3. Insert the line above in Finance & Fintech (between GLEIF and omni-fun).  
-4. Commit to branch `add-uk-company-intelligence-api`.  
-5. Open PR:
+1. Open https://github.com/OliverAlford/awesome-mcp-servers/edit/patch-1/README.md  
+   (or edit via the Files changed tab on PR #22064).  
+2. **Delete** the bad `- - [OliverAlford/…` line.  
+3. **Insert** the exact replacement line in Finance & Fintech (alpha between GLEIF and omni-fun). Rebase/update from `punkpeye:main` if the section moved.  
+4. Commit to `patch-1` (updates PR #22064).  
+5. Wait for bot: expect `has-glama` + `has-emoji`.  
+6. Optional: retitle PR to `Add OliverAlford/uk-company-intelligence-api`.
 
-**Title:** `Add OliverAlford/uk-company-intelligence-api`
-
-**Body:**
-
-```markdown
-## Summary
-Adds UK Company Intelligence MCP (stdio scaffold in public GitHub repo).
-
-## Category
-Finance & Fintech — alphabetically between `olgasafonova/gleif-mcp-server` and `omni-fun-mcp-server`.
-
-## Glama backlink
-- Listing: https://glama.ai/mcp/servers/OliverAlford/uk-company-intelligence-api
-- Score badge included on the README entry.
-- Project README also links the Glama listing (MCP section).
-
-## Notes
-- Installable: `node mcp/server.mjs` (tools `uk_company_risk`, `uk_company_changes`).
-- Not remote-only (belongs here, not awesome-remote-mcp-servers).
-- MIT license on the repository.
-```
-
-6. Paste the PR URL back into chat so Auto can track review.
+Auto cannot push to `OliverAlford/awesome-mcp-servers` (GitHub App 403) or comment on the upstream PR.

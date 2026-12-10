@@ -390,6 +390,9 @@
 | 370 | Mkt | Marketing | Marketing | awesome-mcp PR pack + Glama backlink in README/mcp | Done (`AWESOME_MCP_PR_READY.md`; Owner opens external PR) |
 | 371 | Ops | Engineering | Engineering | Renew hourly timer; keep lander Auto parked | Done (this wake) |
 | 372 | Mkt | Marketing | Marketing | Owner: freepublicapis + public-apis + Show HN (from packs) | Next (Owner publish) |
+| 373 | QA | QA | QA | Tip health sample (home/status/risk/OpenAPI/Glama) | Done (wake: tip 200; severe verdict OK; Glama 200) |
+| 374 | Mkt | Marketing | Marketing | Diagnose awesome-mcp #22064 bot fails; ship Owner fix pack | Done (PR open; missing-glama/emoji; fix line in `AWESOME_MCP_PR_READY.md`) |
+| 375 | Mkt | Marketing | Marketing | Owner: fix patch-1 on awesome-mcp #22064 then freepublicapis/HN | Next (Owner) |
 
 ## Loop
 
@@ -402,8 +405,9 @@
 
 - **Closed / do not push:** growth lander spray branches while CEO lock holds.  
 - **Parked PR:** #76 demolition — CI green; **do not merge** until CEO unpauses.  
-- **Active:** `cursor/auto-queue-acquisition-pause-11b4` — acquisition docs only (no landers).  
-- **Prod tip:** Worker `company-api` · carpentry live **200**; audit accepted; readiness ≥95.
+- **Active:** acquisition / Owner-publish support only (no landers). Latest: `cursor/auto-queue-awesome-mcp-fix-11b4`.  
+- **External:** awesome-mcp [#22064](https://github.com/punkpeye/awesome-mcp-servers/pull/22064) open — Owner must fix Glama badge + emojis.  
+- **Prod tip:** Worker `company-api` · carpentry live **200**; audit accepted; readiness ≥95; tip probe OK this wake.
 
 ## Blocked for Owner (not in active queue)
 
