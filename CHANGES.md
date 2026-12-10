@@ -11,6 +11,7 @@ Callers can notice:
 | `AWESOME_MCP_PR_READY.md` updated for open PR #22064 fix (`missing-glama` / `missing-emoji`) | Owner can correct Finance & Fintech entry without Auto fork access |
 | `marketing/API_DIRECTORY_PASTE.md` | Exact freepublicapis + public-apis Owner paste fields |
 | Draft UTMs in Hashnode/Social/BRAND_URLS → `launch_w1` | Align remaining paste drafts with active campaign |
+| `marketing/DAY2_OWNER_ACTIONS.md` + PulseMCP pause on Day1 dirs | Exact Day 2 LinkedIn/DM/SideProject paste; skip paused MCP dirs |
 | `marketing/LAUNCH_OWNER_PACK.md` + refreshed paste packs (`launch_w1`) | Owner-ready acquisition pack; SEO lander Auto parked post-audit |
 | `GET /privacy` | Privacy Policy HTML for ads/policy readiness |
 | `GET /terms` | Terms of Service HTML for ads/policy readiness |

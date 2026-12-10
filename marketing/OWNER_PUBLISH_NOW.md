@@ -34,6 +34,7 @@
 | LinkedIn | `LINKEDIN_LAUNCH_POST.md` |
 | X | `X_LAUNCH_POST.md` |
 | Product Hunt | `PRODUCT_HUNT_DRAFT.md` |
+| Day 2 LinkedIn / DMs / SideProject | `DAY2_OWNER_ACTIONS.md` |
 | Directories / IH / Reddit | `ACQUISITION_PASTE_PACKS.md` |
 
 ## Honesty (every channel)

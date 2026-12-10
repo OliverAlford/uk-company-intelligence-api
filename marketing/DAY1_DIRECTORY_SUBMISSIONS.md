@@ -29,6 +29,7 @@
 | **1** | Glama MCP Registry | https://glama.ai/mcp/servers/OliverAlford/uk-company-intelligence-api | **Done (approved)** |
 | **2** | awesome-mcp-servers | https://github.com/punkpeye/awesome-mcp-servers/pull/22064 | **Open — needs Owner fix** (`missing-glama` / `missing-emoji`) — see [`AWESOME_MCP_PR_READY.md`](./AWESOME_MCP_PR_READY.md) |
 | 3 | Official MCP Registry | https://registry.modelcontextprotocol.io/ | Skip Day 1 unless CLI + domain proof ready |
+| — | PulseMCP | https://www.pulsemcp.com/submit | **Paused** (as of 2026-09) — publish Official Registry later for auto-ingest |
 | — | Smithery / awesome-remote-mcp | https://smithery.ai/ · https://github.com/punkpeye/awesome-remote-mcp-servers | **Defer** (needs remote MCP HTTP) |
 
 ---
