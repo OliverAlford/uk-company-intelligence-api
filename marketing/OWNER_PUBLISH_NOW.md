@@ -25,7 +25,8 @@
 |---|---|
 | **Launch pack (start here)** | `LAUNCH_OWNER_PACK.md` |
 | Day 1 directories | `DAY1_DIRECTORY_SUBMISSIONS.md` |
-| awesome-mcp-servers PR | `AWESOME_MCP_PR_READY.md` |
+| awesome-mcp-servers PR fix | `AWESOME_MCP_PR_READY.md` → https://github.com/punkpeye/awesome-mcp-servers/pull/22064 |
+| API directory fields | `API_DIRECTORY_PASTE.md` |
 | Positioning / ICP | `POSITIONING_ICP.md` |
 | Dev.to | `DEVTO_ARTICLE_DRAFT.md` |
 | Hashnode | `HASHNODE_ARTICLE_DRAFT.md` |

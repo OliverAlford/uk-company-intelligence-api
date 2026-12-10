@@ -3,7 +3,7 @@
 **Dept:** Marketing · **Campaign:** `launch_w1`  
 **Date:** 10 December 2026 (Europe/London)  
 **Do not auto-publish · $0 spend**  
-**Related:** [`LAUNCH_OWNER_PACK.md`](./LAUNCH_OWNER_PACK.md) · [`ACQUISITION_PASTE_PACKS.md`](./ACQUISITION_PASTE_PACKS.md) · [`POSITIONING_ICP.md`](./POSITIONING_ICP.md) · [`AWESOME_MCP_PR_READY.md`](./AWESOME_MCP_PR_READY.md)
+**Related:** [`LAUNCH_OWNER_PACK.md`](./LAUNCH_OWNER_PACK.md) · [`ACQUISITION_PASTE_PACKS.md`](./ACQUISITION_PASTE_PACKS.md) · [`POSITIONING_ICP.md`](./POSITIONING_ICP.md) · [`AWESOME_MCP_PR_READY.md`](./AWESOME_MCP_PR_READY.md) · [`API_DIRECTORY_PASTE.md`](./API_DIRECTORY_PASTE.md)
 
 **Product reality:** Live HTTP risk API + stdio MCP scaffold (`mcp/server.mjs`).  
 **Not live:** remote Streamable-HTTP MCP URL — skip Smithery / awesome-remote until that exists.  
@@ -37,8 +37,8 @@
 
 | Pri | Directory | Submit URL | Notes |
 |---|---|---|---|
-| **1** | Free Public APIs | https://www.freepublicapis.com/new | Keyless free endpoints; paste Free API guide or OpenAPI |
-| **2** | public-apis | https://github.com/public-apis/public-apis · helper https://publicapis.lol/submit | PR one README row; Auth=`No` · HTTPS=`Yes` |
+| **1** | Free Public APIs | https://www.freepublicapis.com/new | Exact fields: [`API_DIRECTORY_PASTE.md`](./API_DIRECTORY_PASTE.md) §1 |
+| **2** | public-apis | https://github.com/public-apis/public-apis · helper https://publicapis.lol/submit | Exact row: [`API_DIRECTORY_PASTE.md`](./API_DIRECTORY_PASTE.md) §2 |
 | 3 | APIs.guru | https://apis.guru/ · https://github.com/APIs-guru/openapi-directory | Day 3+ |
 | 4 | RapidAPI Studio | https://rapidapi.com/studio | Day 3+ (proxy friction) |
 

@@ -393,6 +393,8 @@
 | 373 | QA | QA | QA | Tip health sample (home/status/risk/OpenAPI/Glama) | Done (wake: tip 200; severe verdict OK; Glama 200) |
 | 374 | Mkt | Marketing | Marketing | Diagnose awesome-mcp #22064 bot fails; ship Owner fix pack | Done (PR open; missing-glama/emoji; fix line in `AWESOME_MCP_PR_READY.md`) |
 | 375 | Mkt | Marketing | Marketing | Owner: fix patch-1 on awesome-mcp #22064 then freepublicapis/HN | Next (Owner) |
+| 376 | Mkt | Marketing | Marketing | freepublicapis + public-apis exact Owner paste fields | Done (`marketing/API_DIRECTORY_PASTE.md`) |
+| 377 | Ops | Engineering | Engineering | Wake: #22064 still missing-glama/emoji; landers parked | Done (blocked on Owner) |
 
 ## Loop
 
@@ -413,7 +415,7 @@
 
 1. **GSC** confirm sitemap Success  
 2. **WA** confirm Insights hits (optional Worker token)  
-3. **Publish** from `LAUNCH_OWNER_PACK.md` + `DAY1_DIRECTORY_SUBMISSIONS.md` (awesome-mcp PR · freepublicapis · Show HN)  
+3. **Publish** fix awesome-mcp [#22064](https://github.com/punkpeye/awesome-mcp-servers/pull/22064) · freepublicapis/public-apis ([`API_DIRECTORY_PASTE.md`](./marketing/API_DIRECTORY_PASTE.md)) · Show HN  
 4. **Ads secrets** optional — skip conversion label  
 5. **CEO clear** before resume landers / merge #76  
 
