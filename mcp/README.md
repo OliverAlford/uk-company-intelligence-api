@@ -44,6 +44,13 @@ UKCI_BASE_URL=http://127.0.0.1:8787 node mcp/server.mjs
 }
 ```
 
+## Glama
+
+Browse tools / quality score and try the server in [MCP Inspector](https://glama.ai/mcp/inspector) via the Glama listing:
+
+- https://glama.ai/mcp/servers/OliverAlford/uk-company-intelligence-api  
+- [![OliverAlford/uk-company-intelligence-api MCP server](https://glama.ai/mcp/servers/OliverAlford/uk-company-intelligence-api/badges/score.svg)](https://glama.ai/mcp/servers/OliverAlford/uk-company-intelligence-api)
+
 ## License
 
 Same as the repository root: [MIT](../LICENSE). Companies House data remains under OGL v3.0.

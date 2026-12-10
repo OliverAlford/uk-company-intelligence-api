@@ -1,13 +1,16 @@
 # Positioning and ICP freeze
 
 **Department:** Marketing  
-**Date:** 3 December 2026 (Europe/London)  
-**Status:** Frozen for Wave 1 messaging (CEO-approved under autonomy)  
-**Payment claims:** Forbidden until Owner enables payments and Quality E2E passes
+**Date:** 10 December 2026 (Europe/London)  
+**Status:** Frozen — CEO evidence review (homepage, OpenAPI, monitoring, landers)  
+**Payment claims:** Forbidden until Owner enables payments and Quality E2E passes  
+**Category:** UK company **risk API** (not CH intelligence · not supplier platform · not AI decision infrastructure)
 
 ## Positioning (one line)
 
-UK Company Intelligence is the agent-native counterparty verdict layer on Companies House — concern, action, evidence, and explicit gaps — for automated workflows that need a decision, not a document dump.
+UK Company Intelligence is the UK company **risk API for automated counterparty gates**: one call turns Companies House register data into a decision-ready verdict (`concern`, `action`, evidence-linked flags, honest `coverage`) — with pollable `/v1/company/changes` for ongoing monitoring.
+
+**Directory / listing short form:** UK company risk API for automated counterparty checks, AI agents and onboarding workflows.
 
 ## What we sell
 
@@ -20,9 +23,23 @@ UK Company Intelligence is the agent-native counterparty verdict layer on Compan
 - Credit scores, solvency, CCJs, sanctions, adverse media
 - Affiliation with Companies House
 - That x402 or any payment protocol works (deferred)
+- “Supplier monitoring platform” or “AI decision infrastructure” as the category
 - That Cache API / custom-domain rate limits are active on `*.workers.dev`
 
-## ICP order
+## Hierarchy
+
+| Layer | Message |
+|---|---|
+| Category | UK company risk API |
+| Channel | AI agents & automated workflows |
+| Use cases | KYB / supplier / invoice screens (SEO) |
+| Capability | Poll-based monitoring via `/changes` |
+
+## ICP (single)
+
+Builders of **AI agents and automated UK onboarding / KYB-lite workflows** (fintech, marketplaces, procurement, invoice/trade credit) who need a **register-risk gate before committing to a counterparty** — not a human BI dashboard, credit bureau, or supplier-ops platform.
+
+### ICP order (acquisition)
 
 1. AI agent / MCP builders  
 2. Fintech KYB automation  
@@ -44,4 +61,4 @@ UK Company Intelligence is the agent-native counterparty verdict layer on Compan
 
 ## Change control
 
-Marketing may tighten wording. Material repositioning requires CEO note in the weekly cycle. Live directory submit still waits on Owner domain/brand.
+Marketing may tighten wording. Material repositioning requires CEO note. Live directory submit remains Owner-gated. SEO lander Auto stays parked until CEO clears distribution review.

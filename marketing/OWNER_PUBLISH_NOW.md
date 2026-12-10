@@ -1,25 +1,32 @@
 # Owner publish now (post-launch)
 
-**Date:** 4 December 2026 (Europe/London)  
-**Live:** apex + api. **200** · tip OpenAPI 1.2.0  
-**Do not publish until GSC is at least started** (sitemap can wait minutes after verify).
+**Date:** 10 December 2026 (Europe/London)  
+**Live:** apex + api. **200** · tip OpenAPI 1.2.0 · landers through carpentry · MIT `LICENSE`  
+**CEO lock:** SEO lander generation **paused** (#76 held). Focus = acquisition.  
+**Do not auto-publish.** Prefer GSC started before organic blast.  
+**Glama:** approved — https://glama.ai/mcp/servers/OliverAlford/uk-company-intelligence-api
 
 ## Ordered Owner actions
 
 | # | Action | Exact next step | Done when |
 |---|---|---|---|
 | 1 | **GSC** | Domain property `ukcompanyintelligence.com` + TXT · submit `https://ukcompanyintelligence.com/sitemap.xml` | Verified + sitemap Success |
-| 2 | **WA secret** | Create WA site token → `npx wrangler secret put CF_WEB_ANALYTICS_TOKEN` → redeploy `company-api` | `GET /status` → `measurement.wa_beacon_configured: true` + view-source `beacon.min.js` |
-| 3 | **Google Ads ID** | `npx wrangler secret put GOOGLE_ADS_ID` (`AW-…`) · optional `GOOGLE_ADS_CONVERSION_LABEL` → redeploy | `/status` → `google_ads_configured: true` |
-| 4 | **LinkedIn Insight** | `npx wrangler secret put LINKEDIN_PARTNER_ID` (digits) → redeploy | `/status` → `linkedin_insight_configured: true` |
-| 5 | **Publish** | Prefer apex UTMs from paste packs | Live URLs |
+| 2 | **WA** | Confirm Insights hits (zone beacon live); optional `CF_WEB_ANALYTICS_TOKEN` | Dashboard shows apex traffic |
+| 3 | **awesome-mcp** | Open PR per [`AWESOME_MCP_PR_READY.md`](./AWESOME_MCP_PR_READY.md) | PR URL live |
+| 4 | **API dirs** | [`DAY1_DIRECTORY_SUBMISSIONS.md`](./DAY1_DIRECTORY_SUBMISSIONS.md) — freepublicapis + public-apis | Listings submitted |
+| 5 | **Publish** | Follow [`LAUNCH_OWNER_PACK.md`](./LAUNCH_OWNER_PACK.md) Day 1–7 (`launch_w1` UTMs) | Live URLs + UTM hits |
+| 6 | **Ads** | Optional `GOOGLE_ADS_ID` / `LINKEDIN_PARTNER_ID` — **skip** conversion label | `/status` measurement flags |
 
-**Done:** Launch readiness ≥95 (`/privacy`, `/terms` + footers; tip after #53–#59). Auto growth on `cursor/auto-queue-growth-post74-11b4` (carpentry). Confirm WA dashboard hits. Ads secrets optional (out of growth path).
+**Done:** Launch readiness ≥95; production audit accepted; Glama approved. Ads secrets optional. **No new landers** until CEO clears distribution review.
 
 ## Paste pack index
 
 | Channel | File |
 |---|---|
+| **Launch pack (start here)** | `LAUNCH_OWNER_PACK.md` |
+| Day 1 directories | `DAY1_DIRECTORY_SUBMISSIONS.md` |
+| awesome-mcp-servers PR | `AWESOME_MCP_PR_READY.md` |
+| Positioning / ICP | `POSITIONING_ICP.md` |
 | Dev.to | `DEVTO_ARTICLE_DRAFT.md` |
 | Hashnode | `HASHNODE_ARTICLE_DRAFT.md` |
 | Show HN | `SHOW_HN_NARRATIVE.md` |

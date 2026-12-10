@@ -27,6 +27,14 @@ curl -sS "https://api.ukcompanyintelligence.com/status"
 Tool-definition JSON: [`marketing/AGENT_TOOL_SNIPPETS.md`](./marketing/AGENT_TOOL_SNIPPETS.md)  
 MCP stdio scaffold: [`mcp/README.md`](./mcp/README.md) (`node mcp/server.mjs`)
 
+## Glama MCP listing
+
+Try the MCP server on Glama before installing locally:
+
+- Listing (tools + quality score): [OliverAlford/uk-company-intelligence-api on Glama](https://glama.ai/mcp/servers/OliverAlford/uk-company-intelligence-api)
+- [![OliverAlford/uk-company-intelligence-api MCP server](https://glama.ai/mcp/servers/OliverAlford/uk-company-intelligence-api/badges/score.svg)](https://glama.ai/mcp/servers/OliverAlford/uk-company-intelligence-api)
+- Test online with [MCP Inspector](https://glama.ai/mcp/inspector)
+
 ## Local development
 
 ```bash
@@ -48,5 +56,6 @@ Companies House register data used by the API remains public sector information 
 
 1. Google Search Console domain verify + sitemap  
 2. `CF_WEB_ANALYTICS_TOKEN` + redeploy  
-3. Merge PR #26 + redeploy (newest SEO landers)  
-4. Publish listings / Show HN (`marketing/OWNER_PUBLISH_NOW.md`)
+3. Publish from [`marketing/LAUNCH_OWNER_PACK.md`](./marketing/LAUNCH_OWNER_PACK.md) / Day 1 dirs [`marketing/DAY1_DIRECTORY_SUBMISSIONS.md`](./marketing/DAY1_DIRECTORY_SUBMISSIONS.md)  
+4. awesome-mcp-servers PR ([`marketing/AWESOME_MCP_PR_READY.md`](./marketing/AWESOME_MCP_PR_READY.md)) — Glama already approved  
+5. SEO landers remain parked (#76) until CEO clears
