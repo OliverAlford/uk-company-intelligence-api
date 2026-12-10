@@ -1,12 +1,14 @@
 # Launch owner pack (review only)
 
-**Date:** 7 December 2026 (Europe/London)  
+**Date:** 10 December 2026 (Europe/London)  
 **Status:** Prepared for Owner — **do not auto-publish · $0 spend**  
 **CEO lock:** SEO lander generation paused (#76 held). Tip live through carpentry.  
 **Campaign:** `launch_w1`  
-**Honesty (every channel):** Free during beta · not affiliated with Companies House · not a credit score · no payment live
+**Honesty (every channel):** Free during beta · not affiliated with Companies House · not a credit score · no payment live  
+**Glama:** approved — https://glama.ai/mcp/servers/OliverAlford/uk-company-intelligence-api  
+**Next dirs:** [`DAY1_DIRECTORY_SUBMISSIONS.md`](./DAY1_DIRECTORY_SUBMISSIONS.md) · [`AWESOME_MCP_PR_READY.md`](./AWESOME_MCP_PR_READY.md)
 
-Full sequenced pack + ROI + Day 1–7 lives with the CEO store doc when available; this file is the **in-repo paste source of truth**.
+This file is the **in-repo paste source of truth** for channel copy + UTMs.
 
 ---
 

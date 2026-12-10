@@ -1,11 +1,12 @@
 # Acquisition paste packs (apex + api. live)
 
-**Dept:** Marketing · **Updated:** 7 December 2026 (Europe/London)  
+**Dept:** Marketing · **Updated:** 10 December 2026 (Europe/London)  
 **Brand demo:** `https://ukcompanyintelligence.com`  
 **API:** `https://api.ukcompanyintelligence.com`  
 **Owner publishes** (third-party accounts). **Do not auto-publish.**  
 **CEO lock:** lander generation paused; tip live through carpentry.  
-**Primary pack:** [`LAUNCH_OWNER_PACK.md`](./LAUNCH_OWNER_PACK.md) (`launch_w1` UTMs)
+**Primary pack:** [`LAUNCH_OWNER_PACK.md`](./LAUNCH_OWNER_PACK.md) (`launch_w1` UTMs)  
+**Day 1 dirs:** [`DAY1_DIRECTORY_SUBMISSIONS.md`](./DAY1_DIRECTORY_SUBMISSIONS.md) · **awesome-mcp:** [`AWESOME_MCP_PR_READY.md`](./AWESOME_MCP_PR_READY.md) · **Positioning:** [`POSITIONING_ICP.md`](./POSITIONING_ICP.md)
 
 UTMs: [`UTM_CONVENTIONS.md`](./UTM_CONVENTIONS.md) · Brand: [`BRAND_URLS.md`](./BRAND_URLS.md) · Owner: [`OWNER_PUBLISH_NOW.md`](./OWNER_PUBLISH_NOW.md)
 
@@ -13,13 +14,16 @@ UTMs: [`UTM_CONVENTIONS.md`](./UTM_CONVENTIONS.md) · Brand: [`BRAND_URLS.md`](.
 
 ## 1) Awesome Agents / MCP directory
 
-**Title:** UK Company Intelligence — counterparty risk API  
-**One-liner:** Free beta API that turns Companies House register data into concern + action + evidence-linked flags for agents.  
+**Title:** UK Company Intelligence — counterparty risk for agents  
+**One-liner:** UK company risk API for automated counterparty checks, AI agents and onboarding workflows.  
 **URL:** `https://ukcompanyintelligence.com/use-cases/agent-tools?utm_source=mcp_dir&utm_medium=listing&utm_campaign=launch_w1`  
 **llms.txt:** `https://ukcompanyintelligence.com/llms.txt?utm_source=mcp_dir&utm_medium=listing&utm_campaign=launch_w1&utm_content=llms`  
 **Deep link:** `https://ukcompanyintelligence.com/guides/companies-house-api-for-agents?utm_source=mcp_dir&utm_medium=listing&utm_campaign=launch_w1`  
 **API:** `https://api.ukcompanyintelligence.com`  
-**Tags:** uk, companies-house, kyb, risk, agents, openapi
+**Glama (approved):** https://glama.ai/mcp/servers/OliverAlford/uk-company-intelligence-api  
+**Repo:** `https://github.com/OliverAlford/uk-company-intelligence-api` (MIT)  
+**Tags:** uk, companies-house, kyb, risk, agents, openapi, mcp  
+**Next:** Owner opens awesome-mcp-servers PR — [`AWESOME_MCP_PR_READY.md`](./AWESOME_MCP_PR_READY.md)
 
 ## 2) Awesome / curated API lists
 

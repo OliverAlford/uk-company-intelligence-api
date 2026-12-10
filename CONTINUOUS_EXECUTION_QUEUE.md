@@ -385,6 +385,11 @@
 | 365 | Mkt | Marketing | Marketing | Refresh paste packs + funnel for tip-live + `launch_w1` | Done (this wake) |
 | 366 | Ops | Engineering | Engineering | Park SEO lander Auto; acquisition focus while Owner offline | Done (this wake) |
 | 367 | SEO | Marketing+Eng | Engineering | Resume landers only after CEO clears distribution review | Next (gated) |
+| 368 | Mkt | Marketing | Marketing | Day 1 exact directory sheet + Glama approved status | Done (`marketing/DAY1_DIRECTORY_SUBMISSIONS.md`) |
+| 369 | Mkt | Marketing | Marketing | CEO positioning freeze (UK company risk API) + ICP | Done (`marketing/POSITIONING_ICP.md`) |
+| 370 | Mkt | Marketing | Marketing | awesome-mcp PR pack + Glama backlink in README/mcp | Done (`AWESOME_MCP_PR_READY.md`; Owner opens external PR) |
+| 371 | Ops | Engineering | Engineering | Renew hourly timer; keep lander Auto parked | Done (this wake) |
+| 372 | Mkt | Marketing | Marketing | Owner: freepublicapis + public-apis + Show HN (from packs) | Next (Owner publish) |
 
 ## Loop
 
@@ -404,9 +409,9 @@
 
 1. **GSC** confirm sitemap Success  
 2. **WA** confirm Insights hits (optional Worker token)  
-3. **Publish** from `LAUNCH_OWNER_PACK.md` (HN Day 1 · LinkedIn/DMs Day 2 · Dev.to Day 3)  
+3. **Publish** from `LAUNCH_OWNER_PACK.md` + `DAY1_DIRECTORY_SUBMISSIONS.md` (awesome-mcp PR · freepublicapis · Show HN)  
 4. **Ads secrets** optional — skip conversion label  
 5. **CEO clear** before resume landers / merge #76  
 
 Also: payment enablement · automerge settings.  
-**Done:** merge #26–#32 + #34–#52 + #60–#75 + launch #53–#59 + Worker redeploy. Apex + www live. Lander Auto parked.
+**Done:** merge #26–#32 + #34–#52 + #60–#75 + #78 (MIT) + launch #53–#59 + Worker redeploy. Glama listing approved. Apex + www live. Lander Auto parked.
