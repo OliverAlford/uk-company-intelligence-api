@@ -24,11 +24,11 @@ See [`BRAND_URLS.md`](./BRAND_URLS.md) · [`../research/POST_LAUNCH_EXECUTION_PL
 ## Examples (apex)
 
 ```text
-https://ukcompanyintelligence.com/?utm_source=devto&utm_medium=article&utm_campaign=growth_wa&utm_content=cta_try
+https://ukcompanyintelligence.com/?utm_source=devto&utm_medium=article&utm_campaign=launch_w1&utm_content=cta_try
 
-https://ukcompanyintelligence.com/use-cases/agent-tools?utm_source=mcp_dir&utm_medium=listing&utm_campaign=growth_wa
+https://ukcompanyintelligence.com/use-cases/agent-tools?utm_source=mcp_dir&utm_medium=listing&utm_campaign=launch_w1
 
-https://ukcompanyintelligence.com/llms.txt?utm_source=awesome_agents&utm_medium=listing&utm_campaign=growth_wa
+https://ukcompanyintelligence.com/llms.txt?utm_source=awesome_agents&utm_medium=listing&utm_campaign=launch_w1
 ```
 
 ## Rules

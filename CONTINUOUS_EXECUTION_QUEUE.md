@@ -395,6 +395,8 @@
 | 375 | Mkt | Marketing | Marketing | Owner: fix patch-1 on awesome-mcp #22064 then freepublicapis/HN | Next (Owner) |
 | 376 | Mkt | Marketing | Marketing | freepublicapis + public-apis exact Owner paste fields | Done (`marketing/API_DIRECTORY_PASTE.md`) |
 | 377 | Ops | Engineering | Engineering | Wake: #22064 still missing-glama/emoji; landers parked | Done (blocked on Owner) |
+| 378 | Mkt | Marketing | Marketing | Sync leftover draft UTMs `growth_wa` → `launch_w1` | Done (Hashnode/Social/BRAND_URLS/examples) |
+| 379 | Mkt | Marketing | Marketing | Owner: fix awesome-mcp #22064 then API dirs + Show HN | Next (Owner) |
 
 ## Loop
 

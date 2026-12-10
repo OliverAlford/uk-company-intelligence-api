@@ -1,7 +1,7 @@
 # Hashnode draft — UK counterparty risk for agents
 
 **Status:** Ready to publish — tip + apex live (Owner publishes)  
-**UTM CTA:** `https://ukcompanyintelligence.com/?utm_source=hashnode&utm_medium=article&utm_campaign=growth_wa&utm_content=cta_try`
+**UTM CTA:** `https://ukcompanyintelligence.com/?utm_source=hashnode&utm_medium=article&utm_campaign=launch_w1&utm_content=cta_try`
 
 ---
 
@@ -28,4 +28,4 @@ Docs: [OpenAPI](https://api.ukcompanyintelligence.com/openapi.json) · [llms.txt
 
 Not a credit score. Not full KYB. Not affiliated with Companies House. Free during beta.
 
-**CTA:** https://ukcompanyintelligence.com/?utm_source=hashnode&utm_medium=article&utm_campaign=growth_wa&utm_content=cta_try
+**CTA:** https://ukcompanyintelligence.com/?utm_source=hashnode&utm_medium=article&utm_campaign=launch_w1&utm_content=cta_try
