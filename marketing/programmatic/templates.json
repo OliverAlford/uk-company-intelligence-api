@@ -1,0 +1,146 @@
+{
+  "version": 1,
+  "updated": "2026-12-04",
+  "templates": [
+    {
+      "id": "TPL-SIGNAL",
+      "name": "Status / signal check landing",
+      "page_type": "status_signal",
+      "path_template": "/{signal}-check",
+      "slots": [
+        "signal",
+        "signal_label",
+        "flag_codes",
+        "primary_keyword",
+        "faq_seed"
+      ],
+      "modules": [
+        "demo",
+        "gets",
+        "verdict_table",
+        "curl",
+        "tool",
+        "faq"
+      ],
+      "generation_rule": "One page per live assess() flag family or register status",
+      "commercial_value": "high"
+    },
+    {
+      "id": "TPL-COMPARE",
+      "name": "Competitor / alternative comparison",
+      "page_type": "comparison",
+      "path_template": "/vs/{competitor_slug}",
+      "slots": [
+        "competitor",
+        "competitor_slug",
+        "comparison_rows",
+        "primary_keyword"
+      ],
+      "modules": [
+        "demo",
+        "comparison_table",
+        "gets",
+        "curl",
+        "faq"
+      ],
+      "generation_rule": "One page per named competitor brand SERP",
+      "commercial_value": "high"
+    },
+    {
+      "id": "TPL-EDU",
+      "name": "Educational guide",
+      "page_type": "guide",
+      "path_template": "/guides/{slug}",
+      "slots": [
+        "slug",
+        "h1",
+        "sections",
+        "primary_keyword"
+      ],
+      "modules": [
+        "demo",
+        "faq",
+        "curl"
+      ],
+      "generation_rule": "Definition + checklist + API CTA; links to matching landing",
+      "commercial_value": "medium"
+    },
+    {
+      "id": "TPL-INDUSTRY",
+      "name": "Industry due diligence",
+      "page_type": "industry",
+      "path_template": "/industry/{sector}",
+      "slots": [
+        "sector",
+        "sector_label",
+        "workflow_bullets",
+        "primary_keyword"
+      ],
+      "modules": [
+        "demo",
+        "gets",
+        "faq",
+        "curl"
+      ],
+      "generation_rule": "Programmatic from sector list; no fake sector-licence claims",
+      "commercial_value": "medium-high"
+    },
+    {
+      "id": "TPL-DD",
+      "name": "Due diligence use-case",
+      "page_type": "use_case",
+      "path_template": "/due-diligence/{use_case}",
+      "slots": [
+        "use_case",
+        "workflow_bullets",
+        "primary_keyword"
+      ],
+      "modules": [
+        "demo",
+        "gets",
+        "verdict_table",
+        "faq"
+      ],
+      "generation_rule": "KYB/supplier/vendor/AML-adjacent use cases; honest scope",
+      "commercial_value": "high"
+    },
+    {
+      "id": "TPL-DIRECTORS",
+      "name": "Directors intelligence",
+      "page_type": "landing",
+      "path_template": "/directors/{topic}",
+      "slots": [
+        "topic",
+        "coverage_honesty",
+        "primary_keyword"
+      ],
+      "modules": [
+        "demo",
+        "gets",
+        "faq"
+      ],
+      "generation_rule": "Must state live vs roadmap (networks/disqualification)",
+      "commercial_value": "high"
+    },
+    {
+      "id": "TPL-BI",
+      "name": "Business intelligence hub/spoke",
+      "page_type": "product",
+      "path_template": "/business-intelligence/{slug}",
+      "slots": [
+        "slug",
+        "primary_keyword"
+      ],
+      "modules": [
+        "demo",
+        "gets",
+        "verdict_table",
+        "tool",
+        "faq"
+      ],
+      "generation_rule": "Position as register/filing BI not credit BI",
+      "commercial_value": "high"
+    }
+  ],
+  "shared_modules": "See marketing/build/PAGE_TEMPLATE.md"
+}
