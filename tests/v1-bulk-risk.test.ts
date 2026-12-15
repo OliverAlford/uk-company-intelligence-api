@@ -100,15 +100,32 @@ describe("POST /v1/company/risk/bulk", () => {
     expect(body.results[0].verdict.concern).toBe("severe");
   });
 
-  it("rejects xlsx upload with honest error", async () => {
+  it("accepts .xlsx multipart (column A)", async () => {
+    const bytes = buildXlsx([["Company Number"], [LIQ], [TESCO]]);
+    const form = new FormData();
+    form.append(
+      "file",
+      new File([bytes], "list.xlsx", {
+        type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+      })
+    );
+    const res = await call(`/v1/company/risk/bulk`, { method: "POST", body: form });
+    expect(res.status).toBe(200);
+    const body = (await res.json()) as any;
+    expect(body.summary.screened).toBe(2);
+    expect(body.results.some((r: any) => r.company_number === LIQ && r.verdict.concern === "severe")).toBe(true);
+  });
+
+  it("rejects corrupt .xlsx with parse error", async () => {
     const form = new FormData();
     form.append("file", new File(["PK\u0003\u0004fake"], "list.xlsx", { type: "application/vnd.ms-excel" }));
     const res = await call(`/v1/company/risk/bulk`, { method: "POST", body: form });
     expect(res.status).toBe(400);
     const body = (await res.json()) as any;
-    expect(body.code).toBe("xlsx_upload_unsupported");
+    expect(body.code).toBe("xlsx_parse_failed");
   });
 });
+
 
 describe("bulk tool UI", () => {
   it("serves noindex tool page and script with CSV/Excel/paste/run CTAs", async () => {

@@ -52,7 +52,7 @@ footer{padding:24px 0 40px;color:var(--muted);font-size:13px;border-top:1px soli
 </div></header>
 <main class="wrap">
   <h1>Bulk screening</h1>
-  <p class="lead">Upload a list or paste company numbers. Same <code>concern</code> / <code>action</code> / evidence flags as <code>/v1/company/risk</code>. Max 10. Free during beta — not a credit score.</p>
+  <p class="lead">Upload a list or paste company numbers. Same <code>concern</code> / <code>action</code> / evidence flags as <code>/v1/company/risk</code>. <strong>Limit: 10</strong> companies (full evidence). Free during beta — not a credit score.</p>
 
   <div id="error" role="alert"></div>
 
@@ -175,17 +175,22 @@ export const BULK_TOOL_JS = `(() => {
 
   function sheetColA(xml, sst) {
     const rows = [];
-    const re = /<c\\s+r="A(\\d+)"([^>]*)>(?:<v>([\\s\\S]*?)<\\/v>)?/g;
+    // Match full cell body so inlineStr <is><t>…</t></is> is included (not only optional <v>).
+    const re = /<c\\s+r="A(\\d+)"([^>]*)>([\\s\\S]*?)<\\/c>/g;
     let m;
     while ((m = re.exec(xml))) {
       const attrs = m[2] || "";
-      let val = (m[3] || "").trim();
-      if (/t="s"/.test(attrs) && val !== "") val = sst[Number(val)] || "";
+      const body = m[3] || "";
+      let val = "";
       if (/t="inlineStr"/.test(attrs)) {
-        const im = /<t(?:\\s[^>]*)?>([\\s\\S]*?)<\\/t>/.exec(m[0]);
+        const im = /<t(?:\\s[^>]*)?>([\\s\\S]*?)<\\/t>/.exec(body);
         val = im ? xmlText(im[1]) : "";
+      } else {
+        const vm = /<v>([\\s\\S]*?)<\\/v>/.exec(body);
+        val = vm ? vm[1].trim() : "";
+        if (/t="s"/.test(attrs) && val !== "") val = sst[Number(val)] || "";
       }
-      if (val) rows.push(val);
+      if (val && !/^company\\s*(number|name)?$/i.test(val.trim())) rows.push(val.trim());
     }
     return rows;
   }

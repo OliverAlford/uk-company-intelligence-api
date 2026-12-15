@@ -7,6 +7,7 @@ import { csvCell, errorJson, json } from "../lib/http";
 import { failureResponse, HttpError, mapLimit } from "../lib/load";
 import { normaliseCompanyNumber, parseNumberList } from "../lib/numbers";
 import { loadRiskVerdict, RISK_DISCLAIMER, type RiskVerdictPayload } from "../lib/risk-verdict";
+import { parseXlsxColumnA } from "../lib/xlsx-read";
 import { buildXlsx } from "../lib/xlsx-zip";
 
 /** Full-evidence bulk limit (legacy /bulk stays at 20 with lighter loaders). */
@@ -206,19 +207,34 @@ export async function parseBulkRequest(request: Request, url: URL): Promise<Bulk
       const file = form.get("file") ?? form.get("csv") ?? form.get("upload");
       let text = "";
       if (typeof file === "string") text = file;
-      else if (file && typeof (file as Blob).text === "function") {
+      else if (file && typeof (file as Blob).arrayBuffer === "function") {
         const name = ((file as File).name || "").toLowerCase();
-        if (name.endsWith(".xlsx") || name.endsWith(".xls")) {
+        if (name.endsWith(".xlsx")) {
+          try {
+            const values = await parseXlsxColumnA(await (file as Blob).arrayBuffer());
+            text = values.join("\n");
+          } catch (e) {
+            return {
+              error: errorJson(
+                400,
+                "xlsx_parse_failed",
+                e instanceof Error ? e.message : "Could not read Excel column A. Save as CSV (UTF-8) or paste numbers.",
+                { accepted: ["text/csv", "application/json", "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"] }
+              ),
+            };
+          }
+        } else if (name.endsWith(".xls")) {
           return {
             error: errorJson(
               400,
-              "xlsx_upload_unsupported",
-              "Excel upload is not parsed server-side in this MVP. Save as CSV (UTF-8) or paste company numbers, then download XLSX from the results.",
-              { accepted: ["text/csv", "application/json"], download: ["csv", "xlsx"] }
+              "xls_upload_unsupported",
+              "Legacy .xls is not supported. Save as .xlsx or CSV (UTF-8).",
+              { accepted: ["text/csv", "application/json", ".xlsx"] }
             ),
           };
+        } else if (typeof (file as Blob).text === "function") {
+          text = await (file as Blob).text();
         }
-        text = await (file as Blob).text();
       }
       const numbersField = form.get("numbers");
       const namesField = form.get("names");

@@ -58,5 +58,6 @@ Same as the repository root: [MIT](../LICENSE). Companies House data remains und
 ## Honesty
 
 - Does not claim payments, x402, or affiliation with Companies House.
-- Risk + changes are live on `api.ukcompanyintelligence.com` (tip OpenAPI 1.2.0).
-- Brand apex for humans: `https://ukcompanyintelligence.com`. Directory listing publish remains Owner-gated.
+- Risk + changes + v1 bulk (max **10**, `.xlsx` upload supported) are live on `api.ukcompanyintelligence.com` (tip OpenAPI 1.2.0).
+- Brand website for humans: `https://ukcompanyintelligence.com`. Prefer API host in MCP/agent configs.
+- Directory listing publish remains Owner-gated.
