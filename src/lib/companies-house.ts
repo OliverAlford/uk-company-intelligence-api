@@ -8,6 +8,7 @@
 // - Timeout on every request; per-request subrequest budget.
 
 import { assertCompanyNumber } from "./numbers";
+import { recordUpstreamError } from "./metrics";
 
 export const CH_BASE = "https://api.company-information.service.gov.uk";
 export const CH_PUBLIC = "https://find-and-update.company-information.service.gov.uk";
@@ -26,7 +27,7 @@ export type ChFailureKind =
 
 export type ChResult<T = any> =
   | { ok: true; status: 200; data: T; cached: boolean }
-  | { ok: false; status: number; kind: ChFailureKind };
+  | { ok: false; status: number; kind: ChFailureKind; retryAfter?: number };
 
 interface MemEntry {
   expires: number;
@@ -130,7 +131,9 @@ export class CompaniesHouse {
     } catch (err: any) {
       const timeout = err?.name === "TimeoutError" || err?.name === "AbortError";
       console.error("Companies House request failed", { path: redactPath(path), timeout });
-      return { ok: false, status: timeout ? 504 : 502, kind: timeout ? "timeout" : "upstream_error" };
+      const kind = timeout ? "timeout" : "upstream_error";
+      recordUpstreamError(kind);
+      return { ok: false, status: timeout ? 504 : 502, kind };
     }
 
     if (res.status === 200) {
@@ -139,6 +142,7 @@ export class CompaniesHouse {
       try {
         data = JSON.parse(body);
       } catch {
+        recordUpstreamError("upstream_error");
         return { ok: false, status: 502, kind: "upstream_error" };
       }
       this.store(path, cacheKey, 200, body, ttl);
@@ -150,14 +154,19 @@ export class CompaniesHouse {
     }
     if (res.status === 429) {
       console.error("Companies House rate limit reached");
-      return { ok: false, status: 429, kind: "rate_limited" };
+      const parsed = Number.parseInt(res.headers.get("Retry-After") || "", 10);
+      const retryAfter = Number.isFinite(parsed) && parsed > 0 ? Math.min(parsed, 3600) : 60;
+      recordUpstreamError("rate_limited");
+      return { ok: false, status: 429, kind: "rate_limited", retryAfter };
     }
     if (res.status === 401 || res.status === 403) {
       // Logged for the operator only; never returned to callers.
       console.error("Companies House rejected the configured credentials", res.status);
+      recordUpstreamError("upstream_auth");
       return { ok: false, status: 502, kind: "upstream_auth" };
     }
     console.error("Companies House upstream error", res.status, redactPath(path));
+    recordUpstreamError("upstream_error");
     return { ok: false, status: 502, kind: "upstream_error" };
   }
 

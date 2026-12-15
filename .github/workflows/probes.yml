@@ -1,0 +1,46 @@
+# Scheduled + on-demand production probes (uptime / contract smoke).
+# Does not deploy. Hits public tip hosts only — no secrets required.
+
+name: Production probes
+
+on:
+  schedule:
+    # Every 6 hours
+    - cron: "17 */6 * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "scripts/live-probes.mjs"
+      - ".github/workflows/probes.yml"
+
+concurrency:
+  group: probes-${{ github.workflow }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  probes:
+    name: Live probes (strict)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Probe api.ukcompanyintelligence.com
+        run: npm run probes -- --base https://api.ukcompanyintelligence.com --strict
+
+      - name: Probe ukcompanyintelligence.com
+        run: npm run probes -- --base https://ukcompanyintelligence.com --strict

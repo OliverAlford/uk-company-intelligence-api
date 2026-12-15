@@ -11,7 +11,7 @@ describe("CH 429 chaos / load simulation", () => {
     for (let i = 0; i < 8; i++) {
       const res = await call(`/v1/company/risk?number=00445790`);
       expect(res.status).toBe(429);
-      expect(res.headers.get("Retry-After")).toBe("60");
+      expect(res.headers.get("Retry-After")).toBe("90");
       const body = await res.json();
       expect(body).toMatchObject({ code: expect.any(String) });
       expect(JSON.stringify(body)).not.toMatch(/"concern"\s*:\s*"low"/i);
@@ -33,6 +33,7 @@ describe("CH 429 chaos / load simulation", () => {
     reset("filings_rate_limited");
     const { res, body } = await getJson(`/v1/company/risk?number=00445790`);
     expect(res.status).toBe(429);
+    expect(res.headers.get("Retry-After")).toBe("45");
     expect(body.verdict).toBeUndefined();
     expect(body.flags).toBeUndefined();
   });
@@ -41,6 +42,7 @@ describe("CH 429 chaos / load simulation", () => {
     reset("filings_rate_limited");
     const { res, body } = await getJson(`/v1/company/changes?number=00445790`);
     expect(res.status).toBe(429);
+    expect(res.headers.get("Retry-After")).toBe("45");
     expect(body.changes).toBeUndefined();
     expect(body.summary).toBeUndefined();
   });

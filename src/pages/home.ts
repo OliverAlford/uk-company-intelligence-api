@@ -363,7 +363,7 @@ risk = get("/v1/company/risk?number=" + hits["items"][0]["company_number"])</pre
         <li>Companies House public data under OGL v3.0</li>
         <li>Not a credit score; not financial advice; not affiliated with Companies House</li>
         <li>Free during beta — payments / x402 / accounts are <strong>not</strong> enabled</li>
-        <li>Per-client quotas are not enforced yet (<code>X-UKCI-Client-RateLimit: not_enforced</code>)</li>
+        <li>Abuse rate limits are enforced per Worker isolate on API routes (<code>X-UKCI-Client-RateLimit: enforced</code>); billing quotas remain off</li>
       </ul>
     </div>
   </div>

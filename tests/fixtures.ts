@@ -153,8 +153,11 @@ export type Mode = "normal" | "rate_limited" | "server_error" | "filings_rate_li
 
 export const upstream: { paths: string[]; mode: Mode; signals?: number } = { paths: [], mode: "normal" };
 
-function respond(status: number, body: unknown) {
-  return new Response(JSON.stringify(body), { status, headers: { "Content-Type": "application/json" } });
+function respond(status: number, body: unknown, extraHeaders: Record<string, string> = {}) {
+  return new Response(JSON.stringify(body), {
+    status,
+    headers: { "Content-Type": "application/json", ...extraHeaders },
+  });
 }
 
 
@@ -167,7 +170,7 @@ export async function mockChFetch(input: any, init?: RequestInit): Promise<Respo
       upstream.signals = (upstream.signals || 0) + (init?.signal ? 1 : 0);
       throw new DOMException("The operation timed out.", "TimeoutError");
     }
-    if (upstream.mode === "rate_limited") return respond(429, {});
+    if (upstream.mode === "rate_limited") return respond(429, {}, { "Retry-After": "90" });
     if (upstream.mode === "server_error") return respond(500, {});
     if (upstream.mode === "auth_error") return respond(401, { error: "Invalid Authorization" });
     if (path === "/search/companies") {
@@ -179,9 +182,10 @@ export async function mockChFetch(input: any, init?: RequestInit): Promise<Respo
     if (!PROFILES[n]) return respond(404, {});
     if (!sub) return respond(200, PROFILES[n]);
     if (sub === "/filing-history") {
-      if (upstream.mode === "filings_rate_limited") return respond(429, {});
+      if (upstream.mode === "filings_rate_limited") return respond(429, {}, { "Retry-After": "45" });
       if (upstream.mode === "filings_error") return respond(503, {});
-      return respond(200, { items: FILINGS[n] ?? [], total_count: (FILINGS[n] ?? []).length });
+      const items = FILINGS[n] ?? [];
+      return respond(200, { items, total_results: items.length });
     }
     if (sub === "/insolvency") return INSOLVENCY[n] ? respond(200, INSOLVENCY[n]) : respond(404, {});
     if (sub === "/charges") return CHARGES[n] ? respond(200, CHARGES[n]) : respond(404, {});

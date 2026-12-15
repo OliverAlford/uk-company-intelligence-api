@@ -5,7 +5,8 @@
 import { CompaniesHouse } from "./lib/companies-house";
 import { CORS_HEADERS, errorJson, json, withStandardHeaders } from "./lib/http";
 import { HttpError } from "./lib/load";
-import { metricsSnapshot, recordRoute, recordUpstreamBudget } from "./lib/metrics";
+import { metricsSnapshot, recordLatency, recordRoute, recordUpstreamBudget } from "./lib/metrics";
+import { checkClientRateLimit, withRateLimitHeaders } from "./lib/rate-limit";
 import { normaliseCompanyNumber } from "./lib/numbers";
 import {
   absoluteSitemap,
@@ -211,6 +212,14 @@ function statusPayload(env?: Env) {
       subscriptions_enabled: false,
       quotas_enforced: false,
     },
+    reliability: {
+      client_rate_limit: "per_isolate_sliding_window",
+      client_rate_limit_note:
+        "Abuse protection only (not billing quotas). Limits are per Cloudflare isolate — not global. Upstream CH 429 passes Retry-After through.",
+      upstream_retry_after: "passed_through",
+      monitoring: "poll_/v1/company/changes_no_webhooks",
+      hosted_mcp: "stdio_scaffold_plus_glama_listing_only",
+    },
     measurement: {
       wa_beacon_configured: env ? waTokenConfigured(env.CF_WEB_ANALYTICS_TOKEN) : false,
       google_ads_configured: env ? Boolean(normalisedGoogleAdsId(env.GOOGLE_ADS_ID)) : false,
@@ -407,6 +416,23 @@ async function route(request: Request, env: Env, ctx?: ExecutionContext): Promis
 
 export default {
   async fetch(request: Request, env: Env, ctx: ExecutionContext): Promise<Response> {
+    const started = Date.now();
+    let pathname = "/";
+    try {
+      pathname = new URL(request.url).pathname;
+      if (pathname.length > 1) pathname = pathname.replace(/\/+$/, "") || "/";
+    } catch {
+      pathname = "/";
+    }
+
+    const rate = await checkClientRateLimit(request, pathname);
+    if (rate && !rate.ok) {
+      const ct = rate.response.headers.get("Content-Type") || "";
+      const htmlCsp = ct.includes("text/html") ? htmlCspWithOptionalWa(env) : undefined;
+      recordLatency(pathname, Date.now() - started);
+      return withStandardHeaders(rate.response, { htmlCsp });
+    }
+
     let res: Response;
     try {
       res = await route(request, env, ctx);
@@ -417,6 +443,8 @@ export default {
         res = errorJson(500, "internal_error", "Unexpected error. Please try again.");
       }
     }
+    res = withRateLimitHeaders(res, rate);
+    recordLatency(pathname, Date.now() - started);
     const ct = res.headers.get("Content-Type") || "";
     const htmlCsp = ct.includes("text/html") ? htmlCspWithOptionalWa(env) : undefined;
     return withStandardHeaders(res, { htmlCsp });

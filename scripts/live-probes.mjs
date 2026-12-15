@@ -239,6 +239,13 @@ async function main() {
         "metrics disclaimer present",
         typeof body?.disclaimer === "string" && /no query strings/i.test(body.disclaimer)
       );
+      check("metrics latency map present", !!body?.latency_ms && typeof body.latency_ms === "object");
+      check("metrics has last_upstream_error key", body && "last_upstream_error" in body);
+      check(
+        "metrics client rate-limit header",
+        res.headers.get("X-UKCI-Client-RateLimit") === "not_applied" ||
+          res.headers.get("X-UKCI-Client-RateLimit") === "enforced"
+      );
     }
   }
 
@@ -267,7 +274,20 @@ async function main() {
       if (body && "companies_house_key_configured" in body) {
         check("status exposes CH key flag", typeof body.companies_house_key_configured === "boolean");
       }
+      if (body?.reliability) {
+        check(
+          "status reliability rate limit note",
+          body.reliability.client_rate_limit === "per_isolate_sliding_window"
+        );
+      }
     }
+  }
+
+  {
+    const since = new Date(Date.now() - 90 * 86_400_000).toISOString().slice(0, 10);
+    const { body } = await get(`/v1/company/changes?number=${TESCO}&since=${since}`);
+    check("changes coverage truncation flag", typeof body?.coverage?.filings_window_truncated === "boolean");
+    check("changes poll_hint present", typeof body?.coverage?.poll_hint === "string");
   }
 
   {
