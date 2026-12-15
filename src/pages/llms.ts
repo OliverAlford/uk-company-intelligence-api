@@ -34,7 +34,9 @@ GET /v1/company/changes?number=00445790&since=2025-01-01
 POST|GET /v1/company/risk/bulk — full-evidence bulk gate (max 10 numbers; optional names max 5)
 - Same concern/action/flags as /v1/company/risk (filings + charges loaded)
 - JSON body { numbers, names?, csv?, format? } or text/csv; downloads: /v1/company/risk/bulk.csv and .xlsx
-- UI (noindex): /tools/bulk-screen — paste/CSV upload; Excel upload not parsed (save as CSV)
+- UI (noindex): /tools/bulk-screen — Upload CSV, Upload Excel (column A), paste numbers, Run bulk check; Download CSV/XLSX
+- Product tools hub: /tools — also /tools/changes, /tools/compare, /tools/watchlist, /tools/report, /tools/agents
+- Homepage Features strip (#features) links each major feature in one click; Explain-this-result on the live demo (deterministic, not a chatbot)
 - Legacy GET /bulk still exists for lighter 20-company triage without filing evidence
 
 GET /search?q=Tesco — resolve a name to a company number first.

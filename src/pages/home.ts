@@ -112,23 +112,50 @@ footer{border-top:1px solid var(--line);background:#fff;padding:28px 0;color:var
 .skip:focus{position:fixed;left:12px;top:12px;width:auto;height:auto;padding:10px 14px;background:#fff;color:var(--brand2);z-index:20;border-radius:8px;border:2px solid var(--brand)}
 :focus-visible{outline:3px solid #93c5fd;outline-offset:2px}
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.feature-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}@media(max-width:820px){.feature-grid{grid-template-columns:1fr}}
+.feature-grid a{display:block;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;text-decoration:none;color:inherit}
+.feature-grid a:hover{border-color:var(--brand)}
+.feature-grid strong{display:block;color:var(--brand2);margin-bottom:4px}
+.feature-grid span{color:var(--muted);font-size:14px}
+.explain{margin-top:18px;padding-top:16px;border-top:1px solid var(--line)}
+.explain h4{margin:0 0 8px}.explain-prompts{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 10px}
+.explain-prompts button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 12px;font-size:14px;cursor:pointer;color:var(--ink)}
+.explain-prompts button:hover{border-color:var(--brand)}
+#explain-out{background:var(--bg);border-radius:10px;padding:12px 14px;font-size:14px;color:var(--ink);white-space:pre-wrap}
+#explain-out:empty{display:none}
 </style>
 </head>
 <body>
 <a class="skip" href="#try">Skip to live demo</a>
 <header class="nav"><div class="wrap">
   <a class="logo" href="/">UK Company <span>Intelligence</span></a>
-  <nav aria-label="Primary"><a href="#try">Try it</a><a href="#api">API</a><a href="#use-cases">Workflows</a><a href="#verdict">How it decides</a><a href="/openapi.json">OpenAPI</a><a href="/llms.txt">llms.txt</a></nav>
+  <nav aria-label="Primary"><a href="#try">Try it</a><a href="#features">Features</a><a href="/tools/bulk-screen">Bulk</a><a href="#api">API</a><a href="#use-cases">Workflows</a><a href="/openapi.json">OpenAPI</a><a href="/llms.txt">llms.txt</a></nav>
 </div></header>
 
 <main id="main">
 <div class="hero"><div class="wrap">
   <h1>Check a UK counterparty in one API call before your agent commits.</h1>
   <p class="lead">UK Company Intelligence turns the Companies House register into a decision-ready verdict: a concern level, a recommended action, flags linked to the exact filing or field they came from, and an honest list of what was not checked.</p>
-  <a class="btn primary" href="#try">Try a company</a><a class="btn ghost" href="/guides/free-uk-company-api">Free API guide</a><a class="btn ghost" href="/use-cases/agent-tools">Agent tools</a>
+  <a class="btn primary" href="#try">Try a company</a><a class="btn ghost" href="/tools/bulk-screen">Bulk screen</a><a class="btn ghost" href="/tools/agents">Agent tools</a>
   <div class="chips" aria-label="Product facts"><span class="chip">No API key</span><span class="chip">Free during beta</span><span class="chip">JSON + OpenAPI 3.1</span><span class="chip">Companies House data, OGL v3.0</span></div>
-  <p class="lead" style="margin:18px 0 0;font-size:15px;opacity:.9">After a pass, poll <a href="/guides/uk-company-filing-changes-api" style="color:#fff;text-decoration:underline">filing changes</a> — no webhooks. Agents: start with <a href="/guides/free-uk-company-api" style="color:#fff;text-decoration:underline">free API guide</a>.</p>
+  <p class="lead" style="margin:18px 0 0;font-size:15px;opacity:.9">After a pass, use <a href="/tools/changes" style="color:#fff;text-decoration:underline">changes monitoring</a> or the <a href="/guides/uk-company-filing-changes-api" style="color:#fff;text-decoration:underline">filing changes</a> guide — no webhooks. Agents: start with <a href="/guides/free-uk-company-api" style="color:#fff;text-decoration:underline">free API guide</a>.</p>
 </div></div>
+
+<section id="features" aria-labelledby="features-heading" style="background:#fff;border-bottom:1px solid var(--line)"><div class="wrap">
+  <h2 id="features-heading">Features — use them, don’t just read about them</h2>
+  <p class="sub">One click from home to a working UI. Guides stay as support, not the product.</p>
+  <div class="feature-grid">
+    <a href="#try"><strong>Risk check</strong><span>One company → concern, action, flags</span></a>
+    <a href="/tools/bulk-screen"><strong>Bulk screening</strong><span>CSV / Excel / paste → table + downloads</span></a>
+    <a href="/tools/changes"><strong>Changes monitoring</strong><span>Poll material register changes</span></a>
+    <a href="/tools/watchlist"><strong>Watchlists</strong><span>Named shortlist screen (max 20)</span></a>
+    <a href="/tools/compare"><strong>Compare</strong><span>Side-by-side shortlist (2–20)</span></a>
+    <a href="#try"><strong>Search</strong><span>Name → company number in the live demo</span></a>
+    <a href="/tools/report"><strong>Reports</strong><span>Readable assessment for one number</span></a>
+    <a href="/tools/agents"><strong>Agent tools</strong><span>Copy tool definition + endpoints</span></a>
+    <a href="/openapi.json"><strong>OpenAPI access</strong><span>Machine-readable API surface</span></a>
+  </div>
+</div></section>
 
 <section id="try" aria-labelledby="try-heading"><div class="wrap">
   <h2 id="try-heading">Live demo</h2>
@@ -168,6 +195,16 @@ footer{border-top:1px solid var(--line);background:#fff;padding:28px 0;color:var
         <div><h4>Not checked or not covered</h4><ul class="clean" id="v-notchecked"></ul></div>
       </div>
       <p class="links" id="v-links"></p>
+      <div class="explain" id="explain" hidden>
+        <h4>Explain this result</h4>
+        <p class="sub" style="margin:0 0 10px">Deterministic explanations from this risk response only — not a chatbot.</p>
+        <div class="explain-prompts" role="group" aria-label="Explain prompts">
+          <button type="button" data-explain="why">Why this concern?</button>
+          <button type="button" data-explain="changed">What changed?</button>
+          <button type="button" data-explain="investigate">What should I investigate?</button>
+        </div>
+        <div id="explain-out" role="status" aria-live="polite"></div>
+      </div>
     </div>
   </div>
 </div></section>
@@ -242,7 +279,7 @@ footer{border-top:1px solid var(--line);background:#fff;padding:28px 0;color:var
     <div class="card"><h3 style="margin-top:0"><a href="/compare/companies-house-mcp-vs-risk-api">MCP vs risk API</a></h3><p class="sub" style="margin:0">When MCP register tools are enough — and when they are not.</p></div>
     <div class="card"><h3 style="margin-top:0"><a href="/compare/companies-house-webhook-alternative">Webhook alternative</a></h3><p class="sub" style="margin:0">Poll ranked changes when you cannot wait on webhooks.</p></div>
   </div>
-  <p class="links" style="margin-top:18px"><a href="/sitemap.xml">All pages</a><a href="/guides/free-uk-company-api">Free UK company API</a><a href="/guides/uk-company-watchlist-api">Watchlist API</a><a href="/guides/uk-company-compare-api">Compare API</a><a href="/guides/uk-company-red-flags-api">Red flags</a><a href="/guides/uk-company-insolvency-check">Insolvency</a><a href="/compare/experian-alternative">Experian alt</a><a href="/use-cases/uk-bulk-company-screening">Bulk screening</a><a href="#try">Try the demo</a></p>
+  <p class="links" style="margin-top:18px"><a href="/sitemap.xml">All pages</a><a href="/guides/free-uk-company-api">Free UK company API</a><a href="/tools/watchlist">Watchlist tool</a><a href="/tools/compare">Compare tool</a><a href="/guides/uk-company-red-flags-api">Red flags</a><a href="/guides/uk-company-insolvency-check">Insolvency</a><a href="/compare/experian-alternative">Experian alt</a><a href="/tools/bulk-screen">Bulk screening</a><a href="#try">Try the demo</a></p>
 </div></section>
 
 <section id="verdict" style="background:#fff;border-top:1px solid var(--line)"><div class="wrap">

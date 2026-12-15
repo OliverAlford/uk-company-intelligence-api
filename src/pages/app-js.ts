@@ -1,10 +1,11 @@
 // Client script for "/". Renders API data with textContent only.
-// Kept compact for homepage payload (T060); behaviour unchanged.
+// Kept compact for homepage payload (T060); behaviour unchanged except explain panel.
 export const APP_JS = String.raw`(function(){
 "use strict";
 var F=document.getElementById("try-form"),I=document.getElementById("q"),B=document.getElementById("go"),
 M=document.getElementById("message"),R=document.getElementById("results"),L=document.getElementById("results-list"),
-V=document.getElementById("demo-result");
+V=document.getElementById("demo-result"),EX=document.getElementById("explain"),EO=document.getElementById("explain-out"),
+lastRisk=null;
 function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=String(x);return e}
 function set(id,v){document.getElementById(id).textContent=v==null?"":String(v)}
 function clr(n){while(n.firstChild)n.removeChild(n.firstChild)}
@@ -17,7 +18,7 @@ async function j(url){
   return d;
 }
 async function search(q){
-  say("Searching Companies House...");R.hidden=true;V.classList.remove("show");
+  say("Searching Companies House...");R.hidden=true;V.classList.remove("show");if(EX)EX.hidden=true;
   var d=await j("/search?q="+encodeURIComponent(q));clr(L);
   (d.items||[]).slice(0,10).forEach(function(c){
     var li=el("li"),a=el("a","",c.company_name||"Unnamed company");
@@ -38,11 +39,64 @@ function flag(f){
   return box;
 }
 function link(h,t){var a=el("a","",t);a.href=h;a.rel="noopener";return a}
+function explainWhy(d){
+  var v=d.verdict||{},c=d.company||{},lines=[];
+  lines.push((c.company_name||"This company")+" is concern level \""+(v.concern||"unknown").replace("_"," ")+"\".");
+  if(v.headline)lines.push("Headline: "+v.headline);
+  if(v.action)lines.push("Recommended action: "+String(v.action).replace(/_/g," ")+".");
+  (v.reasons||[]).forEach(function(r){lines.push("• "+r)});
+  if(!(v.reasons&&v.reasons.length)&&(d.flags||[]).length){
+    lines.push("Top flags from the register/filings examined:");
+    (d.flags||[]).slice(0,5).forEach(function(f){lines.push("• ["+f.severity+"] "+(f.title||f.code))});
+  }
+  lines.push("This explanation uses only the risk response fields — not a credit opinion.");
+  return lines.join("\\n");
+}
+function explainInvestigate(d){
+  var v=d.verdict||{},cov=d.coverage||{},lines=[];
+  lines.push("Based on this risk result:");
+  if(v.action==="escalate")lines.push("• Escalate before committing — concern is "+(v.concern||"elevated")+".");
+  else if(v.action==="review")lines.push("• Review the medium findings before proceeding.");
+  else lines.push("• Standard checks: no medium-or-worse flags in the data examined.");
+  (d.flags||[]).filter(function(f){return f.severity==="critical"||f.severity==="high"||f.severity==="medium"}).slice(0,6).forEach(function(f){
+    var ev=(f.evidence&&f.evidence[0])||{};
+    lines.push("• Investigate "+(f.title||f.code)+(ev.source?" (evidence: "+ev.source+(ev.field?"."+ev.field:"")+")":""));
+  });
+  (cov.not_covered||[]).slice(0,3).forEach(function(x){lines.push("• Not covered by this API: "+x)});
+  (cov.not_checked||[]).slice(0,3).forEach(function(x){lines.push("• Not checked: "+x.check.replace(/_/g," ")+" — "+x.reason)});
+  if(lines.length===1)lines.push("• No adverse flags in the data examined.");
+  return lines.join("\\n");
+}
+async function explainChanged(d){
+  var c=d.company||{},num=c.company_number;
+  if(!num)return "No company number on this result.";
+  var since=new Date();since.setFullYear(since.getFullYear()-1);
+  var sinceStr=since.toISOString().slice(0,10);
+  var ch=await j("/v1/company/changes?number="+encodeURIComponent(num)+"&since="+sinceStr);
+  var lines=["Material changes since "+sinceStr+" (from /v1/company/changes):"];
+  var items=ch.changes||[];
+  if(!items.length)lines.push("• No ranked material changes in that window.");
+  items.slice(0,8).forEach(function(x){
+    lines.push("• ["+(x.severity||"info")+"] "+(x.title||x.code)+(x.observed_on?" — "+x.observed_on:""));
+  });
+  if(items.length>8)lines.push("• …and "+(items.length-8)+" more (open Changes tool for the full list).");
+  return lines.join("\\n");
+}
+async function runExplain(kind){
+  if(!lastRisk||!EO){EO.textContent="Run a risk check first.";return}
+  EO.textContent="Explaining…";
+  try{
+    if(kind==="why")EO.textContent=explainWhy(lastRisk);
+    else if(kind==="investigate")EO.textContent=explainInvestigate(lastRisk);
+    else if(kind==="changed")EO.textContent=await explainChanged(lastRisk);
+  }catch(e){EO.textContent=e.message||"Could not explain this result."}
+}
 async function check(n){
-  B.disabled=true;R.hidden=true;say("Checking "+n+"...");
+  B.disabled=true;R.hidden=true;say("Checking "+n+"...");if(EO)EO.textContent="";
   try{
     var d=await j("/v1/company/risk?number="+encodeURIComponent(n)),
       c=d.company||{},v=d.verdict||{},k=d.compliance||{},cov=d.coverage||{};
+    lastRisk=d;
     set("v-name",c.company_name);
     set("v-meta",[c.company_number,c.company_status+(c.company_status_detail?" ("+c.company_status_detail+")":""),
       c.date_of_creation?"incorporated "+c.date_of_creation:null].filter(Boolean).join(" · "));
@@ -64,16 +118,19 @@ async function check(n){
     var since=new Date();since.setFullYear(since.getFullYear()-1);
     var sinceStr=since.toISOString().slice(0,10);
     links.appendChild(link("/v1/company/changes?number="+encodeURIComponent(c.company_number)+"&since="+sinceStr,"Changes (1y)"));
+    links.appendChild(link("/tools/changes","Changes tool"));
     links.appendChild(link("/use-cases/uk-company-monitoring-api","Monitor next"));
     links.appendChild(link("/openapi.json","OpenAPI"));
     links.appendChild(link("/guides/free-uk-company-api","Free API guide"));
+    links.appendChild(link("/tools/agents","Agent tools"));
     links.appendChild(link("/guides/ai-agent-uk-company-check","Agent guide"));
     links.appendChild(link("/company/"+encodeURIComponent(c.company_number),"Company page"));
     if(d.sources&&/^https:\/\/find-and-update\.company-information\.service\.gov\.uk\//.test(d.sources.register_page))
       links.appendChild(link(d.sources.register_page,"Companies House register"));
+    if(EX)EX.hidden=false;
     V.classList.add("show");say("Checked "+(c.company_name||n)+".");
     history.replaceState(null,"","?number="+encodeURIComponent(c.company_number)+"#try");
-  }catch(e){V.classList.remove("show");say(e.message||"Something went wrong. Please try again.",true)}
+  }catch(e){lastRisk=null;if(EX)EX.hidden=true;V.classList.remove("show");say(e.message||"Something went wrong. Please try again.",true)}
   finally{B.disabled=false}
 }
 F.addEventListener("submit",function(ev){
@@ -83,6 +140,9 @@ F.addEventListener("submit",function(ev){
 });
 Array.prototype.forEach.call(document.querySelectorAll(".samples button"),function(b){
   b.addEventListener("click",function(){I.value=b.getAttribute("data-number");check(b.getAttribute("data-number"))});
+});
+Array.prototype.forEach.call(document.querySelectorAll("[data-explain]"),function(b){
+  b.addEventListener("click",function(){runExplain(b.getAttribute("data-explain"))});
 });
 var init=new URLSearchParams(location.search).get("number");
 if(init){I.value=init;check(init)}
