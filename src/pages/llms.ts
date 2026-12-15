@@ -31,6 +31,12 @@ GET /v1/company/changes?number=00445790&since=2025-01-01
 - summary.total and summary.by_severity
 - No webhooks; poll for monitoring (production deploy may lag the OpenAPI docs)
 
+POST|GET /v1/company/risk/bulk — full-evidence bulk gate (max 10 numbers; optional names max 5)
+- Same concern/action/flags as /v1/company/risk (filings + charges loaded)
+- JSON body { numbers, names?, csv?, format? } or text/csv; downloads: /v1/company/risk/bulk.csv and .xlsx
+- UI (noindex): /tools/bulk-screen — paste/CSV upload; Excel upload not parsed (save as CSV)
+- Legacy GET /bulk still exists for lighter 20-company triage without filing evidence
+
 GET /search?q=Tesco — resolve a name to a company number first.
 
 ## Rules you can rely on

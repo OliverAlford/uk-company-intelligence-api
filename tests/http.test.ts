@@ -1,7 +1,7 @@
 import { beforeAll, beforeEach, describe, expect, it } from "vitest";
 import { call, getJson, installMockFetch, reset, upstream } from "./mock-ch";
 import { OPENAPI_SPEC } from "../src/openapi";
-import { COMPANY_ROUTES, LIST_ROUTES, STATIC_ROUTES } from "../src/index";
+import { BULK_RISK_ROUTES, COMPANY_ROUTES, LIST_ROUTES, STATIC_ROUTES } from "../src/index";
 import { APP_JS } from "../src/pages/app-js";
 
 beforeAll(() => {
@@ -183,6 +183,7 @@ describe("OpenAPI matches the router", () => {
     const routed = new Set([
       ...Object.keys(COMPANY_ROUTES),
       ...Object.keys(LIST_ROUTES),
+      ...Object.keys(BULK_RISK_ROUTES),
       ...Object.keys(STATIC_ROUTES).filter((p) => !["/app.js", "/openapi", "/robots.txt"].includes(p)),
       "/company/{number}",
     ]);
@@ -198,6 +199,9 @@ describe("OpenAPI matches the router", () => {
       "/watchlist-csv",
       "/watchlist-report",
       "/company-page",
+      "/v1/company/risk/bulk",
+      "/v1/company/risk/bulk.csv",
+      "/v1/company/risk/bulk.xlsx",
       "/v1/company/risk",
       "/v1/company/changes",
       "/sitemap.xml",

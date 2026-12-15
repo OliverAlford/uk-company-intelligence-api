@@ -73,7 +73,11 @@ export const OPENAPI_SPEC = {
     { name: "Verdict", description: "Decision-ready counterparty risk verdicts." },
     { name: "Assessment", description: "Filing-compliance assessment and its explanations." },
     { name: "Company", description: "Company facts used as evidence." },
-    { name: "Portfolio", description: "Screen or compare several companies (max 20 per request)." },
+    {
+      name: "Portfolio",
+      description:
+        "Screen or compare several companies. Prefer `POST|GET /v1/company/risk/bulk` (max 10, full evidence). Legacy `/bulk` remains for lighter 20-company triage.",
+    },
     { name: "Search", description: "Find a company number by name." },
     { name: "Meta", description: "Documentation and discovery." },
   ],
@@ -85,6 +89,122 @@ export const OPENAPI_SPEC = {
       "One evidence-linked verdict for a UK company: register status, insolvency cases, strike-off and Gazette notices (from filing-history slugs), overdue filings, recent material changes (director churn, registered office and name changes), charges, plus explicit coverage of what was not checked. Uses 2-4 Companies House lookups.",
       { $ref: "#/components/schemas/RiskVerdict" }
     ),
+    "/v1/company/risk/bulk": {
+      get: {
+        tags: ["Portfolio", "Verdict"],
+        operationId: "getCompanyRiskBulk",
+        summary: "Bulk counterparty risk verdicts",
+        description:
+          "Screen up to 10 unique company numbers with the same full-evidence verdict as `/v1/company/risk` (`concern`, `action`, flags, coverage). Optional `names` resolve via Companies House search when unambiguous (max 5). Cap is 10 because each row uses 2–4 upstream lookups under the Worker subrequest budget. Legacy `/bulk` still supports 20 with a lighter loader.",
+        parameters: [
+          numbersParam,
+          {
+            name: "names",
+            in: "query",
+            required: false,
+            schema: { type: "string" },
+            description: "Comma-separated company names to resolve (max 5). Ambiguous matches are not auto-selected.",
+          },
+          {
+            name: "format",
+            in: "query",
+            required: false,
+            schema: { type: "string", enum: ["json", "csv", "xlsx"], default: "json" },
+          },
+        ],
+        responses: {
+          "200": ok("Bulk risk screen", { $ref: "#/components/schemas/BulkRisk" }),
+          ...batchErrors,
+        },
+      },
+      post: {
+        tags: ["Portfolio", "Verdict"],
+        operationId: "postCompanyRiskBulk",
+        summary: "Bulk counterparty risk verdicts (JSON/CSV body)",
+        description:
+          "Same as GET, with JSON body `{ numbers, names?, csv?, format? }`, raw `text/csv`, or multipart form (`file`/`csv` + optional `numbers`). Excel (.xlsx) upload is not parsed in this MVP — save as CSV. Download XLSX from `/v1/company/risk/bulk.xlsx`.",
+        requestBody: {
+          required: false,
+          content: {
+            "application/json": {
+              schema: {
+                type: "object",
+                properties: {
+                  numbers: { oneOf: [{ type: "array", items: { type: "string" } }, { type: "string" }] },
+                  names: { oneOf: [{ type: "array", items: { type: "string" } }, { type: "string" }] },
+                  csv: { type: "string", description: "Raw CSV or pasted list" },
+                  format: { type: "string", enum: ["json", "csv", "xlsx"] },
+                },
+              },
+            },
+            "text/csv": { schema: { type: "string" } },
+            "multipart/form-data": {
+              schema: {
+                type: "object",
+                properties: {
+                  file: { type: "string", format: "binary" },
+                  csv: { type: "string" },
+                  numbers: { type: "string" },
+                  names: { type: "string" },
+                  format: { type: "string" },
+                },
+              },
+            },
+          },
+        },
+        responses: {
+          "200": ok("Bulk risk screen", { $ref: "#/components/schemas/BulkRisk" }),
+          ...batchErrors,
+          "415": err("Unsupported media type"),
+        },
+      },
+    },
+    "/v1/company/risk/bulk.csv": {
+      get: {
+        tags: ["Portfolio"],
+        operationId: "getCompanyRiskBulkCsv",
+        summary: "Bulk risk CSV download",
+        description: "Same screen as `/v1/company/risk/bulk` as `text/csv` (concern, action, flags, evidence).",
+        parameters: [numbersParam],
+        responses: { "200": ok("CSV", { type: "string" }, "text/csv"), ...batchErrors },
+      },
+      post: {
+        tags: ["Portfolio"],
+        operationId: "postCompanyRiskBulkCsv",
+        summary: "Bulk risk CSV download (POST body)",
+        responses: { "200": ok("CSV", { type: "string" }, "text/csv"), ...batchErrors },
+      },
+    },
+    "/v1/company/risk/bulk.xlsx": {
+      get: {
+        tags: ["Portfolio"],
+        operationId: "getCompanyRiskBulkXlsx",
+        summary: "Bulk risk XLSX download",
+        description: "Same screen as `/v1/company/risk/bulk` as an Office Open XML spreadsheet.",
+        parameters: [numbersParam],
+        responses: {
+          "200": ok(
+            "XLSX",
+            { type: "string", format: "binary" },
+            "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+          ),
+          ...batchErrors,
+        },
+      },
+      post: {
+        tags: ["Portfolio"],
+        operationId: "postCompanyRiskBulkXlsx",
+        summary: "Bulk risk XLSX download (POST body)",
+        responses: {
+          "200": ok(
+            "XLSX",
+            { type: "string", format: "binary" },
+            "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+          ),
+          ...batchErrors,
+        },
+      },
+    },
     "/v1/company/changes": {
       get: {
         tags: ["Verdict"],
@@ -506,6 +626,38 @@ export const OPENAPI_SPEC = {
           errors: { type: "array", items: { type: "object" } },
           duplicates_removed: { type: "integer" },
           limit: { type: "integer" },
+        },
+      },
+      BulkRisk: {
+        type: "object",
+        properties: {
+          api_version: { type: "string" },
+          generated_at: { type: "string", format: "date-time" },
+          limits: { type: "object" },
+          summary: { type: "object" },
+          name_resolution: { type: "array", items: { type: "object" } },
+          results: {
+            type: "array",
+            items: {
+              type: "object",
+              properties: {
+                input: { type: "string" },
+                input_kind: { type: "string", enum: ["number", "name"] },
+                company_number: { type: "string", nullable: true },
+                error: { type: "object", nullable: true },
+                company: { type: "object" },
+                verdict: { type: "object" },
+                flags: { type: "array", items: { type: "object" } },
+                coverage: { type: "object" },
+                sources: { type: "object" },
+              },
+            },
+          },
+          downloads: {
+            type: "object",
+            properties: { csv: { type: "string" }, xlsx: { type: "string" } },
+          },
+          disclaimer: { type: "string" },
         },
       },
       Compare: {

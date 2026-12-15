@@ -400,6 +400,7 @@
 | 380 | QA | QA | QA | Wake tip pulse (home/status); #22064 unchanged; #76 parked | Done (blocked on Owner) |
 | 381 | Mkt | Marketing | Marketing | Day 2 Owner paste pack (LI / DMs / SideProject) + PulseMCP pause note | Done (`DAY2_OWNER_ACTIONS.md`) |
 | 382 | Mkt | Marketing | Marketing | Owner: Day1 publish then Day2 `DAY2_OWNER_ACTIONS.md` | Next (Owner) |
+| 383 | Product | Engineering | Engineering | CEO feature eval → bulk risk MVP (`/v1/company/risk/bulk` + tool UI) | Done (PR) |
 
 ## Loop
 

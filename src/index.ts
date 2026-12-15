@@ -23,6 +23,7 @@ import {
 } from "./lib/site";
 import { OPENAPI_SPEC } from "./openapi";
 import { APP_JS } from "./pages/app-js";
+import { BULK_TOOL_HTML, BULK_TOOL_JS } from "./pages/bulk-tool";
 import { FAVICON_SVG } from "./pages/favicon";
 import { HOME_HTML } from "./pages/home";
 import { LANDERS } from "./pages/landers";
@@ -32,6 +33,7 @@ import * as company from "./routes/company";
 import * as batch from "./routes/batch";
 import { search } from "./routes/search";
 import { companyChanges, companyRisk } from "./routes/v1";
+import { companyRiskBulk, type BulkFormat } from "./routes/v1-bulk";
 import type { Handler } from "./routes/context";
 
 export interface Env {
@@ -78,6 +80,13 @@ export const LIST_ROUTES: Record<string, Simple> = {
   "/watchlist-report": (u) => batch.watchlistReport(u),
 };
 
+/** v1 bulk risk — GET + POST; full evidence; max 10. */
+export const BULK_RISK_ROUTES: Record<string, BulkFormat | undefined> = {
+  "/v1/company/risk/bulk": undefined,
+  "/v1/company/risk/bulk.csv": "csv",
+  "/v1/company/risk/bulk.xlsx": "xlsx",
+};
+
 /** Weak ETag from body bytes (T098). Sync FNV-1a — fine for static strings. */
 function weakEtag(body: string): string {
   let h = 2166136261;
@@ -112,13 +121,19 @@ function htmlPage(body: string, env: Env, maxAge = 3600): Response {
   return text(withOptionalWaBeacon(withAds, env.CF_WEB_ANALYTICS_TOKEN), "text/html; charset=utf-8", maxAge);
 }
 
-/** Static routes that do not need request host (app.js / favicon / ops). */
+/** Static routes that do not need request host (app.js / favicon / ops / tools). */
 const STATIC_FIXED: Record<string, () => Response> = {
   "/app.js": () => text(APP_JS, "application/javascript; charset=utf-8", 300),
+  "/tools/bulk-screen.js": () => text(BULK_TOOL_JS, "application/javascript; charset=utf-8", 300),
   "/favicon.svg": () => text(FAVICON_SVG, "image/svg+xml; charset=utf-8", 86400),
   // Browsers still request /favicon.ico by default — same SVG payload is fine.
   "/favicon.ico": () => text(FAVICON_SVG, "image/svg+xml; charset=utf-8", 86400),
   "/metrics": () => json(metricsSnapshot(), 200, { "Cache-Control": "no-store" }),
+};
+
+/** Product tools (noindex; not SEO landers; not in sitemap). */
+const TOOL_HTML: Record<string, string> = {
+  "/tools/bulk-screen": BULK_TOOL_HTML,
 };
 
 const LANDER_PATHS = new Set(Object.keys(LANDERS));
@@ -127,6 +142,7 @@ const LEGAL_PATHS = new Set(Object.keys(LEGAL_PAGES));
 function isStaticPath(pathname: string): boolean {
   return (
     pathname in STATIC_FIXED ||
+    pathname in TOOL_HTML ||
     pathname === "/" ||
     pathname === "/openapi.json" ||
     pathname === "/openapi" ||
@@ -192,6 +208,9 @@ function staticResponse(pathname: string, request: Request, env: Env): Response 
   }
   if (pathname === "/") {
     return htmlPage(rewriteOriginPlaceholders(HOME_HTML, origin), env, 300);
+  }
+  if (pathname in TOOL_HTML) {
+    return htmlPage(rewriteOriginPlaceholders(TOOL_HTML[pathname], origin), env, 300);
   }
   if (LANDER_PATHS.has(pathname)) {
     return htmlPage(LANDERS[pathname], env, 3600);
@@ -294,21 +313,36 @@ async function route(request: Request, env: Env, ctx?: ExecutionContext): Promis
   const method = request.method.toUpperCase();
 
   const companyPathMatch = pathname.match(COMPANY_PATH_RE);
+  const isBulkRisk = pathname in BULK_RISK_ROUTES;
   const known =
-    isStaticPath(pathname) || pathname in COMPANY_ROUTES || pathname in LIST_ROUTES || !!companyPathMatch;
+    isStaticPath(pathname) ||
+    pathname in COMPANY_ROUTES ||
+    pathname in LIST_ROUTES ||
+    isBulkRisk ||
+    !!companyPathMatch;
 
   if (!known) return notFound(pathname);
 
+  const allowBulkPost = isBulkRisk;
   if (method === "OPTIONS") {
-    return new Response(null, { status: 204, headers: { ...CORS_HEADERS, Allow: "GET, OPTIONS" } });
+    return new Response(null, {
+      status: 204,
+      headers: { ...CORS_HEADERS, Allow: allowBulkPost ? "GET, POST, OPTIONS" : "GET, OPTIONS" },
+    });
   }
   const isStatic = isStaticPath(pathname);
   if (method === "HEAD" && isStatic) {
     const r = maybeNotModified(request, staticResponse(pathname, request, env));
     return new Response(null, { status: r.status, headers: r.headers });
   }
-  if (method !== "GET") {
-    return errorJson(405, "method_not_allowed", "Only GET is supported.", {}, { Allow: isStatic ? "GET, HEAD, OPTIONS" : "GET, OPTIONS" });
+  if (method !== "GET" && !(method === "POST" && allowBulkPost)) {
+    return errorJson(
+      405,
+      "method_not_allowed",
+      allowBulkPost ? "Only GET and POST are supported." : "Only GET is supported.",
+      {},
+      { Allow: isStatic ? "GET, HEAD, OPTIONS" : allowBulkPost ? "GET, POST, OPTIONS" : "GET, OPTIONS" }
+    );
   }
 
   // Pathname only — never record query strings (company numbers).
@@ -321,7 +355,9 @@ async function route(request: Request, env: Env, ctx?: ExecutionContext): Promis
 
   let res: Response;
   try {
-    if (pathname in LIST_ROUTES) {
+    if (isBulkRisk) {
+      res = await companyRiskBulk(request, url, ch, now, BULK_RISK_ROUTES[pathname]);
+    } else if (pathname in LIST_ROUTES) {
       res = await LIST_ROUTES[pathname](url, ch, now);
     } else {
       const raw = companyPathMatch ? decodeURIComponent(companyPathMatch[1]) : url.searchParams.get("number");
