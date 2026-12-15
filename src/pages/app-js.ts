@@ -52,6 +52,23 @@ function explainWhy(d){
   lines.push("This explanation uses only the risk response fields — not a credit opinion.");
   return lines.join("\\n");
 }
+function explainEvidence(d){
+  var flags=d.flags||[],lines=[];
+  if(!flags.length){
+    lines.push("No adverse flags triggered this verdict in the data examined.");
+    if(d.verdict&&d.verdict.headline)lines.push("Headline: "+d.verdict.headline);
+    return lines.join("\\n");
+  }
+  lines.push("Evidence that contributed to this verdict:");
+  flags.slice(0,8).forEach(function(f){
+    var evs=f.evidence||[];
+    if(!evs.length){lines.push("• ["+f.severity+"] "+(f.title||f.code)+" — no evidence object attached");return}
+    evs.slice(0,2).forEach(function(e){
+      lines.push("• ["+f.severity+"] "+(f.title||f.code)+" ← "+[e.source,e.field,e.value!=null?String(e.value):null,e.date,e.description].filter(Boolean).join(" · "));
+    });
+  });
+  return lines.join("\\n");
+}
 function explainInvestigate(d){
   var v=d.verdict||{},cov=d.coverage||{},lines=[];
   lines.push("Based on this risk result:");
@@ -87,6 +104,7 @@ async function runExplain(kind){
   EO.textContent="Explaining…";
   try{
     if(kind==="why")EO.textContent=explainWhy(lastRisk);
+    else if(kind==="evidence")EO.textContent=explainEvidence(lastRisk);
     else if(kind==="investigate")EO.textContent=explainInvestigate(lastRisk);
     else if(kind==="changed")EO.textContent=await explainChanged(lastRisk);
   }catch(e){EO.textContent=e.message||"Could not explain this result."}
@@ -138,7 +156,7 @@ F.addEventListener("submit",function(ev){
   if(q.length<2){say("Enter a company name or number.",true);return}
   if(isNum(q))check(q.toUpperCase());else search(q).catch(function(e){say(e.message,true)});
 });
-Array.prototype.forEach.call(document.querySelectorAll(".samples button"),function(b){
+Array.prototype.forEach.call(document.querySelectorAll(".samples button, .examples .ex"),function(b){
   b.addEventListener("click",function(){I.value=b.getAttribute("data-number");check(b.getAttribute("data-number"))});
 });
 Array.prototype.forEach.call(document.querySelectorAll("[data-explain]"),function(b){

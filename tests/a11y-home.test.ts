@@ -18,8 +18,16 @@ describe("homepage accessibility smoke", () => {
   it("keeps example buttons as type=button (not accidental submits)", () => {
     const samples = HOME_HTML.match(/class="samples"[\s\S]*?<\/div>/)?.[0] || "";
     expect(samples).toMatch(/role="group"/);
-    expect(samples.match(/type="button"/g)?.length).toBeGreaterThanOrEqual(4);
+    expect(samples.match(/type="button"/g)?.length).toBeGreaterThanOrEqual(3);
+    expect(HOME_HTML.match(/class="ex"[^>]*data-number=/g)?.length).toBe(3);
+    expect(HOME_HTML).toContain('data-number="00445790"');
+    expect(HOME_HTML).toContain('data-number="16232855"');
+    expect(HOME_HTML).toContain('data-number="13508008"');
+    expect(HOME_HTML).toContain("Healthy active company");
+    expect(HOME_HTML).toContain("Overdue filing signal");
+    expect(HOME_HTML).toContain("In liquidation");
   });
+
 
   it("curates workflows to nine cards and keeps free-API + agent-tools hero CTAs", () => {
     const section = HOME_HTML.match(/id="use-cases"[\s\S]*?<\/section>/)?.[0] || "";
@@ -44,6 +52,9 @@ describe("homepage accessibility smoke", () => {
     expect(section).toContain('href="/openapi.json"');
     expect(HOME_HTML).toContain('id="explain"');
     expect(HOME_HTML).toContain("Explain this result");
+    expect(HOME_HTML).toContain('id="trust"');
+    expect(HOME_HTML).toContain("Which evidence triggered this?");
   });
 });
+
 

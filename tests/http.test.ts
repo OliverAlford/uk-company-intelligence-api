@@ -240,6 +240,8 @@ describe("HTML never executes company data", () => {
     expect(APP_JS).toContain("/tools/changes");
     expect(APP_JS).toContain("data-explain");
     expect(APP_JS).toContain("explainWhy");
+    expect(APP_JS).toContain("explainEvidence");
+    expect(APP_JS).toContain(".examples .ex");
   });
 
 

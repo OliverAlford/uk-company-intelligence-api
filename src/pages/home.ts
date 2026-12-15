@@ -123,6 +123,11 @@ footer{border-top:1px solid var(--line);background:#fff;padding:28px 0;color:var
 .explain-prompts button:hover{border-color:var(--brand)}
 #explain-out{background:var(--bg);border-radius:10px;padding:12px 14px;font-size:14px;color:var(--ink);white-space:pre-wrap}
 #explain-out:empty{display:none}
+.examples{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:0 0 22px}@media(max-width:820px){.examples{grid-template-columns:1fr}}
+.ex{text-align:left;width:100%;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;cursor:pointer;font:inherit;color:inherit}
+.ex:hover{border-color:var(--brand)}.ex .who{font-weight:700;margin:8px 0 4px}.ex .ev{font-size:13px;color:var(--muted);margin-top:8px}
+.ex .act{font-size:13px;font-weight:600;margin-top:6px;color:var(--brand2)}
+.who-for{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}.who-for span{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);padding:8px 12px;border-radius:10px;font-size:14px}
 </style>
 </head>
 <body>
@@ -135,42 +140,48 @@ footer{border-top:1px solid var(--line);background:#fff;padding:28px 0;color:var
 <main id="main">
 <div class="hero"><div class="wrap">
   <h1>Check a UK counterparty in one API call before your agent commits.</h1>
-  <p class="lead">UK Company Intelligence turns the Companies House register into a decision-ready verdict: a concern level, a recommended action, flags linked to the exact filing or field they came from, and an honest list of what was not checked.</p>
-  <a class="btn primary" href="#try">Try a company</a><a class="btn ghost" href="/tools/bulk-screen">Bulk screen</a><a class="btn ghost" href="/tools/agents">Agent tools</a>
+  <p class="lead"><strong>What:</strong> register + filing risk verdicts with evidence.<br><strong>Who:</strong> agents, developers, and onboarding / KYB workflows.<br><strong>Why different:</strong> concern + action + evidence links — never a silent pass when data is missing.</p>
+  <a class="btn primary" href="#try">Try the live demo</a><a class="btn ghost" href="/tools/bulk-screen">Bulk screen</a><a class="btn ghost" href="/tools/changes">Monitoring</a>
+  <div class="who-for" aria-label="Built for"><span>AI agents</span><span>Developers</span><span>Onboarding / KYB gates</span></div>
   <div class="chips" aria-label="Product facts"><span class="chip">No API key</span><span class="chip">Free during beta</span><span class="chip">JSON + OpenAPI 3.1</span><span class="chip">Companies House data, OGL v3.0</span></div>
-  <p class="lead" style="margin:18px 0 0;font-size:15px;opacity:.9">After a pass, use <a href="/tools/changes" style="color:#fff;text-decoration:underline">changes monitoring</a> or the <a href="/guides/uk-company-filing-changes-api" style="color:#fff;text-decoration:underline">filing changes</a> guide — no webhooks. Agents: start with <a href="/guides/free-uk-company-api" style="color:#fff;text-decoration:underline">free API guide</a>.</p>
 </div></div>
 
-<section id="features" aria-labelledby="features-heading" style="background:#fff;border-bottom:1px solid var(--line)"><div class="wrap">
-  <h2 id="features-heading">Features — use them, don’t just read about them</h2>
-  <p class="sub">One click from home to a working UI. Guides stay as support, not the product.</p>
-  <div class="feature-grid">
-    <a href="#try"><strong>Risk check</strong><span>One company → concern, action, flags</span></a>
-    <a href="/tools/bulk-screen"><strong>Bulk screening</strong><span>CSV / Excel / paste → table + downloads</span></a>
-    <a href="/tools/changes"><strong>Changes monitoring</strong><span>Poll material register changes</span></a>
-    <a href="/tools/watchlist"><strong>Watchlists</strong><span>Named shortlist screen (max 20)</span></a>
-    <a href="/tools/compare"><strong>Compare</strong><span>Side-by-side shortlist (2–20)</span></a>
-    <a href="#try"><strong>Search</strong><span>Name → company number in the live demo</span></a>
-    <a href="/tools/report"><strong>Reports</strong><span>Readable assessment for one number</span></a>
-    <a href="/tools/agents"><strong>Agent tools</strong><span>Copy tool definition + endpoints</span></a>
-    <a href="/openapi.json"><strong>OpenAPI access</strong><span>Machine-readable API surface</span></a>
-  </div>
-</div></section>
-
 <section id="try" aria-labelledby="try-heading"><div class="wrap">
-  <h2 id="try-heading">Live demo</h2>
-  <p class="sub">Enter a company name or an 8-character company number. The demo calls the same <code>/v1/company/risk</code> endpoint your agent would.</p>
+  <h2 id="try-heading">Live demo — see real verdicts</h2>
+  <p class="sub">Click an example or enter any UK company. Same <code>/v1/company/risk</code> endpoint your agent would call.</p>
+  <div class="examples" role="group" aria-label="Example risk verdicts">
+    <button type="button" class="ex" data-number="00445790">
+      <span class="badge c-low">low</span>
+      <div class="who">TESCO PLC · 00445790</div>
+      <div class="meta">Healthy active company</div>
+      <div class="act">Action: standard_checks</div>
+      <div class="ev">Evidence: no medium-or-worse flags in the data examined</div>
+    </button>
+    <button type="button" class="ex" data-number="16232855">
+      <span class="badge c-high">high</span>
+      <div class="who">LIMITED COMPANY MORTGAGES LTD · 16232855</div>
+      <div class="meta">Overdue filing signal</div>
+      <div class="act">Action: escalate</div>
+      <div class="ev">Evidence: accounts.overdue = true (company-profile)</div>
+    </button>
+    <button type="button" class="ex" data-number="13508008">
+      <span class="badge c-severe">severe</span>
+      <div class="who">GLOBAL AIRLINES LTD · 13508008</div>
+      <div class="meta">In liquidation</div>
+      <div class="act">Action: escalate</div>
+      <div class="ev">Evidence: company_status = liquidation → in_insolvency_process</div>
+    </button>
+  </div>
   <div class="card">
     <form class="try" id="try-form" autocomplete="off">
       <label class="sr-only" for="q">Company name or number</label>
       <input id="q" name="q" maxlength="160" placeholder="e.g. Tesco, or 00445790" autocomplete="organization">
       <button id="go" type="submit">Check company</button>
     </form>
-    <div class="samples" role="group" aria-label="Example companies">
-      <button type="button" data-number="00445790">Tesco PLC</button>
+    <div class="samples" role="group" aria-label="More example companies">
       <button type="button" data-number="03977902">Google UK Ltd</button>
-      <button type="button" data-number="13508008">Global Airlines (in liquidation)</button>
       <button type="button" data-number="06481087">A dissolved company</button>
+      <button type="button" data-number="16232855">Overdue accounts example</button>
     </div>
     <p id="message" role="status" aria-live="polite"></p>
     <div id="results" hidden><ul id="results-list"></ul></div>
@@ -200,12 +211,29 @@ footer{border-top:1px solid var(--line);background:#fff;padding:28px 0;color:var
         <p class="sub" style="margin:0 0 10px">Deterministic explanations from this risk response only — not a chatbot.</p>
         <div class="explain-prompts" role="group" aria-label="Explain prompts">
           <button type="button" data-explain="why">Why this concern?</button>
+          <button type="button" data-explain="evidence">Which evidence triggered this?</button>
           <button type="button" data-explain="changed">What changed?</button>
           <button type="button" data-explain="investigate">What should I investigate?</button>
         </div>
         <div id="explain-out" role="status" aria-live="polite"></div>
       </div>
     </div>
+  </div>
+</div></section>
+
+<section id="features" aria-labelledby="features-heading" style="background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)"><div class="wrap">
+  <h2 id="features-heading">Features — usable in one click</h2>
+  <p class="sub">Working UIs first. Documentation supports them; it does not replace them.</p>
+  <div class="feature-grid">
+    <a href="#try"><strong>Risk check</strong><span>One company → concern, action, flags</span></a>
+    <a href="/tools/bulk-screen"><strong>Bulk screening</strong><span>CSV / Excel / paste → table + downloads</span></a>
+    <a href="/tools/changes"><strong>Monitoring</strong><span>Poll material register changes</span></a>
+    <a href="/tools/watchlist"><strong>Watchlists</strong><span>Named shortlist screen (max 20)</span></a>
+    <a href="/tools/compare"><strong>Compare</strong><span>Side-by-side shortlist (2–20)</span></a>
+    <a href="#try"><strong>Search</strong><span>Name → company number in the live demo</span></a>
+    <a href="/tools/report"><strong>Reports</strong><span>Readable assessment for one number</span></a>
+    <a href="/tools/agents"><strong>Agent tools</strong><span>Copy tool definition + endpoints</span></a>
+    <a href="/openapi.json"><strong>OpenAPI access</strong><span>Machine-readable API surface</span></a>
   </div>
 </div></section>
 
@@ -272,7 +300,7 @@ footer{border-top:1px solid var(--line);background:#fff;padding:28px 0;color:var
     <div class="card"><h3 style="margin-top:0"><a href="/use-cases/agent-tools">Agent tools</a></h3><p class="sub" style="margin:0">Wire risk + changes into an agent loop.</p></div>
     <div class="card"><h3 style="margin-top:0"><a href="/use-cases/supplier-vetting">Supplier vetting</a></h3><p class="sub" style="margin:0">Gate a new UK supplier before onboarding.</p></div>
     <div class="card"><h3 style="margin-top:0"><a href="/use-cases/uk-due-diligence-api">Due diligence layer</a></h3><p class="sub" style="margin:0">Register DD gate with honest coverage limits.</p></div>
-    <div class="card"><h3 style="margin-top:0"><a href="/use-cases/uk-company-monitoring-api">Monitoring</a></h3><p class="sub" style="margin:0">Poll material changes after you accept a counterparty.</p></div>
+    <div class="card"><h3 style="margin-top:0"><a href="/tools/changes">Monitoring</a></h3><p class="sub" style="margin:0">Poll material changes after you accept a counterparty.</p></div>
     <div class="card"><h3 style="margin-top:0"><a href="/guides/ai-agent-uk-company-check">AI agent company check</a></h3><p class="sub" style="margin:0">OpenAPI + llms.txt wiring for agent gates.</p></div>
     <div class="card"><h3 style="margin-top:0"><a href="/guides/uk-company-administration-check">Administration check</a></h3><p class="sub" style="margin:0">Catch administration before the agent commits.</p></div>
     <div class="card"><h3 style="margin-top:0"><a href="/guides/uk-company-dissolved-check">Dissolved company check</a></h3><p class="sub" style="margin:0">Catch dissolved / not-trading before onboarding.</p></div>
@@ -298,12 +326,37 @@ footer{border-top:1px solid var(--line);background:#fff;padding:28px 0;color:var
   <p class="note" style="margin-top:18px">A company that is not active on the register is never rated Low risk or Proceed. Its compliance score is <code>null</code> (not assessed) rather than a misleading number.</p>
   <p class="links" style="margin-top:18px"><a href="#try">Try the live demo</a><a href="/openapi.json">OpenAPI</a><a href="/guides/free-uk-company-api">Free API guide</a></p>
 </div></section>
+
+<section id="trust" style="border-top:1px solid var(--line)"><div class="wrap">
+  <h2>Trust, data and limits</h2>
+  <p class="sub">Clear scope beats marketing claims. Review <a href="/privacy">Privacy</a> and <a href="/terms">Terms</a> for the free beta.</p>
+  <div class="grid2">
+    <div class="card">
+      <h3 style="margin-top:0">Methodology &amp; refresh</h3>
+      <ul class="clean">
+        <li>One <code>assess()</code> brain for every verdict route</li>
+        <li>Live Companies House lookups per request (plus short Worker cache)</li>
+        <li>Monitoring is <strong>poll</strong> <code>/v1/company/changes</code> — no webhooks in beta (<a href="/guides/uk-company-filing-changes-api">filing changes guide</a>)</li>
+        <li>Bulk full-evidence cap: 10 · legacy light triage: 20</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3 style="margin-top:0">Licensing &amp; commercial</h3>
+      <ul class="clean">
+        <li>Companies House public data under OGL v3.0</li>
+        <li>Not a credit score; not financial advice; not affiliated with Companies House</li>
+        <li>Free during beta — payments / x402 / accounts are <strong>not</strong> enabled</li>
+        <li>Per-client quotas are not enforced yet (<code>X-UKCI-Client-RateLimit: not_enforced</code>)</li>
+      </ul>
+    </div>
+  </div>
+</div></section>
 </main>
 
 <footer><div class="wrap">
   <p>Contains public sector information from Companies House licensed under the <a href="https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/">Open Government Licence v3.0</a>. Not affiliated with Companies House. Register and filing-compliance signals only; not a credit assessment and not financial advice.</p>
   <p>All endpoints are free during beta. No payment protocol is implemented yet.</p>
-  <p class="links"><a href="/privacy">Privacy Policy</a><a href="/terms">Terms of Service</a></p>
+  <p class="links"><a href="/privacy">Privacy Policy</a><a href="/terms">Terms of Service</a><a href="#trust">Trust &amp; limits</a></p>
 </div></footer>
 <script src="/app.js" defer></script>
 </body>
