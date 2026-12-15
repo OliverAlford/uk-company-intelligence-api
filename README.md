@@ -6,6 +6,7 @@ Agent-ready UK company counterparty risk signals from Companies House public dat
 **Brand apex:** https://ukcompanyintelligence.com (www → apex 301)  
 **Preview fallback:** https://company-api.ukcompanyintel.workers.dev  
 **Primary endpoint:** `GET /v1/company/risk?number=00445790`  
+**Bulk (max 10, full evidence):** `POST|GET /v1/company/risk/bulk` · UI `/tools/bulk-screen`  
 **Monitoring:** `GET /v1/company/changes?number=00445790&since=2025-01-01`  
 **OpenAPI:** https://api.ukcompanyintelligence.com/openapi.json  
 **Agents:** https://api.ukcompanyintelligence.com/llms.txt  
