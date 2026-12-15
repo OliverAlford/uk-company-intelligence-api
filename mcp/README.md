@@ -1,7 +1,7 @@
 # UKCI MCP server (scaffold)
 
 **Backlog:** T045 · Auto · Engineering  
-**Scope:** Tools `uk_company_risk` and `uk_company_changes` only. No payment tools.
+**Scope:** Tools `uk_company_search`, `uk_company_risk`, and `uk_company_changes` only. No payment tools.
 
 ## What it does
 
@@ -9,8 +9,11 @@ A zero-dependency stdio MCP server that proxies to the live (or local) UK Compan
 
 | Tool | Upstream |
 |---|---|
+| `uk_company_search` | `GET /search?q=…` (name → numbers) |
 | `uk_company_risk` | `GET /v1/company/risk?number=…` |
 | `uk_company_changes` | `GET /v1/company/changes?number=…&since=…` |
+
+Agent flow: **name → search → pick number → risk** (then optionally poll changes).
 
 ## Run
 
@@ -58,6 +61,6 @@ Same as the repository root: [MIT](../LICENSE). Companies House data remains und
 ## Honesty
 
 - Does not claim payments, x402, or affiliation with Companies House.
-- Risk + changes + v1 bulk (max **10**, `.xlsx` upload supported) are live on `api.ukcompanyintelligence.com` (tip OpenAPI 1.2.0).
+- Search + risk + changes + v1 bulk (max **10**, `.xlsx` upload supported) are live on `api.ukcompanyintelligence.com`.
 - Brand website for humans: `https://ukcompanyintelligence.com`. Prefer API host in MCP/agent configs.
 - Directory listing publish remains Owner-gated.

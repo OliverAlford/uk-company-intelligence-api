@@ -47,6 +47,7 @@ describe("homepage accessibility smoke", () => {
     expect(section).toContain('href="/tools/changes"');
     expect(section).toContain('href="/tools/watchlist"');
     expect(section).toContain('href="/tools/compare"');
+    expect(section).toContain('href="/tools/search"');
     expect(section).toContain('href="/tools/report"');
     expect(section).toContain('href="/tools/agents"');
     expect(section).toContain('href="/openapi.json"');
@@ -54,6 +55,8 @@ describe("homepage accessibility smoke", () => {
     expect(HOME_HTML).toContain("Explain this result");
     expect(HOME_HTML).toContain('id="trust"');
     expect(HOME_HTML).toContain("Which evidence triggered this?");
+    expect(HOME_HTML).toContain("https://github.com/OliverAlford/uk-company-intelligence-api/issues");
+    expect(HOME_HTML).toContain("Challenge process");
   });
 });
 

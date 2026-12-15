@@ -37,6 +37,8 @@ import {
   COMPARE_TOOL_JS,
   REPORT_TOOL_HTML,
   REPORT_TOOL_JS,
+  SEARCH_TOOL_HTML,
+  SEARCH_TOOL_JS,
   TOOLS_HUB_HTML,
   WATCHLIST_TOOL_HTML,
   WATCHLIST_TOOL_JS,
@@ -150,6 +152,7 @@ const STATIC_FIXED: Record<string, () => Response> = {
   "/tools/compare.js": () => text(COMPARE_TOOL_JS, "application/javascript; charset=utf-8", 300),
   "/tools/watchlist.js": () => text(WATCHLIST_TOOL_JS, "application/javascript; charset=utf-8", 300),
   "/tools/report.js": () => text(REPORT_TOOL_JS, "application/javascript; charset=utf-8", 300),
+  "/tools/search.js": () => text(SEARCH_TOOL_JS, "application/javascript; charset=utf-8", 300),
   "/favicon.svg": () => text(FAVICON_SVG, "image/svg+xml; charset=utf-8", 86400),
   // Browsers still request /favicon.ico by default — same SVG payload is fine.
   "/favicon.ico": () => text(FAVICON_SVG, "image/svg+xml; charset=utf-8", 86400),
@@ -164,6 +167,7 @@ const TOOL_HTML: Record<string, string> = {
   "/tools/compare": COMPARE_TOOL_HTML,
   "/tools/watchlist": WATCHLIST_TOOL_HTML,
   "/tools/report": REPORT_TOOL_HTML,
+  "/tools/search": SEARCH_TOOL_HTML,
   "/tools/agents": AGENTS_TOOL_HTML,
 };
 
@@ -199,6 +203,7 @@ function statusPayload(env?: Env) {
     service: "uk-company-intelligence-api",
     api_version: "1",
     payments_enabled: false,
+    companies_house_key_configured: Boolean(env?.CH_API_KEY && env.CH_API_KEY.length > 0),
     commercial: {
       payments_enabled: false,
       x402_enabled: false,

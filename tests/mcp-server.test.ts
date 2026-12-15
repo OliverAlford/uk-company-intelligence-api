@@ -40,13 +40,13 @@ function rpc(messages: object[]): Promise<object[]> {
 }
 
 describe("MCP server scaffold", () => {
-  it("initialize and tools/list expose risk + changes only", async () => {
+  it("initialize and tools/list expose search + risk + changes", async () => {
     const replies = await rpc([
       { jsonrpc: "2.0", id: 1, method: "initialize", params: { protocolVersion: "2024-11-05", capabilities: {}, clientInfo: { name: "test", version: "0" } } },
       { jsonrpc: "2.0", id: 2, method: "tools/list" },
     ]);
     expect((replies[0] as any).result.serverInfo.name).toBe("uk-company-intelligence");
     const names = (replies[1] as any).result.tools.map((t: any) => t.name);
-    expect(names).toEqual(["uk_company_risk", "uk_company_changes"]);
+    expect(names).toEqual(["uk_company_search", "uk_company_risk", "uk_company_changes"]);
   });
 });

@@ -149,7 +149,7 @@ describe("bulk tool UI", () => {
 
 describe("product tools hub", () => {
   it("serves tools hub and sibling tool UIs (noindex, not in sitemap)", async () => {
-    for (const path of ["/tools", "/tools/changes", "/tools/compare", "/tools/watchlist", "/tools/report", "/tools/agents"]) {
+    for (const path of ["/tools", "/tools/changes", "/tools/compare", "/tools/watchlist", "/tools/report", "/tools/search", "/tools/agents"]) {
       const res = await call(path);
       expect(res.status, path).toBe(200);
       expect(await res.text()).toContain("noindex");

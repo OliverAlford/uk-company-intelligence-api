@@ -10,6 +10,7 @@ describe("legal pages", () => {
     expect(PRIVACY_HTML).toContain("Cloudflare Web Analytics");
     expect(PRIVACY_HTML).toContain("Not affiliated with Companies House");
     expect(PRIVACY_HTML).toContain('rel="canonical" href="https://ukcompanyintelligence.com/privacy"');
+    expect(PRIVACY_HTML).toContain("github.com/OliverAlford/uk-company-intelligence-api/issues");
   });
 
   it("exposes Terms of Service HTML with honest beta limits", () => {
@@ -18,6 +19,8 @@ describe("legal pages", () => {
     expect(TERMS_HTML).toContain("Not a credit score");
     expect(TERMS_HTML).toContain("Payments, wallets, and x402 are not implemented");
     expect(TERMS_HTML).toContain('rel="canonical" href="https://ukcompanyintelligence.com/terms"');
+    expect(TERMS_HTML).toContain("Corrections and challenges");
+    expect(TERMS_HTML).toContain("github.com/OliverAlford/uk-company-intelligence-api/issues");
   });
 
   it("documents /privacy and /terms in OpenAPI", () => {

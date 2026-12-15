@@ -80,8 +80,8 @@ export const PRIVACY_HTML = legalPage({
 <li>Optional: Google Ads and LinkedIn advertising measurement when the operator configures conversion tags.</li>
 </ul>
 <h2>Contact</h2>
-<p>For privacy questions about this beta service, contact the operator via the channels listed on <a href="https://ukcompanyintelligence.com/">ukcompanyintelligence.com</a>.</p>
-<p>If you are in the UK/EEA and believe we process personal data about you beyond public company officer names returned by Companies House, contact us to exercise applicable rights (access, erasure, objection) where they apply.</p>`,
+<p>For privacy questions about this beta service, open an issue at <a href="https://github.com/OliverAlford/uk-company-intelligence-api/issues">github.com/OliverAlford/uk-company-intelligence-api/issues</a> (primary operator contact for the free beta).</p>
+<p>If you are in the UK/EEA and believe we process personal data about you beyond public company officer names returned by Companies House, contact us via that Issues channel to exercise applicable rights (access, erasure, objection) where they apply.</p>`,
 });
 
 export const TERMS_HTML = legalPage({
@@ -115,8 +115,10 @@ export const TERMS_HTML = legalPage({
 <p>To the maximum extent permitted by law, we are not liable for indirect, incidental, special, consequential, or punitive damages, or for lost profits, data, or business, arising from use of the service. Our aggregate liability for claims relating to the beta is limited to £0 because the service is free.</p>
 <h2>Privacy</h2>
 <p>See the <a href="/privacy">Privacy Policy</a>.</p>
+<h2>Corrections and challenges</h2>
+<p>If a Companies House public record is wrong, correct it with Companies House. If this API mishandles a public field, open a GitHub issue with the company number, expected versus actual output, and a link to the register page.</p>
 <h2>Contact</h2>
-<p>Operator contact channels are listed on <a href="https://ukcompanyintelligence.com/">ukcompanyintelligence.com</a>.</p>`,
+<p>Operator contact for this free beta: <a href="https://github.com/OliverAlford/uk-company-intelligence-api/issues">GitHub Issues</a>.</p>`,
 });
 
 /** Paths served as legal HTML (also appear in sitemap). */

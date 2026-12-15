@@ -243,6 +243,19 @@ async function main() {
   }
 
   {
+    const { res, body } = await get(`/search?q=Tesco`);
+    check("search is 200", res.status === 200, `status=${res.status}`);
+    check("search returns items", Array.isArray(body?.items) && body.items.length > 0);
+    const first = body?.items?.[0]?.company_number;
+    check("search first hit has number", typeof first === "string" && first.length >= 6);
+  }
+
+  {
+    const { res } = await get(`/tools/search`);
+    check("tools/search UI is 200", res.status === 200, `status=${res.status}`);
+  }
+
+  {
     const { res, body } = await get(`/status`);
     if (!STRICT && res.status === 404) {
       console.log("SKIP  /status not deployed yet");
@@ -251,6 +264,9 @@ async function main() {
       check("status is 200", res.status === 200, `status=${res.status}`);
       check("status ok=true", body?.ok === true);
       check("status payments_enabled=false", body?.payments_enabled === false);
+      if (body && "companies_house_key_configured" in body) {
+        check("status exposes CH key flag", typeof body.companies_house_key_configured === "boolean");
+      }
     }
   }
 

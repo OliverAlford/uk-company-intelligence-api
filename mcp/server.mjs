@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
  * Minimal MCP stdio server for UK Company Intelligence (T045).
- * Tools: uk_company_risk, uk_company_changes. No secrets; no payment tools.
+ * Tools: uk_company_search, uk_company_risk, uk_company_changes. No secrets; no payment tools.
  */
 import { createInterface } from "node:readline";
 
@@ -9,9 +9,24 @@ const BASE = (process.env.UKCI_BASE_URL || "https://api.ukcompanyintelligence.co
 
 const TOOLS = [
   {
+    name: "uk_company_search",
+    description:
+      "Resolve a UK company name (or partial name) to Companies House numbers via GET /search. Use before uk_company_risk when you only have a name. Returns company_name, company_number, company_status, address.",
+    inputSchema: {
+      type: "object",
+      properties: {
+        q: {
+          type: "string",
+          description: "Company name or search term (2–160 characters), e.g. Tesco or ACME LTD.",
+        },
+      },
+      required: ["q"],
+    },
+  },
+  {
     name: "uk_company_risk",
     description:
-      "UK company counterparty risk verdict from Companies House public data. Returns concern, action, evidence-linked flags, and coverage. Not a credit score.",
+      "UK company counterparty risk verdict from Companies House public data. Returns concern, action, evidence-linked flags, and coverage. Not a credit score. Prefer uk_company_search first when you only have a name.",
     inputSchema: {
       type: "object",
       properties: {
@@ -72,6 +87,11 @@ async function fetchJson(path) {
 }
 
 async function callTool(name, args = {}) {
+  if (name === "uk_company_search") {
+    const q = String(args.q || "").trim();
+    if (q.length < 2 || q.length > 160) throw new Error("q must be 2–160 characters");
+    return fetchJson(`/search?q=${encodeURIComponent(q)}`);
+  }
   const number = String(args.number || "").trim().toUpperCase();
   if (!number) throw new Error("number is required");
   if (name === "uk_company_risk") {
@@ -95,7 +115,7 @@ async function handle(msg) {
       return ok(id, {
         protocolVersion: params?.protocolVersion || "2024-11-05",
         capabilities: { tools: {} },
-        serverInfo: { name: "uk-company-intelligence", version: "0.1.0" },
+        serverInfo: { name: "uk-company-intelligence", version: "0.2.0" },
       });
     }
     if (method === "ping") return ok(id, {});

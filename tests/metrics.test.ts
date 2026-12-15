@@ -52,6 +52,7 @@ describe("GET /status", () => {
     expect(res.status).toBe(200);
     expect(body.ok).toBe(true);
     expect(body.payments_enabled).toBe(false);
+    expect(typeof body.companies_house_key_configured).toBe("boolean");
     expect(body.service).toBe("uk-company-intelligence-api");
     expect(body.commercial).toEqual({
       payments_enabled: false,
