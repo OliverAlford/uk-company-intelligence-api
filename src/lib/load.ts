@@ -21,18 +21,29 @@ export function failureResponse(r: Extract<ChResult, { ok: false }>, companyNumb
       return errorJson(
         429,
         "upstream_rate_limited",
-        "Companies House rate limit reached. Try again after Retry-After seconds.",
-        extra,
+        "Companies House rate limit reached. Honour Retry-After; do not treat missing data as a healthy verdict.",
+        { ...extra, upstream: "companies_house", retry_after_seconds: r.retryAfter ?? 60 },
         { "Retry-After": String(r.retryAfter ?? 60) }
       );
     case "timeout":
-      return errorJson(504, "upstream_timeout", "Companies House did not respond in time.", extra);
+      return errorJson(504, "upstream_timeout", "Companies House did not respond in time. Retry later; verdict not invented.", {
+        ...extra,
+        upstream: "companies_house",
+      });
     case "not_configured":
-      return errorJson(503, "not_configured", "The service is not configured.", extra);
+      return errorJson(503, "not_configured", "The service is not configured (Companies House key missing).", {
+        ...extra,
+        upstream: "companies_house",
+      });
     case "budget_exceeded":
       return errorJson(503, "request_too_large", "This request needs too many upstream lookups. Send fewer companies.", extra);
     default:
-      return errorJson(502, "upstream_unavailable", "Companies House is temporarily unavailable.", extra);
+      return errorJson(
+        502,
+        "upstream_unavailable",
+        "Companies House is temporarily unavailable. Incomplete register data is never treated as a Low/healthy pass.",
+        { ...extra, upstream: "companies_house" }
+      );
   }
 }
 

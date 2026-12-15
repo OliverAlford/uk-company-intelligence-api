@@ -1,5 +1,6 @@
 # Scheduled + on-demand production probes (uptime / contract smoke).
 # Does not deploy. Hits public tip hosts only — no secrets required.
+# Failure of this workflow is the primary tip-alert signal (GitHub Actions notifications).
 
 name: Production probes
 
@@ -10,9 +11,6 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths:
-      - "scripts/live-probes.mjs"
-      - ".github/workflows/probes.yml"
 
 concurrency:
   group: probes-${{ github.workflow }}
@@ -40,7 +38,23 @@ jobs:
         run: npm ci
 
       - name: Probe api.ukcompanyintelligence.com
+        id: api
         run: npm run probes -- --base https://api.ukcompanyintelligence.com --strict
 
       - name: Probe ukcompanyintelligence.com
+        id: apex
         run: npm run probes -- --base https://ukcompanyintelligence.com --strict
+
+      - name: Alert summary on failure
+        if: failure()
+        run: |
+          {
+            echo "### Production probe failure"
+            echo ""
+            echo "Tip host live probes failed. Check:"
+            echo "- company-api Worker health"
+            echo "- Companies House upstream availability"
+            echo "- /status and /metrics on api.ukcompanyintelligence.com"
+            echo ""
+            echo "This workflow is the primary uptime alert (GitHub Actions notifications)."
+          } >> "$GITHUB_STEP_SUMMARY"

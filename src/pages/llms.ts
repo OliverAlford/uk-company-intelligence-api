@@ -49,8 +49,9 @@ GET /search?q=Tesco — resolve a name to a company number first (MCP: uk_compan
 - A company that is not active (liquidation, administration, dissolved, etc.) is never Low risk or Proceed. Its score is null ("not assessed") and the verdict says why.
 - Missing data is never a pass. Checks are passed: true | false | null.
 - Upstream problems return an error status (429 with Retry-After from Companies House when present, 502, 504), never empty data.
-- Client abuse protection: per-isolate sliding window on API routes (X-UKCI-Client-RateLimit: enforced; bulk class lower). Static/docs/status use not_applied. Not billing quotas (commercial.quotas_enforced remains false).
-- /v1/company/changes coverage includes filings_window_truncated + poll_hint; profile overdue signals are current register state.
+- Client abuse protection: per-isolate sliding window — **90/min** default API routes, **20/min** bulk/compare/watchlist (X-UKCI-Client-RateLimit: enforced). Static/docs/status use not_applied. 429 client_rate_limited includes Retry-After. Not billing quotas (commercial.quotas_enforced remains false). Documented in OpenAPI info, README, MCP README, /status.reliability.client_rate_limit_limits.
+- /v1/company/changes: why_material on each event; digest_etag + If-None-Match → 304 for poll efficiency; coverage includes filings_window_truncated + poll_hint; profile overdue signals are current register state; administration/receivership detected.
+- /status.companies_house.last_upstream_error is per-isolate (no company numbers). Production probes workflow alerts on tip failure.
 - Hosted MCP: stdio scaffold + Glama listing only — no managed hosted MCP runtime in this repo.
 - Webhooks: not offered; poll /v1/company/changes.
 - The same assessment is used by every endpoint (/health, /decision, /report, /compare, /bulk, /watchlist, /v1/company/risk).

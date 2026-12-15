@@ -16,6 +16,8 @@ Post-launch Owner path: [`research/POST_LAUNCH_EXECUTION_PLAN.md`](./research/PO
 
 Register and filing-compliance signals only. Not a credit score, not financial advice, not affiliated with Companies House. All endpoints are free during beta; no payment protocol is implemented yet. Pricing and x402 remain Owner-gated.
 
+**Client rate limits (abuse protection, not billing):** ~**90 req/min** per Cloudflare isolate for most API routes; ~**20 req/min** for bulk/compare/watchlist. Over limit → `429` `client_rate_limited` with `Retry-After`. Headers: `X-UKCI-Client-RateLimit`, `X-RateLimit-*`. See `/status.reliability.client_rate_limit_limits`.
+
 ## Agent quickstart
 
 Name → number → risk (then optional changes):

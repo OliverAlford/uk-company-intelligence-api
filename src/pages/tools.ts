@@ -118,7 +118,7 @@ export const CHANGES_TOOL_HTML = shell({
   </section>
   <section class="card" id="results"><h2 style="margin:0 0 10px;font-size:18px">Results <span id="summary" class="muted"></span></h2>
     <p id="bysev" class="muted"></p>
-    <div style="overflow-x:auto"><table><thead><tr><th>When</th><th>Severity</th><th>Change</th><th>Evidence</th></tr></thead><tbody id="tbody"></tbody></table></div>
+    <div style="overflow-x:auto"><table><thead><tr><th>When</th><th>Severity</th><th>Change</th><th>Why material</th><th>Evidence</th></tr></thead><tbody id="tbody"></tbody></table></div>
   </section>`,
 });
 
@@ -149,13 +149,13 @@ export const CHANGES_TOOL_JS = `(() => {
         const tr = document.createElement("tr");
         var ev0 = (c.evidence && c.evidence[0]) || {};
         var ev = ev0.source ? (ev0.source + (ev0.field ? "." + ev0.field : "")) : (ev0.description || "");
-        [c.observed_on || c.date || "", c.severity || "", c.title || c.code || "", ev || "—"].forEach(function(t){
+        [c.observed_on || c.date || "", c.severity || "", c.title || c.code || "", c.why_material || "", ev || "—"].forEach(function(t){
           const td = document.createElement("td"); td.textContent = t || "—"; tr.appendChild(td);
         });
         tbody.appendChild(tr);
       });
       var s = body.summary || {};
-      summary.textContent = "(" + (s.total || 0) + " changes)";
+      summary.textContent = "(" + (s.total || 0) + " changes)" + (body.digest_etag ? " · etag " + body.digest_etag : "");
       var bs = s.by_severity || {};
       bysev.textContent = "By severity — critical: " + (bs.critical||0) + ", high: " + (bs.high||0) + ", medium: " + (bs.medium||0) + ", info: " + (bs.info||0);
       results.style.display = "block";

@@ -68,6 +68,17 @@ Same as the repository root: [MIT](../LICENSE). Companies House data remains und
 
 - Prefer `uk_company_changes` / `GET /v1/company/changes` polling. No webhook delivery in beta (lower OpEx, clearer Retry-After behaviour).
 
+## Rate limits
+
+Upstream API enforces per-isolate abuse limits (not billing quotas):
+
+| Class | Limit |
+|---|---|
+| Most JSON API routes (risk, search, changes, …) | **90 / minute** |
+| Bulk / compare / watchlist class | **20 / minute** |
+
+On `429` with `code: client_rate_limited` or `upstream_rate_limited`, honour `Retry-After`. See `/status.reliability.client_rate_limit_limits`.
+
 ## Honesty
 
 - Does not claim payments, x402, or affiliation with Companies House.
