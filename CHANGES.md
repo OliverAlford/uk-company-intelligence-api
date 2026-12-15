@@ -16,6 +16,7 @@ Callers can notice:
 | Homepage `#features` + `/tools/*` UIs (bulk/changes/compare/watchlist/report/agents) + Explain-this-result | Features usable without docs-first; bulk lander primary CTA → tool; Excel column-A upload in bulk UI |
 | Homepage visual verdict examples + trust section; Explain “which evidence”; `/status.commercial.*` flags (all false) | Clarity in &lt;5s; monitoring tool severity summary; no payments/x402 activated |
 | Excel `.xlsx` column-A upload (API + UI); product bulk limit **10** vs legacy **20** clarified; llms/OpenAPI hosts stable for agents | Fixes broken inlineStr Excel parse; removes host/limit ambiguity |
+| MCP `uk_company_search`; `/tools/search`; curl/JS/Python examples; report UI → HTML; GitHub Issues contact + challenge process; `/status.companies_house_key_configured` | Name→number→risk DX; trust contact was a dead-end; probes cover search |
 | `marketing/LAUNCH_OWNER_PACK.md` + refreshed paste packs (`launch_w1`) | Owner-ready acquisition pack; SEO lander Auto parked post-audit |
 | `GET /privacy` | Privacy Policy HTML for ads/policy readiness |
 | `GET /terms` | Terms of Service HTML for ads/policy readiness |

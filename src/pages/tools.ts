@@ -83,13 +83,13 @@ export const TOOLS_HUB_HTML = shell({
   <p class="lead">Each card opens a working UI. Docs stay available as support, not as the product.</p>
   <div class="feature-grid">
     <a href="/#try"><strong>Risk check</strong><span class="muted">One company → concern, action, flags</span></a>
-    <a href="/tools/bulk-screen"><strong>Bulk screening</strong><span class="muted">Paste or CSV → table + downloads</span></a>
+    <a href="/tools/bulk-screen"><strong>Bulk screening</strong><span class="muted">CSV / Excel / paste → table + downloads</span></a>
     <a href="/tools/changes"><strong>Monitoring</strong><span class="muted">Poll material register changes</span></a>
     <a href="/tools/watchlist"><strong>Watchlist</strong><span class="muted">Named shortlist screen (max 20)</span></a>
     <a href="/tools/compare"><strong>Compare</strong><span class="muted">Side-by-side shortlist (2–20)</span></a>
-    <a href="/#try"><strong>Search</strong><span class="muted">Name → company number in the live demo</span></a>
-    <a href="/tools/report"><strong>Report</strong><span class="muted">Readable assessment for one number</span></a>
-    <a href="/tools/agents"><strong>Agent tools</strong><span class="muted">Copy tool definition + endpoints</span></a>
+    <a href="/tools/search"><strong>Search</strong><span class="muted">Name → number → risk check</span></a>
+    <a href="/tools/report"><strong>Report</strong><span class="muted">Readable assessment + HTML page</span></a>
+    <a href="/tools/agents"><strong>Agent tools</strong><span class="muted">Search → risk → changes examples</span></a>
     <a href="/openapi.json"><strong>OpenAPI</strong><span class="muted">Machine-readable API surface</span></a>
   </div>`,
 });
@@ -250,6 +250,79 @@ export const WATCHLIST_TOOL_JS = `(() => {
   });
 })();`;
 
+export const SEARCH_TOOL_HTML = shell({
+  title: "Company search | UK Company Intelligence",
+  description: "Resolve a UK company name to a number, then run the risk verdict.",
+  path: "/tools/search",
+  script: "/tools/search.js",
+  body: `
+  <h1>Company search</h1>
+  <p class="lead">Name → number → risk. Uses <code>GET /search</code> then <code>GET /v1/company/risk</code>. Same path agents take via MCP <code>uk_company_search</code>.</p>
+  <div id="error" role="alert"></div>
+  <section class="card">
+    <label for="q">Company name</label>
+    <input id="q" placeholder="Tesco" value="Tesco">
+    <div class="row"><button type="button" id="run">Search</button><a class="btn secondary" href="/#try">Risk demo</a></div>
+    <p class="note">Pick a result to load the counterparty verdict (concern, action, evidence).</p>
+  </section>
+  <section class="card" id="hits" style="display:none"><h2 style="margin:0 0 10px;font-size:18px">Matches</h2>
+    <div style="overflow-x:auto"><table><thead><tr><th>Company</th><th>Number</th><th>Status</th><th></th></tr></thead><tbody id="tbody"></tbody></table></div>
+  </section>
+  <section class="card" id="verdict" style="display:none">
+    <h2 style="margin:0 0 10px;font-size:18px">Risk verdict <span id="vmeta" class="muted"></span></h2>
+    <p><strong>Concern:</strong> <span id="vconcern"></span> · <strong>Action:</strong> <span id="vaction"></span></p>
+    <p id="vflags" class="muted"></p>
+    <div class="row"><a class="btn secondary" id="vpage" href="#" target="_blank" rel="noopener">Open HTML report</a><a class="btn secondary" id="vjson" href="#" target="_blank" rel="noopener">Raw risk JSON</a><a class="btn secondary" id="vchg" href="/tools/changes">Monitor changes</a></div>
+  </section>`,
+});
+
+export const SEARCH_TOOL_JS = `(() => {
+  const err=document.getElementById("error"), run=document.getElementById("run"), hits=document.getElementById("hits"), tbody=document.getElementById("tbody");
+  const verdict=document.getElementById("verdict");
+  function showError(m){err.textContent=m;err.style.display="block"}
+  function clear(){err.style.display="none";err.textContent=""}
+  async function loadRisk(number){
+    clear();
+    const res=await fetch("/v1/company/risk?number="+encodeURIComponent(number),{headers:{Accept:"application/json"}});
+    const body=await res.json();
+    if(!res.ok){showError(body.error||("Risk failed ("+res.status+")"));return;}
+    const c=body.company||{};
+    document.getElementById("vmeta").textContent="— "+(c.company_name||"")+" ("+(c.company_number||number)+")";
+    document.getElementById("vconcern").textContent=(body.verdict&&body.verdict.concern)||"—";
+    document.getElementById("vaction").textContent=(body.verdict&&body.verdict.action)||"—";
+    const flags=(body.flags||[]).slice(0,6).map(function(f){return f.title||f.code;}).join("; ");
+    document.getElementById("vflags").textContent=flags?("Flags: "+flags):"No adverse flags in examined data.";
+    document.getElementById("vpage").href="/company/"+encodeURIComponent(c.company_number||number);
+    document.getElementById("vjson").href="/v1/company/risk?number="+encodeURIComponent(c.company_number||number);
+    document.getElementById("vchg").href="/tools/changes";
+    verdict.style.display="block";
+  }
+  run.addEventListener("click", async () => {
+    clear(); run.disabled=true; verdict.style.display="none";
+    try {
+      const q=document.getElementById("q").value.trim();
+      if(q.length<2){showError("Enter at least 2 characters.");return;}
+      const res=await fetch("/search?q="+encodeURIComponent(q),{headers:{Accept:"application/json"}});
+      const body=await res.json();
+      if(!res.ok){showError(body.error||("Search failed ("+res.status+")"));return;}
+      tbody.replaceChildren();
+      (body.items||[]).slice(0,15).forEach(function(item){
+        const tr=document.createElement("tr");
+        const tdName=document.createElement("td"); tdName.textContent=item.company_name||"—"; tr.appendChild(tdName);
+        const tdNum=document.createElement("td"); const code=document.createElement("code"); code.textContent=item.company_number||""; tdNum.appendChild(code); tr.appendChild(tdNum);
+        const tdSt=document.createElement("td"); tdSt.textContent=item.company_status||"—"; tr.appendChild(tdSt);
+        const tdAct=document.createElement("td"); const btn=document.createElement("button"); btn.type="button"; btn.textContent="Risk check"; btn.className="secondary";
+        btn.addEventListener("click", function(){ loadRisk(item.company_number); });
+        tdAct.appendChild(btn); tr.appendChild(tdAct);
+        tbody.appendChild(tr);
+      });
+      hits.style.display="block";
+      if(!(body.items||[]).length) showError("No matches. Try a fuller company name.");
+    } catch(e){ showError("Network error — try again."); }
+    finally { run.disabled=false; }
+  });
+})();`;
+
 export const REPORT_TOOL_HTML = shell({
   title: "Company report | UK Company Intelligence",
   description: "Readable assessment report for one UK company number.",
@@ -257,26 +330,51 @@ export const REPORT_TOOL_HTML = shell({
   script: "/tools/report.js",
   body: `
   <h1>Company report</h1>
-  <p class="lead">Loads <code>GET /report?number=…</code> — same assess() brain as the risk verdict, formatted for human review.</p>
+  <p class="lead">Loads the same <code>assess()</code> brain as risk — summary first, then open the HTML company page.</p>
   <div id="error" role="alert"></div>
   <section class="card">
     <label for="number">Company number</label>
-    <input id="number" placeholder="13508008">
-    <div class="row"><button type="button" id="run">Load report</button><a class="btn secondary" href="/#try">Risk check UI</a></div>
+    <input id="number" placeholder="13508008" value="13508008">
+    <div class="row"><button type="button" id="run">Load report</button><a class="btn secondary" id="html" href="/company/13508008" target="_blank" rel="noopener">Open HTML page</a><a class="btn secondary" href="/#try">Risk check UI</a></div>
   </section>
-  <section class="card" id="results" style="display:none"><pre id="out"></pre></section>`,
+  <section class="card" id="results" style="display:none">
+    <h2 style="margin:0 0 10px;font-size:18px">Summary</h2>
+    <p><strong>Company:</strong> <span id="cname"></span></p>
+    <p><strong>Concern:</strong> <span id="cconcern"></span> · <strong>Action:</strong> <span id="caction"></span> · <strong>Risk:</strong> <span id="crisk"></span></p>
+    <p id="cflags" class="muted"></p>
+    <div class="row"><a class="btn" id="chtml" href="#" target="_blank" rel="noopener">Open HTML report</a><a class="btn secondary" id="criskjson" href="#" target="_blank" rel="noopener">Raw risk JSON</a></div>
+    <details style="margin-top:14px"><summary>Full /report JSON</summary><pre id="out"></pre></details>
+  </section>`,
 });
 
 export const REPORT_TOOL_JS = `(() => {
   const err=document.getElementById("error"), run=document.getElementById("run"), results=document.getElementById("results"), out=document.getElementById("out");
+  const numberEl=document.getElementById("number"), htmlBtn=document.getElementById("html");
   function showError(m){err.textContent=m;err.style.display="block"}
+  numberEl.addEventListener("input", function(){
+    const n=numberEl.value.trim().toUpperCase();
+    if(n) htmlBtn.href="/company/"+encodeURIComponent(n);
+  });
   run.addEventListener("click", async () => {
     err.style.display="none"; run.disabled=true;
     try {
-      const n = document.getElementById("number").value.trim().toUpperCase();
+      const n = numberEl.value.trim().toUpperCase();
+      if(!n){showError("Enter a company number.");return;}
       const res = await fetch("/report?number="+encodeURIComponent(n), {headers:{Accept:"application/json"}});
       const body = await res.json();
       if (!res.ok) { showError(body.error||("Failed ("+res.status+")")); return; }
+      const sum=body.summary||{};
+      const v=body.verdict||{};
+      const h=body.health||{};
+      const num=sum.company_number||n;
+      document.getElementById("cname").textContent=(sum.company_name||"—")+" ("+num+")";
+      document.getElementById("cconcern").textContent=v.concern||"—";
+      document.getElementById("caction").textContent=v.action||"—";
+      document.getElementById("crisk").textContent=v.risk||h.risk||"—";
+      const flags=(body.flags||[]).slice(0,8).map(function(f){return f.title||f.code;}).join("; ");
+      document.getElementById("cflags").textContent=flags?("Flags: "+flags):"No adverse flags listed.";
+      document.getElementById("chtml").href="/company/"+encodeURIComponent(num);
+      document.getElementById("criskjson").href="/v1/company/risk?number="+encodeURIComponent(num);
       out.textContent = JSON.stringify(body, null, 2);
       results.style.display="block";
     } catch(e){ showError("Network error — try again."); }
@@ -286,27 +384,56 @@ export const REPORT_TOOL_JS = `(() => {
 
 export const AGENTS_TOOL_HTML = shell({
   title: "Agent tools | UK Company Intelligence",
-  description: "Copy the risk + changes tool definitions and endpoint URLs for agents.",
+  description: "Copy search → risk → changes examples and tool definitions for agents.",
   path: "/tools/agents",
   body: `
   <h1>Agent tools</h1>
-  <p class="lead">Wire these into your agent. Product wedge is risk + changes — not a chat bot.</p>
+  <p class="lead">Preferred flow: <strong>name → search → number → risk</strong>, then poll changes. Not a chatbot.</p>
   <section class="card">
-    <h2 style="margin:0 0 10px;font-size:18px">Primary endpoints</h2>
-    <p><code>GET /v1/company/risk?number=…</code><br><code>GET /v1/company/changes?number=…&amp;since=…</code><br><code>POST /v1/company/risk/bulk</code></p>
-    <p class="row"><a class="btn" href="/openapi.json">Open OpenAPI</a><a class="btn secondary" href="/llms.txt">llms.txt</a><a class="btn secondary" href="/#try">Try in browser</a></p>
+    <h2 style="margin:0 0 10px;font-size:18px">API base</h2>
+    <p><code>https://api.ukcompanyintelligence.com</code></p>
+    <p><code>GET /search?q=…</code><br><code>GET /v1/company/risk?number=…</code><br><code>GET /v1/company/changes?number=…&amp;since=…</code><br><code>POST /v1/company/risk/bulk</code> (max 10)</p>
+    <p class="note">Poll cadence: daily or after onboarding is enough for most KYB workflows. Max lookback 730 days; default since = last 90 days. No webhooks in beta.</p>
+    <p class="row"><a class="btn" href="/openapi.json">Open OpenAPI</a><a class="btn secondary" href="/llms.txt">llms.txt</a><a class="btn secondary" href="/tools/search">Search UI</a><a class="btn secondary" href="/#try">Try in browser</a></p>
   </section>
   <section class="card">
-    <h2 style="margin:0 0 10px;font-size:18px">Tool definition (copy)</h2>
+    <h2 style="margin:0 0 10px;font-size:18px">curl</h2>
+    <pre>curl -sS "https://api.ukcompanyintelligence.com/search?q=Tesco"
+curl -sS "https://api.ukcompanyintelligence.com/v1/company/risk?number=00445790"
+curl -sS "https://api.ukcompanyintelligence.com/v1/company/changes?number=00445790&amp;since=2025-01-01"</pre>
+  </section>
+  <section class="card">
+    <h2 style="margin:0 0 10px;font-size:18px">JavaScript</h2>
+    <pre>const base = "https://api.ukcompanyintelligence.com";
+const search = await fetch(base + "/search?q=" + encodeURIComponent("Tesco"))
+  .then(r => r.json());
+const number = search.items[0].company_number;
+const risk = await fetch(base + "/v1/company/risk?number=" + encodeURIComponent(number))
+  .then(r => r.json());
+console.log(risk.verdict);</pre>
+  </section>
+  <section class="card">
+    <h2 style="margin:0 0 10px;font-size:18px">Python</h2>
+    <pre>import urllib.parse, urllib.request, json
+base = "https://api.ukcompanyintelligence.com"
+def get(path):
+    with urllib.request.urlopen(base + path) as r:
+        return json.load(r)
+hits = get("/search?q=" + urllib.parse.quote("Tesco"))
+number = hits["items"][0]["company_number"]
+risk = get("/v1/company/risk?number=" + urllib.parse.quote(number))
+print(risk["verdict"])</pre>
+  </section>
+  <section class="card">
+    <h2 style="margin:0 0 10px;font-size:18px">MCP tools</h2>
+    <p class="muted">stdio server in repo <code>mcp/server.mjs</code>: <code>uk_company_search</code>, <code>uk_company_risk</code>, <code>uk_company_changes</code>.</p>
     <pre>{
-  "name": "uk_company_risk",
-  "description": "Counterparty risk verdict for a UK company from the Companies House register. Returns concern, action, evidence-linked flags and coverage.",
+  "name": "uk_company_search",
+  "description": "Resolve a UK company name to Companies House numbers.",
   "parameters": {
     "type": "object",
-    "properties": {
-      "number": { "type": "string", "description": "8-character Companies House number" }
-    },
-    "required": ["number"]
+    "properties": { "q": { "type": "string" } },
+    "required": ["q"]
   }
 }</pre>
   </section>`,

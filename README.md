@@ -18,16 +18,41 @@ Register and filing-compliance signals only. Not a credit score, not financial a
 
 ## Agent quickstart
 
+Name → number → risk (then optional changes):
+
 ```bash
-curl -sS "https://api.ukcompanyintelligence.com/v1/company/risk?number=13508008"
-curl -sS "https://api.ukcompanyintelligence.com/v1/company/changes?number=13508008&since=2025-01-01"
-curl -sS "https://api.ukcompanyintelligence.com/llms.txt"
-curl -sS "https://api.ukcompanyintelligence.com/metrics"
+curl -sS "https://api.ukcompanyintelligence.com/search?q=Tesco"
+curl -sS "https://api.ukcompanyintelligence.com/v1/company/risk?number=00445790"
+curl -sS "https://api.ukcompanyintelligence.com/v1/company/changes?number=00445790&since=2025-01-01"
 curl -sS "https://api.ukcompanyintelligence.com/status"
 ```
 
+```javascript
+const base = "https://api.ukcompanyintelligence.com";
+const hits = await fetch(`${base}/search?q=${encodeURIComponent("Tesco")}`).then((r) => r.json());
+const number = hits.items[0].company_number;
+const risk = await fetch(`${base}/v1/company/risk?number=${encodeURIComponent(number)}`).then((r) => r.json());
+console.log(risk.verdict);
+```
+
+```python
+import json, urllib.parse, urllib.request
+
+base = "https://api.ukcompanyintelligence.com"
+
+def get(path: str):
+    with urllib.request.urlopen(base + path) as r:
+        return json.load(r)
+
+hits = get("/search?q=" + urllib.parse.quote("Tesco"))
+number = hits["items"][0]["company_number"]
+risk = get("/v1/company/risk?number=" + urllib.parse.quote(number))
+print(risk["verdict"])
+```
+
 Tool-definition JSON: [`marketing/AGENT_TOOL_SNIPPETS.md`](./marketing/AGENT_TOOL_SNIPPETS.md)  
-MCP stdio scaffold: [`mcp/README.md`](./mcp/README.md) (`node mcp/server.mjs`)
+MCP stdio scaffold: [`mcp/README.md`](./mcp/README.md) — `uk_company_search`, `uk_company_risk`, `uk_company_changes` (`node mcp/server.mjs`)  
+Product UIs: `/tools/search`, `/tools/bulk-screen`, `/tools/changes`, `/tools/agents`
 
 ## Glama MCP listing
 

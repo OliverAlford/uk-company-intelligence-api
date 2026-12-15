@@ -230,7 +230,7 @@ footer{border-top:1px solid var(--line);background:#fff;padding:28px 0;color:var
     <a href="/tools/changes"><strong>Monitoring</strong><span>Poll material register changes</span></a>
     <a href="/tools/watchlist"><strong>Watchlists</strong><span>Named shortlist screen (max 20)</span></a>
     <a href="/tools/compare"><strong>Compare</strong><span>Side-by-side shortlist (2–20)</span></a>
-    <a href="#try"><strong>Search</strong><span>Name → company number in the live demo</span></a>
+    <a href="/tools/search"><strong>Search</strong><span>Name → number → risk check</span></a>
     <a href="/tools/report"><strong>Reports</strong><span>Readable assessment for one number</span></a>
     <a href="/tools/agents"><strong>Agent tools</strong><span>Copy tool definition + endpoints</span></a>
     <a href="/openapi.json"><strong>OpenAPI access</strong><span>Machine-readable API surface</span></a>
@@ -262,10 +262,26 @@ footer{border-top:1px solid var(--line);background:#fff;padding:28px 0;color:var
 
 <section id="api"><div class="wrap">
   <h2>Call it</h2>
-  <p class="sub">No sign-up and no key. Product endpoints first — legacy register views remain for compatibility but are not the intelligence wedge.</p>
+  <p class="sub">No sign-up and no key. Prefer the API host. Name → search → risk when you do not already have a number.</p>
   <div class="grid2">
     <div>
-      <pre>curl "https://api.ukcompanyintelligence.com/v1/company/risk?number=13508008"</pre>
+      <pre># curl
+curl -sS "https://api.ukcompanyintelligence.com/search?q=Tesco"
+curl -sS "https://api.ukcompanyintelligence.com/v1/company/risk?number=00445790"
+
+# JavaScript
+const base = "https://api.ukcompanyintelligence.com";
+const hits = await fetch(base + "/search?q=Tesco").then(r => r.json());
+const risk = await fetch(base + "/v1/company/risk?number=" + hits.items[0].company_number)
+  .then(r => r.json());
+
+# Python
+import urllib.parse, urllib.request, json
+base = "https://api.ukcompanyintelligence.com"
+def get(path):
+    with urllib.request.urlopen(base + path) as r: return json.load(r)
+hits = get("/search?q=" + urllib.parse.quote("Tesco"))
+risk = get("/v1/company/risk?number=" + hits["items"][0]["company_number"])</pre>
       <p class="sub" style="margin-top:16px">Response (trimmed):</p>
       <pre>${esc(EXAMPLE_RESPONSE)}</pre>
     </div>
@@ -353,7 +369,12 @@ footer{border-top:1px solid var(--line);background:#fff;padding:28px 0;color:var
   </div>
   <div class="card" style="margin-top:14px">
     <h3 style="margin-top:0">Support, corrections &amp; contact</h3>
-    <p class="sub" style="margin:0">Verdicts are derived from public Companies House fields at request time. If a Companies House record is wrong, correct it with Companies House. If our API mishandles a public field, open an issue on the project repository or use the contact channels linked from the homepage footer. See <a href="/privacy">Privacy</a> and <a href="/terms">Terms</a>.</p>
+    <p class="sub" style="margin:0">Verdicts are derived from public Companies House fields at request time.</p>
+    <ul class="clean">
+      <li><strong>Challenge process:</strong> if a Companies House record is wrong, correct it with Companies House. If our API mishandles a public field, open a GitHub issue with the company number, expected vs actual output, and a link to the register page.</li>
+      <li><strong>Contact:</strong> <a href="https://github.com/OliverAlford/uk-company-intelligence-api/issues">GitHub Issues</a> (primary support channel for this free beta).</li>
+      <li>See <a href="/privacy">Privacy</a> and <a href="/terms">Terms</a>.</li>
+    </ul>
   </div>
 </div></section>
 </main>
@@ -361,7 +382,7 @@ footer{border-top:1px solid var(--line);background:#fff;padding:28px 0;color:var
 <footer><div class="wrap">
   <p>Contains public sector information from Companies House licensed under the <a href="https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/">Open Government Licence v3.0</a>. Not affiliated with Companies House. Register and filing-compliance signals only; not a credit assessment and not financial advice.</p>
   <p>All endpoints are free during beta. No payment protocol is implemented yet.</p>
-  <p class="links"><a href="/privacy">Privacy Policy</a><a href="/terms">Terms of Service</a><a href="#trust">Trust &amp; limits</a></p>
+  <p class="links"><a href="/privacy">Privacy Policy</a><a href="/terms">Terms of Service</a><a href="#trust">Trust &amp; limits</a><a href="https://github.com/OliverAlford/uk-company-intelligence-api/issues">GitHub Issues</a></p>
 </div></footer>
 <script src="/app.js" defer></script>
 </body>
