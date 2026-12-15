@@ -281,7 +281,8 @@ footer{border-top:1px solid var(--line);background:#fff;padding:28px 0;color:var
         <h3>Legacy / evidence (compatibility)</h3>
         <table>
           <tr><th>Endpoint</th><th>Note</th></tr>
-          <tr><td><code>/bulk</code>, <code>/compare</code></td><td>One-shot screen of up to 20 numbers — prefer risk+changes for agents</td></tr>
+          <tr><td><code>/v1/company/risk/bulk</code></td><td><strong>Product bulk (max 10)</strong> full evidence + CSV/XLSX</td></tr>
+          <tr><td><code>/bulk</code>, <code>/compare</code>, <code>/watchlist</code></td><td>Legacy light triage (max 20) — prefer v1 bulk for agents</td></tr>
           <tr><td><code>/health</code>, <code>/decision</code>, <code>/report</code></td><td>Same <code>assess()</code> brain; kept for existing callers</td></tr>
           <tr><td><code>/summary</code>, <code>/filings</code>, <code>/officers</code>, <code>/psc</code></td><td>Closer to a Companies House proxy — use only when you need raw slices</td></tr>
         </table>
@@ -349,6 +350,10 @@ footer{border-top:1px solid var(--line);background:#fff;padding:28px 0;color:var
         <li>Per-client quotas are not enforced yet (<code>X-UKCI-Client-RateLimit: not_enforced</code>)</li>
       </ul>
     </div>
+  </div>
+  <div class="card" style="margin-top:14px">
+    <h3 style="margin-top:0">Support, corrections &amp; contact</h3>
+    <p class="sub" style="margin:0">Verdicts are derived from public Companies House fields at request time. If a Companies House record is wrong, correct it with Companies House. If our API mishandles a public field, open an issue on the project repository or use the contact channels linked from the homepage footer. See <a href="/privacy">Privacy</a> and <a href="/terms">Terms</a>.</p>
   </div>
 </div></section>
 </main>

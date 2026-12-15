@@ -87,16 +87,23 @@ describe("site helpers", () => {
 });
 
 describe("host-aware static serving", () => {
-  it("OpenAPI servers and sitemap follow request host", async () => {
-    const origin = "https://api.ukcompanyintelligence.com";
-    const oa = await worker.fetch(new Request(`${origin}/openapi.json`), {}, {} as ExecutionContext);
-    const body = (await oa.json()) as { servers: { url: string }[] };
-    expect(body.servers[0].url).toBe(origin);
+  it("OpenAPI prefers API host; sitemap follows request host", async () => {
+    const api = "https://api.ukcompanyintelligence.com";
+    const apex = "https://ukcompanyintelligence.com";
+    const oaApi = await worker.fetch(new Request(`${api}/openapi.json`), {}, {} as ExecutionContext);
+    const bodyApi = (await oaApi.json()) as { servers: { url: string; description: string }[] };
+    expect(bodyApi.servers[0].url).toBe(api);
 
-    const sm = await worker.fetch(new Request(`${origin}/sitemap.xml`), {}, {} as ExecutionContext);
+    const oaApex = await worker.fetch(new Request(`${apex}/openapi.json`), {}, {} as ExecutionContext);
+    const bodyApex = (await oaApex.json()) as { servers: { url: string }[] };
+    expect(bodyApex.servers[0].url).toBe(api);
+    expect(bodyApex.servers.some((s) => s.url === apex)).toBe(true);
+
+    const sm = await worker.fetch(new Request(`${api}/sitemap.xml`), {}, {} as ExecutionContext);
     const xml = await sm.text();
-    expect(xml).toContain(`${origin}/guides/uk-gazette-notice-company-check`);
+    expect(xml).toContain(`${api}/guides/uk-gazette-notice-company-check`);
   });
+
 
   it("redirects www brand host to apex", async () => {
     const res = await worker.fetch(

@@ -123,10 +123,19 @@ function openapiFor(origin: string): unknown {
     servers: { url: string; description: string }[];
     info: { contact?: { url?: string } };
   };
-  spec.servers = [{ url: origin, description: "This host" }];
-  if (spec.info?.contact) spec.info.contact.url = `${origin}/`;
+  const api = "https://api.ukcompanyintelligence.com";
+  const apex = "https://ukcompanyintelligence.com";
+  // Always advertise the API host first for agents; include this host + website when different.
+  const servers: { url: string; description: string }[] = [
+    { url: api, description: "Production API (preferred for agents/MCP)" },
+  ];
+  if (origin !== api) servers.push({ url: origin, description: "This host" });
+  if (origin !== apex) servers.push({ url: apex, description: "Brand website" });
+  spec.servers = servers;
+  if (spec.info?.contact) spec.info.contact.url = `${apex}/`;
   return spec;
 }
+
 
 function htmlPage(body: string, env: Env, maxAge = 3600): Response {
   const withAds = withOptionalGoogleAdsTags(body, env);
@@ -225,7 +234,8 @@ function staticResponse(pathname: string, request: Request, env: Env): Response 
     return text(JSON.stringify(openapiFor(origin)), "application/json; charset=utf-8");
   }
   if (pathname === "/llms.txt") {
-    return text(rewriteOriginPlaceholders(LLMS_TXT, origin), "text/plain; charset=utf-8");
+    // Keep API host stable for agents even when served from the brand apex.
+    return text(LLMS_TXT, "text/plain; charset=utf-8");
   }
   if (pathname === "/robots.txt") {
     return text(robotsTxt(origin), "text/plain; charset=utf-8");

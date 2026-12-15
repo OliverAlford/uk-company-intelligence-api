@@ -2,9 +2,10 @@ export const LLMS_TXT = `# UK Company Intelligence API
 
 > Agent-ready UK counterparty risk from Companies House public data. One call returns a decision-ready verdict, evidence-linked flags, and an explicit list of what was not checked.
 
-Base URL: https://api.ukcompanyintelligence.com
+API base URL (agents/MCP): https://api.ukcompanyintelligence.com
+Website: https://ukcompanyintelligence.com
 OpenAPI 3.1: https://api.ukcompanyintelligence.com/openapi.json
-Homepage / live demo: https://api.ukcompanyintelligence.com/
+llms.txt: https://api.ukcompanyintelligence.com/llms.txt
 Preview fallback: https://company-api.ukcompanyintel.workers.dev/
 MCP scaffold (stdio): see repo mcp/README.md — tools uk_company_risk + uk_company_changes only
 Cost: free during beta. No payment protocol (x402 or otherwise) is implemented; do not send payment headers.
@@ -31,13 +32,14 @@ GET /v1/company/changes?number=00445790&since=2025-01-01
 - summary.total and summary.by_severity
 - No webhooks; poll for monitoring (max lookback 730 days; default since = last 90 days)
 
-POST|GET /v1/company/risk/bulk — full-evidence bulk gate (max 10 numbers; optional names max 5)
+POST|GET /v1/company/risk/bulk — **authoritative product bulk** (max **10** numbers; optional names max 5)
 - Same concern/action/flags as /v1/company/risk (filings + charges loaded)
-- JSON body { numbers, names?, csv?, format? } or text/csv; downloads: /v1/company/risk/bulk.csv and .xlsx
-- UI (noindex): /tools/bulk-screen — Upload CSV, Upload Excel (column A), paste numbers, Run bulk check; Download CSV/XLSX
+- JSON body { numbers, names?, csv?, format? }, text/csv, or multipart including .xlsx (column A)
+- Downloads: /v1/company/risk/bulk.csv and .xlsx
+- UI (noindex): /tools/bulk-screen — Upload CSV, Upload Excel (.xlsx column A), paste numbers, Run bulk check; Download CSV/XLSX
 - Product tools hub: /tools — also /tools/changes, /tools/compare, /tools/watchlist, /tools/report, /tools/agents
-- Homepage Features strip (#features) links each major feature in one click; Explain-this-result on the live demo (deterministic, not a chatbot)
-- Legacy GET /bulk still exists for lighter 20-company triage without filing evidence
+- Homepage Features + Explain-this-result (deterministic, not a chatbot)
+- Legacy GET /bulk, /compare, /watchlist: max 20 light triage (prefer v1 bulk for evidence)
 
 GET /search?q=Tesco — resolve a name to a company number first.
 
