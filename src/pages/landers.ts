@@ -25,15 +25,29 @@ const RELATED_LINKS: ReadonlyArray<{ href: string; label: string }> = [
   { href: "/guides/ai-agent-uk-company-check", label: "AI agents" },
 ];
 
-function page(opts: { path: string; title: string; description: string; h1: string; body: string }): string {
+function page(opts: {
+  path: string;
+  title: string;
+  description: string;
+  h1: string;
+  body: string;
+  /** Optional product-tool primary CTA (docs remain supporting). */
+  primaryCta?: { href: string; label: string };
+}): string {
   const { path, title, description, h1, body } = opts;
   const monitorHref = secondaryMonitorHref(path);
+  const primaryHref = opts.primaryCta?.href ?? "/#try";
+  const primaryLabel = opts.primaryCta?.label ?? "Try a risk check";
   const related = RELATED_LINKS.filter((r) => r.href !== path)
     .map(
       (r) =>
         `<a href="${r.href}" style="margin-left:10px;color:var(--brand);text-decoration:none">${r.label}</a>`,
     )
     .join("");
+  const extraTry =
+    opts.primaryCta && opts.primaryCta.href !== "/#try"
+      ? `<a class="cta tertiary" href="/#try">Try a risk check</a>`
+      : "";
   return `<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -66,8 +80,9 @@ footer{margin-top:40px;padding-top:18px;border-top:1px solid var(--line);font-fa
 <p class="lead">${description}</p>
 ${body}
 <p class="cta-row" style="margin-top:28px" role="group" aria-label="Primary actions">
-<a class="cta" href="/#try">Try a risk check</a>
+<a class="cta" href="${primaryHref}">${primaryLabel}</a>
 <a class="cta secondary" href="${monitorHref}">Monitor with changes</a>
+${extraTry}
 <a class="cta tertiary" href="/openapi.json">OpenAPI</a>
 </p>
 <nav class="related" aria-label="Related pages" style="margin-top:22px;font-family:system-ui,sans-serif;font-size:14px;color:var(--muted)">
@@ -697,14 +712,15 @@ export const LANDERS: Record<string, string> = {
     path: "/use-cases/uk-bulk-company-screening",
     title: "UK bulk company screening API | UK Company Intelligence",
     description:
-      "Screen up to 20 UK company numbers in one call, then deepen with risk verdicts and changes polling — agent-ready, free during beta.",
+      "Screen UK company lists with a working bulk UI (CSV/Excel/paste) or API — agent-ready, free during beta.",
     h1: "Bulk screen, then verdict",
+    primaryCta: { href: "/tools/bulk-screen", label: "Open bulk screen" },
     body: `<ul>
-<li>Use <code>GET /bulk?numbers=…</code> (max 20) for a one-shot portfolio screen; not-active companies sort first and are not scored Low.</li>
-<li>Prefer <code>/v1/company/risk</code> for the primary agent gate, then poll <code>/v1/company/changes</code> for monitoring.</li>
+<li><strong>Use the product UI:</strong> <a href="/tools/bulk-screen">/tools/bulk-screen</a> — upload CSV or Excel, paste numbers, run the check, download CSV/XLSX (max 10 full-evidence).</li>
+<li>API: <code>POST /v1/company/risk/bulk</code> for the same concern/action/flags as <code>/v1/company/risk</code>.</li>
+<li>Legacy light triage: <code>GET /bulk?numbers=…</code> (max 20) still available; not-active companies sort first and are not scored Low.</li>
 <li>See also <a href="/compare/bulk-screening-vs-verdict">bulk vs verdict</a> for when each shape fits.</li>
-<li>Honest limits: register/filing signals only — not credit, CCJs, or sanctions.</li>
-<li>Free during beta. Not affiliated with Companies House.</li>
+<li>Honest limits: register/filing signals only — not credit, CCJs, or sanctions. Free during beta.</li>
 </ul>`,
   }),
   "/compare/opencorporates-alternative": page({

@@ -111,14 +111,35 @@ describe("POST /v1/company/risk/bulk", () => {
 });
 
 describe("bulk tool UI", () => {
-  it("serves noindex tool page and script", async () => {
+  it("serves noindex tool page and script with CSV/Excel/paste/run CTAs", async () => {
     const html = await call(`/tools/bulk-screen`);
     expect(html.status).toBe(200);
     const text = await html.text();
     expect(text).toContain("noindex");
     expect(text).toContain("/tools/bulk-screen.js");
+    expect(text).toContain("Upload CSV");
+    expect(text).toContain("Upload Excel");
+    expect(text).toContain("Paste numbers");
+    expect(text).toContain("Run bulk check");
+    expect(text).toContain("Download CSV");
+    expect(text).toContain("Download XLSX");
     const js = await call(`/tools/bulk-screen.js`);
     expect(js.status).toBe(200);
+    const script = await js.text();
+    expect(script).toContain("readXlsx");
+  });
+});
+
+describe("product tools hub", () => {
+  it("serves tools hub and sibling tool UIs (noindex, not in sitemap)", async () => {
+    for (const path of ["/tools", "/tools/changes", "/tools/compare", "/tools/watchlist", "/tools/report", "/tools/agents"]) {
+      const res = await call(path);
+      expect(res.status, path).toBe(200);
+      expect(await res.text()).toContain("noindex");
+    }
+    const sitemap = await (await call(`/sitemap.xml`)).text();
+    expect(sitemap).not.toContain("/tools/bulk-screen");
+    expect(sitemap).not.toContain("/tools/changes");
   });
 });
 
@@ -129,3 +150,4 @@ describe("sitemap excludes tool", () => {
     expect(xml).not.toContain("/tools/bulk-screen");
   });
 });
+

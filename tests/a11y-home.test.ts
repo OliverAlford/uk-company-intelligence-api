@@ -31,4 +31,19 @@ describe("homepage accessibility smoke", () => {
     expect(HOME_HTML).toContain('href="/privacy">Privacy Policy</a>');
     expect(HOME_HTML).toContain('href="/terms">Terms of Service</a>');
   });
+
+  it("exposes every major feature in one click from #features", () => {
+    const section = HOME_HTML.match(/id="features"[\s\S]*?<\/section>/)?.[0] || "";
+    expect(section).toContain('href="#try"');
+    expect(section).toContain('href="/tools/bulk-screen"');
+    expect(section).toContain('href="/tools/changes"');
+    expect(section).toContain('href="/tools/watchlist"');
+    expect(section).toContain('href="/tools/compare"');
+    expect(section).toContain('href="/tools/report"');
+    expect(section).toContain('href="/tools/agents"');
+    expect(section).toContain('href="/openapi.json"');
+    expect(HOME_HTML).toContain('id="explain"');
+    expect(HOME_HTML).toContain("Explain this result");
+  });
 });
+

@@ -1,0 +1,299 @@
+// Product tool UIs (noindex) — usable surfaces, not SEO docs.
+// Wired from the homepage Features strip; excluded from sitemap.
+
+function shell(opts: {
+  title: string;
+  description: string;
+  path: string;
+  body: string;
+  script?: string;
+}): string {
+  const scriptTag = opts.script ? `<script src="${opts.script}" defer></script>` : "";
+  return `<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>${opts.title}</title>
+<meta name="description" content="${opts.description}">
+<link rel="canonical" href="https://ukcompanyintelligence.com${opts.path}">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<style>
+:root{--ink:#0f1b2d;--muted:#55657a;--line:#dde4ee;--bg:#f6f8fb;--card:#fff;--brand:#1d4ed8;--brand2:#0b2a6b;--crit:#b91c1c;--ok:#15803d}
+*{box-sizing:border-box}body{margin:0;font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:var(--bg);line-height:1.5}
+a{color:var(--brand)}.wrap{max-width:960px;margin:0 auto;padding:0 20px}
+header{background:#fff;border-bottom:1px solid var(--line)}header .wrap{display:flex;align-items:center;justify-content:space-between;height:56px;gap:12px;flex-wrap:wrap}
+.logo{font-weight:800;text-decoration:none;color:var(--ink)}.logo span{color:var(--brand)}
+nav.tools a{margin-left:12px;font-size:14px;color:var(--muted);text-decoration:none}nav.tools a:hover{color:var(--ink)}
+main{padding:32px 0 56px}h1{font-size:28px;letter-spacing:-.02em;margin:0 0 8px}p.lead{color:var(--muted);margin:0 0 20px;max-width:680px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px;margin-bottom:16px}
+label{display:block;font-weight:600;margin:0 0 8px}input,textarea,select{width:100%;font:inherit;padding:12px;border:1px solid var(--line);border-radius:10px}
+textarea{min-height:120px;resize:vertical}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px;align-items:center}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:720px){.grid2{grid-template-columns:1fr}}
+.drop{border:2px dashed var(--line);border-radius:12px;padding:18px;text-align:center;background:#fbfdff}
+button,.btn{appearance:none;border:0;background:var(--brand);color:#fff;font-weight:600;padding:11px 16px;border-radius:10px;cursor:pointer;text-decoration:none;display:inline-block}
+button.secondary,.btn.secondary{background:#fff;color:var(--brand2);border:1px solid var(--line)}
+button:disabled{opacity:.55;cursor:not-allowed}
+.note{font-size:14px;color:var(--muted);margin-top:10px}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
+.pill{display:inline-block;padding:2px 8px;border-radius:999px;font-size:12px;font-weight:700}
+.severe,.high{background:#fef2f2;color:var(--crit)}.elevated{background:#fff7ed;color:#c2410c}.low{background:#f0fdf4;color:var(--ok)}
+.not_trading,.not_assessed{background:#f1f5f9;color:#475569}
+#error{display:none;background:#fef2f2;color:var(--crit);border:1px solid #fecaca;border-radius:10px;padding:12px;margin-bottom:14px}
+#results{display:none}.muted{color:var(--muted);font-size:13px}
+.feature-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}@media(max-width:820px){.feature-grid{grid-template-columns:1fr}}
+.feature-grid a{display:block;background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px;text-decoration:none;color:inherit}
+.feature-grid a:hover{border-color:var(--brand)}
+.feature-grid strong{display:block;color:var(--brand2);margin-bottom:4px}
+footer{padding:24px 0 40px;color:var(--muted);font-size:13px;border-top:1px solid var(--line)}
+pre{background:#0f172a;color:#e2e8f0;border-radius:10px;padding:14px;overflow:auto;font-size:13px}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <a class="logo" href="/">UK Company <span>Intelligence</span></a>
+  <nav class="tools" aria-label="Tools">
+    <a href="/#features">Features</a>
+    <a href="/tools">All tools</a>
+    <a href="/#try">Risk check</a>
+    <a href="/tools/bulk-screen">Bulk</a>
+    <a href="/openapi.json">OpenAPI</a>
+  </nav>
+</div></header>
+<main class="wrap">
+${opts.body}
+</main>
+<footer class="wrap">
+  Register/filing signals from Companies House (OGL v3.0). Not a credit score. Not affiliated with Companies House. Free during beta.
+</footer>
+${scriptTag}
+</body>
+</html>`;
+}
+
+export const TOOLS_HUB_HTML = shell({
+  title: "Product tools | UK Company Intelligence",
+  description: "Use risk check, bulk screening, changes, compare, watchlist and OpenAPI without reading docs first.",
+  path: "/tools",
+  body: `
+  <h1>Product tools</h1>
+  <p class="lead">Each card opens a working UI. Docs stay available as support, not as the product.</p>
+  <div class="feature-grid">
+    <a href="/#try"><strong>Risk check</strong><span class="muted">One company → concern, action, flags</span></a>
+    <a href="/tools/bulk-screen"><strong>Bulk screening</strong><span class="muted">Paste or CSV → table + downloads</span></a>
+    <a href="/tools/changes"><strong>Changes monitoring</strong><span class="muted">Poll material register changes</span></a>
+    <a href="/tools/watchlist"><strong>Watchlist</strong><span class="muted">Named shortlist screen (max 20)</span></a>
+    <a href="/tools/compare"><strong>Compare</strong><span class="muted">Side-by-side shortlist (2–20)</span></a>
+    <a href="/#try"><strong>Search</strong><span class="muted">Name → company number in the live demo</span></a>
+    <a href="/tools/report"><strong>Report</strong><span class="muted">Readable assessment for one number</span></a>
+    <a href="/tools/agents"><strong>Agent tools</strong><span class="muted">Copy tool definition + endpoints</span></a>
+    <a href="/openapi.json"><strong>OpenAPI</strong><span class="muted">Machine-readable API surface</span></a>
+  </div>`,
+});
+
+export const CHANGES_TOOL_HTML = shell({
+  title: "Changes monitoring | UK Company Intelligence",
+  description: "Poll material Companies House register/filing changes for a company number.",
+  path: "/tools/changes",
+  script: "/tools/changes.js",
+  body: `
+  <h1>Changes monitoring</h1>
+  <p class="lead">Enter a company number and optional <code>since</code> date. Same as <code>GET /v1/company/changes</code> — poll, no webhooks.</p>
+  <div id="error" role="alert"></div>
+  <section class="card">
+    <div class="grid2">
+      <div><label for="number">Company number</label><input id="number" placeholder="13508008" maxlength="16"></div>
+      <div><label for="since">Since (YYYY-MM-DD)</label><input id="since" placeholder="defaults to last 90 days"></div>
+    </div>
+    <div class="row"><button type="button" id="run">Load changes</button><a class="btn secondary" href="/#try">Risk check</a></div>
+  </section>
+  <section class="card" id="results"><h2 style="margin:0 0 10px;font-size:18px">Results <span id="summary" class="muted"></span></h2>
+    <div style="overflow-x:auto"><table><thead><tr><th>When</th><th>Severity</th><th>Change</th><th>Evidence</th></tr></thead><tbody id="tbody"></tbody></table></div>
+  </section>`,
+});
+
+export const CHANGES_TOOL_JS = `(() => {
+  const err = document.getElementById("error");
+  const run = document.getElementById("run");
+  const results = document.getElementById("results");
+  const tbody = document.getElementById("tbody");
+  const summary = document.getElementById("summary");
+  results.style.display = "none";
+  function showError(m){err.textContent=m;err.style.display="block"}
+  function clear(){err.style.display="none";err.textContent=""}
+  run.addEventListener("click", async () => {
+    clear(); run.disabled = true;
+    try {
+      const n = document.getElementById("number").value.trim().toUpperCase();
+      const since = document.getElementById("since").value.trim();
+      if (!/^[A-Z0-9]{8}$/.test(n) && !/^\\d{1,7}$/.test(n)) { showError("Enter an 8-character company number."); return; }
+      let url = "/v1/company/changes?number=" + encodeURIComponent(n);
+      if (since) url += "&since=" + encodeURIComponent(since);
+      const res = await fetch(url, { headers: { Accept: "application/json" } });
+      const body = await res.json();
+      if (!res.ok) { showError(body.error || ("Failed (" + res.status + ")")); return; }
+      tbody.replaceChildren();
+      (body.changes || []).forEach(function(c){
+        const tr = document.createElement("tr");
+        var ev0 = (c.evidence && c.evidence[0]) || {};
+        var ev = ev0.source ? (ev0.source + (ev0.field ? "." + ev0.field : "")) : (ev0.description || "");
+        [c.observed_on || c.date || "", c.severity || "", c.title || c.code || "", ev || "—"].forEach(function(t){
+          const td = document.createElement("td"); td.textContent = t || "—"; tr.appendChild(td);
+        });
+        tbody.appendChild(tr);
+      });
+      summary.textContent = "(" + ((body.summary && body.summary.total) || 0) + " changes)";
+      results.style.display = "block";
+    } catch (e) { showError("Network error — try again."); }
+    finally { run.disabled = false; }
+  });
+})();`;
+
+export const COMPARE_TOOL_HTML = shell({
+  title: "Compare companies | UK Company Intelligence",
+  description: "Compare 2–20 UK company numbers with the shared assess() verdicts.",
+  path: "/tools/compare",
+  script: "/tools/compare.js",
+  body: `
+  <h1>Compare companies</h1>
+  <p class="lead">Paste 2–20 company numbers. Uses <code>GET /compare</code> — same scoring brain as risk.</p>
+  <div id="error" role="alert"></div>
+  <section class="card">
+    <label for="numbers">Company numbers (comma or newline)</label>
+    <textarea id="numbers" placeholder="00445790&#10;13508008&#10;03977902"></textarea>
+    <div class="row"><button type="button" id="run">Compare</button><a class="btn secondary" href="/tools/bulk-screen">Prefer full-evidence bulk</a></div>
+    <p class="note">For evidence-linked flags + CSV/XLSX, use Bulk screening (max 10).</p>
+  </section>
+  <section class="card" id="results" style="display:none"><div style="overflow-x:auto"><table><thead><tr><th>Company</th><th>Concern</th><th>Risk</th><th>Recommendation</th><th>Flags</th></tr></thead><tbody id="tbody"></tbody></table></div></section>`,
+});
+
+export const COMPARE_TOOL_JS = `(() => {
+  const err=document.getElementById("error"), run=document.getElementById("run"), results=document.getElementById("results"), tbody=document.getElementById("tbody");
+  function showError(m){err.textContent=m;err.style.display="block"}
+  run.addEventListener("click", async () => {
+    err.style.display="none"; run.disabled=true;
+    try {
+      const raw = document.getElementById("numbers").value.split(/[\\n,;]+/).map(s=>s.trim()).filter(Boolean).join(",");
+      const res = await fetch("/compare?numbers="+encodeURIComponent(raw), {headers:{Accept:"application/json"}});
+      const body = await res.json();
+      if (!res.ok) { showError(body.error||("Failed ("+res.status+")")); return; }
+      tbody.replaceChildren();
+      (body.companies||[]).forEach(function(c){
+        const tr=document.createElement("tr");
+        const cells=[c.company_name+" ("+c.company_number+")", c.concern, c.risk, c.recommendation, (c.flags||[]).slice(0,6).join(", ")];
+        cells.forEach(function(t){const td=document.createElement("td"); td.textContent=t||"—"; tr.appendChild(td)});
+        tbody.appendChild(tr);
+      });
+      results.style.display="block";
+    } catch(e){ showError("Network error — try again."); }
+    finally { run.disabled=false; }
+  });
+})();`;
+
+export const WATCHLIST_TOOL_HTML = shell({
+  title: "Watchlist screen | UK Company Intelligence",
+  description: "Name a shortlist and screen up to 20 company numbers.",
+  path: "/tools/watchlist",
+  script: "/tools/watchlist.js",
+  body: `
+  <h1>Watchlist screen</h1>
+  <p class="lead">Optional name + up to 20 numbers. Uses <code>GET /watchlist</code> (same assess as bulk). CSV via download link.</p>
+  <div id="error" role="alert"></div>
+  <section class="card">
+    <label for="name">Watchlist name</label>
+    <input id="name" value="Default Watchlist">
+    <label for="numbers" style="margin-top:12px">Company numbers</label>
+    <textarea id="numbers" placeholder="00445790&#10;13508008"></textarea>
+    <div class="row"><button type="button" id="run">Screen watchlist</button><a class="btn secondary" id="csv" href="#" hidden>Download CSV</a></div>
+  </section>
+  <section class="card" id="results" style="display:none"><div style="overflow-x:auto"><table><thead><tr><th>Company</th><th>Concern</th><th>Risk</th><th>Recommendation</th></tr></thead><tbody id="tbody"></tbody></table></div></section>`,
+});
+
+export const WATCHLIST_TOOL_JS = `(() => {
+  const err=document.getElementById("error"), run=document.getElementById("run"), results=document.getElementById("results"), tbody=document.getElementById("tbody"), csv=document.getElementById("csv");
+  function showError(m){err.textContent=m;err.style.display="block"}
+  run.addEventListener("click", async () => {
+    err.style.display="none"; run.disabled=true;
+    try {
+      const name = document.getElementById("name").value.trim() || "Default Watchlist";
+      const nums = document.getElementById("numbers").value.split(/[\\n,;]+/).map(s=>s.trim()).filter(Boolean).join(",");
+      const res = await fetch("/watchlist?name="+encodeURIComponent(name)+"&numbers="+encodeURIComponent(nums), {headers:{Accept:"application/json"}});
+      const body = await res.json();
+      if (!res.ok) { showError(body.error||("Failed ("+res.status+")")); return; }
+      tbody.replaceChildren();
+      (body.companies||[]).forEach(function(c){
+        const tr=document.createElement("tr");
+        [c.company_name+" ("+c.company_number+")", c.concern, c.risk, c.recommendation].forEach(function(t){const td=document.createElement("td"); td.textContent=t||"—"; tr.appendChild(td)});
+        tbody.appendChild(tr);
+      });
+      csv.hidden=false; csv.href="/watchlist-csv?numbers="+encodeURIComponent(nums);
+      results.style.display="block";
+    } catch(e){ showError("Network error — try again."); }
+    finally { run.disabled=false; }
+  });
+})();`;
+
+export const REPORT_TOOL_HTML = shell({
+  title: "Company report | UK Company Intelligence",
+  description: "Readable assessment report for one UK company number.",
+  path: "/tools/report",
+  script: "/tools/report.js",
+  body: `
+  <h1>Company report</h1>
+  <p class="lead">Loads <code>GET /report?number=…</code> — same assess() brain as the risk verdict, formatted for human review.</p>
+  <div id="error" role="alert"></div>
+  <section class="card">
+    <label for="number">Company number</label>
+    <input id="number" placeholder="13508008">
+    <div class="row"><button type="button" id="run">Load report</button><a class="btn secondary" href="/#try">Risk check UI</a></div>
+  </section>
+  <section class="card" id="results" style="display:none"><pre id="out"></pre></section>`,
+});
+
+export const REPORT_TOOL_JS = `(() => {
+  const err=document.getElementById("error"), run=document.getElementById("run"), results=document.getElementById("results"), out=document.getElementById("out");
+  function showError(m){err.textContent=m;err.style.display="block"}
+  run.addEventListener("click", async () => {
+    err.style.display="none"; run.disabled=true;
+    try {
+      const n = document.getElementById("number").value.trim().toUpperCase();
+      const res = await fetch("/report?number="+encodeURIComponent(n), {headers:{Accept:"application/json"}});
+      const body = await res.json();
+      if (!res.ok) { showError(body.error||("Failed ("+res.status+")")); return; }
+      out.textContent = JSON.stringify(body, null, 2);
+      results.style.display="block";
+    } catch(e){ showError("Network error — try again."); }
+    finally { run.disabled=false; }
+  });
+})();`;
+
+export const AGENTS_TOOL_HTML = shell({
+  title: "Agent tools | UK Company Intelligence",
+  description: "Copy the risk + changes tool definitions and endpoint URLs for agents.",
+  path: "/tools/agents",
+  body: `
+  <h1>Agent tools</h1>
+  <p class="lead">Wire these into your agent. Product wedge is risk + changes — not a chat bot.</p>
+  <section class="card">
+    <h2 style="margin:0 0 10px;font-size:18px">Primary endpoints</h2>
+    <p><code>GET /v1/company/risk?number=…</code><br><code>GET /v1/company/changes?number=…&amp;since=…</code><br><code>POST /v1/company/risk/bulk</code></p>
+    <p class="row"><a class="btn" href="/openapi.json">Open OpenAPI</a><a class="btn secondary" href="/llms.txt">llms.txt</a><a class="btn secondary" href="/#try">Try in browser</a></p>
+  </section>
+  <section class="card">
+    <h2 style="margin:0 0 10px;font-size:18px">Tool definition (copy)</h2>
+    <pre>{
+  "name": "uk_company_risk",
+  "description": "Counterparty risk verdict for a UK company from the Companies House register. Returns concern, action, evidence-linked flags and coverage.",
+  "parameters": {
+    "type": "object",
+    "properties": {
+      "number": { "type": "string", "description": "8-character Companies House number" }
+    },
+    "required": ["number"]
+  }
+}</pre>
+  </section>`,
+});

@@ -29,6 +29,18 @@ import { HOME_HTML } from "./pages/home";
 import { LANDERS } from "./pages/landers";
 import { LEGAL_PAGES } from "./pages/legal";
 import { LLMS_TXT } from "./pages/llms";
+import {
+  AGENTS_TOOL_HTML,
+  CHANGES_TOOL_HTML,
+  CHANGES_TOOL_JS,
+  COMPARE_TOOL_HTML,
+  COMPARE_TOOL_JS,
+  REPORT_TOOL_HTML,
+  REPORT_TOOL_JS,
+  TOOLS_HUB_HTML,
+  WATCHLIST_TOOL_HTML,
+  WATCHLIST_TOOL_JS,
+} from "./pages/tools";
 import * as company from "./routes/company";
 import * as batch from "./routes/batch";
 import { search } from "./routes/search";
@@ -125,6 +137,10 @@ function htmlPage(body: string, env: Env, maxAge = 3600): Response {
 const STATIC_FIXED: Record<string, () => Response> = {
   "/app.js": () => text(APP_JS, "application/javascript; charset=utf-8", 300),
   "/tools/bulk-screen.js": () => text(BULK_TOOL_JS, "application/javascript; charset=utf-8", 300),
+  "/tools/changes.js": () => text(CHANGES_TOOL_JS, "application/javascript; charset=utf-8", 300),
+  "/tools/compare.js": () => text(COMPARE_TOOL_JS, "application/javascript; charset=utf-8", 300),
+  "/tools/watchlist.js": () => text(WATCHLIST_TOOL_JS, "application/javascript; charset=utf-8", 300),
+  "/tools/report.js": () => text(REPORT_TOOL_JS, "application/javascript; charset=utf-8", 300),
   "/favicon.svg": () => text(FAVICON_SVG, "image/svg+xml; charset=utf-8", 86400),
   // Browsers still request /favicon.ico by default — same SVG payload is fine.
   "/favicon.ico": () => text(FAVICON_SVG, "image/svg+xml; charset=utf-8", 86400),
@@ -133,7 +149,13 @@ const STATIC_FIXED: Record<string, () => Response> = {
 
 /** Product tools (noindex; not SEO landers; not in sitemap). */
 const TOOL_HTML: Record<string, string> = {
+  "/tools": TOOLS_HUB_HTML,
   "/tools/bulk-screen": BULK_TOOL_HTML,
+  "/tools/changes": CHANGES_TOOL_HTML,
+  "/tools/compare": COMPARE_TOOL_HTML,
+  "/tools/watchlist": WATCHLIST_TOOL_HTML,
+  "/tools/report": REPORT_TOOL_HTML,
+  "/tools/agents": AGENTS_TOOL_HTML,
 };
 
 const LANDER_PATHS = new Set(Object.keys(LANDERS));

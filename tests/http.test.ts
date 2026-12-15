@@ -236,7 +236,12 @@ describe("HTML never executes company data", () => {
     expect(APP_JS).toContain("Agent guide");
     expect(APP_JS).toContain("Monitor next");
     expect(APP_JS).toContain('getElementById("demo-result")');
+    expect(APP_JS).toContain("/tools/agents");
+    expect(APP_JS).toContain("/tools/changes");
+    expect(APP_JS).toContain("data-explain");
+    expect(APP_JS).toContain("explainWhy");
   });
+
 
   it("homepage has one #verdict target and absolute canonical", async () => {
     const html = await (await call(`/`)).text();
