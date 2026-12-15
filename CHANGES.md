@@ -17,6 +17,7 @@ Callers can notice:
 | Homepage visual verdict examples + trust section; Explain “which evidence”; `/status.commercial.*` flags (all false) | Clarity in &lt;5s; monitoring tool severity summary; no payments/x402 activated |
 | Excel `.xlsx` column-A upload (API + UI); product bulk limit **10** vs legacy **20** clarified; llms/OpenAPI hosts stable for agents | Fixes broken inlineStr Excel parse; removes host/limit ambiguity |
 | MCP `uk_company_search`; `/tools/search`; curl/JS/Python examples; report UI → HTML; GitHub Issues contact + challenge process; `/status.companies_house_key_configured` | Name→number→risk DX; trust contact was a dead-end; probes cover search |
+| Per-isolate client rate limits; CH `Retry-After` pass-through; `/metrics` latency + last upstream error; scheduled `probes.yml`; changes truncation honesty; OpenAPI Search schema; hosted-MCP/webhook investigation notes | Production-grade reliability / abuse protection without billing |
 | `marketing/LAUNCH_OWNER_PACK.md` + refreshed paste packs (`launch_w1`) | Owner-ready acquisition pack; SEO lander Auto parked post-audit |
 | `GET /privacy` | Privacy Policy HTML for ads/policy readiness |
 | `GET /terms` | Terms of Service HTML for ads/policy readiness |

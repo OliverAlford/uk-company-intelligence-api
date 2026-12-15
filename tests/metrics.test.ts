@@ -44,6 +44,14 @@ describe("privacy-safe /metrics", () => {
     expect(body.upstream.calls_by_route["/v1/company/risk"]).toBeGreaterThan(0);
     expect(JSON.stringify(body.upstream)).not.toMatch(/00445790|number=/);
   });
+
+  it("exposes coarse latency and last_upstream_error shape", async () => {
+    await call(`/v1/company/risk?number=00445790`);
+    const { body } = await getJson(`/metrics`);
+    expect(body.latency_ms["/v1/company/risk"].count).toBeGreaterThan(0);
+    expect(body.latency_ms["/v1/company/risk"].avg_ms).toBeGreaterThanOrEqual(0);
+    expect(body).toHaveProperty("last_upstream_error");
+  });
 });
 
 describe("GET /status", () => {
@@ -61,6 +69,9 @@ describe("GET /status", () => {
       subscriptions_enabled: false,
       quotas_enforced: false,
     });
+    expect(body.reliability.client_rate_limit).toBe("per_isolate_sliding_window");
+    expect(body.reliability.upstream_retry_after).toBe("passed_through");
+    expect(body.reliability.hosted_mcp).toContain("stdio");
     expect(body.measurement).toEqual({
       wa_beacon_configured: false,
       google_ads_configured: false,

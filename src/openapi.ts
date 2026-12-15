@@ -278,8 +278,33 @@ export const OPENAPI_SPEC = {
         tags: ["Search"],
         operationId: "searchCompanies",
         summary: "Search companies by name",
+        description:
+          "Resolve a company name to Companies House numbers. Prefer this before `/v1/company/risk` when you only have a name. MCP tool: `uk_company_search`.",
         parameters: [{ name: "q", in: "query", required: true, schema: { type: "string", minLength: 2, maxLength: 160 }, example: "Tesco" }],
-        responses: { "200": ok("Matches"), "400": err("Invalid query"), "429": err("Rate limited"), "502": err("Upstream unavailable") },
+        responses: {
+          "200": {
+            description: "Matches",
+            content: {
+              "application/json": {
+                schema: { $ref: "#/components/schemas/SearchResult" },
+                example: {
+                  total_results: 1,
+                  items: [
+                    {
+                      company_name: "TESCO PLC",
+                      company_number: "00445790",
+                      company_status: "active",
+                      address: "Tesco House, Shire Park, Kestrel Way, Welwyn Garden City, United Kingdom, AL7 1GA",
+                    },
+                  ],
+                },
+              },
+            },
+          },
+          "400": err("Invalid query"),
+          "429": err("Client or upstream rate limited; honour Retry-After"),
+          "502": err("Upstream unavailable"),
+        },
       },
     },
     "/": { get: { tags: ["Meta"], operationId: "getHomePage", summary: "Product page and live demo (HTML)", responses: { "200": ok("HTML", { type: "string" }, "text/html") } } },
@@ -606,9 +631,40 @@ export const OPENAPI_SPEC = {
               },
             },
           },
-          coverage: { type: "object" },
-          sources: { type: "object" },
+          coverage: {
+            type: "object",
+            properties: {
+              filings_examined: { type: "integer" },
+              filings_total_available: { type: ["integer", "null"] },
+              filings_window_truncated: { type: "boolean" },
+              charges_examined: { type: "integer" },
+              not_checked: { type: "array", items: { type: "string" } },
+              profile_overdue_signals: { type: "string", const: "current_register_state" },
+              poll_hint: { type: "string" },
+              not_covered: { type: "array", items: { type: "string" } },
+              upstream_calls: { type: "integer" },
+              cache_hits: { type: "integer" },
+            },
+          },
           disclaimer: { type: "string" },
+        },
+      },
+      SearchResult: {
+        type: "object",
+        properties: {
+          total_results: { type: "integer" },
+          items: {
+            type: "array",
+            items: {
+              type: "object",
+              properties: {
+                company_name: { type: "string" },
+                company_number: { type: "string" },
+                company_status: { type: "string" },
+                address: { type: ["string", "null"] },
+              },
+            },
+          },
         },
       },
       Bulk: {

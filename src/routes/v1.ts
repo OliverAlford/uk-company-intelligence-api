@@ -31,6 +31,7 @@ export async function companyChanges(ctx: Ctx) {
   const digest = digestChanges({
     company,
     filings: f ? f.items : null,
+    filings_total: f ? f.total : null,
     charges: charges ? { items: charges.items } : null,
     since: parsed.since,
     now: ctx.now,

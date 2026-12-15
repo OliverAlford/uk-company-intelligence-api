@@ -21,9 +21,9 @@ export function failureResponse(r: Extract<ChResult, { ok: false }>, companyNumb
       return errorJson(
         429,
         "upstream_rate_limited",
-        "Companies House rate limit reached. Try again in about a minute.",
+        "Companies House rate limit reached. Try again after Retry-After seconds.",
         extra,
-        { "Retry-After": "60" }
+        { "Retry-After": String(r.retryAfter ?? 60) }
       );
     case "timeout":
       return errorJson(504, "upstream_timeout", "Companies House did not respond in time.", extra);

@@ -136,6 +136,8 @@ function classifyFiling(f: any): ChangeItem | null {
 export interface ChangesInput {
   company: any;
   filings: any[] | null;
+  /** Total filing-history results reported by CH when available. */
+  filings_total?: number | null;
   charges: { items: any[] } | null;
   since: string;
   now: Date;
@@ -143,17 +145,37 @@ export interface ChangesInput {
 
 export function digestChanges(input: ChangesInput): {
   changes: ChangeItem[];
-  coverage: { filings_examined: number; charges_examined: number; not_checked: string[] };
+  coverage: {
+    filings_examined: number;
+    filings_total_available: number | null;
+    filings_window_truncated: boolean;
+    charges_examined: number;
+    not_checked: string[];
+    profile_overdue_signals: "current_register_state";
+    poll_hint: string;
+  };
 } {
   const changes: ChangeItem[] = [];
   const not_checked: string[] = [];
   const since = input.since.slice(0, 10);
 
   let filingsExamined = 0;
+  let filingsTotal: number | null = input.filings_total ?? null;
+  let filingsTruncated = false;
   if (input.filings == null) {
     not_checked.push("Filing history could not be retrieved");
   } else {
     filingsExamined = input.filings.length;
+    if (filingsTotal != null && filingsExamined < filingsTotal) filingsTruncated = true;
+    // CH page size for this Worker is 100 — treat a full page as possibly truncated when total unknown.
+    if (filingsExamined >= 100 && (filingsTotal == null || filingsTotal > filingsExamined)) {
+      filingsTruncated = true;
+    }
+    if (filingsTruncated) {
+      not_checked.push(
+        "Filing history may be truncated to the newest ~100 items — older material events in the window can be missing"
+      );
+    }
     for (const f of input.filings) {
       if (!onOrAfter(f.date, since)) continue;
       const item = classifyFiling(f);
@@ -238,8 +260,13 @@ export function digestChanges(input: ChangesInput): {
     changes,
     coverage: {
       filings_examined: filingsExamined,
+      filings_total_available: filingsTotal,
+      filings_window_truncated: filingsTruncated,
       charges_examined: chargesExamined,
       not_checked,
+      profile_overdue_signals: "current_register_state",
+      poll_hint:
+        "Poll daily or after onboarding; there are no webhooks in beta. Max lookback 730 days (default since = last 90 days).",
     },
   };
 }

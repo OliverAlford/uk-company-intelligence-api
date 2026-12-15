@@ -58,6 +58,16 @@ Browse tools / quality score and try the server in [MCP Inspector](https://glama
 
 Same as the repository root: [MIT](../LICENSE). Companies House data remains under OGL v3.0.
 
+## Hosted MCP (investigation)
+
+- This repo ships a **stdio** server only (`node mcp/server.mjs`).
+- [Glama](https://glama.ai/mcp/servers/OliverAlford/uk-company-intelligence-api) lists/inspects the server; it is **not** a Cloudflare-hosted MCP runtime operated by UKCI.
+- A true hosted MCP (always-on URL, OAuth, multi-tenant) would need a separate Workers/Agents deployment and is deferred until agent demand justifies the OpEx.
+
+## Webhooks (investigation)
+
+- Prefer `uk_company_changes` / `GET /v1/company/changes` polling. No webhook delivery in beta (lower OpEx, clearer Retry-After behaviour).
+
 ## Honesty
 
 - Does not claim payments, x402, or affiliation with Companies House.

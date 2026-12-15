@@ -58,7 +58,7 @@ describe("upstream failures are errors, not empty data", () => {
     reset("rate_limited");
     const res = await call(`/health?number=00445790`);
     expect(res.status).toBe(429);
-    expect(res.headers.get("Retry-After")).toBe("60");
+    expect(res.headers.get("Retry-After")).toBe("90");
   });
   it("CH 429 on filing history is not reported as an empty filing list", async () => {
     reset("filings_rate_limited");
@@ -149,11 +149,11 @@ describe("HTTP hygiene", () => {
     expect(res.headers.get("Access-Control-Allow-Origin")).toBe("*");
     expect(res.headers.get("X-Content-Type-Options")).toBe("nosniff");
     expect(res.headers.get("Content-Security-Policy")).toContain("default-src 'none'");
-    expect(res.headers.get("X-UKCI-Client-RateLimit")).toBe("not_enforced");
+    expect(res.headers.get("X-UKCI-Client-RateLimit")).toBe("enforced");
     const html = await call(`/`);
     expect(html.headers.get("Content-Security-Policy")).toContain("script-src 'self'");
     expect(html.headers.get("X-Frame-Options")).toBe("DENY");
-    expect(html.headers.get("X-UKCI-Client-RateLimit")).toBe("not_enforced");
+    expect(html.headers.get("X-UKCI-Client-RateLimit")).toBe("not_applied");
   });
   it("/llms.txt is a real text document", async () => {
     const res = await call(`/llms.txt`);

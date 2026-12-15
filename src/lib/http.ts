@@ -15,7 +15,7 @@ export const SECURITY_HEADERS: Record<string, string> = {
   "Permissions-Policy": "camera=(), microphone=(), geolocation=()",
 };
 
-/** Honest stub until domain/auth rate limits ship (T046). Upstream CH 429 still sets Retry-After. */
+/** @deprecated Prefer live X-UKCI-Client-RateLimit from rate-limit.ts (enforced | not_applied). */
 export const RATE_LIMIT_STUB_HEADERS: Record<string, string> = {
   "X-UKCI-Client-RateLimit": "not_enforced",
 };
@@ -31,9 +31,7 @@ export function withStandardHeaders(
 ): Response {
   const headers = new Headers(res.headers);
   for (const [k, v] of Object.entries(SECURITY_HEADERS)) headers.set(k, v);
-  for (const [k, v] of Object.entries(RATE_LIMIT_STUB_HEADERS)) {
-    if (!headers.has(k)) headers.set(k, v);
-  }
+  // Client rate-limit headers are set by checkClientRateLimit / withRateLimitHeaders.
   if (opts.cors !== false) for (const [k, v] of Object.entries(CORS_HEADERS)) headers.set(k, v);
   const ct = headers.get("Content-Type") || "";
   if (!headers.has("Content-Security-Policy")) {

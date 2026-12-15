@@ -32,6 +32,9 @@ describe("GET /v1/company/changes", () => {
     const { body } = await getJson(`/v1/company/changes?number=${TESCO}`);
     expect(body.since).toMatch(/^\d{4}-\d{2}-\d{2}$/);
     expect(body.window.from).toBe(body.since);
+    expect(typeof body.coverage.filings_window_truncated).toBe("boolean");
+    expect(body.coverage.profile_overdue_signals).toBe("current_register_state");
+    expect(body.coverage.poll_hint).toMatch(/no webhooks/i);
   });
 
   it("rejects invalid since", async () => {
