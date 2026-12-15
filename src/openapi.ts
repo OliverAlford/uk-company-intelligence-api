@@ -122,7 +122,7 @@ export const OPENAPI_SPEC = {
         operationId: "postCompanyRiskBulk",
         summary: "Bulk counterparty risk verdicts (JSON/CSV body)",
         description:
-          "Same as GET, with JSON body `{ numbers, names?, csv?, format? }`, raw `text/csv`, or multipart form (`file`/`csv` + optional `numbers`). Excel (.xlsx) upload is not parsed in this MVP — save as CSV. Download XLSX from `/v1/company/risk/bulk.xlsx`.",
+          "Same as GET, with JSON body `{ numbers, names?, csv?, format? }`, raw `text/csv`, or multipart form (`file`/`csv` + optional `numbers`). The `/tools/bulk-screen` UI also accepts Excel (.xlsx) client-side (column A). API multipart still expects CSV text. Download XLSX from `/v1/company/risk/bulk.xlsx`.",
         requestBody: {
           required: false,
           content: {

@@ -183,28 +183,36 @@ function waTokenConfigured(token: string | undefined): boolean {
   return Boolean(t && /^[a-zA-Z0-9_-]+$/.test(t));
 }
 
+/** Liveness + honest commercial prep flags (nothing activated). */
+function statusPayload(env?: Env) {
+  return {
+    ok: true,
+    service: "uk-company-intelligence-api",
+    api_version: "1",
+    payments_enabled: false,
+    commercial: {
+      payments_enabled: false,
+      x402_enabled: false,
+      accounts_enabled: false,
+      subscriptions_enabled: false,
+      quotas_enforced: false,
+    },
+    measurement: {
+      wa_beacon_configured: env ? waTokenConfigured(env.CF_WEB_ANALYTICS_TOKEN) : false,
+      google_ads_configured: env ? Boolean(normalisedGoogleAdsId(env.GOOGLE_ADS_ID)) : false,
+      linkedin_insight_configured: env ? Boolean(normalisedLinkedInPartnerId(env.LINKEDIN_PARTNER_ID)) : false,
+    },
+    generated_at: new Date().toISOString(),
+  };
+}
+
 function staticResponse(pathname: string, request: Request, env: Env): Response {
   if (pathname in STATIC_FIXED) return STATIC_FIXED[pathname]();
 
   const origin = publicOrigin(request);
 
   if (pathname === "/status") {
-    return json(
-      {
-        ok: true,
-        service: "uk-company-intelligence-api",
-        api_version: "1",
-        payments_enabled: false,
-        measurement: {
-          wa_beacon_configured: waTokenConfigured(env.CF_WEB_ANALYTICS_TOKEN),
-          google_ads_configured: Boolean(normalisedGoogleAdsId(env.GOOGLE_ADS_ID)),
-          linkedin_insight_configured: Boolean(normalisedLinkedInPartnerId(env.LINKEDIN_PARTNER_ID)),
-        },
-        generated_at: new Date().toISOString(),
-      },
-      200,
-      { "Cache-Control": "no-store" }
-    );
+    return json(statusPayload(env), 200, { "Cache-Control": "no-store" });
   }
 
   if (pathname === "/marketing-tags.js") {
@@ -268,23 +276,7 @@ export const STATIC_ROUTES: Record<string, () => Response> = {
   ...Object.fromEntries(
     Object.entries(LEGAL_PAGES).map(([path, html]) => [path, () => text(html, "text/html; charset=utf-8", 3600)])
   ),
-  "/status": () =>
-    json(
-      {
-        ok: true,
-        service: "uk-company-intelligence-api",
-        api_version: "1",
-        payments_enabled: false,
-        measurement: {
-          wa_beacon_configured: false,
-          google_ads_configured: false,
-          linkedin_insight_configured: false,
-        },
-        generated_at: new Date().toISOString(),
-      },
-      200,
-      { "Cache-Control": "no-store" }
-    ),
+  "/status": () => json(statusPayload(), 200, { "Cache-Control": "no-store" }),
 };
 
 function maybeNotModified(request: Request, res: Response): Response {

@@ -84,7 +84,7 @@ export const TOOLS_HUB_HTML = shell({
   <div class="feature-grid">
     <a href="/#try"><strong>Risk check</strong><span class="muted">One company → concern, action, flags</span></a>
     <a href="/tools/bulk-screen"><strong>Bulk screening</strong><span class="muted">Paste or CSV → table + downloads</span></a>
-    <a href="/tools/changes"><strong>Changes monitoring</strong><span class="muted">Poll material register changes</span></a>
+    <a href="/tools/changes"><strong>Monitoring</strong><span class="muted">Poll material register changes</span></a>
     <a href="/tools/watchlist"><strong>Watchlist</strong><span class="muted">Named shortlist screen (max 20)</span></a>
     <a href="/tools/compare"><strong>Compare</strong><span class="muted">Side-by-side shortlist (2–20)</span></a>
     <a href="/#try"><strong>Search</strong><span class="muted">Name → company number in the live demo</span></a>
@@ -101,16 +101,23 @@ export const CHANGES_TOOL_HTML = shell({
   script: "/tools/changes.js",
   body: `
   <h1>Changes monitoring</h1>
-  <p class="lead">Enter a company number and optional <code>since</code> date. Same as <code>GET /v1/company/changes</code> — poll, no webhooks.</p>
+  <p class="lead">Poll <code>GET /v1/company/changes</code> for material events (insolvency, strike-off, director/address/name/control changes, charges, overdue filings). No webhooks in beta — poll on your schedule.</p>
   <div id="error" role="alert"></div>
   <section class="card">
     <div class="grid2">
-      <div><label for="number">Company number</label><input id="number" placeholder="13508008" maxlength="16"></div>
-      <div><label for="since">Since (YYYY-MM-DD)</label><input id="since" placeholder="defaults to last 90 days"></div>
+      <div><label for="number">Company number</label><input id="number" placeholder="13508008" maxlength="16" value="13508008"></div>
+      <div><label for="since">Since (YYYY-MM-DD)</label><input id="since" placeholder="defaults to last 90 days (max 730)"></div>
     </div>
-    <div class="row"><button type="button" id="run">Load changes</button><a class="btn secondary" href="/#try">Risk check</a></div>
+    <div class="row">
+      <button type="button" id="run">Load changes</button>
+      <button type="button" class="secondary" id="sample-tesco">Sample: Tesco</button>
+      <a class="btn secondary" href="/#try">Risk check</a>
+      <a class="btn secondary" href="/tools/watchlist">Watchlist</a>
+    </div>
+    <p class="note">Tip: keep <code>since</code> within 730 days. Re-poll after onboarding; webhooks are not offered yet.</p>
   </section>
   <section class="card" id="results"><h2 style="margin:0 0 10px;font-size:18px">Results <span id="summary" class="muted"></span></h2>
+    <p id="bysev" class="muted"></p>
     <div style="overflow-x:auto"><table><thead><tr><th>When</th><th>Severity</th><th>Change</th><th>Evidence</th></tr></thead><tbody id="tbody"></tbody></table></div>
   </section>`,
 });
@@ -121,13 +128,15 @@ export const CHANGES_TOOL_JS = `(() => {
   const results = document.getElementById("results");
   const tbody = document.getElementById("tbody");
   const summary = document.getElementById("summary");
+  const bysev = document.getElementById("bysev");
+  const numberEl = document.getElementById("number");
   results.style.display = "none";
   function showError(m){err.textContent=m;err.style.display="block"}
   function clear(){err.style.display="none";err.textContent=""}
-  run.addEventListener("click", async () => {
+  async function load() {
     clear(); run.disabled = true;
     try {
-      const n = document.getElementById("number").value.trim().toUpperCase();
+      const n = numberEl.value.trim().toUpperCase();
       const since = document.getElementById("since").value.trim();
       if (!/^[A-Z0-9]{8}$/.test(n) && !/^\\d{1,7}$/.test(n)) { showError("Enter an 8-character company number."); return; }
       let url = "/v1/company/changes?number=" + encodeURIComponent(n);
@@ -145,12 +154,17 @@ export const CHANGES_TOOL_JS = `(() => {
         });
         tbody.appendChild(tr);
       });
-      summary.textContent = "(" + ((body.summary && body.summary.total) || 0) + " changes)";
+      var s = body.summary || {};
+      summary.textContent = "(" + (s.total || 0) + " changes)";
+      var bs = s.by_severity || {};
+      bysev.textContent = "By severity — critical: " + (bs.critical||0) + ", high: " + (bs.high||0) + ", medium: " + (bs.medium||0) + ", info: " + (bs.info||0);
       results.style.display = "block";
     } catch (e) { showError("Network error — try again."); }
     finally { run.disabled = false; }
-  });
-})();`;
+  }
+  run.addEventListener("click", load);
+  document.getElementById("sample-tesco").addEventListener("click", function(){ numberEl.value = "00445790"; load(); });
+})();`
 
 export const COMPARE_TOOL_HTML = shell({
   title: "Compare companies | UK Company Intelligence",
