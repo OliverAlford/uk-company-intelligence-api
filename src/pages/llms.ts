@@ -71,7 +71,7 @@ GET /search?q=Tesco — resolve a name to a company number first (MCP: uk_compan
 - /v1/company/changes: why_material on each event; digest_etag + If-None-Match → 304 for poll efficiency; coverage includes filings_window_truncated + poll_hint; profile overdue signals are current register state; administration/receivership detected.
 - /status.companies_house: last_upstream_error, circuit, degraded (per-isolate; no company numbers). Production probes workflow alerts on tip failure.
 - Response header X-UKCI-Latency-Ms on API responses (wall time for this request).
-- Hosted MCP: stdio scaffold + Glama listing only — see engineering/HOSTED_MCP_FEASIBILITY.md.
+- MCP: install with npx -y uk-company-risk-mcp (stdio; tools uk_company_search, uk_company_risk, uk_company_changes, uk_company_risk_bulk). No hosted remote MCP URL yet — see engineering/HOSTED_MCP_FEASIBILITY.md.
 - Webhooks: not offered; poll /v1/company/changes — see engineering/WEBHOOK_FEASIBILITY.md.
 - The same assessment is used by every endpoint (/health, /decision, /report, /compare, /bulk, /watchlist, /v1/company/risk).
 

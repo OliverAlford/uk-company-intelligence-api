@@ -5,7 +5,7 @@
 **Do not auto-publish · $0 spend**  
 **Related:** [`LAUNCH_OWNER_PACK.md`](./LAUNCH_OWNER_PACK.md) · [`ACQUISITION_PASTE_PACKS.md`](./ACQUISITION_PASTE_PACKS.md) · [`POSITIONING_ICP.md`](./POSITIONING_ICP.md) · [`AWESOME_MCP_PR_READY.md`](./AWESOME_MCP_PR_READY.md) · [`API_DIRECTORY_PASTE.md`](./API_DIRECTORY_PASTE.md)
 
-**Product reality:** Live HTTP risk API + stdio MCP scaffold (`mcp/server.mjs`).  
+**Product reality:** Live HTTP risk API + stdio MCP server (`npx -y uk-company-risk-mcp`, source `mcp/server.mjs`). Publish steps: `engineering/MCP_PUBLISH_RUNBOOK.md`.  
 **Not live:** remote Streamable-HTTP MCP URL — skip Smithery / awesome-remote until that exists.  
 **Repo license:** MIT on `main`.  
 **Glama:** Approved — https://glama.ai/mcp/servers/OliverAlford/uk-company-intelligence-api

@@ -54,7 +54,7 @@ Guide (after PR #26): `/guides/uk-company-search-api`
 
 - `{base}/llms.txt`
 - `{base}/openapi.json`
-- MCP scaffold: `mcp/server.mjs` (defaults to live API base)
+- MCP server: `npx -y uk-company-risk-mcp` (source `mcp/server.mjs`, defaults to live API base)
 
 ## Honesty
 

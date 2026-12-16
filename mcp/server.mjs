@@ -1,15 +1,39 @@
 #!/usr/bin/env node
 /**
- * Minimal MCP stdio server for UK Company Intelligence (T045).
- * Tools: uk_company_search, uk_company_risk, uk_company_changes. No secrets; no payment tools.
+ * MCP stdio server for UK Company Intelligence.
+ * Tools: uk_company_search, uk_company_risk, uk_company_changes, uk_company_risk_bulk.
+ * No API key, no secrets, no payment tools. Proxies the public HTTPS API.
  */
+import { readFileSync } from "node:fs";
 import { createInterface } from "node:readline";
 
+const PKG = JSON.parse(readFileSync(new URL("./package.json", import.meta.url), "utf8"));
+const VERSION = PKG.version;
 const BASE = (process.env.UKCI_BASE_URL || "https://api.ukcompanyintelligence.com").replace(/\/$/, "");
+const REQUEST_TIMEOUT_MS = 25_000;
+const BULK_MAX = 10;
+const READ_ONLY = { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: true };
+
+if (process.argv.includes("--version") || process.argv.includes("-v")) {
+  console.log(VERSION);
+  process.exit(0);
+}
+if (process.argv.includes("--help") || process.argv.includes("-h")) {
+  console.log(`${PKG.name} ${VERSION}
+MCP stdio server for UK company counterparty risk (Companies House register data).
+
+Usage:  npx -y ${PKG.name}
+Env:    UKCI_BASE_URL  API base (default https://api.ukcompanyintelligence.com)
+Tools:  uk_company_search, uk_company_risk, uk_company_changes, uk_company_risk_bulk
+Docs:   ${PKG.homepage}`);
+  process.exit(0);
+}
 
 const TOOLS = [
   {
     name: "uk_company_search",
+    title: "Search UK companies by name",
+    annotations: READ_ONLY,
     description:
       "Resolve a UK company name (or partial name) to Companies House numbers via GET /search. Use before uk_company_risk when you only have a name. Returns company_name, company_number, company_status, address.",
     inputSchema: {
@@ -25,6 +49,8 @@ const TOOLS = [
   },
   {
     name: "uk_company_risk",
+    title: "UK company risk verdict",
+    annotations: READ_ONLY,
     description:
       "UK company counterparty risk verdict. Returns concern, action, flags, coverage, and snapshot for next poll. Optional prior_concern → concern_delta (direction + why). Optional include_changes attaches material_changes from the same load. Not a credit score. Prefer uk_company_search first when you only have a name.",
     inputSchema: {
@@ -53,6 +79,8 @@ const TOOLS = [
   },
   {
     name: "uk_company_changes",
+    title: "UK company material changes",
+    annotations: READ_ONLY,
     description:
       "Material UK company register/filing changes since a date (poll; no webhooks). Each change has category, severity, why_material, recommended_follow_up, and evidence. Defaults to last 90 days if since omitted.",
     inputSchema: {
@@ -65,6 +93,26 @@ const TOOLS = [
         },
       },
       required: ["number"],
+    },
+  },
+  {
+    name: "uk_company_risk_bulk",
+    title: "UK company risk verdicts for a shortlist",
+    annotations: READ_ONLY,
+    description:
+      "Full-evidence risk verdicts for up to 10 UK companies in one call (supplier or customer shortlist). Each row has the same concern, action, flags and coverage as uk_company_risk. More than 10 numbers is rejected. Use uk_company_search first to resolve names to numbers.",
+    inputSchema: {
+      type: "object",
+      properties: {
+        numbers: {
+          type: "array",
+          items: { type: "string" },
+          minItems: 1,
+          maxItems: BULK_MAX,
+          description: "Companies House company numbers (1-10), e.g. [\"00445790\", \"SC123456\"].",
+        },
+      },
+      required: ["numbers"],
     },
   },
 ];
@@ -82,7 +130,14 @@ function fail(id, code, message) {
 }
 
 async function fetchJson(path) {
-  const res = await fetch(`${BASE}${path}`, { headers: { Accept: "application/json" } });
+  const res = await fetch(`${BASE}${path}`, {
+    headers: {
+      Accept: "application/json",
+      "User-Agent": `${PKG.name}/${VERSION}`,
+      "X-UKCI-Client": `mcp/${VERSION}`,
+    },
+    signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),
+  });
   const text = await res.text();
   let body;
   try {
@@ -104,6 +159,13 @@ async function callTool(name, args = {}) {
     const q = String(args.q || "").trim();
     if (q.length < 2 || q.length > 160) throw new Error("q must be 2–160 characters");
     return fetchJson(`/search?q=${encodeURIComponent(q)}`);
+  }
+  if (name === "uk_company_risk_bulk") {
+    const list = Array.isArray(args.numbers) ? args.numbers : [];
+    const numbers = [...new Set(list.map((n) => String(n).trim().toUpperCase()).filter(Boolean))];
+    if (numbers.length === 0) throw new Error("numbers must contain at least one company number");
+    if (numbers.length > BULK_MAX) throw new Error(`At most ${BULK_MAX} unique company numbers per bulk call`);
+    return fetchJson(`/v1/company/risk/bulk?numbers=${encodeURIComponent(numbers.join(","))}`);
   }
   const number = String(args.number || "").trim().toUpperCase();
   if (!number) throw new Error("number is required");
@@ -134,7 +196,7 @@ async function handle(msg) {
       return ok(id, {
         protocolVersion: params?.protocolVersion || "2024-11-05",
         capabilities: { tools: {} },
-        serverInfo: { name: "uk-company-intelligence", version: "0.2.0" },
+        serverInfo: { name: "uk-company-intelligence", title: "UK Company Intelligence", version: VERSION },
       });
     }
     if (method === "ping") return ok(id, {});
@@ -179,9 +241,20 @@ rl.on("line", (line) => {
   } catch {
     return;
   }
-  Promise.resolve(handle(msg)).catch((e) => {
-    if (msg && msg.id != null) fail(msg.id, -32603, e.message || String(e));
-  });
+  pending += 1;
+  Promise.resolve(handle(msg))
+    .catch((e) => {
+      if (msg && msg.id != null) fail(msg.id, -32603, e.message || String(e));
+    })
+    .finally(() => {
+      pending -= 1;
+      if (closed && pending === 0) process.exit(0);
+    });
 });
 
-process.stdin.on("end", () => process.exit(0));
+let pending = 0;
+let closed = false;
+process.stdin.on("end", () => {
+  closed = true;
+  if (pending === 0) process.exit(0);
+});
