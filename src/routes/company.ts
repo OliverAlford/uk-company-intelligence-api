@@ -12,6 +12,9 @@ import {
   failureResponse,
   HttpError,
 } from "../lib/load";
+import { digestChanges } from "../lib/changes";
+import { loadRiskVerdictBundle } from "../lib/risk-verdict";
+import { assessmentHtml, ASSESSMENT_CSS } from "../pages/assessment";
 import type { Ctx } from "./context";
 
 const SIC_MAP: Record<string, string> = {
@@ -447,39 +450,43 @@ export async function companyPage(ctx: Ctx) {
     }
     throw e;
   }
-  const { a, company, report: rep } = r;
-  const e = escapeHtml;
-  const li = (xs: string[]) => (xs.length ? xs.map((x) => `<li>${e(x)}</li>`).join("") : "<li>None</li>");
-  const body = `
-<p><a href="/">&larr; Search another company</a></p>
-<section class="card">
-  <h1>${e(company.company_name)}</h1>
-  <div class="verdict v-${e(a.traffic_light.toLowerCase())}">
-    <h2>${e(a.headline)}</h2>
-    <p>Company status: <strong>${e(company.company_status)}</strong> &middot; Concern: <strong>${e(a.concern.replace(/_/g, " "))}</strong> &middot; Recommended action: <strong>${e(a.action.replace(/_/g, " "))}</strong></p>
-    <p class="small">Coverage: ${e(a.coverage.checked.length)} of ${e(a.coverage.checked.length + a.coverage.not_checked.length)} register and filing checks ran; filed accounts figures are not assessed. Checked ${e(rep.generated_at)} from the Companies House register (data may be up to 1 hour old).</p>
-    <p><a href="/report?number=${e(company.company_number)}">Full JSON report</a> &middot; <a href="/v1/company/risk?number=${e(company.company_number)}">Risk verdict (JSON)</a></p>
-  </div>
-  <ul>
-    <li>Company number: ${e(company.company_number)}</li>
-    <li>Status: ${e(company.company_status)}</li>
-    <li>Incorporated: ${e(company.date_of_creation ?? "Unknown")}</li>
-    <li>Jurisdiction: ${e(company.jurisdiction ?? "Unknown")}</li>
-  </ul>
-</section>
-<section class="card"><h2>Flags</h2><ul>${
-    a.flags.length ? a.flags.map((f) => `<li><strong>${e(f.severity)}</strong>: ${e(f.title)}</li>`).join("") : "<li>No flags</li>"
-  }</ul></section>
-<section class="card"><h2>Strengths</h2><ul>${li(a.strengths)}</ul></section>
-<section class="card"><h2>Red flags</h2><ul>${li(a.redflags)}</ul></section>
-<section class="card"><h2>Current directors</h2><ul>${li(
-    r.current.map((d: any) => `${d.name} (appointed ${d.appointed_on ?? "unknown"})`)
-  )}</ul></section>
-<section class="card"><h2>Recent filings</h2><ul>${li(rep.recent_filings.map((x: any) => `${x.date ?? ""} - ${x.event}`))}</ul></section>
-<p class="small">Source: Companies House public register, Open Government Licence v3.0. Register and filing-compliance signals only; not a credit assessment and not financial advice.</p>`;
-  return new Response(page(`${company.company_name} | UK Company Intelligence`, body), {
+  const { company, report: rep } = r;
+  const bundle = await loadRiskVerdictBundle(ctx.ch, ctx.number, ctx.now);
+  const since = new Date(ctx.now.getTime() - 365 * 86_400_000).toISOString().slice(0, 10);
+  const digest = digestChanges({
+    company: bundle.company,
+    filings: bundle.filings ? bundle.filings.items : null,
+    filings_total: bundle.filings ? bundle.filings.total : null,
+    charges: bundle.charges,
+    since,
+    now: ctx.now,
+  });
+  const body = assessmentHtml({
+    payload: bundle.payload,
+    changes: digest.changes.slice(0, 10).map((c) => ({
+      severity: c.severity,
+      observed_on: c.observed_on,
+      category: c.category,
+      title: c.title,
+      why_material: c.why_material,
+    })),
+    changesTotal: digest.changes.length,
+    since,
+    directors: r.current.slice(0, 20).map((d: any) => `${d.name} (appointed ${d.appointed_on ?? "unknown"})`),
+    recentFilings: rep.recent_filings.map((x: any) => `${x.date ?? ""} - ${x.event}`),
+    incorporated: company.date_of_creation ?? null,
+    jurisdiction: company.jurisdiction ?? null,
+  });
+  return new Response(assessmentPage(`${company.company_name} | UK Company Intelligence`, body), {
     headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "public, max-age=300" },
   });
+}
+
+function assessmentPage(title: string, body: string) {
+  return `<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${escapeHtml(title)}</title>
+<style>${ASSESSMENT_CSS}</style>
+</head><body>${body}<script src="/company-print.js" defer></script></body></html>`;
 }
 
 function page(title: string, body: string) {
