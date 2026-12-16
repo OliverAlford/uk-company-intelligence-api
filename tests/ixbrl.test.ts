@@ -78,7 +78,7 @@ const ok = (html: string, n = "20100") => {
 
 describe("iXBRL balance-sheet extraction (as filed)", () => {
   it("extracts figures from a trimmed real Companies House filing", () => {
-    const html = readFileSync(new URL("./fixtures/ixbrl/real-00020100-trimmed.html", import.meta.url), "utf8");
+    const html = readFileSync("tests/fixtures/ixbrl/real-00020100-trimmed.html", "utf8");
     const r = ok(html);
     expect(r.basis).toBe("as_filed");
     expect(r.company_number).toBe("00020100");
