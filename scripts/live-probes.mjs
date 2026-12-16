@@ -87,7 +87,22 @@ async function main() {
       "tesco concern_delta when prior_concern set",
       body?.concern_delta?.prior === "severe" &&
         typeof body?.concern_delta?.current === "string" &&
-        body?.concern_delta?.changed === true
+        body?.concern_delta?.changed === true &&
+        body?.concern_delta?.direction === "improved" &&
+        typeof body?.snapshot?.concern === "string"
+    );
+  }
+
+  {
+    const { res, body } = await get(`/v1/company/risk?number=${LIQ}&include_changes=1&prior_concern=low`);
+    check("risk include_changes is 200", res.status === 200, `status=${res.status}`);
+    check(
+      "risk material_changes present",
+      Array.isArray(body?.material_changes) && body.material_changes.length > 0
+    );
+    check(
+      "risk material_changes have follow-up",
+      body.material_changes.some((c) => c.recommended_follow_up === "escalate")
     );
   }
 
@@ -334,6 +349,23 @@ async function main() {
     const { body } = await get(`/v1/company/changes?number=${TESCO}&since=${since}`);
     check("changes coverage truncation flag", typeof body?.coverage?.filings_window_truncated === "boolean");
     check("changes poll_hint present", typeof body?.coverage?.poll_hint === "string");
+  }
+
+  {
+    const since = new Date(Date.now() - 365 * 86_400_000).toISOString().slice(0, 10);
+    const { res, body } = await get(`/v1/company/changes?number=${LIQ}&since=${since}`);
+    check("liq changes category field", typeof body?.changes?.[0]?.category === "string");
+    check(
+      "liq changes follow-up field",
+      typeof body?.changes?.[0]?.recommended_follow_up === "string"
+    );
+    check(
+      "liq changes include register liquidation or insolvency",
+      Array.isArray(body?.changes) &&
+        body.changes.some(
+          (c) => c.code === "register_status_liquidation" || c.code === "insolvency_step"
+        )
+    );
   }
 
   {

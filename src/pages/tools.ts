@@ -101,7 +101,7 @@ export const CHANGES_TOOL_HTML = shell({
   script: "/tools/changes.js",
   body: `
   <h1>Changes monitoring</h1>
-  <p class="lead">Poll <code>GET /v1/company/changes</code> for material events (insolvency, strike-off, director/address/name/control changes, charges, overdue filings). No webhooks in beta — poll on your schedule.</p>
+  <p class="lead">Poll <code>GET /v1/company/changes</code> for material events. Each row includes category, severity, why it matters, and a recommended follow-up (escalate / review / monitor). No webhooks in beta.</p>
   <div id="error" role="alert"></div>
   <section class="card">
     <div class="grid2">
@@ -114,11 +114,11 @@ export const CHANGES_TOOL_HTML = shell({
       <a class="btn secondary" href="/#try">Risk check</a>
       <a class="btn secondary" href="/tools/watchlist">Watchlist</a>
     </div>
-    <p class="note">Tip: keep <code>since</code> within 730 days. Re-poll after onboarding; webhooks are not offered yet.</p>
+    <p class="note">Tip: keep <code>since</code> within 730 days. Re-poll with <code>If-None-Match</code> using <code>digest_etag</code> for 304 when unchanged.</p>
   </section>
   <section class="card" id="results"><h2 style="margin:0 0 10px;font-size:18px">Results <span id="summary" class="muted"></span></h2>
     <p id="bysev" class="muted"></p>
-    <div style="overflow-x:auto"><table><thead><tr><th>When</th><th>Severity</th><th>Change</th><th>Why material</th><th>Evidence</th></tr></thead><tbody id="tbody"></tbody></table></div>
+    <div style="overflow-x:auto"><table><thead><tr><th>When</th><th>Severity</th><th>Category</th><th>Change</th><th>Follow-up</th><th>Why material</th><th>Evidence</th></tr></thead><tbody id="tbody"></tbody></table></div>
   </section>`,
 });
 
@@ -149,7 +149,7 @@ export const CHANGES_TOOL_JS = `(() => {
         const tr = document.createElement("tr");
         var ev0 = (c.evidence && c.evidence[0]) || {};
         var ev = ev0.source ? (ev0.source + (ev0.field ? "." + ev0.field : "")) : (ev0.description || "");
-        [c.observed_on || c.date || "", c.severity || "", c.title || c.code || "", c.why_material || "", ev || "—"].forEach(function(t){
+        [c.observed_on || c.date || "", c.severity || "", c.category || "", c.title || c.code || "", c.recommended_follow_up || "", c.why_material || "", ev || "—"].forEach(function(t){
           const td = document.createElement("td"); td.textContent = t || "—"; tr.appendChild(td);
         });
         tbody.appendChild(tr);
@@ -157,13 +157,19 @@ export const CHANGES_TOOL_JS = `(() => {
       var s = body.summary || {};
       summary.textContent = "(" + (s.total || 0) + " changes)" + (body.digest_etag ? " · etag " + body.digest_etag : "");
       var bs = s.by_severity || {};
-      bysev.textContent = "By severity — critical: " + (bs.critical||0) + ", high: " + (bs.high||0) + ", medium: " + (bs.medium||0) + ", info: " + (bs.info||0);
+      var bf = s.by_follow_up || {};
+      bysev.textContent = "By severity — critical: " + (bs.critical||0) + ", high: " + (bs.high||0) + ", medium: " + (bs.medium||0) + ", info: " + (bs.info||0) +
+        " · Follow-up — escalate: " + (bf.escalate||0) + ", review: " + (bf.review||0) + ", monitor: " + (bf.monitor||0);
       results.style.display = "block";
     } catch (e) { showError("Network error — try again."); }
     finally { run.disabled = false; }
   }
   run.addEventListener("click", load);
   document.getElementById("sample-tesco").addEventListener("click", function(){ numberEl.value = "00445790"; load(); });
+  try {
+    var pref = sessionStorage.getItem("ukci_changes_number");
+    if (pref) { numberEl.value = pref; sessionStorage.removeItem("ukci_changes_number"); }
+  } catch (e) {}
 })();`
 
 export const COMPARE_TOOL_HTML = shell({
@@ -214,21 +220,28 @@ export const WATCHLIST_TOOL_HTML = shell({
   script: "/tools/watchlist.js",
   body: `
   <h1>Watchlist screen</h1>
-  <p class="lead">Optional name + up to 20 numbers. Uses <code>GET /watchlist</code> (same assess as bulk). CSV via download link.</p>
+  <p class="lead"><strong>Light triage</strong> (profile + insolvency) for up to <strong>20</strong> numbers — nothing stored server-side. For full-evidence gates use <a href="/tools/bulk-screen">Bulk screening</a> (max 10). Poll <a href="/tools/changes">Changes</a> to see what moved.</p>
   <div id="error" role="alert"></div>
   <section class="card">
     <label for="name">Watchlist name</label>
     <input id="name" value="Default Watchlist">
     <label for="numbers" style="margin-top:12px">Company numbers</label>
     <textarea id="numbers" placeholder="00445790&#10;13508008"></textarea>
-    <div class="row"><button type="button" id="run">Screen watchlist</button><a class="btn secondary" id="csv" href="#" hidden>Download CSV</a></div>
+    <div class="row"><button type="button" id="run">Screen watchlist</button><a class="btn secondary" id="csv" href="#" hidden>Download CSV</a><a class="btn secondary" href="/tools/bulk-screen">Full-evidence bulk</a></div>
+    <p class="note">CSV includes concern, flags, and a suggested action. Rows link to Changes for “what moved”.</p>
   </section>
-  <section class="card" id="results" style="display:none"><div style="overflow-x:auto"><table><thead><tr><th>Company</th><th>Concern</th><th>Risk</th><th>Recommendation</th></tr></thead><tbody id="tbody"></tbody></table></div></section>`,
+  <p id="insights" class="note" style="display:none"></p>
+  <section class="card" id="results" style="display:none"><div style="overflow-x:auto"><table><thead><tr><th>Company</th><th>Concern</th><th>Risk</th><th>Recommendation</th><th>Flags</th><th>Action</th><th>Monitor</th></tr></thead><tbody id="tbody"></tbody></table></div></section>`,
 });
 
 export const WATCHLIST_TOOL_JS = `(() => {
-  const err=document.getElementById("error"), run=document.getElementById("run"), results=document.getElementById("results"), tbody=document.getElementById("tbody"), csv=document.getElementById("csv");
+  const err=document.getElementById("error"), run=document.getElementById("run"), results=document.getElementById("results"), tbody=document.getElementById("tbody"), csv=document.getElementById("csv"), insights=document.getElementById("insights");
   function showError(m){err.textContent=m;err.style.display="block"}
+  function suggested(c){
+    if (c.risk === "High" || c.concern === "severe" || c.risk === "Not assessed") return "escalate";
+    if (c.risk === "Medium" || c.concern === "elevated" || c.concern === "high") return "review";
+    return "monitor";
+  }
   run.addEventListener("click", async () => {
     err.style.display="none"; run.disabled=true;
     try {
@@ -240,9 +253,30 @@ export const WATCHLIST_TOOL_JS = `(() => {
       tbody.replaceChildren();
       (body.companies||[]).forEach(function(c){
         const tr=document.createElement("tr");
-        [c.company_name+" ("+c.company_number+")", c.concern, c.risk, c.recommendation].forEach(function(t){const td=document.createElement("td"); td.textContent=t||"—"; tr.appendChild(td)});
+        const flags=(c.flags||[]).slice(0,6).join(", ");
+        const act=suggested(c);
+        const mon=document.createElement("a");
+        mon.href="/tools/changes";
+        mon.textContent="Changes";
+        mon.addEventListener("click", function(e){
+          // Prefill via query for operators who open in same tab after we set hash number.
+          try { sessionStorage.setItem("ukci_changes_number", c.company_number); } catch (err) {}
+        });
+        [c.company_name+" ("+c.company_number+")", c.concern, c.risk, c.recommendation, flags || "—", act].forEach(function(t){
+          const td=document.createElement("td"); td.textContent=t||"—"; tr.appendChild(td);
+        });
+        const tdMon=document.createElement("td"); tdMon.appendChild(mon); tr.appendChild(tdMon);
         tbody.appendChild(tr);
       });
+      if ((body.portfolio_insights||[]).length) {
+        insights.style.display="block";
+        insights.textContent = (body.assessment_note ? body.assessment_note + " · " : "") + body.portfolio_insights.join(" · ");
+      } else if (body.assessment_note) {
+        insights.style.display="block";
+        insights.textContent = body.assessment_note;
+      } else {
+        insights.style.display="none";
+      }
       csv.hidden=false; csv.href="/watchlist-csv?numbers="+encodeURIComponent(nums);
       results.style.display="block";
     } catch(e){ showError("Network error — try again."); }
@@ -392,14 +426,14 @@ export const AGENTS_TOOL_HTML = shell({
   <section class="card">
     <h2 style="margin:0 0 10px;font-size:18px">API base</h2>
     <p><code>https://api.ukcompanyintelligence.com</code></p>
-    <p><code>GET /search?q=…</code><br><code>GET /v1/company/risk?number=…</code><br><code>GET /v1/company/changes?number=…&amp;since=…</code><br><code>POST /v1/company/risk/bulk</code> (max 10)</p>
-    <p class="note">Poll cadence: daily or after onboarding is enough for most KYB workflows. Max lookback 730 days; default since = last 90 days. No webhooks in beta.</p>
+    <p><code>GET /search?q=…</code><br><code>GET /v1/company/risk?number=…&amp;prior_concern=…&amp;include_changes=1</code><br><code>GET /v1/company/changes?number=…&amp;since=…</code> (category + recommended_follow_up)<br><code>POST /v1/company/risk/bulk</code> (max 10)</p>
+    <p class="note">Weekly retention loop: store <code>snapshot.concern</code> → re-poll with <code>prior_concern</code> → read <code>concern_delta.direction</code> + <code>material_changes</code>. Or poll changes with <code>If-None-Match</code>. No webhooks / no accounts.</p>
     <p class="row"><a class="btn" href="/openapi.json">Open OpenAPI</a><a class="btn secondary" href="/llms.txt">llms.txt</a><a class="btn secondary" href="/tools/search">Search UI</a><a class="btn secondary" href="/#try">Try in browser</a></p>
   </section>
   <section class="card">
     <h2 style="margin:0 0 10px;font-size:18px">curl</h2>
     <pre>curl -sS "https://api.ukcompanyintelligence.com/search?q=Tesco"
-curl -sS "https://api.ukcompanyintelligence.com/v1/company/risk?number=00445790"
+curl -sS "https://api.ukcompanyintelligence.com/v1/company/risk?number=00445790&amp;prior_concern=low&amp;include_changes=1"
 curl -sS "https://api.ukcompanyintelligence.com/v1/company/changes?number=00445790&amp;since=2025-01-01"</pre>
   </section>
   <section class="card">

@@ -100,14 +100,28 @@ describe("endpoint contract matrix", () => {
   it("prior_concern returns concern_delta without storing history", async () => {
     const { res, body } = await getJson(`/v1/company/risk?number=${LIQ}&prior_concern=low`);
     expect(res.status).toBe(200);
-    expect(body.concern_delta).toEqual({
-      prior: "low",
-      current: "severe",
-      changed: true,
-      note: "Client-supplied baseline only — this API does not store historical verdicts.",
-    });
+    expect(body.snapshot.concern).toBe("severe");
+    expect(body.concern_delta.prior).toBe("low");
+    expect(body.concern_delta.current).toBe("severe");
+    expect(body.concern_delta.changed).toBe(true);
+    expect(body.concern_delta.direction).toBe("worsened");
+    expect(Array.isArray(body.concern_delta.why)).toBe(true);
+    expect(body.concern_delta.why.length).toBeGreaterThan(0);
     const bad = await getJson(`/v1/company/risk?number=${LIQ}&prior_concern=banana`);
     expect(bad.res.status).toBe(400);
     expect(bad.body.code).toBe("invalid_prior_concern");
+  });
+
+  it("include_changes attaches material_changes without extra semantics errors", async () => {
+    const { res, body } = await getJson(
+      `/v1/company/risk?number=${LIQ}&prior_concern=low&include_changes=1`
+    );
+    expect(res.status).toBe(200);
+    expect(Array.isArray(body.material_changes)).toBe(true);
+    expect(body.material_changes.length).toBeGreaterThan(0);
+    expect(body.material_changes[0].category).toBeTruthy();
+    expect(body.material_changes[0].recommended_follow_up).toBeTruthy();
+    expect(body.changes_summary.total).toBeGreaterThan(0);
+    expect(body.concern_delta.direction).toBe("worsened");
   });
 });

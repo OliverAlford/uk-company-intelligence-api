@@ -3,14 +3,27 @@
 // scores; it lists evidence-backed events monitoring agents can poll.
 
 export type ChangeSeverity = "critical" | "high" | "medium" | "info";
+export type ChangeCategory =
+  | "insolvency"
+  | "strike_off"
+  | "directors"
+  | "status"
+  | "charges"
+  | "compliance"
+  | "identity"
+  | "other";
+export type ChangeFollowUp = "escalate" | "review" | "monitor" | "note";
 
 export interface ChangeItem {
   code: string;
   severity: ChangeSeverity;
+  category: ChangeCategory;
   title: string;
   detail: string;
   /** Why this event is material for a counterparty gate (polling agents). */
   why_material: string;
+  /** Suggested next step for a human or agent gate. */
+  recommended_follow_up: ChangeFollowUp;
   observed_on: string | null;
   evidence: Array<Record<string, unknown>>;
 }
@@ -40,13 +53,25 @@ function filingEvidence(f: any) {
 function item(
   code: string,
   severity: ChangeSeverity,
+  category: ChangeCategory,
   title: string,
   detail: string,
   why_material: string,
+  recommended_follow_up: ChangeFollowUp,
   observed_on: string | null,
   evidence: Array<Record<string, unknown>>
 ): ChangeItem {
-  return { code, severity, title, detail, why_material, observed_on, evidence };
+  return {
+    code,
+    severity,
+    category,
+    title,
+    detail,
+    why_material,
+    recommended_follow_up,
+    observed_on,
+    evidence,
+  };
 }
 
 function classifyFiling(f: any): ChangeItem | null {
@@ -54,14 +79,18 @@ function classifyFiling(f: any): ChangeItem | null {
   const cat = String(f.category || "");
   const date = f.date ?? null;
   const ev = [filingEvidence(f)];
+  const officer =
+    f.description_values?.officer_name || f.description_values?.new_officer || null;
 
   if (cat === "insolvency" || desc.startsWith("liquidation-") || desc.includes("winding-up")) {
     return item(
       "insolvency_step",
       "critical",
+      "insolvency",
       "Insolvency filing",
       desc || "Insolvency-category filing on the register",
       "Insolvency steps can invalidate a counterparty commitment; escalate before proceeding.",
+      "escalate",
       date,
       ev
     );
@@ -70,9 +99,11 @@ function classifyFiling(f: any): ChangeItem | null {
     return item(
       "administration_step",
       "critical",
+      "insolvency",
       "Administration filing",
       desc,
       "Administration means the company is under insolvency protection — not a normal trading counterparty.",
+      "escalate",
       date,
       ev
     );
@@ -81,9 +112,11 @@ function classifyFiling(f: any): ChangeItem | null {
     return item(
       "receivership_step",
       "critical",
+      "insolvency",
       "Receivership filing",
       desc,
       "Receivership signals secured-creditor control — treat as severe counterparty risk.",
+      "escalate",
       date,
       ev
     );
@@ -92,20 +125,28 @@ function classifyFiling(f: any): ChangeItem | null {
     return item(
       "compulsory_strike_off_notice",
       "high",
+      "strike_off",
       "Compulsory strike-off Gazette notice",
       desc,
       "Compulsory strike-off can end the company without voluntary wind-down — gate new exposure.",
+      "escalate",
       date,
       ev
     );
   }
-  if (desc.startsWith("gazette-notice-voluntary") || desc.includes("voluntary-strike-off") || desc.startsWith("application-to-strike-off")) {
+  if (
+    desc.startsWith("gazette-notice-voluntary") ||
+    desc.includes("voluntary-strike-off") ||
+    desc.startsWith("application-to-strike-off")
+  ) {
     return item(
       "voluntary_strike_off",
       "high",
+      "strike_off",
       "Voluntary strike-off activity",
       desc,
       "Strike-off activity means the company may soon leave the register.",
+      "escalate",
       date,
       ev
     );
@@ -114,64 +155,76 @@ function classifyFiling(f: any): ChangeItem | null {
     return item(
       "director_termination",
       "medium",
-      "Director resignation/termination",
+      "directors",
+      officer ? `Director resignation/termination (${officer})` : "Director resignation/termination",
       desc,
       "Director churn can signal control or governance change worth reviewing.",
+      "review",
       date,
       ev
     );
   }
-  if (desc.startsWith("appointment-director") || (cat === "officers" && desc.startsWith("appointment"))) {
+  if (desc.startsWith("appointment-director") || desc.startsWith("appoint-person-director")) {
     return item(
       "director_appointment",
       "medium",
-      "Director appointment",
+      "directors",
+      officer ? `Director appointment (${officer})` : "Director appointment",
       desc,
-      "New directors change who can bind the company.",
+      "New directors change who controls the company — confirm identity for KYB.",
+      "review",
       date,
       ev
     );
   }
-  if (desc.startsWith("change-registered-office-address")) {
+  if (desc.includes("registered-office") || desc.startsWith("change-registered-office")) {
     return item(
       "registered_office_change",
       "medium",
-      "Registered office address changed",
+      "identity",
+      "Registered office change",
       desc,
-      "Office moves are often material for KYB and correspondence risk.",
+      "Office moves are a common KYB refresh trigger.",
+      "review",
       date,
       ev
     );
   }
-  if (cat === "change-of-name" || desc.startsWith("change-of-name")) {
+  if (desc.startsWith("change-of-name") || desc.includes("company-name-change")) {
     return item(
       "name_change",
       "medium",
-      "Company name changed",
+      "identity",
+      "Company name change",
       desc,
-      "Name changes break naive string matching and can mask identity shifts.",
+      "Name changes can break matching against invoices or contracts.",
+      "review",
       date,
       ev
     );
   }
-  if (cat === "persons-with-significant-control" || desc.includes("psc") || desc.includes("significant-control")) {
+  if (desc.includes("psc") || cat === "persons-with-significant-control") {
     return item(
       "control_change",
       "medium",
+      "identity",
       "Persons with significant control change",
       desc,
-      "PSC changes alter beneficial ownership — relevant for KYB gates.",
+      "PSC changes affect beneficial ownership — refresh KYB files.",
+      "review",
       date,
       ev
     );
   }
-  if (desc.includes("accounts") && (desc.includes("overdue") || desc.includes("late"))) {
+  if (desc.startsWith("accounts") && (desc.includes("late") || desc.includes("overdue"))) {
     return item(
       "late_accounts_filing",
-      "high",
-      "Late or overdue accounts filing signal",
+      "medium",
+      "compliance",
+      "Late accounts filing signal",
       desc,
-      "Late accounts are a compliance red flag for onboarding and ongoing monitoring.",
+      "Late accounts filings are a compliance warning on the register.",
+      "review",
       date,
       ev
     );
@@ -179,44 +232,26 @@ function classifyFiling(f: any): ChangeItem | null {
   return null;
 }
 
-export interface ChangesInput {
+export function digestChanges(input: {
   company: any;
   filings: any[] | null;
-  /** Total filing-history results reported by CH when available. */
-  filings_total?: number | null;
+  filings_total: number | null;
   charges: { items: any[] } | null;
   since: string;
   now: Date;
-}
-
-export function digestChanges(input: ChangesInput): {
-  changes: ChangeItem[];
-  coverage: {
-    filings_examined: number;
-    filings_total_available: number | null;
-    filings_window_truncated: boolean;
-    charges_examined: number;
-    not_checked: string[];
-    profile_overdue_signals: "current_register_state";
-    poll_hint: string;
-  };
-} {
+}): { changes: ChangeItem[]; coverage: Record<string, unknown> } {
+  const since = input.since;
   const changes: ChangeItem[] = [];
   const not_checked: string[] = [];
-  const since = input.since.slice(0, 10);
 
   let filingsExamined = 0;
-  let filingsTotal: number | null = input.filings_total ?? null;
+  let filingsTotal: number | null = input.filings_total;
   let filingsTruncated = false;
   if (input.filings == null) {
     not_checked.push("Filing history could not be retrieved");
   } else {
     filingsExamined = input.filings.length;
-    if (filingsTotal != null && filingsExamined < filingsTotal) filingsTruncated = true;
-    // CH page size for this Worker is 100 — treat a full page as possibly truncated when total unknown.
-    if (filingsExamined >= 100 && (filingsTotal == null || filingsTotal > filingsExamined)) {
-      filingsTruncated = true;
-    }
+    if (filingsTotal != null && filingsTotal > filingsExamined) filingsTruncated = true;
     if (filingsTruncated) {
       not_checked.push(
         "Filing history may be truncated to the newest ~100 items — older material events in the window can be missing"
@@ -224,8 +259,8 @@ export function digestChanges(input: ChangesInput): {
     }
     for (const f of input.filings) {
       if (!onOrAfter(f.date, since)) continue;
-      const item = classifyFiling(f);
-      if (item) changes.push(item);
+      const classified = classifyFiling(f);
+      if (classified) changes.push(classified);
     }
   }
 
@@ -242,6 +277,7 @@ export function digestChanges(input: ChangesInput): {
         item(
           outstanding ? "new_outstanding_charge" : "new_charge",
           outstanding ? "medium" : "info",
+          "charges",
           outstanding ? "New outstanding charge registered" : "New charge registered",
           outstanding
             ? "Secured lending registered against the company in the window."
@@ -249,6 +285,7 @@ export function digestChanges(input: ChangesInput): {
           outstanding
             ? "Outstanding charges increase secured-creditor exposure for counterparties."
             : "New charges are worth noting even when satisfied.",
+          outstanding ? "review" : "note",
           created ? String(created).slice(0, 10) : null,
           [
             {
@@ -265,14 +302,46 @@ export function digestChanges(input: ChangesInput): {
 
   const company = input.company;
   const status = String(company?.company_status || "").toLowerCase();
+  if (status === "liquidation") {
+    changes.push(
+      item(
+        "register_status_liquidation",
+        "critical",
+        "insolvency",
+        "Company is in liquidation",
+        "Register status reports liquidation.",
+        "Liquidation is a severe register state — do not treat as a healthy trading counterparty.",
+        "escalate",
+        null,
+        [{ source: "company-profile", field: "company_status", value: company.company_status }]
+      )
+    );
+  }
+  if (status === "dissolved") {
+    changes.push(
+      item(
+        "register_status_dissolved",
+        "critical",
+        "status",
+        "Company is dissolved",
+        "Register status reports dissolved.",
+        "A dissolved company cannot trade as a going concern — gate any new exposure.",
+        "escalate",
+        company.date_of_cessation ? String(company.date_of_cessation).slice(0, 10) : null,
+        [{ source: "company-profile", field: "company_status", value: company.company_status }]
+      )
+    );
+  }
   if (status === "administration" || status === "in administration") {
     changes.push(
       item(
         "register_status_administration",
         "critical",
+        "insolvency",
         "Company is in administration",
         "Register status reports administration.",
         "Administration is a severe register state — do not treat as a healthy counterparty.",
+        "escalate",
         null,
         [{ source: "company-profile", field: "company_status", value: company.company_status }]
       )
@@ -283,9 +352,26 @@ export function digestChanges(input: ChangesInput): {
       item(
         "register_status_receivership",
         "critical",
+        "insolvency",
         "Company is in receivership",
         "Register status reports receivership.",
         "Receivership is a severe register state — escalate before any commitment.",
+        "escalate",
+        null,
+        [{ source: "company-profile", field: "company_status", value: company.company_status }]
+      )
+    );
+  }
+  if (status.includes("voluntary-arrangement") || status === "voluntary arrangement") {
+    changes.push(
+      item(
+        "register_status_voluntary_arrangement",
+        "high",
+        "insolvency",
+        "Company is in a voluntary arrangement",
+        "Register status reports a voluntary arrangement.",
+        "A CVA/IVA-style arrangement means creditors have agreed a rescue plan — review before extending credit.",
+        "review",
         null,
         [{ source: "company-profile", field: "company_status", value: company.company_status }]
       )
@@ -296,9 +382,11 @@ export function digestChanges(input: ChangesInput): {
       item(
         "accounts_overdue",
         "high",
+        "compliance",
         "Accounts overdue on the register",
         "Company profile reports overdue accounts.",
         "Overdue accounts are a current compliance failure on the register (not dated to the since window).",
+        "review",
         company.accounts?.next_due ?? null,
         [{ source: "company-profile", field: "accounts.overdue", value: true }]
       )
@@ -309,9 +397,11 @@ export function digestChanges(input: ChangesInput): {
       item(
         "confirmation_statement_overdue",
         "medium",
+        "compliance",
         "Confirmation statement overdue",
         "Company profile reports an overdue confirmation statement.",
         "Overdue confirmation statements are a current compliance signal on the profile.",
+        "review",
         company.confirmation_statement?.next_due ?? null,
         [{ source: "company-profile", field: "confirmation_statement.overdue", value: true }]
       )
@@ -322,9 +412,11 @@ export function digestChanges(input: ChangesInput): {
       item(
         "strike_off_status",
         "high",
+        "strike_off",
         "Strike-off status detail on profile",
         String(company.company_status_detail),
         "Strike-off detail on the profile means the company may leave the register soon.",
+        "escalate",
         null,
         [
           {
@@ -360,7 +452,9 @@ export function digestChanges(input: ChangesInput): {
 
 /** Stable fingerprint for poll clients (If-None-Match / skip reprocessing). */
 export function changesDigestFingerprint(changes: ChangeItem[], since: string): string {
-  const parts = changes.map((c) => `${c.code}|${c.severity}|${c.observed_on || ""}|${c.title}`);
+  const parts = changes.map(
+    (c) => `${c.code}|${c.severity}|${c.category}|${c.observed_on || ""}|${c.title}`
+  );
   const raw = `${since}|${parts.join(";")}`;
   let h = 2166136261;
   for (let i = 0; i < raw.length; i++) {

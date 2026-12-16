@@ -51,11 +51,19 @@ export interface RiskVerdictPayload {
   };
 }
 
-export async function loadRiskVerdict(
+/** Raw CH slices already loaded for the verdict — reuse for digestChanges (no extra calls). */
+export type RiskLoadBundle = {
+  payload: RiskVerdictPayload;
+  company: any;
+  filings: { items: any[]; total: number | null } | null;
+  charges: { items: any[] } | null;
+};
+
+export async function loadRiskVerdictBundle(
   ch: CompaniesHouse,
   n: string,
   now: Date
-): Promise<RiskVerdictPayload> {
+): Promise<RiskLoadBundle> {
   const company = await requireProfile(ch, n);
   const [insolvency, f, charges] = await Promise.all([
     loadInsolvency(ch, company, n),
@@ -73,7 +81,7 @@ export async function loadRiskVerdict(
 
   const positives: string[] = a.register.category === "active" ? a.strengths : [];
 
-  return {
+  const payload: RiskVerdictPayload = {
     company: {
       company_number: company.company_number,
       company_name: company.company_name,
@@ -115,4 +123,20 @@ export async function loadRiskVerdict(
       charges: `${CH_PUBLIC}/company/${n}/charges`,
     },
   };
+
+  return {
+    payload,
+    company,
+    filings: f,
+    charges: charges ? { items: charges.items } : null,
+  };
+}
+
+export async function loadRiskVerdict(
+  ch: CompaniesHouse,
+  n: string,
+  now: Date
+): Promise<RiskVerdictPayload> {
+  const { payload } = await loadRiskVerdictBundle(ch, n, now);
+  return payload;
 }

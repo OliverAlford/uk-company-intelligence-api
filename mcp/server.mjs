@@ -26,7 +26,7 @@ const TOOLS = [
   {
     name: "uk_company_risk",
     description:
-      "UK company counterparty risk verdict from Companies House public data. Returns concern, action, evidence-linked flags, and coverage. Optional prior_concern returns concern_delta (stateless client baseline). Not a credit score. Prefer uk_company_search first when you only have a name.",
+      "UK company counterparty risk verdict. Returns concern, action, flags, coverage, and snapshot for next poll. Optional prior_concern → concern_delta (direction + why). Optional include_changes attaches material_changes from the same load. Not a credit score. Prefer uk_company_search first when you only have a name.",
     inputSchema: {
       type: "object",
       properties: {
@@ -39,6 +39,14 @@ const TOOLS = [
           enum: ["low", "elevated", "high", "severe", "not_trading", "not_assessed"],
           description: "Optional previous concern for concern_delta. Not stored server-side.",
         },
+        include_changes: {
+          type: "boolean",
+          description: "When true, attach material_changes (cap 10) + changes_summary from the same CH load.",
+        },
+        since: {
+          type: "string",
+          description: "ISO date for include_changes window (default last 90 days).",
+        },
       },
       required: ["number"],
     },
@@ -46,7 +54,7 @@ const TOOLS = [
   {
     name: "uk_company_changes",
     description:
-      "Material UK company register/filing changes since a date (poll; no webhooks). Defaults to last 90 days if since omitted.",
+      "Material UK company register/filing changes since a date (poll; no webhooks). Each change has category, severity, why_material, recommended_follow_up, and evidence. Defaults to last 90 days if since omitted.",
     inputSchema: {
       type: "object",
       properties: {
@@ -102,6 +110,10 @@ async function callTool(name, args = {}) {
   if (name === "uk_company_risk") {
     const q = new URLSearchParams({ number });
     if (args.prior_concern) q.set("prior_concern", String(args.prior_concern));
+    if (args.include_changes === true || args.include_changes === "1" || args.include_changes === "true") {
+      q.set("include_changes", "1");
+    }
+    if (args.since) q.set("since", String(args.since));
     return fetchJson(`/v1/company/risk?${q}`);
   }
   if (name === "uk_company_changes") {
