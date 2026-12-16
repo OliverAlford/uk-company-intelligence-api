@@ -1,48 +1,72 @@
-# Low-risk automerge for PRs labelled "automerge".
-# No-op unless Owner has set repo secret AUTOMERGE_TOKEN and Allow auto-merge.
-# Never deploys. Never reads CH_API_KEY. See engineering/AUTOMERGE_POLICY.md.
+# Squash-merge a PR when the "automerge" label is added AND every required check
+# is green on the PR's latest commit. Uses the built-in GITHUB_TOKEN only: no
+# personal access token and no repository secret.
+#
+# Safety properties:
+#  - Runs only when the label added is exactly "automerge".
+#  - Same-repository PRs only (never forks), targeting main, not draft.
+#  - Never checks out or executes PR code; it only calls the GitHub API.
+#  - Merges the exact commit that was verified (--match-head-commit); a later
+#    push makes the merge fail instead of merging unverified code.
+#  - Fails (and merges nothing) if any required check is missing, pending or not
+#    successful, or if GitHub reports the PR is not mergeable. Branch protection
+#    and required reviews, if later enabled, still apply to this token.
+#  - Never deploys and never reads CH_API_KEY. See engineering/AUTOMERGE_POLICY.md.
 
 name: Automerge
 
 on:
   pull_request:
-    types: [labeled, unlabeled, synchronize, reopened, opened]
-  check_suite:
-    types: [completed]
-  workflow_run:
-    workflows: ["CI"]
-    types: [completed]
+    types: [labeled]
 
 permissions:
-  contents: read
-  pull-requests: read
+  contents: write
+  pull-requests: write
+  checks: read
+  statuses: read
+
+concurrency:
+  group: automerge-${{ github.repository }}
+  cancel-in-progress: false
 
 jobs:
   automerge:
     name: Automerge labelled PR
     runs-on: ubuntu-latest
-    # Only act on pull_request events that carry the label, or CI completion for open PRs.
     if: >
-      github.event_name == 'pull_request' &&
-      contains(github.event.pull_request.labels.*.name, 'automerge')
+      github.event.label.name == 'automerge' &&
+      github.event.pull_request.head.repo.full_name == github.repository &&
+      github.event.pull_request.base.ref == 'main' &&
+      github.event.pull_request.draft == false
     steps:
-      - name: Skip when AUTOMERGE_TOKEN is not configured
-        id: gate
+      - name: Verify required checks and squash-merge
         env:
-          AUTOMERGE_TOKEN: ${{ secrets.AUTOMERGE_TOKEN }}
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          PR: ${{ github.event.pull_request.number }}
+          SHA: ${{ github.event.pull_request.head.sha }}
         run: |
-          if [ -z "$AUTOMERGE_TOKEN" ]; then
-            echo "skip=true" >> "$GITHUB_OUTPUT"
-            echo "AUTOMERGE_TOKEN unset — Owner §3 credential gate. No merge attempted."
-          else
-            echo "skip=false" >> "$GITHUB_OUTPUT"
-          fi
+          set -euo pipefail
+          json=$(gh pr view "$PR" --repo "$REPO" --json state,isDraft,baseRefName,headRefOid,mergeable,statusCheckRollup)
 
-      - name: Enable auto-merge (squash) when token present
-        if: steps.gate.outputs.skip == 'false'
-        env:
-          GH_TOKEN: ${{ secrets.AUTOMERGE_TOKEN }}
-          PR_URL: ${{ github.event.pull_request.html_url }}
-        run: |
-          # Arms GitHub auto-merge; actual merge waits for required checks (CI).
-          gh pr merge "$PR_URL" --auto --squash
+          state=$(jq -r .state <<<"$json")
+          base=$(jq -r .baseRefName <<<"$json")
+          head=$(jq -r .headRefOid <<<"$json")
+          mergeable=$(jq -r .mergeable <<<"$json")
+          [ "$state" = "OPEN" ] || { echo "PR is $state, not merging."; exit 1; }
+          [ "$base" = "main" ] || { echo "Base is $base, not main."; exit 1; }
+          [ "$head" = "$SHA" ] || { echo "Head moved ($head vs labelled $SHA); re-label after checks finish."; exit 1; }
+          [ "$mergeable" = "MERGEABLE" ] || { echo "PR is $mergeable, not merging."; exit 1; }
+
+          required=("Typecheck" "Test" "Honesty lint" "Changelog discipline" "Bundle dry-run" "CI")
+          for name in "${required[@]}"; do
+            result=$(jq -r --arg n "$name" '[.statusCheckRollup[] | select(.name == $n)] | if length == 0 then "MISSING" else (map(.conclusion // .status) | if all(. == "SUCCESS") then "SUCCESS" else join(",") end) end' <<<"$json")
+            echo "check '$name': $result"
+            [ "$result" = "SUCCESS" ] || { echo "Required check '$name' is not successful; not merging."; exit 1; }
+          done
+
+          bad=$(jq -r '[.statusCheckRollup[] | select(.name != "Automerge labelled PR") | select(.conclusion == "FAILURE" or .conclusion == "CANCELLED" or .conclusion == "TIMED_OUT" or .conclusion == "ACTION_REQUIRED" or .status != "COMPLETED") | .name] | join(", ")' <<<"$json")
+          [ -z "$bad" ] || { echo "Checks not green: $bad; not merging."; exit 1; }
+
+          gh pr merge "$PR" --repo "$REPO" --squash --match-head-commit "$SHA"
+          echo "Squash-merged #$PR at $SHA."

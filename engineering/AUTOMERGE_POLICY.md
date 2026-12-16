@@ -26,10 +26,10 @@ Reduce Owner merge clicks for **low-risk Auto PRs** after CI is green — withou
 
 1. GitHub → Settings → General → Pull Requests → **Allow auto-merge = On**  
 2. Ruleset on `main`: require check **`CI`**, **0** required approvals, block force-push  
-3. Optional: add repo secret **`AUTOMERGE_TOKEN`** (fine-grained PAT: contents + PRs on this repo) so `.github/workflows/automerge.yml` can merge labelled PRs  
+3. No secret is needed: `.github/workflows/automerge.yml` uses the built-in `GITHUB_TOKEN` with only `contents: write`, `pull-requests: write`, `checks: read`, `statuses: read`. (If Settings > Actions > General > Workflow permissions is restricted by an organisation policy that blocks `contents: write`, the job fails safely and merges nothing.)  
 4. Cursor: **Always create PRs**
 
-Without (1), GitHub UI auto-merge cannot arm. Without (3), the Action **no-ops** (skips) — safe default.
+Without (1), GitHub UI auto-merge cannot arm. The Action merges directly (squash) only after verifying the required checks on the labelled commit.
 
 ## Agent behaviour
 
@@ -44,11 +44,12 @@ Without (1), GitHub UI auto-merge cannot arm. Without (3), the Action **no-ops**
 `.github/workflows/automerge.yml`:
 
 - Triggers on `automerge` label + CI completion.  
-- If `AUTOMERGE_TOKEN` missing → log skip and exit 0.  
-- If present → squash-merge when checks pass and label remains.
+- Adding the label triggers one run that verifies the required checks (Typecheck, Test, Honesty lint, Changelog discipline, Bundle dry-run, CI) on that exact commit, then squash-merges it with `--match-head-commit`.  
+- Any missing, pending or failed check fails the run and merges nothing.  
+- Merges made with `GITHUB_TOKEN` do not start other workflows (GitHub rule), so post-merge pushes to `main` do not trigger CI or probes automatically.
 
 ## Kill switch
 
 - Remove label `automerge`, or  
-- Delete secret `AUTOMERGE_TOKEN`, or  
+- Disable the workflow in the Actions tab, or  
 - Turn off Allow auto-merge in repo settings.
