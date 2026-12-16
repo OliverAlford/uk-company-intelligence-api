@@ -221,7 +221,7 @@ async function check(n){
     links.appendChild(link("/guides/free-uk-company-api","Free API guide"));
     links.appendChild(link("/tools/agents","Agent tools"));
     links.appendChild(link("/guides/ai-agent-uk-company-check","Agent guide"));
-    links.appendChild(link("/company/"+encodeURIComponent(c.company_number),"Company page"));
+    links.appendChild(link("/company/"+encodeURIComponent(c.company_number),"Printable assessment"));
     if(d.sources&&/^https:\/\/find-and-update\.company-information\.service\.gov\.uk\//.test(d.sources.register_page))
       links.appendChild(link(d.sources.register_page,"Companies House register"));
     if(EX)EX.hidden=false;

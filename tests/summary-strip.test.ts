@@ -105,10 +105,10 @@ describe("web UI no longer shows score tiles", () => {
     const res = await call(`/company/${TESCO}`);
     expect(res.status).toBe(200);
     const html = await res.text();
-    expect(html).toContain("Concern:");
-    expect(html).toContain("Recommended action:");
-    expect(html).toMatch(/register and filing checks ran/);
+    for (const l of ["Concern level", "Recommended action", "Data coverage", "Data freshness"]) expect(html).toContain(l);
+    expect(html).toContain("No register red flags found. Financial position not assessed.");
     expect(html).not.toMatch(/Score:/);
+    expect(html).not.toContain("Compliance score");
   });
 });
 

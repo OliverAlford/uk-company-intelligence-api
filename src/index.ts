@@ -149,6 +149,8 @@ function htmlPage(body: string, env: Env, maxAge = 3600): Response {
 /** Static routes that do not need request host (app.js / favicon / ops / tools). */
 const STATIC_FIXED: Record<string, () => Response> = {
   "/app.js": () => text(APP_JS, "application/javascript; charset=utf-8", 300),
+  "/company-print.js": () =>
+    text('document.getElementById("print")?.addEventListener("click",function(){window.print()});\n', "application/javascript; charset=utf-8", 300),
   "/tools/bulk-screen.js": () => text(BULK_TOOL_JS, "application/javascript; charset=utf-8", 300),
   "/tools/changes.js": () => text(CHANGES_TOOL_JS, "application/javascript; charset=utf-8", 300),
   "/tools/compare.js": () => text(COMPARE_TOOL_JS, "application/javascript; charset=utf-8", 300),
