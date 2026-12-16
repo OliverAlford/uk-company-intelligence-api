@@ -685,6 +685,86 @@ export const OPENAPI_SPEC = {
               checks: { type: "array", items: { $ref: "#/components/schemas/Check" } },
             },
           },
+          accounts: {
+            type: "object",
+            description:
+              "Accounts metadata from the company profile and filing history already loaded (no extra upstream calls). Descriptive only: it does not change `verdict`, and figures inside the accounts are not analysed. Fields that cannot be determined are null and listed in `unavailable` with a reason; unavailable is not a negative finding.",
+            properties: {
+              availability: { type: "string", enum: ["filed", "none_filed_yet", "not_reported"] },
+              accounts_type: { type: ["string", "null"], description: "Companies House accounts type of the latest accounts, e.g. micro-entity, small, dormant." },
+              accounts_type_label: { type: ["string", "null"] },
+              accounting_reference_date: { type: ["string", "null"], description: "day/month the accounting period ends, e.g. 31/3" },
+              latest_accounts: {
+                type: ["object", "null"],
+                properties: {
+                  made_up_to: { type: "string", format: "date" },
+                  period_start_on: { type: ["string", "null"], format: "date" },
+                  age_days: { type: "integer", description: "Days since the period end." },
+                  age_months: { type: "integer" },
+                  filed_on: { type: ["string", "null"], format: "date" },
+                },
+              },
+              next_accounts: {
+                type: ["object", "null"],
+                properties: {
+                  due_on: { type: ["string", "null"], format: "date" },
+                  period_end_on: { type: ["string", "null"], format: "date" },
+                  overdue: { type: ["boolean", "null"] },
+                  days_overdue: { type: ["integer", "null"] },
+                },
+              },
+              dormant: {
+                type: "object",
+                properties: {
+                  indicated: { type: ["boolean", "null"], description: "true = a dormant indicator is present; false = none found; null = could not be assessed." },
+                  basis: { type: "array", items: { type: "string" } },
+                },
+              },
+              filing_timing: {
+                type: "object",
+                description: "Whether recent accounts filings were made before the standard statutory deadline. Descriptive, not a finding by itself.",
+                properties: {
+                  examined_accounts_filings: { type: "integer" },
+                  determinable: { type: "integer" },
+                  after_deadline: { type: "integer" },
+                  basis: { type: "string" },
+                  recent: {
+                    type: "array",
+                    items: {
+                      type: "object",
+                      properties: {
+                        filed_on: { type: "string" },
+                        made_up_to: { type: ["string", "null"] },
+                        type_label: { type: ["string", "null"] },
+                        statutory_deadline: { type: ["string", "null"] },
+                        days_vs_deadline: { type: ["integer", "null"], description: "Positive = filed after the deadline." },
+                        timing: { type: "string", enum: ["on_time", "after_deadline", "unknown"] },
+                        reason: { type: "string" },
+                        transaction_id: { type: "string" },
+                      },
+                    },
+                  },
+                },
+              },
+              unavailable: {
+                type: "array",
+                items: { type: "object", properties: { field: { type: "string" }, reason: { type: "string" } } },
+              },
+              display: {
+                type: "array",
+                description: "Ready-to-render label/value rows. tone=unavailable means the value could not be determined (not a negative finding).",
+                items: {
+                  type: "object",
+                  properties: {
+                    label: { type: "string" },
+                    value: { type: "string" },
+                    tone: { type: "string", enum: ["info", "unavailable", "note"] },
+                  },
+                },
+              },
+              statement: { type: "string" },
+            },
+          },
           flags: { type: "array", items: { $ref: "#/components/schemas/Flag" } },
           positives: { type: "array", items: { type: "string" } },
           coverage: { type: "object" },

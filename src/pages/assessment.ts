@@ -119,6 +119,12 @@ export function assessmentHtml(i: AssessmentInput): string {
           .join("")}</ol>${i.changesTotal > i.changes.length ? `<p class="small">Showing ${i.changes.length} of ${i.changesTotal}.</p>` : ""}`
       : "<p>No material changes found in the filings examined (most recent 100). This is not proof that nothing changed.</p>"
   }</section>
+<section class="card"><h2>Accounts information</h2>
+  <ul class="plain acc">${p.accounts.display
+    .map((r) => `<li><strong>${e(r.label)}:</strong> ${r.tone === "unavailable" ? `<em>Not available</em> (${e(r.value)})` : e(r.value)}</li>`)
+    .join("")}</ul>
+  <p class="small">${e(p.accounts.statement)} Not available means the information could not be determined from public register data. It is not a negative finding. ${e(p.accounts.filing_timing.basis)}</p>
+</section>
 <section class="card"><h2>What was and was not assessed</h2>
   <p><strong>Ran:</strong> ${e(s.coverage.checks.filter((c) => c.status === "ran").map((c) => c.label).join(", ") || "none")}.</p>
   ${notRun.length ? `<p><strong>Did not run:</strong> ${e(notRun.map((c) => `${c.label}${c.reason ? ` (${c.reason})` : ""}`).join("; "))}.</p>` : ""}

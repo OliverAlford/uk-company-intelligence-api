@@ -3,6 +3,7 @@
 
 import { assess, companyAgeYears, type Assessment } from "./assess";
 import { CH_PUBLIC, type CompaniesHouse } from "./companies-house";
+import { buildAccountsMeta, type AccountsMeta } from "./accounts-meta";
 import { explainFlag, type ExplainedFlag } from "./flag-explain";
 import { loadCharges, loadFilings, loadInsolvency, requireProfile } from "./load";
 
@@ -161,6 +162,7 @@ export interface RiskVerdictPayload {
     confidence: Assessment["confidence"];
     checks: Assessment["checks"];
   };
+  accounts: AccountsMeta;
   flags: ExplainedFlag[];
   positives: string[];
   coverage: Record<string, unknown>;
@@ -239,6 +241,7 @@ export async function loadRiskVerdictBundle(
       confidence: a.confidence,
       checks: a.checks,
     },
+    accounts: buildAccountsMeta(company, f ? f.items : null, now),
     flags: a.flags.map((fl) => explainFlag(fl, n)),
     positives,
     coverage: {

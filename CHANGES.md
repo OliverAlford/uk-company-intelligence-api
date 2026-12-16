@@ -6,6 +6,7 @@ Callers can notice:
 
 | Addition | Why |
 |---|---|
+| `accounts` object on `GET /v1/company/risk` (and the printable assessment and home result): availability, accounts type, latest accounts date and age, next due and overdue days, dormant indicator, filing timing against the standard statutory deadline for recent accounts filings, `unavailable` reasons and ready-to-render `display` rows. Derived from the already-loaded profile and filing history (no extra upstream calls); descriptive only, does not change `verdict` | Accounts metadata that separates "could not be determined" from negative findings |
 | `/tools/changes` explains itself before a company is chosen: purpose, three steps, illustrative example table, period presets, example and recent companies, plain-language result line and honest zero-change message; no prefilled company | Understandable on first visit; the tool no longer loads Global Airlines by default |
 | `/company/:number` is now a clean printable assessment (summary, findings with evidence and sources, 12-month timeline, coverage, verification links, print stylesheet and Print button); score line removed | Shareable, print-ready company assessment for onboarding files |
 | Bulk, compare and watchlist tools show a concern distribution bar with counts and a click-to-filter legend (text first, colour second); button typography fixed | See portfolio risk at a glance |
