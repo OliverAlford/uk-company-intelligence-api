@@ -616,9 +616,26 @@ export const OPENAPI_SPEC = {
               concern: { type: "string", enum: ["low", "elevated", "high", "severe", "not_trading", "not_assessed"] },
               action: { type: "string", enum: ["standard_checks", "review", "escalate"] },
               headline: { type: "string" },
+              plain_verdict: {
+                type: "string",
+                description: "Coverage-aware one-line wording, e.g. 'No register red flags found. Financial position not assessed.'",
+              },
               coverage: {
                 type: "object",
                 properties: {
+                  checks: {
+                    type: "array",
+                    description: "Every available register/filing check with whether it ran.",
+                    items: {
+                      type: "object",
+                      properties: {
+                        id: { type: "string" },
+                        label: { type: "string" },
+                        status: { type: "string", enum: ["ran", "not_run"] },
+                        reason: { type: "string" },
+                      },
+                    },
+                  },
                   scope: { type: "string", const: "register_and_filing_signals" },
                   level: { type: "string", enum: ["complete", "partial"], description: "partial = at least one register or filing check could not run" },
                   checks_run: { type: "integer" },
