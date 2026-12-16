@@ -130,6 +130,41 @@ async function runExplain(kind){
     else if(kind==="changed")EO.textContent=await explainChanged(lastRisk);
   }catch(e){EO.textContent=e.message||"Could not explain this result."}
 }
+var HK="ukci_history_v1",RANK={low:0,elevated:1,high:2,severe:3};
+function hload(){try{var o=JSON.parse(localStorage.getItem(HK)||"{}");return o&&typeof o==="object"?o:{}}catch(e){return{}}}
+function hsave(o){try{localStorage.setItem(HK,JSON.stringify(o))}catch(e){}}
+function fmt(t){return new Date(t).toUTCString().replace("GMT","UTC").slice(5,22)}
+function hrecord(d){
+  var n=d.company&&d.company.company_number;if(!n)return null;
+  var o=hload(),arr=o[n]&&o[n].h?o[n].h:[],prev=arr.length?arr[0]:null;
+  var codes=(d.flags||[]).filter(function(f){return f.severity!=="info"}).map(function(f){return f.code});
+  arr.unshift({t:d.generated_at||new Date().toISOString(),c:d.verdict.concern,a:d.verdict.action,f:codes,x:(d.summary&&d.summary.coverage&&d.summary.coverage.checks_run)||null});
+  var keys=Object.keys(o);o[n]={name:d.company.company_name,h:arr.slice(0,10),u:Date.now()};
+  if(keys.length>=50){keys.sort(function(a,b){return(o[a].u||0)-(o[b].u||0)});delete o[keys[0]]}
+  hsave(o);return prev;
+}
+function hshow(d,prev){
+  var box=document.getElementById("v-history"),tx=document.getElementById("hist-text"),ul=document.getElementById("hist-list");clr(ul);
+  var o=hload(),n=d.company.company_number,arr=o[n]&&o[n].h?o[n].h:[];
+  if(!prev){tx.textContent="First check of this company on this device. Future checks will be compared with this one.";box.hidden=false;return}
+  var cur=d.verdict.concern,p=prev.c,txt="Last checked "+fmt(prev.t)+": "+p.replace(/_/g," ")+". Now: "+cur.replace(/_/g," ")+".";
+  var dir=(p in RANK&&cur in RANK)?(RANK[cur]-RANK[p]):null,cls=dir>0?"worse":dir<0?"better":"";
+  tx.textContent="";var sp=el("span",cls,dir>0?"Concern increased. ":dir<0?"Concern decreased. ":(p===cur?"Concern unchanged. ":"Concern changed. "));tx.appendChild(sp);tx.appendChild(document.createTextNode(txt));
+  var now=(d.flags||[]).filter(function(f){return f.severity!=="info"}),nowc=now.map(function(f){return f.code});
+  now.filter(function(f){return (prev.f||[]).indexOf(f.code)<0}).forEach(function(f){ul.appendChild(el("li","","New since last check: "+f.title))});
+  (prev.f||[]).filter(function(c){return nowc.indexOf(c)<0}).forEach(function(c){ul.appendChild(el("li","","No longer present: "+c.replace(/_/g," ")))});
+  if(arr.length>2)ul.appendChild(el("li","meta","Checks saved for this company: "+arr.length));
+  box.hidden=false;
+}
+function recent(){
+  var box=document.getElementById("recent");if(!box)return;clr(box);
+  var o=hload(),ks=Object.keys(o).sort(function(a,b){return(o[b].u||0)-(o[a].u||0)}).slice(0,5);
+  if(!ks.length){box.hidden=true;return}
+  box.appendChild(el("span","meta","Recent on this device:"));
+  ks.forEach(function(k){var b=el("button","",o[k].name||k);b.type="button";b.addEventListener("click",function(){I.value=k;check(k)});box.appendChild(b)});
+  box.hidden=false;
+}
+document.getElementById("hist-clear").addEventListener("click",function(){try{localStorage.removeItem(HK)}catch(e){}document.getElementById("v-history").hidden=true;recent()});
 function timeline(d){
   var ol=document.getElementById("v-timeline"),note=document.getElementById("v-timeline-note");clr(ol);
   var ch=d.material_changes||[],sum=d.changes_summary||{};
@@ -167,6 +202,7 @@ async function check(n){
     set("s-coverage",run+" of "+tot+" register and filing checks ran");
     set("s-fresh","Checked "+(sf.generated_at?new Date(sf.generated_at).toUTCString().replace("GMT","UTC"):"just now")+". "+(sf.statement||"Source: Companies House public register."));
     timeline(d);
+    hshow(d,hrecord(d));recent();
     var flags=document.getElementById("v-flags");clr(flags);
     if(!d.flags||!d.flags.length)flags.appendChild(el("p","meta","No flags in the data examined."));
     (d.flags||[]).forEach(function(f){flags.appendChild(flag(f))});
@@ -205,6 +241,7 @@ Array.prototype.forEach.call(document.querySelectorAll(".samples button, .exampl
 Array.prototype.forEach.call(document.querySelectorAll("[data-explain]"),function(b){
   b.addEventListener("click",function(){runExplain(b.getAttribute("data-explain"))});
 });
+recent();
 var init=new URLSearchParams(location.search).get("number");
 if(init){I.value=init;check(init)}
 })();`;

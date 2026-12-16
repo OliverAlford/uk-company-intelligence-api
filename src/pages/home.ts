@@ -107,6 +107,10 @@ form.try button:disabled{opacity:.6;cursor:wait}
 .sum-grid dd{margin:0;font-size:16px;font-weight:600;overflow-wrap:anywhere}
 .sum-grid .wide{grid-column:1/-1}.sum-grid .wide dd{font-weight:400;font-size:14px}
 .meter{display:flex;gap:3px;height:10px;margin:6px 0}.meter span{flex:1;border-radius:3px;background:var(--ok)}.meter span.off{background:var(--line)}.plain{margin:6px 0 0;font-size:16px;color:var(--ink)}
+.hist{background:#fff;border:1px solid var(--line);border-radius:10px;padding:2px 14px 6px;margin:12px 0}.hist h4{margin:10px 0 6px}.hist p{margin:4px 0}
+.hist .worse{color:var(--crit);font-weight:600}.hist .better{color:var(--ok);font-weight:600}
+.linkbtn{background:none;border:0;padding:8px 4px;color:var(--brand2);text-decoration:underline;cursor:pointer;font:inherit;min-height:44px}
+.recent{margin:10px 0 0;display:flex;flex-wrap:wrap;gap:8px;align-items:center}.recent button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 12px;font-size:14px;cursor:pointer;color:var(--ink)}
 .tl{list-style:none;margin:6px 0 4px;padding:0 0 0 18px;border-left:2px solid var(--line)}
 .tl li{position:relative;margin:0 0 14px;padding:0 0 0 14px}
 .tl li::before{content:"";position:absolute;left:-26px;top:5px;width:12px;height:12px;border-radius:50%;background:#94a3b8;border:2px solid #fff}
@@ -205,6 +209,7 @@ footer{border-top:1px solid var(--line);background:#fff;padding:28px 0;color:var
       <button type="button" data-number="06481087">A dissolved company</button>
       <button type="button" data-number="16232855">Overdue accounts example</button>
     </div>
+    <div class="recent" id="recent" aria-label="Recently checked on this device" hidden></div>
     <p id="message" role="status" aria-live="polite"></p>
     <div id="results" hidden><ul id="results-list"></ul></div>
 
@@ -222,6 +227,12 @@ footer{border-top:1px solid var(--line);background:#fff;padding:28px 0;color:var
           <div><dt>Data coverage</dt><dd><div class="meter" id="s-meter" role="img"></div><span id="s-coverage"></span></dd></div>
           <div class="wide"><dt>Data freshness</dt><dd id="s-fresh"></dd></div>
         </dl>
+      </section>
+      <section class="hist" id="v-history" aria-label="Your previous checks on this browser" hidden>
+        <h4>Your history on this device</h4>
+        <p id="hist-text"></p>
+        <ul class="clean" id="hist-list"></ul>
+        <p class="meta">Saved only in this browser (local storage). Nothing is sent to us. <button type="button" class="linkbtn" id="hist-clear">Clear history</button></p>
       </section>
       <h4>Flags</h4>
       <div id="v-flags"></div>
