@@ -540,7 +540,10 @@ export async function companyRiskBulk(
         ? {
             company: row.result.company,
             verdict: row.result.verdict,
-            flags: row.result.flags.filter((f) => f.severity !== "info").slice(0, 12),
+            flags: row.result.flags
+              .filter((f) => f.severity !== "info")
+              .slice(0, 12)
+              .map(({ why_it_matters: _w, sources: _s, ...rest }) => rest),
             coverage: {
               filings_examined: row.result.coverage.filings_examined,
               not_covered: row.result.coverage.not_covered,

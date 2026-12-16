@@ -126,3 +126,52 @@ describe("plainVerdict wording", () => {
     );
   });
 });
+
+describe("flag evidence presentation (additive)", () => {
+  it("risk flags carry why_it_matters and verifiable Companies House sources", async () => {
+    const { body } = await getJson(`/v1/company/risk?number=${LIQ}`);
+    expect(body.flags.length).toBeGreaterThan(0);
+    for (const f of body.flags) {
+      expect(f.why_it_matters).toMatch(/./);
+      expect(Array.isArray(f.sources)).toBe(true);
+      for (const s of f.sources) expect(s.url).toMatch(/^https:\/\/find-and-update\.company-information\.service\.gov\.uk\/company\/13508008/);
+      expect(f.title).toBeTruthy();
+      expect(f.evidence.length).toBeGreaterThan(0);
+    }
+    const crit = body.flags.find((f: any) => f.code === "in_insolvency_process");
+    expect(crit.sources.some((s: any) => s.url.endsWith("/company/13508008"))).toBe(true);
+  });
+
+  it("filing evidence links to the filing document; every known code has an explanation", async () => {
+    const { explainFlag, explainedCodes } = await import("../src/lib/flag-explain");
+    const f = explainFlag(
+      {
+        code: "x_unknown",
+        severity: "medium",
+        title: "t",
+        detail: "d",
+        observed_on: null,
+        evidence: [{ source: "filing-history", transaction_id: "MzI4NTc", date: "2026-12-16", description: "liquidation-compulsory-winding-up-order" }],
+      },
+      "13508008"
+    );
+    expect(f.sources[0]!.url).toBe(
+      "https://find-and-update.company-information.service.gov.uk/company/13508008/filing-history/MzI4NTc/document?format=pdf&download=0"
+    );
+    expect(f.why_it_matters).toMatch(/review/);
+    expect(explainedCodes).toEqual(
+      expect.arrayContaining(["in_insolvency_process", "accounts_overdue", "proposal_to_strike_off", "outstanding_charges"])
+    );
+  });
+
+  it("bulk risk rows stay lean (no explanation fields)", async () => {
+    const { body } = await getJson(`/v1/company/risk/bulk?numbers=${LIQ}`);
+    const flags = body.results[0].flags;
+    expect(flags.length).toBeGreaterThan(0);
+    expect(flags[0].why_it_matters).toBeUndefined();
+  });
+
+  it("homepage renderer shows what, why, date, evidence and source", () => {
+    for (const label of ["What happened", "Why it matters", "Date", "Evidence", "Source"]) expect(APP_JS).toContain(`"${label}"`);
+  });
+});

@@ -564,6 +564,12 @@ export const OPENAPI_SPEC = {
           title: { type: "string" },
           detail: { type: "string" },
           observed_on: { type: ["string", "null"], format: "date" },
+          why_it_matters: { type: "string", description: "Plain-English reason this finding matters (present on /v1/company/risk)." },
+          sources: {
+            type: "array",
+            description: "Public Companies House pages where the finding can be verified (present on /v1/company/risk).",
+            items: { type: "object", properties: { label: { type: "string" }, url: { type: "string", format: "uri" } } },
+          },
           evidence: {
             type: "array",
             items: {
