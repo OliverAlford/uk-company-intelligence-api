@@ -196,3 +196,68 @@ describe("timeline of material changes", () => {
     expect(body.changes_summary.total).toBeGreaterThanOrEqual(body.material_changes.length);
   });
 });
+
+describe("browser-side history (no accounts, no server state)", () => {
+  it("homepage ships a local-only history block with a clear control and privacy wording", () => {
+    expect(HOME_HTML).toContain('id="v-history"');
+    expect(HOME_HTML).toContain("Saved only in this browser");
+    expect(HOME_HTML).toContain('id="hist-clear"');
+    expect(HOME_HTML).toContain('id="recent"');
+  });
+
+  it("client script keeps history in localStorage only and never posts it", () => {
+    expect(APP_JS).toContain("ukci_history_v1");
+    expect(APP_JS).toContain("localStorage");
+    expect(APP_JS).not.toMatch(/method:\s*["']POST/i);
+    expect(APP_JS).not.toContain("sendBeacon");
+  });
+
+  it("history logic behaves: compare, cap and clear (run in a sandbox with a fake localStorage)", () => {
+    const store: Record<string, string> = {};
+    const els: Record<string, any> = {};
+    const mk = (id: string) =>
+      (els[id] ??= {
+        id, hidden: false, textContent: "", className: "", children: [] as any[], value: "", style: {},
+        appendChild(c: any) { this.children.push(c); return c; },
+        removeChild(c: any) { this.children.splice(this.children.indexOf(c), 1); },
+        get firstChild() { return this.children[0]; },
+        addEventListener() {}, setAttribute() {},
+        classList: { add() {}, remove() {} },
+      });
+    const doc: any = {
+      getElementById: (id: string) => mk(id),
+      createElement: () => ({ children: [] as any[], appendChild(c: any) { this.children.push(c); return c; }, set textContent(v: string) { (this as any)._t = v; }, get textContent() { return (this as any)._t ?? ""; }, addEventListener() {}, setAttribute() {}, style: {} }),
+      createTextNode: (t: string) => ({ text: t }),
+      querySelectorAll: () => [],
+    };
+    const sandbox: any = {
+      document: doc,
+      localStorage: { getItem: (k: string) => store[k] ?? null, setItem: (k: string, v: string) => { store[k] = v; }, removeItem: (k: string) => { delete store[k]; } },
+      location: { search: "" },
+      history: { replaceState() {} },
+      URLSearchParams,
+      fetch: async () => { throw new Error("no network"); },
+      Date, JSON, Object, Array,
+    };
+    // Expose the inner functions for the test by evaluating the IIFE body with hooks appended.
+    const body = APP_JS.replace(/^\(function\(\)\{/, "").replace(/\}\)\(\);?\s*$/, "") + "\nreturn {hrecord:hrecord,hshow:hshow,hload:hload};";
+    const fn = new Function(...Object.keys(sandbox), body);
+    const api = fn(...Object.values(sandbox));
+    const risk = (concern: string, codes: string[], t: string) => ({
+      generated_at: t,
+      company: { company_number: "00445790", company_name: "TESCO PLC" },
+      verdict: { concern, action: "review" },
+      flags: codes.map((c) => ({ code: c, severity: "high", title: c })),
+      summary: { coverage: { checks_run: 8 } },
+    });
+    expect(api.hrecord(risk("low", [], "2026-12-01T10:00:00Z"))).toBeNull();
+    const prev = api.hrecord(risk("severe", ["in_insolvency_process"], "2026-12-16T10:00:00Z"));
+    expect(prev.c).toBe("low");
+    api.hshow(risk("severe", ["in_insolvency_process"], "2026-12-16T10:00:00Z"), prev);
+    expect(els["hist-text"].children.length).toBeGreaterThan(0);
+    expect(els["hist-text"].children[0].textContent).toBe("Concern increased. ");
+    expect(els["v-history"].hidden).toBe(false);
+    for (let i = 0; i < 15; i++) api.hrecord(risk("low", [], `2026-12-17T10:${String(i).padStart(2, "0")}:00Z`));
+    expect(api.hload()["00445790"].h.length).toBe(10);
+  });
+});

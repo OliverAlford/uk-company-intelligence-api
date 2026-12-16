@@ -73,6 +73,7 @@ export const PRIVACY_HTML = legalPage({
 <p>Register data is public sector information under the Open Government Licence. Transient processing supports the API response you requested. Analytics aggregates are retained according to Cloudflare / advertising-platform defaults for the tools we enable.</p>
 <h2>Cookies and similar technologies</h2>
 <p>Cloudflare Web Analytics is designed to be cookieless. If Google Ads or LinkedIn conversion tags are enabled by the site operator, those vendors may set or read their own cookies or similar identifiers under their policies. You can use browser controls to limit third-party cookies.</p>
+<p>The homepage company check stores a short history of your recent checks (company number, name, concern level, flag codes and time) in your browser's local storage so it can show what changed since your last visit. This data stays on your device, is never sent to us, and can be removed with the "Clear history" button or by clearing site data.</p>
 <h2>Third parties</h2>
 <ul>
 <li>Companies House (upstream public register API).</li>
