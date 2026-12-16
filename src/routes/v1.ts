@@ -10,12 +10,46 @@ import type { Ctx } from "./context";
 
 export const DISCLAIMER = RISK_DISCLAIMER;
 
+const PRIOR_CONCERNS = new Set([
+  "low",
+  "elevated",
+  "high",
+  "severe",
+  "not_trading",
+  "not_assessed",
+]);
+
+/** Stateless client-supplied baseline compare (no server history). */
+export function parsePriorConcern(raw: string | null): string | null {
+  if (raw == null || raw === "") return null;
+  const v = raw.trim().toLowerCase();
+  return PRIOR_CONCERNS.has(v) ? v : null;
+}
+
 export async function companyRisk(ctx: Ctx) {
+  const priorRaw = ctx.url.searchParams.get("prior_concern");
+  if (priorRaw != null && priorRaw !== "" && parsePriorConcern(priorRaw) == null) {
+    return errorJson(400, "invalid_prior_concern", "prior_concern must be one of: low, elevated, high, severe, not_trading, not_assessed.", {
+      allowed: [...PRIOR_CONCERNS],
+    });
+  }
+  const prior = parsePriorConcern(priorRaw);
   const payload = await loadRiskVerdict(ctx.ch, ctx.number, ctx.now);
+  const current = payload.verdict.concern;
   return json({
     api_version: "1",
     generated_at: ctx.now.toISOString(),
     ...payload,
+    ...(prior
+      ? {
+          concern_delta: {
+            prior,
+            current,
+            changed: prior !== current,
+            note: "Client-supplied baseline only — this API does not store historical verdicts.",
+          },
+        }
+      : {}),
     disclaimer: DISCLAIMER,
   });
 }

@@ -44,7 +44,8 @@ export type RateLimitDecision =
       response: Response;
     };
 
-function classifyLimit(pathname: string): number | null {
+/** Exported for tests — returns per-minute limit or null when not applied. */
+export function classifyLimit(pathname: string): number | null {
   if (
     pathname === "/" ||
     pathname === "/openapi.json" ||

@@ -5,19 +5,27 @@
 // Not shared across Cloudflare locations; best-effort observability until
 // a domain + durable analytics path exists (Owner-gated).
 
+import { noteUpstreamFailure } from "./upstream-guard";
+
 const counts = new Map<string, number>();
 const upstreamCalls = new Map<string, number>();
 const upstreamCacheHits = new Map<string, number>();
 const latencySumMs = new Map<string, number>();
 const latencyCount = new Map<string, number>();
 const latencyMaxMs = new Map<string, number>();
-let startedAt = Date.now();
+/** Lazy-init: module evaluation can see Date.now()===0 in some Worker cold paths. */
+let startedAt = 0;
 let totalUpstreamCalls = 0;
 let totalUpstreamCacheHits = 0;
 let budgetExceededEvents = 0;
 let lastUpstreamError: { kind: string; at: string } | null = null;
 
+function touchStarted(now = Date.now()): void {
+  if (!startedAt) startedAt = now || Date.now() || 1;
+}
+
 export function recordRoute(pathname: string): void {
+  touchStarted();
   const key = pathname || "/";
   counts.set(key, (counts.get(key) || 0) + 1);
 }
@@ -38,6 +46,7 @@ export function recordUpstreamBudget(pathname: string, calls: number, cacheHits:
 
 /** Coarse per-route latency (ms). Never includes query strings. */
 export function recordLatency(pathname: string, ms: number): void {
+  touchStarted();
   const key = pathname || "/";
   const safe = Math.max(0, Math.min(Math.round(ms), 120_000));
   latencySumMs.set(key, (latencySumMs.get(key) || 0) + safe);
@@ -48,6 +57,7 @@ export function recordLatency(pathname: string, ms: number): void {
 /** Last upstream CH failure kind only (no paths with company numbers). */
 export function recordUpstreamError(kind: string): void {
   lastUpstreamError = { kind, at: new Date().toISOString() };
+  noteUpstreamFailure(kind);
 }
 
 export function getLastUpstreamError(): { kind: string; at: string } | null {
@@ -92,6 +102,7 @@ export function metricsSnapshot(): {
   };
   disclaimer: string;
 } {
+  touchStarted();
   const routes = mapToSortedRecord(counts);
   let total = 0;
   for (const v of Object.values(routes)) total += v;
@@ -128,5 +139,5 @@ export function resetMetricsForTests(): void {
   totalUpstreamCacheHits = 0;
   budgetExceededEvents = 0;
   lastUpstreamError = null;
-  startedAt = Date.now();
+  startedAt = Date.now() || 1;
 }

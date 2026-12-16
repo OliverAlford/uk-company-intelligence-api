@@ -26,13 +26,18 @@ const TOOLS = [
   {
     name: "uk_company_risk",
     description:
-      "UK company counterparty risk verdict from Companies House public data. Returns concern, action, evidence-linked flags, and coverage. Not a credit score. Prefer uk_company_search first when you only have a name.",
+      "UK company counterparty risk verdict from Companies House public data. Returns concern, action, evidence-linked flags, and coverage. Optional prior_concern returns concern_delta (stateless client baseline). Not a credit score. Prefer uk_company_search first when you only have a name.",
     inputSchema: {
       type: "object",
       properties: {
         number: {
           type: "string",
           description: "Companies House company number (8 chars, e.g. 00445790 or SC123456).",
+        },
+        prior_concern: {
+          type: "string",
+          enum: ["low", "elevated", "high", "severe", "not_trading", "not_assessed"],
+          description: "Optional previous concern for concern_delta. Not stored server-side.",
         },
       },
       required: ["number"],
@@ -95,7 +100,9 @@ async function callTool(name, args = {}) {
   const number = String(args.number || "").trim().toUpperCase();
   if (!number) throw new Error("number is required");
   if (name === "uk_company_risk") {
-    return fetchJson(`/v1/company/risk?number=${encodeURIComponent(number)}`);
+    const q = new URLSearchParams({ number });
+    if (args.prior_concern) q.set("prior_concern", String(args.prior_concern));
+    return fetchJson(`/v1/company/risk?${q}`);
   }
   if (name === "uk_company_changes") {
     const q = new URLSearchParams({ number });

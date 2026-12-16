@@ -25,9 +25,14 @@ BASE = BASE.replace(/\/$/, "");
 const failures = [];
 const skips = [];
 
+/** Soft SLO for tip risk (ms). Strict mode fails above this. */
+const RISK_LATENCY_MS = 8_000;
+
 async function get(path) {
   const url = `${BASE}${path}`;
+  const t0 = Date.now();
   const res = await fetch(url, { headers: { Accept: "application/json, text/html, */*" } });
+  const elapsedMs = Date.now() - t0;
   const ct = res.headers.get("content-type") || "";
   let body = null;
   if (ct.includes("json")) {
@@ -39,7 +44,7 @@ async function get(path) {
   } else {
     body = await res.text();
   }
-  return { url, res, body };
+  return { url, res, body, elapsedMs };
 }
 
 function check(name, ok, detail = "") {
@@ -58,18 +63,46 @@ async function main() {
   console.log(`Probing ${BASE}\n`);
 
   {
-    const { res, body } = await get(`/v1/company/risk?number=${LIQ}`);
+    const { res, body, elapsedMs } = await get(`/v1/company/risk?number=${LIQ}`);
     check("liquidation risk is 200", res.status === 200, `status=${res.status}`);
     check("liquidation concern=severe", body?.verdict?.concern === "severe", `got ${body?.verdict?.concern}`);
     check("liquidation action=escalate", body?.verdict?.action === "escalate");
     check("liquidation never Low/Proceed", body?.compliance?.risk !== "Low" && body?.compliance?.recommendation !== "Proceed");
+    const hdrMs = Number(res.headers.get("X-UKCI-Latency-Ms") || "");
+    if (STRICT) {
+      check(
+        "liquidation risk latency under SLO",
+        (Number.isFinite(hdrMs) ? hdrMs : elapsedMs) < RISK_LATENCY_MS,
+        `latency=${Number.isFinite(hdrMs) ? hdrMs : elapsedMs}ms`
+      );
+    }
   }
 
   {
-    const { res, body } = await get(`/v1/company/risk?number=${TESCO}`);
+    const { res, body } = await get(`/v1/company/risk?number=${TESCO}&prior_concern=severe`);
     check("tesco risk is 200", res.status === 200, `status=${res.status}`);
     check("tesco not severe", body?.verdict?.concern !== "severe", `got ${body?.verdict?.concern}`);
     check("tesco has score", typeof body?.compliance?.score === "number");
+    check(
+      "tesco concern_delta when prior_concern set",
+      body?.concern_delta?.prior === "severe" &&
+        typeof body?.concern_delta?.current === "string" &&
+        body?.concern_delta?.changed === true
+    );
+  }
+
+  {
+    const { res, body } = await get(`/v1/company/risk/bulk?numbers=${LIQ},${TESCO}`);
+    check("v1 bulk is 200", res.status === 200, `status=${res.status}`);
+    check("v1 bulk limits.numbers=10", body?.limits?.numbers === 10);
+    const liq = (body?.results || []).find((r) => r.company_number === LIQ);
+    check("v1 bulk liquidation severe", liq?.verdict?.concern === "severe");
+  }
+
+  {
+    const { res, body } = await get(`/watchlist?numbers=${LIQ},${TESCO}&name=Probe`);
+    check("watchlist is 200", res.status === 200, `status=${res.status}`);
+    check("watchlist has companies", Array.isArray(body?.companies) && body.companies.length >= 1);
   }
 
   {
@@ -286,6 +319,12 @@ async function main() {
       }
       if (body?.companies_house) {
         check("status companies_house key flag", typeof body.companies_house.key_configured === "boolean");
+        check("status companies_house degraded boolean", typeof body.companies_house.degraded === "boolean");
+        check("status companies_house circuit object", !!body.companies_house.circuit && typeof body.companies_house.circuit.open === "boolean");
+      }
+      if (body?.reliability) {
+        check("status reliability webhooks flag", body.reliability.webhooks === "not_offered_poll_changes");
+        check("status reliability latency header note", body.reliability.latency_header === "X-UKCI-Latency-Ms");
       }
     }
   }

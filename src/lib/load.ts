@@ -37,13 +37,24 @@ export function failureResponse(r: Extract<ChResult, { ok: false }>, companyNumb
       });
     case "budget_exceeded":
       return errorJson(503, "request_too_large", "This request needs too many upstream lookups. Send fewer companies.", extra);
-    default:
+    default: {
+      // upstream_error / upstream_auth — circuit-open responses carry retryAfter + 503.
+      if (r.retryAfter) {
+        return errorJson(
+          503,
+          "upstream_unavailable",
+          "Companies House is temporarily unavailable (circuit open). Honour Retry-After; incomplete register data is never treated as a Low/healthy pass.",
+          { ...extra, upstream: "companies_house", retry_after_seconds: r.retryAfter, circuit_open: true },
+          { "Retry-After": String(r.retryAfter) }
+        );
+      }
       return errorJson(
         502,
         "upstream_unavailable",
         "Companies House is temporarily unavailable. Incomplete register data is never treated as a Low/healthy pass.",
         { ...extra, upstream: "companies_house" }
       );
+    }
   }
 }
 

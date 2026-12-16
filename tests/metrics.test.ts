@@ -1,6 +1,7 @@
 import { beforeAll, beforeEach, describe, expect, it } from "vitest";
 import { call, getJson, installMockFetch, reset } from "./mock-ch";
 import { resetMetricsForTests } from "../src/lib/metrics";
+import { resetUpstreamGuardForTests } from "../src/lib/upstream-guard";
 
 beforeAll(() => {
   installMockFetch();
@@ -9,6 +10,7 @@ beforeAll(() => {
 beforeEach(() => {
   reset();
   resetMetricsForTests();
+  resetUpstreamGuardForTests();
 });
 
 describe("privacy-safe /metrics", () => {
@@ -51,6 +53,7 @@ describe("privacy-safe /metrics", () => {
     expect(body.latency_ms["/v1/company/risk"].count).toBeGreaterThan(0);
     expect(body.latency_ms["/v1/company/risk"].avg_ms).toBeGreaterThanOrEqual(0);
     expect(body).toHaveProperty("last_upstream_error");
+    expect(body.isolate_started_at).not.toBe("1970-01-01T00:00:00.000Z");
   });
 });
 
@@ -74,8 +77,12 @@ describe("GET /status", () => {
     expect(body.reliability.client_rate_limit_limits.bulk_per_minute).toBe(20);
     expect(body.reliability.upstream_retry_after).toBe("passed_through");
     expect(body.reliability.hosted_mcp).toContain("stdio");
+    expect(body.reliability.webhooks).toBe("not_offered_poll_changes");
+    expect(body.reliability.latency_header).toBe("X-UKCI-Latency-Ms");
     expect(body.companies_house.key_configured).toBe(true);
     expect(body.companies_house).toHaveProperty("last_upstream_error");
+    expect(typeof body.companies_house.degraded).toBe("boolean");
+    expect(typeof body.companies_house.circuit.open).toBe("boolean");
     expect(body.measurement).toEqual({
       wa_beacon_configured: false,
       google_ads_configured: false,
