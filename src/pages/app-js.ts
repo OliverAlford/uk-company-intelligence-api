@@ -29,13 +29,34 @@ async function search(q){
   R.hidden=!(d.items&&d.items.length);
   say(d.items&&d.items.length?"Pick a company to check.":"No matches found.");
 }
+var SRC={"company-profile":"Company profile","filing-history":"Filing history",insolvency:"Insolvency record",charges:"Charges",officers:"Officers"};
+function row(label,text){var r=el("div","fr"),l=el("span","fl",label);r.appendChild(l);r.appendChild(typeof text==="string"?document.createTextNode(text):text);return r}
 function flag(f){
   var box=el("div","flag s-"+f.severity),t=el("div","t");
   t.appendChild(el("span","pill p-"+f.severity,f.severity));
   t.appendChild(document.createTextNode(f.title||f.code));
-  box.appendChild(t);if(f.detail)box.appendChild(el("div","d",f.detail));
-  var ev=(f.evidence||[]).map(function(e){return[e.source,e.field,e.description,e.date].filter(Boolean).join(" · ")}).join(" | ");
-  if(ev)box.appendChild(el("div","ev","Evidence: "+ev));
+  box.appendChild(t);
+  if(f.detail)box.appendChild(row("What happened",f.detail));
+  if(f.why_it_matters)box.appendChild(row("Why it matters",f.why_it_matters));
+  var evs=f.evidence||[],date=f.observed_on||(evs.filter(function(e){return e.date})[0]||{}).date;
+  if(date)box.appendChild(row("Date",date));
+  if(evs.length){
+    var ul=el("ul","evl");
+    evs.forEach(function(e){
+      var bits=[SRC[e.source]||e.source];
+      if(e.field)bits.push(e.field.replace(/_/g," ")+(e.value!=null&&typeof e.value!=="object"?": "+e.value:""));
+      if(e.description)bits.push(String(e.description).replace(/-/g," "));
+      if(e.date)bits.push(e.date);
+      ul.appendChild(el("li","",bits.join(" · ")));
+    });
+    box.appendChild(row("Evidence",ul));
+  }
+  var srcs=(f.sources||[]).filter(function(x){return /^https:\/\/find-and-update\.company-information\.service\.gov\.uk\//.test(x.url)});
+  if(srcs.length){
+    var w=el("span","srcs");
+    srcs.forEach(function(x){var a=link(x.url,x.label);a.rel="noopener noreferrer";a.target="_blank";w.appendChild(a)});
+    box.appendChild(row("Source",w));
+  }
   return box;
 }
 function link(h,t){var a=el("a","",t);a.href=h;a.rel="noopener";return a}

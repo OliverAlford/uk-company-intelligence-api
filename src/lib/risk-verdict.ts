@@ -3,6 +3,7 @@
 
 import { assess, companyAgeYears, type Assessment } from "./assess";
 import { CH_PUBLIC, type CompaniesHouse } from "./companies-house";
+import { explainFlag, type ExplainedFlag } from "./flag-explain";
 import { loadCharges, loadFilings, loadInsolvency, requireProfile } from "./load";
 
 export const RISK_DISCLAIMER =
@@ -160,7 +161,7 @@ export interface RiskVerdictPayload {
     confidence: Assessment["confidence"];
     checks: Assessment["checks"];
   };
-  flags: Assessment["flags"];
+  flags: ExplainedFlag[];
   positives: string[];
   coverage: Record<string, unknown>;
   sources: {
@@ -238,7 +239,7 @@ export async function loadRiskVerdictBundle(
       confidence: a.confidence,
       checks: a.checks,
     },
-    flags: a.flags,
+    flags: a.flags.map((fl) => explainFlag(fl, n)),
     positives,
     coverage: {
       ...a.coverage,
