@@ -62,6 +62,8 @@ button,.btn{min-height:44px;padding:12px 16px}.row>button,.row>.btn{flex:1 1 aut
 .note,.muted{font-size:14px}th,td{font-size:14px}
 }
 ${DIST_CSS}
+[hidden]{display:none!important}
+.steps{list-style:none;margin:0 0 18px;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:12px;counter-reset:s}.steps li{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px;counter-increment:s}.steps li::before{content:counter(s);display:inline-flex;width:24px;height:24px;border-radius:50%;background:var(--brand);color:#fff;font-size:13px;font-weight:700;align-items:center;justify-content:center;margin-bottom:6px}.steps strong{display:block}.steps span{font-size:14px;color:var(--muted)}@media(max-width:700px){.steps{grid-template-columns:1fr}#results.chg th:nth-child(3),#results.chg td:nth-child(3),#results.chg th:nth-child(7),#results.chg td:nth-child(7){display:none}}
 </style>
 </head>
 <body>
@@ -113,22 +115,49 @@ export const CHANGES_TOOL_HTML = shell({
   script: "/tools/changes.js",
   body: `
   <h1>Changes monitoring</h1>
-  <p class="lead">Poll <code>GET /v1/company/changes</code> for material events. Each row includes category, severity, why it matters, and a recommended follow-up (escalate / review / monitor). No webhooks in beta.</p>
+  <p class="lead">See what has changed on the Companies House register for one company: status changes, insolvency filings, director and registered-office changes, new charges and overdue filings. Each change is ranked by severity with a recommended follow-up. Poll it to monitor a counterparty. No accounts and no webhooks in beta.</p>
+  <ol class="steps" aria-label="How it works">
+    <li><strong>Choose a company</strong><span>Enter its 8-character number, or pick an example or a company you checked recently on this device.</span></li>
+    <li><strong>Choose a period</strong><span>Last 30 days, 90 days, 12 months or 2 years.</span></li>
+    <li><strong>Read the changes</strong><span>Newest first, with why each one matters and what to do next.</span></li>
+  </ol>
   <div id="error" role="alert"></div>
   <section class="card">
     <div class="grid2">
-      <div><label for="number">Company number</label><input id="number" placeholder="13508008" maxlength="16" value="13508008"></div>
-      <div><label for="since">Since (YYYY-MM-DD)</label><input id="since" placeholder="defaults to last 90 days (max 730)"></div>
+      <div><label for="number">Company number</label><input id="number" placeholder="e.g. 00445790" maxlength="16" autocomplete="off"></div>
+      <div><label for="since">Since (YYYY-MM-DD, optional)</label><input id="since" placeholder="Default: last 90 days"></div>
     </div>
+    <div class="row" role="group" aria-label="Period presets">
+      <span class="muted">Period:</span>
+      <button type="button" class="secondary preset" data-days="30">30 days</button>
+      <button type="button" class="secondary preset" data-days="90">90 days</button>
+      <button type="button" class="secondary preset" data-days="365">12 months</button>
+      <button type="button" class="secondary preset" data-days="730">2 years</button>
+    </div>
+    <div class="row" role="group" aria-label="Examples">
+      <span class="muted">Try:</span>
+      <button type="button" class="secondary example" data-number="00445790">Tesco PLC</button>
+      <button type="button" class="secondary example" data-number="13508008">Global Airlines (in liquidation)</button>
+    </div>
+    <div class="row" id="recent" hidden aria-label="Recently checked on this device"><span class="muted">Recent on this device:</span></div>
     <div class="row">
       <button type="button" id="run">Load changes</button>
-      <button type="button" class="secondary" id="sample-tesco">Sample: Tesco</button>
       <a class="btn secondary" href="/#try">Risk check</a>
       <a class="btn secondary" href="/tools/watchlist">Watchlist</a>
     </div>
-    <p class="note">Tip: keep <code>since</code> within 730 days. Re-poll with <code>If-None-Match</code> using <code>digest_etag</code> for 304 when unchanged.</p>
+    <p class="note">Keep the period within 730 days. For efficient polling, send <code>If-None-Match</code> with <code>digest_etag</code> and you get a 304 when nothing changed.</p>
   </section>
-  <section class="card" id="results"><h2 style="margin:0 0 10px;font-size:18px">Results <span id="summary" class="muted"></span></h2>
+  <section class="card" id="empty" aria-label="Example output">
+    <h2 style="margin:0 0 6px;font-size:18px">What you will see</h2>
+    <p class="note" style="margin-top:0">Illustrative layout only, not a real company. Choose a company above to load live results.</p>
+    <div style="overflow-x:auto"><table><thead><tr><th>When</th><th>Severity</th><th>Change</th><th>Follow-up</th><th>Why material</th></tr></thead><tbody>
+      <tr><td>2026-11-02</td><td><span class="pill severe">critical</span></td><td>Insolvency filing</td><td>escalate</td><td>Insolvency steps can invalidate a counterparty commitment.</td></tr>
+      <tr><td>2026-09-14</td><td><span class="pill elevated">medium</span></td><td>Director resignation</td><td>review</td><td>Director churn can signal a governance change worth reviewing.</td></tr>
+      <tr><td>2026-06-30</td><td><span class="pill low">info</span></td><td>New charge registered</td><td>monitor</td><td>A lender now holds security over company assets.</td></tr>
+    </tbody></table></div>
+  </section>
+  <section class="card chg" id="results"><h2 style="margin:0 0 10px;font-size:18px">Results <span id="summary" class="muted"></span></h2>
+    <p id="plain" style="margin:0 0 8px;font-weight:600"></p>
     <p id="bysev" class="muted"></p>
     <div style="overflow-x:auto"><table><thead><tr><th>When</th><th>Severity</th><th>Category</th><th>Change</th><th>Follow-up</th><th>Why material</th><th>Evidence</th></tr></thead><tbody id="tbody"></tbody></table></div>
   </section>`,
@@ -142,6 +171,8 @@ export const CHANGES_TOOL_JS = `(() => {
   const summary = document.getElementById("summary");
   const bysev = document.getElementById("bysev");
   const numberEl = document.getElementById("number");
+  const emptyEl = document.getElementById("empty");
+  const plain = document.getElementById("plain");
   results.style.display = "none";
   function showError(m){err.textContent=m;err.style.display="block"}
   function clear(){err.style.display="none";err.textContent=""}
@@ -172,16 +203,48 @@ export const CHANGES_TOOL_JS = `(() => {
       var bf = s.by_follow_up || {};
       bysev.textContent = "By severity — critical: " + (bs.critical||0) + ", high: " + (bs.high||0) + ", medium: " + (bs.medium||0) + ", info: " + (bs.info||0) +
         " · Follow-up — escalate: " + (bf.escalate||0) + ", review: " + (bf.review||0) + ", monitor: " + (bf.monitor||0);
+      var win = body.window || {};
+      var total = s.total || 0;
+      plain.textContent = total
+        ? total + " material change" + (total === 1 ? "" : "s") + " found since " + (win.from || since || "the default start date") + ", newest first."
+        : "No material changes found since " + (win.from || since || "the default start date") + " in the filings examined (most recent 100). This is not proof that nothing changed.";
+      emptyEl.style.display = "none";
       results.style.display = "block";
+      results.scrollIntoView({ block: "nearest" });
     } catch (e) { showError("Network error — try again."); }
     finally { run.disabled = false; }
   }
   run.addEventListener("click", load);
-  document.getElementById("sample-tesco").addEventListener("click", function(){ numberEl.value = "00445790"; load(); });
+  Array.prototype.forEach.call(document.querySelectorAll(".example"), function(b){
+    b.addEventListener("click", function(){ numberEl.value = b.getAttribute("data-number"); load(); });
+  });
+  Array.prototype.forEach.call(document.querySelectorAll(".preset"), function(b){
+    b.addEventListener("click", function(){
+      var d = new Date(Date.now() - Number(b.getAttribute("data-days")) * 86400000);
+      document.getElementById("since").value = d.toISOString().slice(0, 10);
+      if (numberEl.value.trim()) load();
+    });
+  });
+  try {
+    var hist = JSON.parse(localStorage.getItem("ukci_history_v1") || "{}");
+    var keys = Object.keys(hist).sort(function(a, b){ return (hist[b].u || 0) - (hist[a].u || 0); }).slice(0, 5);
+    var box = document.getElementById("recent");
+    if (keys.length) {
+      keys.forEach(function(k){
+        var b = document.createElement("button"); b.type = "button"; b.className = "secondary"; b.textContent = hist[k].name || k;
+        b.addEventListener("click", function(){ numberEl.value = k; load(); });
+        box.appendChild(b);
+      });
+      box.hidden = false;
+    }
+  } catch (e) {}
   try {
     var pref = sessionStorage.getItem("ukci_changes_number");
     if (pref) { numberEl.value = pref; sessionStorage.removeItem("ukci_changes_number"); }
   } catch (e) {}
+  var qn = new URLSearchParams(location.search).get("number");
+  if (qn) { numberEl.value = qn; load(); }
+  else if (numberEl.value) { load(); }
 })();`
 
 export const COMPARE_TOOL_HTML = shell({
