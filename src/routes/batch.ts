@@ -125,6 +125,9 @@ export async function bulk(url: URL, ch: CompaniesHouse, now: Date, name?: strin
   const pf = portfolio(r.results);
   return json({
     ...(name ? { watchlist_name: name } : {}),
+    assessment_depth: "light",
+    assessment_note:
+      "Light triage (profile + insolvency). For full-evidence flags/filings/charges use POST|GET /v1/company/risk/bulk (max 10) or /tools/bulk-screen. Poll /v1/company/changes per company for monitoring.",
     total_companies: r.results.length,
     low_risk: pf.low,
     medium_risk: pf.medium,
@@ -140,11 +143,34 @@ export async function bulkCsv(url: URL, ch: CompaniesHouse, now: Date, filename:
   const p = parseOrError(url.searchParams.get("numbers"), 1);
   if ("error" in p) return p.error;
   const r = await screen(ch, p.list.valid, now);
-  const rows: unknown[][] = [["Company", "Number", "Status", "Score", "Risk", "Recommendation"]];
-  for (const s of r.results) rows.push([s.company_name, s.company_number, s.company_status, s.score ?? "", s.risk, s.recommendation]);
-  for (const n of r.not_found) rows.push(["", n, "not_found", "", "", ""]);
-  for (const e of r.errors) rows.push(["", e.company_number, "error", "", "", ""]);
-  for (const n of p.list.invalid) rows.push(["", n, "invalid_number", "", "", ""]);
+  const rows: unknown[][] = [
+    ["Company", "Number", "Status", "Concern", "Score", "Risk", "Recommendation", "Flags", "Suggested_action"],
+  ];
+  for (const s of r.results) {
+    const flags = (s.flags || []).slice(0, 8).join("; ");
+    const action =
+      s.risk === "High" || s.concern === "severe"
+        ? "escalate"
+        : s.risk === "Medium" || s.concern === "elevated" || s.concern === "high"
+          ? "review"
+          : s.risk === "Not assessed"
+            ? "escalate"
+            : "monitor";
+    rows.push([
+      s.company_name,
+      s.company_number,
+      s.company_status,
+      s.concern ?? "",
+      s.score ?? "",
+      s.risk,
+      s.recommendation,
+      flags,
+      action,
+    ]);
+  }
+  for (const n of r.not_found) rows.push(["", n, "not_found", "", "", "", "", "", "review"]);
+  for (const e of r.errors) rows.push(["", e.company_number, "error", "", "", "", "", "", "review"]);
+  for (const n of p.list.invalid) rows.push(["", n, "invalid_number", "", "", "", "", "", "note"]);
   const csv = rows.map((row) => row.map(csvCell).join(",")).join("\n");
   return new Response(csv, {
     headers: {

@@ -91,7 +91,8 @@ export const OPENAPI_SPEC = {
         summary: "Counterparty risk verdict",
         description:
           "One evidence-linked verdict for a UK company: register status, insolvency cases, strike-off and Gazette notices (from filing-history slugs), overdue filings, recent material changes (director churn, registered office and name changes), charges, plus explicit coverage of what was not checked. Uses 2-4 Companies House lookups.\n\n" +
-          "Optional `prior_concern` enables a **stateless** concern delta (`concern_delta`) so agents can detect risk movement without server-side history. This API does not store historical verdicts.",
+          "Optional `prior_concern` enables a **stateless** concern delta (`concern_delta` with `direction` + `why`) so agents can detect risk movement without server-side history. " +
+          "`include_changes=1` (optional `since`) attaches up to 10 `material_changes` from the **same** upstream load (no extra CH calls). Always returns `snapshot` for the next poll. This API does not store historical verdicts.",
         parameters: [
           numberParam,
           {
@@ -103,7 +104,21 @@ export const OPENAPI_SPEC = {
               enum: ["low", "elevated", "high", "severe", "not_trading", "not_assessed"],
             },
             description:
-              "Client-supplied previous concern. When set, response includes `concern_delta: { prior, current, changed }`. Not persisted.",
+              "Client-supplied previous concern. When set, response includes `concern_delta: { prior, current, changed, direction, why }`. Not persisted.",
+          },
+          {
+            name: "include_changes",
+            in: "query",
+            required: false,
+            schema: { type: "string", enum: ["1", "true", "yes"] },
+            description: "When set, attach `material_changes` + `changes_summary` from the same CH load (cap 10).",
+          },
+          {
+            name: "since",
+            in: "query",
+            required: false,
+            schema: { type: "string", format: "date" },
+            description: "ISO date for include_changes window (default last 90 days; max 730). Ignored unless include_changes is set (or passed alone — still enables attach).",
           },
         ],
         responses: { "200": ok("Counterparty risk verdict", { $ref: "#/components/schemas/RiskVerdict" }), ...companyErrors },
@@ -231,7 +246,7 @@ export const OPENAPI_SPEC = {
         operationId: "getCompanyChanges",
         summary: "Material changes since a date",
         description:
-          "Ranked digest of material register and filing changes since `since` (ISO date). Defaults to the last 90 days if omitted. Max lookback 730 days. Includes insolvency/administration/receivership steps, Gazette/strike-off activity, director and address changes, name/control changes, new charges, and overdue filing signals from the profile. Each change includes `why_material`. Responses carry `digest_etag` / `ETag` — send `If-None-Match` on re-poll for HTTP 304 when unchanged. Coverage reports `filings_window_truncated` when the newest ~100 filings page may omit older events. No webhooks.",
+          "Ranked digest of material register and filing changes since `since` (ISO date). Defaults to the last 90 days if omitted. Max lookback 730 days. Includes insolvency/liquidation/administration/receivership, Gazette/strike-off, director and address changes, name/control changes, new charges, and overdue filing signals. Each change includes `category`, `why_material`, and `recommended_follow_up` (escalate|review|monitor|note). Responses carry `digest_etag` / `ETag` — send `If-None-Match` on re-poll for HTTP 304 when unchanged. Coverage reports `filings_window_truncated` when the newest ~100 filings page may omit older events. No webhooks.",
         parameters: [
           numberParam,
           {
@@ -614,6 +629,16 @@ export const OPENAPI_SPEC = {
           positives: { type: "array", items: { type: "string" } },
           coverage: { type: "object" },
           sources: { type: "object" },
+          snapshot: {
+            type: "object",
+            description: "Echo current concern for the next prior_concern poll (not stored server-side).",
+            properties: {
+              concern: { type: "string" },
+              action: { type: "string" },
+              generated_at: { type: "string", format: "date-time" },
+              note: { type: "string" },
+            },
+          },
           concern_delta: {
             type: "object",
             description: "Present when prior_concern was supplied. Stateless client baseline compare only.",
@@ -621,9 +646,17 @@ export const OPENAPI_SPEC = {
               prior: { type: "string" },
               current: { type: "string" },
               changed: { type: "boolean" },
+              direction: { type: "string", enum: ["worsened", "improved", "unchanged", "incomparable"] },
+              why: { type: "array", items: { type: "string" } },
               note: { type: "string" },
             },
           },
+          material_changes: {
+            type: "array",
+            description: "Present when include_changes/since requested. Cap 10 from same CH load.",
+            items: { type: "object" },
+          },
+          changes_summary: { type: "object" },
           disclaimer: { type: "string" },
         },
       },
@@ -651,7 +684,15 @@ export const OPENAPI_SPEC = {
                 title: { type: "string" },
                 detail: { type: "string" },
                 observed_on: { type: ["string", "null"], format: "date" },
+                category: {
+                  type: "string",
+                  enum: ["insolvency", "strike_off", "directors", "status", "charges", "compliance", "identity", "other"],
+                },
                 why_material: { type: "string" },
+                recommended_follow_up: {
+                  type: "string",
+                  enum: ["escalate", "review", "monitor", "note"],
+                },
                 evidence: { type: "array", items: { type: "object" } },
               },
             },

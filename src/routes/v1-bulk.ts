@@ -3,6 +3,7 @@
 // Names resolve via /search (best single hit); ambiguous names are returned, not guessed.
 
 import type { CompaniesHouse } from "../lib/companies-house";
+import { CONCERN_RANK } from "../lib/concern";
 import { csvCell, errorJson, json } from "../lib/http";
 import { failureResponse, HttpError, mapLimit } from "../lib/load";
 import { normaliseCompanyNumber, parseNumberList } from "../lib/numbers";
@@ -14,15 +15,6 @@ import { buildXlsx } from "../lib/xlsx-zip";
 export const V1_BULK_LIMIT = 10;
 export const V1_BULK_NAME_LIMIT = 5;
 const CONCURRENCY = 2;
-
-const CONCERN_RANK: Record<string, number> = {
-  severe: 6,
-  high: 5,
-  elevated: 4,
-  not_trading: 3,
-  not_assessed: 2,
-  low: 1,
-};
 
 export type BulkFormat = "json" | "csv" | "xlsx";
 

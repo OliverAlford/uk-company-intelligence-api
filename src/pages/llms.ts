@@ -32,9 +32,17 @@ GET /v1/company/changes?number=00445790&since=2025-01-01
 - summary.total and summary.by_severity
 - No webhooks; poll for monitoring (max lookback 730 days; default since = last 90 days)
 
-GET /v1/company/risk?number=…&prior_concern=… — optional **stateless** concern_delta { prior, current, changed }
-- Agents store the previous concern themselves; this API does not keep historical verdicts
+GET /v1/company/risk?number=…&prior_concern=…&include_changes=1&since=…
+- Always returns snapshot { concern, action, generated_at } for the next poll
+- Optional prior_concern → concern_delta { prior, current, changed, direction, why[] } (stateless; no server history)
+- Optional include_changes=1 (or since=) attaches material_changes (cap 10) + changes_summary from the **same** CH load
 - Invalid prior_concern → 400 invalid_prior_concern
+
+GET /v1/company/changes — each event: category, severity, why_material, recommended_follow_up, evidence
+- Categories: insolvency | strike_off | directors | status | charges | compliance | identity | other
+- Follow-ups: escalate | review | monitor | note
+- Includes register_status_liquidation / dissolved when applicable
+- summary.by_severity + by_follow_up + by_category; digest_etag + If-None-Match → 304
 
 POST|GET /v1/company/risk/bulk — **authoritative product bulk** (max **10** numbers; optional names max 5)
 - Same concern/action/flags as /v1/company/risk (filings + charges loaded)
@@ -43,9 +51,13 @@ POST|GET /v1/company/risk/bulk — **authoritative product bulk** (max **10** nu
 - UI (noindex): /tools/bulk-screen — Upload CSV, Upload Excel (.xlsx column A), paste numbers, Run bulk check; Download CSV/XLSX
 - Product tools hub: /tools — also /tools/changes, /tools/compare, /tools/watchlist, /tools/report, /tools/agents
 - Homepage Features + Explain-this-result (deterministic, not a chatbot)
-- Legacy GET /bulk, /compare, /watchlist: max 20 light triage (prefer v1 bulk for evidence); watchlist is request-scoped (not stored), concurrency 4
+- Legacy GET /bulk, /compare, /watchlist: max 20 **light** triage (assessment_depth=light); prefer v1 bulk for evidence; watchlist request-scoped (not stored), concurrency 4
+- Watchlist CSV includes Concern, Flags, Suggested_action; UI shows portfolio_insights + Changes links
 
-Multi-company monitoring recipe (no webhooks): for each number, GET /v1/company/changes?number=… with If-None-Match: <digest_etag>; 304 means unchanged. Cap fan-out to stay under client rate limits (90/min default).
+Weekly retention recipe (no accounts):
+1. risk → store snapshot.concern
+2. later: risk?prior_concern=<stored>&include_changes=1 → concern_delta.direction + material_changes
+3. or poll changes with If-None-Match; 304 = unchanged. Cap fan-out under 90/min default.
 
 GET /search?q=Tesco — resolve a name to a company number first (MCP: uk_company_search).
 - UI: /tools/search — name → pick number → risk check

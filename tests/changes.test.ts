@@ -25,7 +25,11 @@ describe("GET /v1/company/changes", () => {
     expect(body.summary.total).toBeGreaterThan(0);
     const codes = body.changes.map((c: any) => c.code);
     expect(codes).toContain("insolvency_step");
+    expect(codes).toContain("register_status_liquidation");
     expect(body.changes[0].severity).toBe("critical");
+    expect(body.changes[0].category).toBeTruthy();
+    expect(body.changes[0].recommended_follow_up).toBe("escalate");
+    expect(body.summary.by_follow_up.escalate).toBeGreaterThan(0);
   });
 
   it("defaults since to ~90 days when omitted", async () => {
