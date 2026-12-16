@@ -6,6 +6,7 @@ Callers can notice:
 
 | Addition | Why |
 |---|---|
+| `/tools/changes` explains itself before a company is chosen: purpose, three steps, illustrative example table, period presets, example and recent companies, plain-language result line and honest zero-change message; no prefilled company | Understandable on first visit; the tool no longer loads Global Airlines by default |
 | `/company/:number` is now a clean printable assessment (summary, findings with evidence and sources, 12-month timeline, coverage, verification links, print stylesheet and Print button); score line removed | Shareable, print-ready company assessment for onboarding files |
 | Bulk, compare and watchlist tools show a concern distribution bar with counts and a click-to-filter legend (text first, colour second); button typography fixed | See portfolio risk at a glance |
 | Mobile pass on homepage and tools: single-line scrollable nav, no horizontal overflow at 390px, 44px tap targets, larger small text, shorter hero, compact summary grid | Less scrolling and easier tapping; measured page height down about 9% in the demo result |
