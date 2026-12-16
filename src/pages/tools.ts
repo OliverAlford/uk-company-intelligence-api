@@ -50,6 +50,16 @@ th{font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--mute
 .feature-grid strong{display:block;color:var(--brand2);margin-bottom:4px}
 footer{padding:24px 0 40px;color:var(--muted);font-size:13px;border-top:1px solid var(--line)}
 pre{background:#0f172a;color:#e2e8f0;border-radius:10px;padding:14px;overflow:auto;font-size:13px}
+
+@media(max-width:700px){
+header .wrap{height:auto;padding-top:10px;padding-bottom:0;flex-direction:column;align-items:flex-start;gap:0}
+.logo{white-space:nowrap}
+nav.tools{display:flex;width:100%;overflow-x:auto;white-space:nowrap}
+nav.tools a{margin:0 18px 0 0;padding:0;min-height:44px;display:inline-flex;align-items:center;font-size:15px}
+.wrap{padding:0 16px}main{padding:20px 0 40px}h1{font-size:24px}
+button,.btn{min-height:44px;padding:12px 16px}.row>button,.row>.btn{flex:1 1 auto;text-align:center}
+.note,.muted{font-size:14px}th,td{font-size:14px}
+}
 </style>
 </head>
 <body>

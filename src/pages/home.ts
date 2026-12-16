@@ -119,7 +119,7 @@ form.try button:disabled{opacity:.6;cursor:wait}
 .tl .what{font-weight:600}.tl .why{font-size:14px;color:var(--muted)}
 .cov-details{margin:14px 0}.cov-details summary{cursor:pointer;font-weight:600;padding:8px 0}
 #s-coverage{font-size:14px;font-weight:400}
-@media(max-width:820px){.sum-grid{grid-template-columns:repeat(2,1fr)}}@media(max-width:480px){.sum-grid{grid-template-columns:1fr}}
+@media(max-width:820px){.sum-grid{grid-template-columns:repeat(2,1fr)}}
 .flag{border:1px solid var(--line);border-left-width:5px;border-radius:10px;padding:10px 14px;margin:8px 0;background:#fff}
 .flag .t{font-weight:600;margin-bottom:4px}.flag .fr{display:grid;grid-template-columns:110px 1fr;gap:8px;font-size:14px;margin:4px 0;color:var(--ink)}.flag .fl{font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.03em;color:var(--muted);padding-top:2px}.flag .evl{margin:0;padding-left:16px;font-size:13px;color:var(--muted)}.flag .srcs a{display:inline-block;margin:0 12px 4px 0}@media(max-width:480px){.flag .fr{grid-template-columns:1fr;gap:2px}}
 .s-critical{border-left-color:var(--crit)}.s-high{border-left-color:var(--high)}.s-medium{border-left-color:var(--med)}.s-info{border-left-color:#94a3b8}
@@ -154,6 +154,28 @@ footer{border-top:1px solid var(--line);background:#fff;padding:28px 0;color:var
 .ex:hover{border-color:var(--brand)}.ex .who{font-weight:700;margin:8px 0 4px}.ex .ev{font-size:13px;color:var(--muted);margin-top:8px}
 .ex .act{font-size:13px;font-weight:600;margin-top:6px;color:var(--brand2)}
 .who-for{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}.who-for span{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);padding:8px 12px;border-radius:10px;font-size:14px}
+@media(max-width:700px){
+header.nav{position:static}
+header.nav .wrap{height:auto;flex-direction:column;align-items:flex-start;padding-top:10px;padding-bottom:0}
+.logo{white-space:nowrap}
+nav[aria-label="Primary"]{display:flex;width:100%;overflow-x:auto;white-space:nowrap;-webkit-overflow-scrolling:touch}
+nav[aria-label="Primary"] a{margin:0 18px 0 0;padding:0;min-height:44px;display:inline-flex;align-items:center;font-size:15px}
+.wrap{padding:0 16px}
+.hero{padding:30px 0 26px}.hero h1{font-size:28px;margin-bottom:12px}.hero p.lead{font-size:16px;margin-bottom:18px}
+.who-for,.chips{display:none}
+.btn{min-height:44px;line-height:20px;margin-bottom:8px}
+section{padding:30px 0}section h2{font-size:24px}
+.card{padding:16px}
+.examples{gap:10px}.ex{padding:12px}.ex .ev{display:none}
+form.try button{width:100%;min-height:48px}form.try input{min-height:48px}
+.samples button,.explain-prompts button,.recent button{min-height:44px;padding:10px 14px}
+.meta{font-size:14px}.flag .evl{font-size:14px}.pill{font-size:12px}
+.sum-grid{grid-template-columns:1fr 1fr}.sum-grid>div:nth-child(4),.sum-grid .wide{grid-column:1/-1}
+.sum-head h3{font-size:20px}.headline{font-size:17px}
+.links a{display:inline-block;padding:12px 0;margin-right:16px}
+.flag .srcs a{display:inline-flex;align-items:center;min-height:44px}
+.logo{display:inline-block;line-height:44px}
+}
 </style>
 </head>
 <body>

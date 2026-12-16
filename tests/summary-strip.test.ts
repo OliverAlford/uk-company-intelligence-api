@@ -261,3 +261,19 @@ describe("browser-side history (no accounts, no server state)", () => {
     expect(api.hload()["00445790"].h.length).toBe(10);
   });
 });
+
+describe("mobile usability rules (static)", () => {
+  it("home: single-line scrollable nav, 44px targets, no sticky header on small screens", () => {
+    const mq = HOME_HTML.match(/@media\(max-width:700px\)\{[\s\S]*?\n\}\n/)?.[0] ?? "";
+    expect(mq).toContain("overflow-x:auto");
+    expect(mq).toContain("header.nav{position:static}");
+    expect(mq).toContain("min-height:44px");
+    expect(mq).toContain(".ex .ev{display:none}");
+    expect(mq).toContain("form.try button{width:100%");
+  });
+
+  it("tools pages share the compact scrollable nav and 44px buttons", () => {
+    expect(COMPARE_TOOL_HTML).toMatch(/nav\.tools\{display:flex;width:100%;overflow-x:auto/);
+    expect(COMPARE_TOOL_HTML).toContain("button,.btn{min-height:44px");
+  });
+});
