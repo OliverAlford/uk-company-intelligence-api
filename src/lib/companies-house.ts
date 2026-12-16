@@ -9,6 +9,7 @@
 
 import { assertCompanyNumber } from "./numbers";
 import { recordUpstreamError } from "./metrics";
+import { circuitState, noteUpstreamSuccess } from "./upstream-guard";
 
 export const CH_BASE = "https://api.company-information.service.gov.uk";
 export const CH_PUBLIC = "https://find-and-update.company-information.service.gov.uk";
@@ -77,6 +78,8 @@ export const TTL = {
 export class CompaniesHouse {
   calls = 0;
   cacheHits = 0;
+  /** True if this request hit the Worker subrequest budget (pathname-only metric). */
+  budgetExceeded = false;
   private memo = new Map<string, Promise<ChResult>>();
 
   constructor(private env: { CH_API_KEY?: string }, private ctx?: { waitUntil(p: Promise<unknown>): void }) {}
@@ -97,6 +100,12 @@ export class CompaniesHouse {
   private async load(path: string, ttl: number): Promise<ChResult> {
     if (!this.configured) return { ok: false, status: 503, kind: "not_configured" };
 
+    const circ = circuitState();
+    if (circ.open) {
+      // Do not re-note failures while open — avoids extending cooldown under traffic.
+      return { ok: false, status: 503, kind: "upstream_error", retryAfter: circ.retry_after_seconds };
+    }
+
     const mem = memGet(path);
     if (mem) {
       this.cacheHits++;
@@ -116,7 +125,10 @@ export class CompaniesHouse {
         : { ok: false, status: 404, kind: "not_found" };
     }
 
-    if (this.calls >= SUBREQUEST_BUDGET) return { ok: false, status: 503, kind: "budget_exceeded" };
+    if (this.calls >= SUBREQUEST_BUDGET) {
+      this.budgetExceeded = true;
+      return { ok: false, status: 503, kind: "budget_exceeded" };
+    }
     this.calls++;
 
     let res: Response;
@@ -146,6 +158,7 @@ export class CompaniesHouse {
         return { ok: false, status: 502, kind: "upstream_error" };
       }
       this.store(path, cacheKey, 200, body, ttl);
+      noteUpstreamSuccess();
       return { ok: true, status: 200, data, cached: false };
     }
     if (res.status === 404) {

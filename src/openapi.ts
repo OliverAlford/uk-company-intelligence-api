@@ -84,13 +84,31 @@ export const OPENAPI_SPEC = {
     { name: "Meta", description: "Documentation and discovery." },
   ],
   paths: {
-    "/v1/company/risk": companyOp(
-      "getCompanyRisk",
-      "Verdict",
-      "Counterparty risk verdict",
-      "One evidence-linked verdict for a UK company: register status, insolvency cases, strike-off and Gazette notices (from filing-history slugs), overdue filings, recent material changes (director churn, registered office and name changes), charges, plus explicit coverage of what was not checked. Uses 2-4 Companies House lookups.",
-      { $ref: "#/components/schemas/RiskVerdict" }
-    ),
+    "/v1/company/risk": {
+      get: {
+        tags: ["Verdict"],
+        operationId: "getCompanyRisk",
+        summary: "Counterparty risk verdict",
+        description:
+          "One evidence-linked verdict for a UK company: register status, insolvency cases, strike-off and Gazette notices (from filing-history slugs), overdue filings, recent material changes (director churn, registered office and name changes), charges, plus explicit coverage of what was not checked. Uses 2-4 Companies House lookups.\n\n" +
+          "Optional `prior_concern` enables a **stateless** concern delta (`concern_delta`) so agents can detect risk movement without server-side history. This API does not store historical verdicts.",
+        parameters: [
+          numberParam,
+          {
+            name: "prior_concern",
+            in: "query",
+            required: false,
+            schema: {
+              type: "string",
+              enum: ["low", "elevated", "high", "severe", "not_trading", "not_assessed"],
+            },
+            description:
+              "Client-supplied previous concern. When set, response includes `concern_delta: { prior, current, changed }`. Not persisted.",
+          },
+        ],
+        responses: { "200": ok("Counterparty risk verdict", { $ref: "#/components/schemas/RiskVerdict" }), ...companyErrors },
+      },
+    },
     "/v1/company/risk/bulk": {
       get: {
         tags: ["Portfolio", "Verdict"],
@@ -271,10 +289,19 @@ export const OPENAPI_SPEC = {
     "/timeline": companyOp("getCompanyTimeline", "Company", "Company timeline", "Incorporation, PSC notifications, director appointments and recent filings, newest first."),
     "/compare": batchOp("compareCompanies", "Compare companies", "Side-by-side assessment for 2-20 companies.", { $ref: "#/components/schemas/Compare" }),
     "/bulk": batchOp("bulkScreenCompanies", "Bulk screening", "Screens up to 20 companies. Not-active companies are listed first and not scored.", { $ref: "#/components/schemas/Bulk" }),
-    "/watchlist": batchOp("getWatchlist", "Screen a watchlist", "Same as /bulk with a watchlist name. Nothing is stored server-side.", { $ref: "#/components/schemas/Bulk" }),
+    "/watchlist": batchOp(
+      "getWatchlist",
+      "Screen a watchlist",
+      "Request-scoped named shortlist (nothing stored server-side). Max **20** unique numbers; concurrency 4. Lighter triage than `/v1/company/risk/bulk` (max 10 full evidence). Over 20 → 400 `too_many_numbers`. Prefer v1 bulk for evidence-linked gates; poll `/v1/company/changes` per company for monitoring.",
+      { $ref: "#/components/schemas/Bulk" }
+    ),
     "/bulk-csv": batchOp("bulkScreenCsv", "Bulk screening as CSV", "CSV version of /bulk.", { type: "string" }, "text/csv"),
-    "/watchlist-csv": batchOp("watchlistCsv", "Watchlist as CSV", "CSV version of /watchlist.", { type: "string" }, "text/csv"),
-    "/watchlist-report": batchOp("watchlistReport", "Watchlist links", "Validated numbers with links to the watchlist JSON and CSV. Makes no upstream lookups."),
+    "/watchlist-csv": batchOp("watchlistCsv", "Watchlist as CSV", "CSV version of /watchlist (max 20; not stored).", { type: "string" }, "text/csv"),
+    "/watchlist-report": batchOp(
+      "watchlistReport",
+      "Watchlist links",
+      "Validated numbers with links to the watchlist JSON and CSV. Makes no upstream lookups. Max 20; not a durable portfolio store."
+    ),
     "/search": {
       get: {
         tags: ["Search"],
@@ -587,6 +614,16 @@ export const OPENAPI_SPEC = {
           positives: { type: "array", items: { type: "string" } },
           coverage: { type: "object" },
           sources: { type: "object" },
+          concern_delta: {
+            type: "object",
+            description: "Present when prior_concern was supplied. Stateless client baseline compare only.",
+            properties: {
+              prior: { type: "string" },
+              current: { type: "string" },
+              changed: { type: "boolean" },
+              note: { type: "string" },
+            },
+          },
           disclaimer: { type: "string" },
         },
       },

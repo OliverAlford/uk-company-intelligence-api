@@ -7,6 +7,7 @@ import { CORS_HEADERS, errorJson, json, withStandardHeaders } from "./lib/http";
 import { HttpError } from "./lib/load";
 import { getLastUpstreamError, metricsSnapshot, recordLatency, recordRoute, recordUpstreamBudget } from "./lib/metrics";
 import { checkClientRateLimit, RATE_LIMIT_DOCS, withRateLimitHeaders } from "./lib/rate-limit";
+import { circuitState, isDegraded } from "./lib/upstream-guard";
 import { normaliseCompanyNumber } from "./lib/numbers";
 import {
   absoluteSitemap,
@@ -227,11 +228,18 @@ function statusPayload(env?: Env) {
       monitoring: "poll_/v1/company/changes_no_webhooks",
       monitoring_alerts: "github_actions_production_probes_workflow",
       hosted_mcp: "stdio_scaffold_plus_glama_listing_only",
+      hosted_mcp_note:
+        "stdio MCP + Glama listing only. Hosted SSE/streamable-HTTP deferred — see engineering/HOSTED_MCP_FEASIBILITY.md.",
+      webhooks: "not_offered_poll_changes",
+      webhooks_note: "Poll /v1/company/changes with If-None-Match. See engineering/WEBHOOK_FEASIBILITY.md.",
+      latency_header: "X-UKCI-Latency-Ms",
     },
     companies_house: {
       key_configured: Boolean(env?.CH_API_KEY && env.CH_API_KEY.length > 0),
       last_upstream_error: getLastUpstreamError(),
-      note: "last_upstream_error is per-isolate memory only (no company numbers). Scheduled GitHub Actions probes alert on tip failures.",
+      circuit: circuitState(),
+      degraded: isDegraded(getLastUpstreamError()),
+      note: "last_upstream_error and circuit are per-isolate memory only (no company numbers). Scheduled GitHub Actions probes alert on tip failures. degraded=true when breaker open or recent upstream error.",
     },
     measurement: {
       wa_beacon_configured: env ? waTokenConfigured(env.CF_WEB_ANALYTICS_TOKEN) : false,
@@ -422,7 +430,7 @@ async function route(request: Request, env: Env, ctx?: ExecutionContext): Promis
     }
   } finally {
     // Pathname-only upstream budget (T030); never includes company numbers.
-    recordUpstreamBudget(pathname, ch.calls, ch.cacheHits);
+    recordUpstreamBudget(pathname, ch.calls, ch.cacheHits, ch.budgetExceeded);
   }
   return res;
 }
@@ -442,8 +450,10 @@ export default {
     if (rate && !rate.ok) {
       const ct = rate.response.headers.get("Content-Type") || "";
       const htmlCsp = ct.includes("text/html") ? htmlCspWithOptionalWa(env) : undefined;
-      recordLatency(pathname, Date.now() - started);
-      return withStandardHeaders(rate.response, { htmlCsp });
+      const ms = Date.now() - started;
+      recordLatency(pathname, ms);
+      const blocked = withLatencyHeader(rate.response, ms);
+      return withStandardHeaders(blocked, { htmlCsp });
     }
 
     let res: Response;
@@ -457,9 +467,17 @@ export default {
       }
     }
     res = withRateLimitHeaders(res, rate);
-    recordLatency(pathname, Date.now() - started);
+    const ms = Date.now() - started;
+    recordLatency(pathname, ms);
+    res = withLatencyHeader(res, ms);
     const ct = res.headers.get("Content-Type") || "";
     const htmlCsp = ct.includes("text/html") ? htmlCspWithOptionalWa(env) : undefined;
     return withStandardHeaders(res, { htmlCsp });
   },
 };
+
+function withLatencyHeader(res: Response, ms: number): Response {
+  const headers = new Headers(res.headers);
+  headers.set("X-UKCI-Latency-Ms", String(Math.max(0, Math.min(Math.round(ms), 120_000))));
+  return new Response(res.body, { status: res.status, statusText: res.statusText, headers });
+}

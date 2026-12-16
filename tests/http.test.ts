@@ -3,11 +3,18 @@ import { call, getJson, installMockFetch, reset, upstream } from "./mock-ch";
 import { OPENAPI_SPEC } from "../src/openapi";
 import { BULK_RISK_ROUTES, COMPANY_ROUTES, LIST_ROUTES, STATIC_ROUTES } from "../src/index";
 import { APP_JS } from "../src/pages/app-js";
+import { resetUpstreamGuardForTests } from "../src/lib/upstream-guard";
+import { resetMetricsForTests } from "../src/lib/metrics";
 
 beforeAll(() => {
   installMockFetch();
 });
-beforeEach(() => reset());
+
+beforeEach(() => {
+  reset();
+  resetMetricsForTests();
+  resetUpstreamGuardForTests();
+});
 
 describe("input validation and path injection", () => {
   it("invalid number is 400 and makes no upstream call", async () => {

@@ -1,9 +1,15 @@
 // T075 — load/chaos under CH 429: never empty success; Retry-After preserved.
 import { beforeAll, beforeEach, describe, expect, it } from "vitest";
 import { call, getJson, installMockFetch, reset, upstream } from "./mock-ch";
+import { resetUpstreamGuardForTests } from "../src/lib/upstream-guard";
+import { resetMetricsForTests } from "../src/lib/metrics";
 
 beforeAll(() => installMockFetch());
-beforeEach(() => reset());
+beforeEach(() => {
+  reset();
+  resetMetricsForTests();
+  resetUpstreamGuardForTests();
+});
 
 describe("CH 429 chaos / load simulation", () => {
   it("repeated risk calls under global 429 stay 429 with Retry-After", async () => {

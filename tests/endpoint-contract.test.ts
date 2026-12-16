@@ -2,13 +2,19 @@
 // plus liquidation / dissolution / missing-data invariants.
 import { beforeAll, beforeEach, describe, expect, it } from "vitest";
 import { call, getJson, installMockFetch, reset } from "./mock-ch";
+import { resetUpstreamGuardForTests } from "../src/lib/upstream-guard";
+import { resetMetricsForTests } from "../src/lib/metrics";
 
 const TESCO = "00445790";
 const LIQ = "13508008";
 const DISSOLVED = "06481087";
 
 beforeAll(() => installMockFetch());
-beforeEach(() => reset());
+beforeEach(() => {
+  reset();
+  resetMetricsForTests();
+  resetUpstreamGuardForTests();
+});
 
 describe("endpoint contract matrix", () => {
   it("search → risk chain resolves Tesco", async () => {
@@ -89,5 +95,19 @@ describe("endpoint contract matrix", () => {
     const { res, body } = await getJson(`/v1/company/risk/bulk?numbers=${LIQ}`);
     expect(res.status).toBe(200);
     expect(body.results[0].verdict.concern).toBe("severe");
+  });
+
+  it("prior_concern returns concern_delta without storing history", async () => {
+    const { res, body } = await getJson(`/v1/company/risk?number=${LIQ}&prior_concern=low`);
+    expect(res.status).toBe(200);
+    expect(body.concern_delta).toEqual({
+      prior: "low",
+      current: "severe",
+      changed: true,
+      note: "Client-supplied baseline only — this API does not store historical verdicts.",
+    });
+    const bad = await getJson(`/v1/company/risk?number=${LIQ}&prior_concern=banana`);
+    expect(bad.res.status).toBe(400);
+    expect(bad.body.code).toBe("invalid_prior_concern");
   });
 });

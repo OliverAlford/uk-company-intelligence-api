@@ -32,6 +32,10 @@ GET /v1/company/changes?number=00445790&since=2025-01-01
 - summary.total and summary.by_severity
 - No webhooks; poll for monitoring (max lookback 730 days; default since = last 90 days)
 
+GET /v1/company/risk?number=…&prior_concern=… — optional **stateless** concern_delta { prior, current, changed }
+- Agents store the previous concern themselves; this API does not keep historical verdicts
+- Invalid prior_concern → 400 invalid_prior_concern
+
 POST|GET /v1/company/risk/bulk — **authoritative product bulk** (max **10** numbers; optional names max 5)
 - Same concern/action/flags as /v1/company/risk (filings + charges loaded)
 - JSON body { numbers, names?, csv?, format? }, text/csv, or multipart including .xlsx (column A)
@@ -39,7 +43,9 @@ POST|GET /v1/company/risk/bulk — **authoritative product bulk** (max **10** nu
 - UI (noindex): /tools/bulk-screen — Upload CSV, Upload Excel (.xlsx column A), paste numbers, Run bulk check; Download CSV/XLSX
 - Product tools hub: /tools — also /tools/changes, /tools/compare, /tools/watchlist, /tools/report, /tools/agents
 - Homepage Features + Explain-this-result (deterministic, not a chatbot)
-- Legacy GET /bulk, /compare, /watchlist: max 20 light triage (prefer v1 bulk for evidence)
+- Legacy GET /bulk, /compare, /watchlist: max 20 light triage (prefer v1 bulk for evidence); watchlist is request-scoped (not stored), concurrency 4
+
+Multi-company monitoring recipe (no webhooks): for each number, GET /v1/company/changes?number=… with If-None-Match: <digest_etag>; 304 means unchanged. Cap fan-out to stay under client rate limits (90/min default).
 
 GET /search?q=Tesco — resolve a name to a company number first (MCP: uk_company_search).
 - UI: /tools/search — name → pick number → risk check
@@ -51,9 +57,10 @@ GET /search?q=Tesco — resolve a name to a company number first (MCP: uk_compan
 - Upstream problems return an error status (429 with Retry-After from Companies House when present, 502, 504), never empty data.
 - Client abuse protection: per-isolate sliding window — **90/min** default API routes, **20/min** bulk/compare/watchlist (X-UKCI-Client-RateLimit: enforced). Static/docs/status use not_applied. 429 client_rate_limited includes Retry-After. Not billing quotas (commercial.quotas_enforced remains false). Documented in OpenAPI info, README, MCP README, /status.reliability.client_rate_limit_limits.
 - /v1/company/changes: why_material on each event; digest_etag + If-None-Match → 304 for poll efficiency; coverage includes filings_window_truncated + poll_hint; profile overdue signals are current register state; administration/receivership detected.
-- /status.companies_house.last_upstream_error is per-isolate (no company numbers). Production probes workflow alerts on tip failure.
-- Hosted MCP: stdio scaffold + Glama listing only — no managed hosted MCP runtime in this repo.
-- Webhooks: not offered; poll /v1/company/changes.
+- /status.companies_house: last_upstream_error, circuit, degraded (per-isolate; no company numbers). Production probes workflow alerts on tip failure.
+- Response header X-UKCI-Latency-Ms on API responses (wall time for this request).
+- Hosted MCP: stdio scaffold + Glama listing only — see engineering/HOSTED_MCP_FEASIBILITY.md.
+- Webhooks: not offered; poll /v1/company/changes — see engineering/WEBHOOK_FEASIBILITY.md.
 - The same assessment is used by every endpoint (/health, /decision, /report, /compare, /bulk, /watchlist, /v1/company/risk).
 
 ## Not covered

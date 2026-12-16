@@ -1,39 +1,35 @@
-# Nightly probe schedule
+# Production probes schedule
 
-**Department:** QA · **Date:** 4 December 2026 (Europe/London)  
-**Preferred live base:** `https://api.ukcompanyintelligence.com`
+**Department:** QA · **Updated:** 16 December 2026 (Europe/London)  
+**Preferred live bases:** `https://api.ukcompanyintelligence.com` and apex `https://ukcompanyintelligence.com`
 
 ## Command
 
 ```bash
-# Brand API custom domain (preferred)
 npm run probes -- --base https://api.ukcompanyintelligence.com --strict
-
-# Preview fallback
-npm run probes -- --base https://company-api.ukcompanyintel.workers.dev --strict
+npm run probes -- --base https://ukcompanyintelligence.com --strict
 ```
 
 ## When
 
-- **Pre-deploy / undeployed routes on tip:** allow non-strict if routes 404 on stale prod  
-- **Post deploy of current tip to api.:** `--strict` required (no SKIP)  
-- **Cadence:** nightly once deploy path is stable
+- **GitHub Actions:** `.github/workflows/probes.yml`
+  - Cron every **6 hours** (`17 */6 * * *`)
+  - On push to `main`
+  - `workflow_dispatch`
+  - Failure step writes an alert summary (primary tip uptime signal)
+- **Post-deploy:** `--strict` required (no SKIP)
+- **Pre-deploy / stale tip:** non-strict may SKIP undeployed routes
 
-## Current prod note (4 Dec 2026)
+## What is asserted (high level)
 
-Live api. still serves OpenAPI **1.1.0** until Owner deploys PR #25 — expect `/metrics`, landers, `/changes` to fail strict probes until then. Risk path should still pass.
-
-### Non-strict run (Europe/London, same day)
-
-```text
-PASS  liquidation risk / severe / escalate / never Low
-PASS  tesco risk 200 / not severe / has score
-SKIP  changes, openapi-changes, llms-changes, sitemap, metrics, status (6)
-PASS  pricing still honest 404
-→ Core probes passed
-```
-
-CLI accepts `--base <url>` or a positional base URL (default `https://api.ukcompanyintelligence.com`).
+- Liquidation / Tesco risk invariants
+- Changes + why_material / truncation / poll_hint
+- OpenAPI + llms
+- `/metrics` shape + `/status` reliability (rate limits, companies_house, degraded/circuit when present)
+- Search + tools/search
+- Watchlist + v1 bulk smokes
+- Risk latency budget via `X-UKCI-Latency-Ms` (strict)
+- Honest `/pricing` 404
 
 ## Failures
 

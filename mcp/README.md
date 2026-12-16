@@ -62,7 +62,7 @@ Same as the repository root: [MIT](../LICENSE). Companies House data remains und
 
 - This repo ships a **stdio** server only (`node mcp/server.mjs`).
 - [Glama](https://glama.ai/mcp/servers/OliverAlford/uk-company-intelligence-api) lists/inspects the server; it is **not** a Cloudflare-hosted MCP runtime operated by UKCI.
-- A true hosted MCP (always-on URL, OAuth, multi-tenant) would need a separate Workers/Agents deployment and is deferred until agent demand justifies the OpEx.
+- A true hosted MCP (always-on URL, OAuth, multi-tenant) would need a separate Workers/Agents deployment and is deferred until agent demand justifies the OpEx. See `engineering/HOSTED_MCP_FEASIBILITY.md`.
 
 ## Webhooks (investigation)
 
