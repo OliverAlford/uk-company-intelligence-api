@@ -106,7 +106,8 @@ form.try button:disabled{opacity:.6;cursor:wait}
 .sum-grid dt{font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);margin:0 0 4px}
 .sum-grid dd{margin:0;font-size:16px;font-weight:600;overflow-wrap:anywhere}
 .sum-grid .wide{grid-column:1/-1}.sum-grid .wide dd{font-weight:400;font-size:14px}
-.meter{height:8px;border-radius:999px;background:var(--line);overflow:hidden;margin:6px 0}.meter span{display:block;height:100%;background:var(--ok)}.meter.partial span{background:var(--med)}
+.meter{display:flex;gap:3px;height:10px;margin:6px 0}.meter span{flex:1;border-radius:3px;background:var(--ok)}.meter span.off{background:var(--line)}.plain{margin:6px 0 0;font-size:16px;color:var(--ink)}
+.cov-details{margin:14px 0}.cov-details summary{cursor:pointer;font-weight:600;padding:8px 0}
 #s-coverage{font-size:14px;font-weight:400}
 @media(max-width:820px){.sum-grid{grid-template-columns:repeat(2,1fr)}}@media(max-width:480px){.sum-grid{grid-template-columns:1fr}}
 .flag{border:1px solid var(--line);border-left-width:5px;border-radius:10px;padding:10px 14px;margin:8px 0;background:#fff}
@@ -212,17 +213,17 @@ footer{border-top:1px solid var(--line);background:#fff;padding:28px 0;color:var
           <div><dt>Company status</dt><dd id="s-status"></dd></div>
           <div><dt>Concern level</dt><dd id="s-concern"></dd></div>
           <div><dt>Recommended action</dt><dd id="s-action"></dd></div>
-          <div><dt>Data coverage</dt><dd><div class="meter" id="s-meter" role="img"><span id="s-meter-fill"></span></div><span id="s-coverage"></span></dd></div>
+          <div><dt>Data coverage</dt><dd><div class="meter" id="s-meter" role="img"></div><span id="s-coverage"></span></dd></div>
           <div class="wide"><dt>Data freshness</dt><dd id="s-fresh"></dd></div>
         </dl>
-        <p class="meta" id="s-limits"></p>
       </section>
       <h4>Flags</h4>
       <div id="v-flags"></div>
+      <details class="cov-details"><summary>What was and was not checked</summary>
       <div class="cols">
         <div><h4>Checked</h4><ul class="clean" id="v-checked"></ul></div>
         <div><h4>Not checked or not covered</h4><ul class="clean" id="v-notchecked"></ul></div>
-      </div>
+      </div></details>
       <p class="links" id="v-links"></p>
       <div class="explain" id="explain" hidden>
         <h4>Explain this result</h4>

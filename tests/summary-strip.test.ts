@@ -37,6 +37,16 @@ describe("risk summary (additive)", () => {
     expect(typeof s.freshness.max_data_age_seconds).toBe("number");
   });
 
+  it("plain_verdict is coverage-aware and lists every check", async () => {
+    const t = (await getJson(`/v1/company/risk?number=${TESCO}`)).body.summary;
+    expect(t.plain_verdict).toBe("No register red flags found. Financial position not assessed.");
+    expect(t.coverage.checks.length).toBe(t.coverage.checks_total);
+    expect(t.coverage.checks.every((c: any) => c.status === "ran" && c.label)).toBe(true);
+    const l = (await getJson(`/v1/company/risk?number=${LIQ}`)).body.summary;
+    expect(l.plain_verdict).toMatch(/Financial position not assessed\.$/);
+    expect(l.plain_verdict).not.toMatch(/No register red flags/);
+  });
+
   it("keeps the legacy compliance block for existing integrations", async () => {
     const { body } = await getJson(`/v1/company/risk?number=${TESCO}`);
     expect(body.compliance).toMatchObject({ score: expect.anything(), risk: expect.any(String), recommendation: expect.any(String) });
@@ -99,5 +109,20 @@ describe("web UI no longer shows score tiles", () => {
     expect(html).toContain("Recommended action:");
     expect(html).toMatch(/register and filing checks ran/);
     expect(html).not.toMatch(/Score:/);
+  });
+});
+
+describe("plainVerdict wording", () => {
+  it("states partial coverage and never claims a pass for flagged companies", async () => {
+    const { plainVerdict } = await import("../src/lib/risk-verdict");
+    expect(plainVerdict({ concern: "low", headline: "x", reasons: [], run: 7, total: 8 })).toBe(
+      "No register red flags found in the 7 of 8 checks that ran. Financial position not assessed."
+    );
+    expect(plainVerdict({ concern: "high", headline: "x", reasons: ["Accounts overdue", "Late filing"], run: 8, total: 8 })).toBe(
+      "Register red flags found: Accounts overdue; Late filing. Financial position not assessed."
+    );
+    expect(plainVerdict({ concern: "not_trading", headline: "Dissolved company", reasons: [], run: 8, total: 8 })).toBe(
+      "Dissolved company. Financial position not assessed."
+    );
   });
 });

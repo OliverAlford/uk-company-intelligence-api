@@ -6,6 +6,7 @@ Callers can notice:
 
 | Addition | Why |
 |---|---|
+| `summary.plain_verdict` and `summary.coverage.checks[]`; homepage shows coverage-aware wording and a segmented coverage bar (one segment per check) | Say what was found and what was not assessed, e.g. "No register red flags found. Financial position not assessed." |
 | `summary` object on `/v1/company/risk` (company, status, concern, action, coverage, freshness); `action` on `/compare` and `/bulk` rows; `compliance` marked deprecated in OpenAPI (still returned) | Unified at-a-glance view without breaking integrations |
 | Homepage demo, `/company/:n`, compare and watchlist UIs no longer show the legacy compliance score, risk or recommendation tiles | Score was a ratio of register checks passed and read as a credit-style score; replaced by concern, action, coverage and freshness |
 | Glama listing backlink + score badge in README / `mcp/README.md` | awesome-mcp CONTRIBUTING backlink; Glama listing approved |

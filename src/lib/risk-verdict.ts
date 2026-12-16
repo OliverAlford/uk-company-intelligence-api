@@ -21,6 +21,7 @@ export interface RiskSummary {
   concern: Assessment["concern"];
   action: Assessment["action"];
   headline: string;
+  plain_verdict: string;
   coverage: {
     scope: "register_and_filing_signals";
     level: "complete" | "partial";
@@ -28,6 +29,7 @@ export interface RiskSummary {
     checks_total: number;
     not_checked: string[];
     not_assessed: string[];
+    checks: { id: string; label: string; status: "ran" | "not_run"; reason?: string }[];
     statement: string;
   };
   freshness: {
@@ -38,6 +40,39 @@ export interface RiskSummary {
   };
 }
 
+const CHECK_LABELS: Record<string, string> = {
+  register_status: "Register status",
+  strike_off_proposal: "Strike-off proposal",
+  overdue_accounts: "Overdue accounts",
+  overdue_confirmation_statement: "Overdue confirmation statement",
+  liquidation_history: "Liquidation history",
+  insolvency_cases: "Insolvency cases",
+  filing_history_last_100: "Filing history (last 100)",
+  filing_history: "Filing history (last 100)",
+  charges: "Charges",
+  officers_first_page: "Officers (first page)",
+  officers: "Officers (first page)",
+};
+const labelFor = (id: string) => CHECK_LABELS[id] ?? id.replace(/_/g, " ");
+
+export function plainVerdict(args: {
+  concern: Assessment["concern"];
+  headline: string;
+  reasons: string[];
+  run: number;
+  total: number;
+}): string {
+  const tail = "Financial position not assessed.";
+  if (args.concern === "low") {
+    return args.run === args.total
+      ? `No register red flags found. ${tail}`
+      : `No register red flags found in the ${args.run} of ${args.total} checks that ran. ${tail}`;
+  }
+  if (args.concern === "not_trading" || args.concern === "not_assessed") return `${args.headline}. ${tail}`;
+  const found = args.reasons.slice(0, 2).join("; ");
+  return `Register red flags found${found ? `: ${found}` : ""}. ${tail}`;
+}
+
 const NOT_ASSESSED = ["financial_statements", "director_psc_networks", "ccj_sanctions_adverse_media"];
 const CH_CACHE_MAX_AGE_SECONDS = 3600;
 
@@ -46,8 +81,9 @@ export function buildRiskSummary(args: {
   concern: Assessment["concern"];
   action: Assessment["action"];
   headline: string;
+  reasons: string[];
   checked: string[];
-  notChecked: { check: string }[];
+  notChecked: { check: string; reason?: string }[];
   cacheHits: number;
   now: Date;
 }): RiskSummary {
@@ -64,6 +100,7 @@ export function buildRiskSummary(args: {
     concern: args.concern,
     action: args.action,
     headline: args.headline,
+    plain_verdict: plainVerdict({ concern: args.concern, headline: args.headline, reasons: args.reasons, run, total }),
     coverage: {
       scope: "register_and_filing_signals",
       level: partial ? "partial" : "complete",
@@ -71,6 +108,15 @@ export function buildRiskSummary(args: {
       checks_total: total,
       not_checked: args.notChecked.map((x) => x.check),
       not_assessed: NOT_ASSESSED,
+      checks: [
+        ...args.checked.map((id) => ({ id, label: labelFor(id), status: "ran" as const })),
+        ...args.notChecked.map((x) => ({
+          id: x.check,
+          label: labelFor(x.check),
+          status: "not_run" as const,
+          ...(x.reason ? { reason: x.reason } : {}),
+        })),
+      ],
       statement: partial
         ? `${run} of ${total} register and filing checks ran. Filed accounts figures are not assessed.`
         : `All ${total} register and filing checks ran. Filed accounts figures are not assessed.`,
@@ -161,6 +207,7 @@ export async function loadRiskVerdictBundle(
       concern: a.concern,
       action: a.action,
       headline: a.headline,
+      reasons,
       checked: a.coverage.checked,
       notChecked: a.coverage.not_checked,
       cacheHits: ch.cacheHits,
