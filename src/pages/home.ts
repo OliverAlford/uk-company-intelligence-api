@@ -261,6 +261,9 @@ form.try button{width:100%;min-height:48px}form.try input{min-height:48px}
       <h4>Material changes, last 12 months</h4>
       <ol class="tl" id="v-timeline" aria-label="Timeline of material changes"></ol>
       <p class="meta" id="v-timeline-note"></p>
+      <h4>Accounts information</h4>
+      <ul class="clean" id="v-accounts"></ul>
+      <p class="meta" id="v-accounts-note"></p>
       <details class="cov-details"><summary>What was and was not checked</summary>
       <div class="cols">
         <div><h4>Checked</h4><ul class="clean" id="v-checked"></ul></div>

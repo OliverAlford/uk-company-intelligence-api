@@ -165,6 +165,17 @@ function recent(){
   box.hidden=false;
 }
 document.getElementById("hist-clear").addEventListener("click",function(){try{localStorage.removeItem(HK)}catch(e){}document.getElementById("v-history").hidden=true;recent()});
+function accountsInfo(d){
+  var ul=document.getElementById("v-accounts"),note=document.getElementById("v-accounts-note");clr(ul);
+  var a=d.accounts;if(!a){note.textContent="";return}
+  (a.display||[]).forEach(function(r){
+    var li=el("li","");li.appendChild(el("strong","",r.label+": "));
+    if(r.tone==="unavailable"){li.appendChild(el("em","","Not available"));li.appendChild(document.createTextNode(" ("+r.value+")"))}
+    else li.appendChild(document.createTextNode(r.value));
+    ul.appendChild(li);
+  });
+  note.textContent=(a.statement||"")+" Not available means it could not be determined from public register data; it is not a negative finding.";
+}
 function timeline(d){
   var ol=document.getElementById("v-timeline"),note=document.getElementById("v-timeline-note");clr(ol);
   var ch=d.material_changes||[],sum=d.changes_summary||{};
@@ -201,7 +212,7 @@ async function check(n){
     meter.setAttribute("aria-label",run+" of "+tot+" register and filing checks ran");
     set("s-coverage",run+" of "+tot+" register and filing checks ran");
     set("s-fresh","Checked "+(sf.generated_at?new Date(sf.generated_at).toUTCString().replace("GMT","UTC"):"just now")+". "+(sf.statement||"Source: Companies House public register."));
-    timeline(d);
+    timeline(d);accountsInfo(d);
     hshow(d,hrecord(d));recent();
     var flags=document.getElementById("v-flags");clr(flags);
     if(!d.flags||!d.flags.length)flags.appendChild(el("p","meta","No flags in the data examined."));
