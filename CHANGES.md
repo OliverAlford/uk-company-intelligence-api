@@ -6,6 +6,7 @@ Callers can notice:
 
 | Addition | Why |
 |---|---|
+| Bulk, compare and watchlist tools show a concern distribution bar with counts and a click-to-filter legend (text first, colour second); button typography fixed | See portfolio risk at a glance |
 | Mobile pass on homepage and tools: single-line scrollable nav, no horizontal overflow at 390px, 44px tap targets, larger small text, shorter hero, compact summary grid | Less scrolling and easier tapping; measured page height down about 9% in the demo result |
 | Homepage keeps a browser-only history (localStorage, last 10 checks per company, 50 companies) and shows "concern increased/decreased", new and resolved flags, plus a Clear history button; privacy policy updated | Repeat-use comparison without accounts or server state |
 | Homepage result shows a dated timeline of material changes (last 12 months) from the same risk call (`include_changes=1`) | Understand what moved without a second tool |
