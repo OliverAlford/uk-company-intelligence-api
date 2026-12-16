@@ -6,6 +6,7 @@ Callers can notice:
 
 | Addition | Why |
 |---|---|
+| Homepage result shows a dated timeline of material changes (last 12 months) from the same risk call (`include_changes=1`) | Understand what moved without a second tool |
 | Risk flags gain `why_it_matters` and `sources[]` (Companies House pages and filing documents); homepage flags show What happened / Why it matters / Date / Evidence / Source | Evidence a reader can verify; bulk rows stay unchanged |
 | `summary.plain_verdict` and `summary.coverage.checks[]`; homepage shows coverage-aware wording and a segmented coverage bar (one segment per check) | Say what was found and what was not assessed, e.g. "No register red flags found. Financial position not assessed." |
 | `summary` object on `/v1/company/risk` (company, status, concern, action, coverage, freshness); `action` on `/compare` and `/bulk` rows; `compliance` marked deprecated in OpenAPI (still returned) | Unified at-a-glance view without breaking integrations |

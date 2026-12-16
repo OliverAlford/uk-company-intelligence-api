@@ -175,3 +175,24 @@ describe("flag evidence presentation (additive)", () => {
     for (const label of ["What happened", "Why it matters", "Date", "Evidence", "Source"]) expect(APP_JS).toContain(`"${label}"`);
   });
 });
+
+describe("timeline of material changes", () => {
+  it("homepage has an accessible timeline list and requests changes in the same risk call", () => {
+    expect(HOME_HTML).toContain('id="v-timeline"');
+    expect(HOME_HTML).toMatch(/<ol class="tl" id="v-timeline" aria-label="Timeline of material changes">/);
+    expect(APP_JS).toContain("include_changes=1&since=");
+    expect(APP_JS).toContain("not proof that nothing changed");
+  });
+
+  it("the risk call it uses returns dated, explained changes from the same load", async () => {
+    const since = new Date(Date.now() - 365 * 86_400_000).toISOString().slice(0, 10);
+    const { body } = await getJson(`/v1/company/risk?number=${LIQ}&include_changes=1&since=${since}`);
+    expect(body.material_changes.length).toBeGreaterThan(0);
+    for (const c of body.material_changes) {
+      expect(c.title).toBeTruthy();
+      expect(c.why_material).toBeTruthy();
+      expect(["critical", "high", "medium", "info"]).toContain(c.severity);
+    }
+    expect(body.changes_summary.total).toBeGreaterThanOrEqual(body.material_changes.length);
+  });
+});

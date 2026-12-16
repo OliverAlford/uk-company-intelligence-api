@@ -130,10 +130,24 @@ async function runExplain(kind){
     else if(kind==="changed")EO.textContent=await explainChanged(lastRisk);
   }catch(e){EO.textContent=e.message||"Could not explain this result."}
 }
+function timeline(d){
+  var ol=document.getElementById("v-timeline"),note=document.getElementById("v-timeline-note");clr(ol);
+  var ch=d.material_changes||[],sum=d.changes_summary||{};
+  if(!ch.length){note.textContent="No material changes found in the last 12 months within the filings examined (the most recent 100). This is not proof that nothing changed.";return}
+  ch.forEach(function(x){
+    var li=el("li","s-"+x.severity);
+    li.appendChild(el("div","when",(x.observed_on||"undated")+" · "+(x.category||"").replace(/_/g," ")));
+    li.appendChild(el("div","what",x.title));
+    if(x.why_material)li.appendChild(el("div","why",x.why_material));
+    ol.appendChild(li);
+  });
+  note.textContent=sum.total>ch.length?("Showing "+ch.length+" of "+sum.total+" material changes. Use the Changes tool for the full list."):"";
+}
 async function check(n){
   B.disabled=true;R.hidden=true;say("Checking "+n+"...");if(EO)EO.textContent="";
   try{
-    var d=await j("/v1/company/risk?number="+encodeURIComponent(n)),
+    var since=new Date();since.setFullYear(since.getFullYear()-1);
+    var d=await j("/v1/company/risk?number="+encodeURIComponent(n)+"&include_changes=1&since="+since.toISOString().slice(0,10)),
       c=d.company||{},v=d.verdict||{},cov=d.coverage||{};
     lastRisk=d;
     set("v-name",c.company_name);
@@ -152,6 +166,7 @@ async function check(n){
     meter.setAttribute("aria-label",run+" of "+tot+" register and filing checks ran");
     set("s-coverage",run+" of "+tot+" register and filing checks ran");
     set("s-fresh","Checked "+(sf.generated_at?new Date(sf.generated_at).toUTCString().replace("GMT","UTC"):"just now")+". "+(sf.statement||"Source: Companies House public register."));
+    timeline(d);
     var flags=document.getElementById("v-flags");clr(flags);
     if(!d.flags||!d.flags.length)flags.appendChild(el("p","meta","No flags in the data examined."));
     (d.flags||[]).forEach(function(f){flags.appendChild(flag(f))});
@@ -162,7 +177,6 @@ async function check(n){
     (cov.not_covered||[]).forEach(function(x){nc.appendChild(el("li","",x))});
     var links=document.getElementById("v-links");clr(links);
     links.appendChild(link("/v1/company/risk?number="+encodeURIComponent(c.company_number),"Raw JSON"));
-    var since=new Date();since.setFullYear(since.getFullYear()-1);
     var sinceStr=since.toISOString().slice(0,10);
     links.appendChild(link("/v1/company/changes?number="+encodeURIComponent(c.company_number)+"&since="+sinceStr,"Changes (1y)"));
     links.appendChild(link("/tools/changes","Changes tool"));

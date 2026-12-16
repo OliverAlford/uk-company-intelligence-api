@@ -107,6 +107,12 @@ form.try button:disabled{opacity:.6;cursor:wait}
 .sum-grid dd{margin:0;font-size:16px;font-weight:600;overflow-wrap:anywhere}
 .sum-grid .wide{grid-column:1/-1}.sum-grid .wide dd{font-weight:400;font-size:14px}
 .meter{display:flex;gap:3px;height:10px;margin:6px 0}.meter span{flex:1;border-radius:3px;background:var(--ok)}.meter span.off{background:var(--line)}.plain{margin:6px 0 0;font-size:16px;color:var(--ink)}
+.tl{list-style:none;margin:6px 0 4px;padding:0 0 0 18px;border-left:2px solid var(--line)}
+.tl li{position:relative;margin:0 0 14px;padding:0 0 0 14px}
+.tl li::before{content:"";position:absolute;left:-26px;top:5px;width:12px;height:12px;border-radius:50%;background:#94a3b8;border:2px solid #fff}
+.tl li.s-critical::before{background:var(--crit)}.tl li.s-high::before{background:var(--high)}.tl li.s-medium::before{background:var(--med)}
+.tl .when{font-size:12px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.03em}
+.tl .what{font-weight:600}.tl .why{font-size:14px;color:var(--muted)}
 .cov-details{margin:14px 0}.cov-details summary{cursor:pointer;font-weight:600;padding:8px 0}
 #s-coverage{font-size:14px;font-weight:400}
 @media(max-width:820px){.sum-grid{grid-template-columns:repeat(2,1fr)}}@media(max-width:480px){.sum-grid{grid-template-columns:1fr}}
@@ -219,6 +225,9 @@ footer{border-top:1px solid var(--line);background:#fff;padding:28px 0;color:var
       </section>
       <h4>Flags</h4>
       <div id="v-flags"></div>
+      <h4>Material changes, last 12 months</h4>
+      <ol class="tl" id="v-timeline" aria-label="Timeline of material changes"></ol>
+      <p class="meta" id="v-timeline-note"></p>
       <details class="cov-details"><summary>What was and was not checked</summary>
       <div class="cols">
         <div><h4>Checked</h4><ul class="clean" id="v-checked"></ul></div>
