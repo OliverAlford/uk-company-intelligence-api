@@ -605,6 +605,40 @@ export const OPENAPI_SPEC = {
         properties: {
           api_version: { type: "string", const: "1" },
           generated_at: { type: "string", format: "date-time" },
+          summary: {
+            type: "object",
+            description:
+              "Unified at-a-glance summary: company, status, concern, recommended action, data coverage and data freshness. Prefer this and verdict over the legacy compliance block.",
+            properties: {
+              company_name: { type: "string" },
+              company_number: { type: "string" },
+              company_status: { type: "string" },
+              concern: { type: "string", enum: ["low", "elevated", "high", "severe", "not_trading", "not_assessed"] },
+              action: { type: "string", enum: ["standard_checks", "review", "escalate"] },
+              headline: { type: "string" },
+              coverage: {
+                type: "object",
+                properties: {
+                  scope: { type: "string", const: "register_and_filing_signals" },
+                  level: { type: "string", enum: ["complete", "partial"], description: "partial = at least one register or filing check could not run" },
+                  checks_run: { type: "integer" },
+                  checks_total: { type: "integer" },
+                  not_checked: { type: "array", items: { type: "string" } },
+                  not_assessed: { type: "array", items: { type: "string" }, description: "Areas this API does not analyse at all." },
+                  statement: { type: "string" },
+                },
+              },
+              freshness: {
+                type: "object",
+                properties: {
+                  generated_at: { type: "string", format: "date-time" },
+                  source: { type: "string" },
+                  max_data_age_seconds: { type: "integer", description: "0 = read live; 3600 = at least part served from the 1-hour cache." },
+                  statement: { type: "string" },
+                },
+              },
+            },
+          },
           company: { type: "object" },
           verdict: {
             type: "object",
@@ -617,6 +651,9 @@ export const OPENAPI_SPEC = {
           },
           compliance: {
             type: "object",
+            deprecated: true,
+            description:
+              "Legacy block kept for backward compatibility. score is a ratio of register checks passed, not a credit or solvency score, and confidence ignores unassessed areas such as accounts figures. Use summary and verdict instead.",
             properties: {
               score: { type: ["integer", "null"] },
               risk: { type: "string" },

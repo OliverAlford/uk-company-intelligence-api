@@ -14,7 +14,81 @@ const NOT_COVERED = [
   "County Court Judgments, sanctions and adverse media are not covered",
 ];
 
+export interface RiskSummary {
+  company_name: string;
+  company_number: string;
+  company_status: string;
+  concern: Assessment["concern"];
+  action: Assessment["action"];
+  headline: string;
+  coverage: {
+    scope: "register_and_filing_signals";
+    level: "complete" | "partial";
+    checks_run: number;
+    checks_total: number;
+    not_checked: string[];
+    not_assessed: string[];
+    statement: string;
+  };
+  freshness: {
+    generated_at: string;
+    source: "Companies House public register";
+    max_data_age_seconds: number;
+    statement: string;
+  };
+}
+
+const NOT_ASSESSED = ["financial_statements", "director_psc_networks", "ccj_sanctions_adverse_media"];
+const CH_CACHE_MAX_AGE_SECONDS = 3600;
+
+export function buildRiskSummary(args: {
+  company: { company_name: string; company_number: string; company_status: string; company_status_detail?: string | null };
+  concern: Assessment["concern"];
+  action: Assessment["action"];
+  headline: string;
+  checked: string[];
+  notChecked: { check: string }[];
+  cacheHits: number;
+  now: Date;
+}): RiskSummary {
+  const run = args.checked.length;
+  const total = run + args.notChecked.length;
+  const partial = args.notChecked.length > 0;
+  const maxAge = args.cacheHits > 0 ? CH_CACHE_MAX_AGE_SECONDS : 0;
+  return {
+    company_name: args.company.company_name,
+    company_number: args.company.company_number,
+    company_status: args.company.company_status_detail
+      ? `${args.company.company_status} (${args.company.company_status_detail})`
+      : args.company.company_status,
+    concern: args.concern,
+    action: args.action,
+    headline: args.headline,
+    coverage: {
+      scope: "register_and_filing_signals",
+      level: partial ? "partial" : "complete",
+      checks_run: run,
+      checks_total: total,
+      not_checked: args.notChecked.map((x) => x.check),
+      not_assessed: NOT_ASSESSED,
+      statement: partial
+        ? `${run} of ${total} register and filing checks ran. Filed accounts figures are not assessed.`
+        : `All ${total} register and filing checks ran. Filed accounts figures are not assessed.`,
+    },
+    freshness: {
+      generated_at: args.now.toISOString(),
+      source: "Companies House public register",
+      max_data_age_seconds: maxAge,
+      statement:
+        maxAge > 0
+          ? "Register data may be up to 1 hour old (cached from Companies House)."
+          : "Register data was read live from Companies House for this request.",
+    },
+  };
+}
+
 export interface RiskVerdictPayload {
+  summary: RiskSummary;
   company: {
     company_number: string;
     company_name: string;
@@ -82,6 +156,16 @@ export async function loadRiskVerdictBundle(
   const positives: string[] = a.register.category === "active" ? a.strengths : [];
 
   const payload: RiskVerdictPayload = {
+    summary: buildRiskSummary({
+      company,
+      concern: a.concern,
+      action: a.action,
+      headline: a.headline,
+      checked: a.coverage.checked,
+      notChecked: a.coverage.not_checked,
+      cacheHits: ch.cacheHits,
+      now,
+    }),
     company: {
       company_number: company.company_number,
       company_name: company.company_name,

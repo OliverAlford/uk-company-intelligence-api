@@ -1,0 +1,103 @@
+// Trust and UX phase 1: unified summary replaces score tiles; legacy fields stay for compatibility.
+import { beforeAll, beforeEach, describe, expect, it } from "vitest";
+import { call, getJson, installMockFetch, reset } from "./mock-ch";
+import { resetUpstreamGuardForTests } from "../src/lib/upstream-guard";
+import { resetMetricsForTests } from "../src/lib/metrics";
+import { HOME_HTML } from "../src/pages/home";
+import { APP_JS } from "../src/pages/app-js";
+import { COMPARE_TOOL_HTML, WATCHLIST_TOOL_HTML } from "../src/pages/tools";
+
+const TESCO = "00445790";
+const LIQ = "13508008";
+
+beforeAll(() => installMockFetch());
+beforeEach(() => {
+  reset();
+  resetMetricsForTests();
+  resetUpstreamGuardForTests();
+});
+
+describe("risk summary (additive)", () => {
+  it("returns summary with company, status, concern, action, coverage and freshness", async () => {
+    const { res, body } = await getJson(`/v1/company/risk?number=${TESCO}`);
+    expect(res.status).toBe(200);
+    const s = body.summary;
+    expect(s.company_name).toBe(body.company.company_name);
+    expect(s.company_number).toBe(TESCO);
+    expect(s.company_status).toBe("active");
+    expect(s.concern).toBe(body.verdict.concern);
+    expect(s.action).toBe(body.verdict.action);
+    expect(s.coverage.scope).toBe("register_and_filing_signals");
+    expect(s.coverage.checks_run).toBe(body.coverage.checked.length);
+    expect(s.coverage.checks_total).toBe(s.coverage.checks_run + body.coverage.not_checked.length);
+    expect(s.coverage.not_assessed).toContain("financial_statements");
+    expect(s.coverage.statement).toMatch(/not assessed/);
+    expect(s.freshness.generated_at).toBe(body.generated_at);
+    expect(s.freshness.source).toBe("Companies House public register");
+    expect(typeof s.freshness.max_data_age_seconds).toBe("number");
+  });
+
+  it("keeps the legacy compliance block for existing integrations", async () => {
+    const { body } = await getJson(`/v1/company/risk?number=${TESCO}`);
+    expect(body.compliance).toMatchObject({ score: expect.anything(), risk: expect.any(String), recommendation: expect.any(String) });
+    expect(body.verdict.concern).toBeTruthy();
+    expect(body.coverage.checked.length).toBeGreaterThan(0);
+  });
+
+  it("liquidation summary is severe/escalate and never low", async () => {
+    const { body } = await getJson(`/v1/company/risk?number=${LIQ}`);
+    expect(body.summary.concern).toBe("severe");
+    expect(body.summary.action).toBe("escalate");
+    expect(body.summary.company_status).toMatch(/liquidation/);
+  });
+
+  it("OpenAPI documents summary and marks compliance deprecated", async () => {
+    const spec = (await (await call("/openapi.json")).json()) as any;
+    const rv = spec.components.schemas.RiskVerdict.properties;
+    expect(rv.summary.properties.coverage).toBeTruthy();
+    expect(rv.compliance.deprecated).toBe(true);
+  });
+
+  it("light triage rows (compare / bulk / watchlist) expose action", async () => {
+    const { body } = await getJson(`/compare?numbers=${LIQ},${TESCO}`);
+    for (const c of body.companies) expect(["standard_checks", "review", "escalate"]).toContain(c.action);
+    const liq = body.companies.find((c: any) => c.company_number === LIQ);
+    expect(liq.action).toBe("escalate");
+  });
+});
+
+describe("web UI no longer shows score tiles", () => {
+  it("home has the unified summary and no compliance-score tile", () => {
+    expect(HOME_HTML).not.toContain("Compliance score");
+    expect(HOME_HTML).not.toContain('id="k-score"');
+    for (const label of ["Company status", "Concern level", "Recommended action", "Data coverage", "Data freshness"])
+      expect(HOME_HTML).toContain(label);
+    expect(HOME_HTML).toContain('id="v-summary"');
+    expect(HOME_HTML).toContain('aria-label="Summary"');
+  });
+
+  it("home script fills summary fields and has no score references", () => {
+    expect(APP_JS).toContain('"s-coverage"');
+    expect(APP_JS).toContain('"s-fresh"');
+    expect(APP_JS).not.toContain("k-score");
+    expect(APP_JS).not.toContain("k.score");
+  });
+
+  it("compare and watchlist tables show recommended action, not risk/recommendation columns", () => {
+    for (const html of [COMPARE_TOOL_HTML, WATCHLIST_TOOL_HTML]) {
+      expect(html).toContain("Recommended action");
+      expect(html).not.toContain("<th>Recommendation</th>");
+      expect(html).not.toContain("<th>Risk</th>");
+    }
+  });
+
+  it("company page shows concern, action, coverage and freshness without a score", async () => {
+    const res = await call(`/company/${TESCO}`);
+    expect(res.status).toBe(200);
+    const html = await res.text();
+    expect(html).toContain("Concern:");
+    expect(html).toContain("Recommended action:");
+    expect(html).toMatch(/register and filing checks ran/);
+    expect(html).not.toMatch(/Score:/);
+  });
+});

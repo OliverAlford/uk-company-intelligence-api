@@ -352,7 +352,7 @@ export async function buildReport(ctx: Ctx) {
   const ageLine = age === null ? "Company age is not available." : `Company was incorporated ${age} years ago.`;
   const snapshot =
     a.score !== null
-      ? `${company.company_name} is a ${company.type} with a ${a.risk.toLowerCase()} filing risk profile (score ${a.score} of 100). ` +
+      ? `${company.company_name} is a ${company.type} with ${a.concern} concern on register and filing checks. ` +
         (prevCount ? `The company has operated under ${prevCount} previous name${prevCount === 1 ? "" : "s"}. ` : "") +
         ageLine
       : `${company.company_name} is a ${company.type} whose register status is ${company.company_status}, so no filing compliance score is produced. ` +
@@ -456,7 +456,8 @@ export async function companyPage(ctx: Ctx) {
   <h1>${e(company.company_name)}</h1>
   <div class="verdict v-${e(a.traffic_light.toLowerCase())}">
     <h2>${e(a.headline)}</h2>
-    <p>Risk: <strong>${e(a.risk)}</strong> &middot; Recommendation: <strong>${e(a.recommendation)}</strong> &middot; Score: <strong>${e(a.score ?? "not assessed")}</strong></p>
+    <p>Company status: <strong>${e(company.company_status)}</strong> &middot; Concern: <strong>${e(a.concern.replace(/_/g, " "))}</strong> &middot; Recommended action: <strong>${e(a.action.replace(/_/g, " "))}</strong></p>
+    <p class="small">Coverage: ${e(a.coverage.checked.length)} of ${e(a.coverage.checked.length + a.coverage.not_checked.length)} register and filing checks ran; filed accounts figures are not assessed. Checked ${e(rep.generated_at)} from the Companies House register (data may be up to 1 hour old).</p>
     <p><a href="/report?number=${e(company.company_number)}">Full JSON report</a> &middot; <a href="/v1/company/risk?number=${e(company.company_number)}">Risk verdict (JSON)</a></p>
   </div>
   <ul>
