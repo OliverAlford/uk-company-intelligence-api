@@ -13,7 +13,7 @@ Auth: none.
 
 ## Why this API
 - Built for agents and KYB-style counterparty checks, not a human BI dashboard.
-- Liquidation / not-active companies are never scored Low or Proceed.
+- Liquidation / not-active companies are never rated low concern or standard_checks.
 - Every adverse flag cites the Companies House field or filing it came from.
 - Monitoring is poll-based (/v1/company/changes) — no webhooks, low OpEx.
 
@@ -22,7 +22,8 @@ GET /v1/company/risk?number=00445790
 - verdict.concern: low | elevated | high | severe | not_trading | not_assessed
 - verdict.action: standard_checks | review | escalate
 - flags[]: code, severity (critical/high/medium/info), title, detail, observed_on, evidence[]
-- compliance: score (0-100 or null), risk (Low/Medium/High/Not assessed), recommendation
+- summary: company_name, company_status, concern, action, coverage (checks_run/checks_total, not_assessed), freshness (generated_at, max_data_age_seconds) - the at-a-glance view
+- compliance: LEGACY, kept for compatibility (score is a ratio of register checks passed, not a credit score). Prefer summary and verdict.
 - coverage: what was checked, what was not, upstream calls used
 - sources: public Companies House URLs to verify each fact
 
@@ -64,7 +65,7 @@ GET /search?q=Tesco — resolve a name to a company number first (MCP: uk_compan
 - Agent flow: search → number → /v1/company/risk → optional /v1/company/changes
 
 ## Rules you can rely on
-- A company that is not active (liquidation, administration, dissolved, etc.) is never Low risk or Proceed. Its score is null ("not assessed") and the verdict says why.
+- A company that is not active (liquidation, administration, dissolved, etc.) is never Low risk or Proceed. Its legacy compliance score is null ("not assessed") and the verdict says why.
 - Missing data is never a pass. Checks are passed: true | false | null.
 - Upstream problems return an error status (429 with Retry-After from Companies House when present, 502, 504), never empty data.
 - Client abuse protection: per-isolate sliding window — **90/min** default API routes, **20/min** bulk/compare/watchlist (X-UKCI-Client-RateLimit: enforced). Static/docs/status use not_applied. 429 client_rate_limited includes Retry-After. Not billing quotas (commercial.quotas_enforced remains false). Documented in OpenAPI info, README, MCP README, /status.reliability.client_rate_limit_limits.

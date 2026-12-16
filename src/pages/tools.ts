@@ -187,7 +187,7 @@ export const COMPARE_TOOL_HTML = shell({
     <div class="row"><button type="button" id="run">Compare</button><a class="btn secondary" href="/tools/bulk-screen">Prefer full-evidence bulk</a></div>
     <p class="note">For evidence-linked flags + CSV/XLSX, use Bulk screening (max 10).</p>
   </section>
-  <section class="card" id="results" style="display:none"><div style="overflow-x:auto"><table><thead><tr><th>Company</th><th>Concern</th><th>Risk</th><th>Recommendation</th><th>Flags</th></tr></thead><tbody id="tbody"></tbody></table></div></section>`,
+  <section class="card" id="results" style="display:none"><div style="overflow-x:auto"><table><thead><tr><th>Company</th><th>Concern</th><th>Recommended action</th><th>Flags</th></tr></thead><tbody id="tbody"></tbody></table></div></section>`,
 });
 
 export const COMPARE_TOOL_JS = `(() => {
@@ -203,7 +203,7 @@ export const COMPARE_TOOL_JS = `(() => {
       tbody.replaceChildren();
       (body.companies||[]).forEach(function(c){
         const tr=document.createElement("tr");
-        const cells=[c.company_name+" ("+c.company_number+")", c.concern, c.risk, c.recommendation, (c.flags||[]).slice(0,6).join(", ")];
+        const cells=[c.company_name+" ("+c.company_number+")", String(c.concern||"").replace(/_/g," "), String(c.action||"").replace(/_/g," "), (c.flags||[]).slice(0,6).join(", ")];
         cells.forEach(function(t){const td=document.createElement("td"); td.textContent=t||"—"; tr.appendChild(td)});
         tbody.appendChild(tr);
       });
@@ -231,7 +231,7 @@ export const WATCHLIST_TOOL_HTML = shell({
     <p class="note">CSV includes concern, flags, and a suggested action. Rows link to Changes for “what moved”.</p>
   </section>
   <p id="insights" class="note" style="display:none"></p>
-  <section class="card" id="results" style="display:none"><div style="overflow-x:auto"><table><thead><tr><th>Company</th><th>Concern</th><th>Risk</th><th>Recommendation</th><th>Flags</th><th>Action</th><th>Monitor</th></tr></thead><tbody id="tbody"></tbody></table></div></section>`,
+  <section class="card" id="results" style="display:none"><div style="overflow-x:auto"><table><thead><tr><th>Company</th><th>Concern</th><th>Recommended action</th><th>Flags</th><th>Monitor</th></tr></thead><tbody id="tbody"></tbody></table></div></section>`,
 });
 
 export const WATCHLIST_TOOL_JS = `(() => {
@@ -262,7 +262,7 @@ export const WATCHLIST_TOOL_JS = `(() => {
           // Prefill via query for operators who open in same tab after we set hash number.
           try { sessionStorage.setItem("ukci_changes_number", c.company_number); } catch (err) {}
         });
-        [c.company_name+" ("+c.company_number+")", c.concern, c.risk, c.recommendation, flags || "—", act].forEach(function(t){
+        [c.company_name+" ("+c.company_number+")", String(c.concern||"").replace(/_/g," "), String(c.action||act).replace(/_/g," "), flags || "—"].forEach(function(t){
           const td=document.createElement("td"); td.textContent=t||"—"; tr.appendChild(td);
         });
         const tdMon=document.createElement("td"); tdMon.appendChild(mon); tr.appendChild(tdMon);

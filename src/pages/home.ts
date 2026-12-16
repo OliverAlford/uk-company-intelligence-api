@@ -3,6 +3,15 @@
 
 const EXAMPLE_RESPONSE = `{
   "api_version": "1",
+  "summary": {
+    "company_name": "GLOBAL AIRLINES LTD",
+    "company_status": "liquidation",
+    "concern": "severe",
+    "action": "escalate",
+    "coverage": { "level": "complete", "checks_run": 8, "checks_total": 8,
+                  "statement": "All 8 register and filing checks ran. Filed accounts figures are not assessed." },
+    "freshness": { "generated_at": "2026-12-16T22:19:00Z", "max_data_age_seconds": 0 }
+  },
   "company": {
     "company_number": "13508008",
     "company_name": "GLOBAL AIRLINES LTD",
@@ -14,8 +23,6 @@ const EXAMPLE_RESPONSE = `{
     "headline": "Not assessed: company is in liquidation",
     "reasons": ["Company is in liquidation", "1 insolvency case(s) on record"]
   },
-  "compliance": { "score": null, "risk": "Not assessed",
-                  "recommendation": "Not applicable", "confidence": "Low" },
   "flags": [{
     "code": "in_insolvency_process",
     "severity": "critical",
@@ -91,9 +98,17 @@ form.try button:disabled{opacity:.6;cursor:wait}
 .badge{display:inline-block;padding:6px 12px;border-radius:999px;font-weight:700;font-size:14px;text-transform:uppercase;letter-spacing:.03em}
 .c-low{background:var(--okbg);color:var(--ok)}.c-elevated{background:var(--medbg);color:var(--med)}.c-high{background:var(--highbg);color:var(--high)}
 .c-severe{background:var(--critbg);color:var(--crit)}.c-not_trading,.c-not_assessed{background:var(--greybg);color:var(--grey)}
-.headline{font-size:18px;font-weight:600;margin:14px 0 4px}
-.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:16px 0}@media(max-width:820px){.kpis{grid-template-columns:repeat(2,1fr)}}
-.kpi{background:var(--bg);border-radius:10px;padding:12px}.kpi b{display:block;font-size:20px}.kpi span{font-size:13px;color:var(--muted)}
+.headline{font-size:18px;font-weight:600;margin:12px 0 0}
+.summary{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:16px;margin:0 0 4px}
+.sum-head{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:flex-start}
+.sum-head h3{margin:0;font-size:22px}
+.sum-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:14px 0 8px}
+.sum-grid dt{font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);margin:0 0 4px}
+.sum-grid dd{margin:0;font-size:16px;font-weight:600;overflow-wrap:anywhere}
+.sum-grid .wide{grid-column:1/-1}.sum-grid .wide dd{font-weight:400;font-size:14px}
+.meter{height:8px;border-radius:999px;background:var(--line);overflow:hidden;margin:6px 0}.meter span{display:block;height:100%;background:var(--ok)}.meter.partial span{background:var(--med)}
+#s-coverage{font-size:14px;font-weight:400}
+@media(max-width:820px){.sum-grid{grid-template-columns:repeat(2,1fr)}}@media(max-width:480px){.sum-grid{grid-template-columns:1fr}}
 .flag{border:1px solid var(--line);border-left-width:5px;border-radius:10px;padding:10px 14px;margin:8px 0;background:#fff}
 .flag .t{font-weight:600}.flag .d{color:var(--muted);font-size:14px}.flag .ev{font-size:12.5px;color:var(--muted);margin-top:4px}
 .s-critical{border-left-color:var(--crit)}.s-high{border-left-color:var(--high)}.s-medium{border-left-color:var(--med)}.s-info{border-left-color:#94a3b8}
@@ -187,18 +202,21 @@ footer{border-top:1px solid var(--line);background:#fff;padding:28px 0;color:var
     <div id="results" hidden><ul id="results-list"></ul></div>
 
     <div class="verdict" id="demo-result" aria-live="polite">
-      <div class="vhead">
-        <div><h3 id="v-name"></h3><div class="meta" id="v-meta"></div></div>
-        <span class="badge" id="v-badge"></span>
-      </div>
-      <div class="headline" id="v-headline"></div>
-      <div class="meta" id="v-action"></div>
-      <div class="kpis">
-        <div class="kpi"><b id="k-score"></b><span>Compliance score</span></div>
-        <div class="kpi"><b id="k-risk"></b><span>Risk</span></div>
-        <div class="kpi"><b id="k-rec"></b><span>Recommendation</span></div>
-        <div class="kpi"><b id="k-calls"></b><span>Companies House lookups</span></div>
-      </div>
+      <section class="summary" id="v-summary" aria-label="Summary">
+        <div class="sum-head">
+          <div><h3 id="v-name"></h3><div class="meta" id="v-meta"></div></div>
+          <span class="badge" id="v-badge"></span>
+        </div>
+        <p class="headline" id="v-headline"></p>
+        <dl class="sum-grid">
+          <div><dt>Company status</dt><dd id="s-status"></dd></div>
+          <div><dt>Concern level</dt><dd id="s-concern"></dd></div>
+          <div><dt>Recommended action</dt><dd id="s-action"></dd></div>
+          <div><dt>Data coverage</dt><dd><div class="meter" id="s-meter" role="img"><span id="s-meter-fill"></span></div><span id="s-coverage"></span></dd></div>
+          <div class="wide"><dt>Data freshness</dt><dd id="s-fresh"></dd></div>
+        </dl>
+        <p class="meta" id="s-limits"></p>
+      </section>
       <h4>Flags</h4>
       <div id="v-flags"></div>
       <div class="cols">
@@ -340,7 +358,7 @@ risk = get("/v1/company/risk?number=" + hits["items"][0]["company_number"])</pre
     <tr><td><span class="badge c-not_trading">not_trading</span></td><td>Dissolved or closed: not scored, because filing rules no longer apply</td><td><code>escalate</code></td></tr>
   </table>
   </div>
-  <p class="note" style="margin-top:18px">A company that is not active on the register is never rated Low risk or Proceed. Its compliance score is <code>null</code> (not assessed) rather than a misleading number.</p>
+  <p class="note" style="margin-top:18px">A company that is not active on the register is never rated low concern or given standard checks. The legacy <code>compliance</code> block is kept only for backward compatibility; use <code>summary</code> and <code>verdict</code>.</p>
   <p class="links" style="margin-top:18px"><a href="#try">Try the live demo</a><a href="/openapi.json">OpenAPI</a><a href="/guides/free-uk-company-api">Free API guide</a></p>
 </div></section>
 

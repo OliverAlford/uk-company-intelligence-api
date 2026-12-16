@@ -184,11 +184,11 @@ export const LANDERS: Record<string, string> = {
     path: "/guides/companies-house-liquidation-api",
     title: "Companies House liquidation signals API | UK Company Intelligence",
     description:
-      "How agents should treat UK companies in liquidation or administration: severe concern, escalate, score not assessed.",
+      "How agents should treat UK companies in liquidation or administration: severe concern, escalate, not assessed.",
     h1: "Liquidation and insolvency process signals",
     body: `<ul>
 <li>Example: Global Airlines Ltd <code>13508008</code> → concern <code>severe</code>, action <code>escalate</code>.</li>
-<li>Compliance score is <code>null</code> — never a misleading Low/Proceed.</li>
+<li>Never rated low concern or standard checks; the legacy compliance score is <code>null</code>.</li>
 <li>Flags cite register status and insolvency cases with evidence links.</li>
 </ul>`,
   }),

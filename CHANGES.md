@@ -6,6 +6,8 @@ Callers can notice:
 
 | Addition | Why |
 |---|---|
+| `summary` object on `/v1/company/risk` (company, status, concern, action, coverage, freshness); `action` on `/compare` and `/bulk` rows; `compliance` marked deprecated in OpenAPI (still returned) | Unified at-a-glance view without breaking integrations |
+| Homepage demo, `/company/:n`, compare and watchlist UIs no longer show the legacy compliance score, risk or recommendation tiles | Score was a ratio of register checks passed and read as a credit-style score; replaced by concern, action, coverage and freshness |
 | Glama listing backlink + score badge in README / `mcp/README.md` | awesome-mcp CONTRIBUTING backlink; Glama listing approved |
 | `marketing/DAY1_DIRECTORY_SUBMISSIONS.md` + `AWESOME_MCP_PR_READY.md` + positioning freeze | Owner Day 1 dirs + external awesome-mcp PR pack; SEO landers still parked |
 | `AWESOME_MCP_PR_READY.md` updated for open PR #22064 fix (`missing-glama` / `missing-emoji`) | Owner can correct Finance & Fintech entry without Auto fork access |

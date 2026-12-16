@@ -20,6 +20,7 @@ interface Screened {
   risk: string;
   recommendation: string;
   concern: string;
+  action: string;
   flags: string[];
   _company: any;
 }
@@ -75,6 +76,7 @@ async function screen(ch: CompaniesHouse, numbers: string[], now: Date): Promise
       risk: a.risk,
       recommendation: a.recommendation,
       concern: a.concern,
+      action: a.action,
       flags: a.flags.filter((x) => x.severity !== "info").map((x) => x.code),
       _company: company,
     };
@@ -205,6 +207,7 @@ export async function compare(url: URL, ch: CompaniesHouse, now: Date) {
         risk: s.risk,
         recommendation: s.recommendation,
         concern: s.concern,
+        action: s.action,
         flags: s.flags,
       };
     }),

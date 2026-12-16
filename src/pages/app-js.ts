@@ -5,7 +5,7 @@ export const APP_JS = String.raw`(function(){
 var F=document.getElementById("try-form"),I=document.getElementById("q"),B=document.getElementById("go"),
 M=document.getElementById("message"),R=document.getElementById("results"),L=document.getElementById("results-list"),
 V=document.getElementById("demo-result"),EX=document.getElementById("explain"),EO=document.getElementById("explain-out"),
-lastRisk=null;
+lastRisk=null,ACTIONS={standard_checks:"Standard checks",review:"Review",escalate:"Escalate"};
 function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=String(x);return e}
 function set(id,v){document.getElementById(id).textContent=v==null?"":String(v)}
 function clr(n){while(n.firstChild)n.removeChild(n.firstChild)}
@@ -113,16 +113,25 @@ async function check(n){
   B.disabled=true;R.hidden=true;say("Checking "+n+"...");if(EO)EO.textContent="";
   try{
     var d=await j("/v1/company/risk?number="+encodeURIComponent(n)),
-      c=d.company||{},v=d.verdict||{},k=d.compliance||{},cov=d.coverage||{};
+      c=d.company||{},v=d.verdict||{},cov=d.coverage||{};
     lastRisk=d;
     set("v-name",c.company_name);
     set("v-meta",[c.company_number,c.company_status+(c.company_status_detail?" ("+c.company_status_detail+")":""),
       c.date_of_creation?"incorporated "+c.date_of_creation:null].filter(Boolean).join(" · "));
     var badge=document.getElementById("v-badge");
     badge.textContent=(v.concern||"").replace("_"," ");badge.className="badge c-"+v.concern;
-    set("v-headline",v.headline);set("v-action","Recommended action: "+(v.action||"").replace("_"," "));
-    set("k-score",k.score===null?"not assessed":k.score);set("k-risk",k.risk);set("k-rec",k.recommendation);
-    set("k-calls",(cov.upstream_calls||0)+" live, "+(cov.cache_hits||0)+" cached");
+    var sm=d.summary||{},scov=sm.coverage||{},sf=sm.freshness||{};
+    set("v-headline",v.headline);
+    set("s-status",sm.company_status||c.company_status);
+    set("s-concern",(v.concern||"").replace(/_/g," "));
+    set("s-action",ACTIONS[v.action]||(v.action||"").replace(/_/g," "));
+    var run=scov.checks_run!=null?scov.checks_run:(cov.checked||[]).length,tot=scov.checks_total!=null?scov.checks_total:run+(cov.not_checked||[]).length;
+    document.getElementById("s-meter-fill").style.width=(tot?Math.round(run/tot*100):0)+"%";
+    document.getElementById("s-meter").className="meter"+(scov.level==="partial"?" partial":"");
+    document.getElementById("s-meter").setAttribute("aria-label",run+" of "+tot+" register and filing checks ran");
+    set("s-coverage",run+" of "+tot+" register and filing checks");
+    set("s-limits",scov.statement||"Filed accounts figures are not assessed.");
+    set("s-fresh","Checked "+(sf.generated_at?new Date(sf.generated_at).toUTCString().replace("GMT","UTC"):"just now")+". "+(sf.statement||"Source: Companies House public register."));
     var flags=document.getElementById("v-flags");clr(flags);
     if(!d.flags||!d.flags.length)flags.appendChild(el("p","meta","No flags in the data examined."));
     (d.flags||[]).forEach(function(f){flags.appendChild(flag(f))});
