@@ -279,6 +279,13 @@ async function main() {
           "status reliability rate limit note",
           body.reliability.client_rate_limit === "per_isolate_sliding_window"
         );
+        check(
+          "status documents default rate limit",
+          body.reliability.client_rate_limit_limits?.default_per_minute === 90
+        );
+      }
+      if (body?.companies_house) {
+        check("status companies_house key flag", typeof body.companies_house.key_configured === "boolean");
       }
     }
   }

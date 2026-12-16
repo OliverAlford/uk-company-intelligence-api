@@ -5,11 +5,22 @@
 
 import { errorJson } from "./http";
 
-const WINDOW_MS = 60_000;
+export const WINDOW_MS = 60_000;
+export const WINDOW_SECONDS = 60;
 /** Default API JSON routes (risk, search, compare, …). */
 export const DEFAULT_LIMIT = 90;
 /** Bulk / multi-company routes are more expensive (CH subrequests). */
 export const BULK_LIMIT = 20;
+
+/** Documented limits for OpenAPI / README / MCP /status (keep in sync). */
+export const RATE_LIMIT_DOCS = {
+  window_seconds: WINDOW_SECONDS,
+  default_per_minute: DEFAULT_LIMIT,
+  bulk_per_minute: BULK_LIMIT,
+  scope: "per_cloudflare_isolate",
+  header: "X-UKCI-Client-RateLimit",
+  error_code: "client_rate_limited",
+} as const;
 
 type Bucket = { resetAt: number; count: number };
 const buckets = new Map<string, Bucket>();

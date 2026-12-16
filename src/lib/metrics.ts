@@ -50,6 +50,10 @@ export function recordUpstreamError(kind: string): void {
   lastUpstreamError = { kind, at: new Date().toISOString() };
 }
 
+export function getLastUpstreamError(): { kind: string; at: string } | null {
+  return lastUpstreamError;
+}
+
 function mapToSortedRecord(m: Map<string, number>): Record<string, number> {
   const out: Record<string, number> = {};
   for (const [k, v] of [...m.entries()].sort((a, b) => a[0].localeCompare(b[0]))) out[k] = v;

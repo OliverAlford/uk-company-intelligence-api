@@ -6,6 +6,8 @@ export interface Ctx {
   now: Date;
   /** Validated company number for company-scoped routes. */
   number: string;
+  /** Original request (optional) for conditional GETs such as If-None-Match. */
+  request?: Request;
 }
 
 export type Handler = (ctx: Ctx) => Promise<Response>;

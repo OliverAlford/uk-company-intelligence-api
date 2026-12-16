@@ -70,8 +70,12 @@ describe("GET /status", () => {
       quotas_enforced: false,
     });
     expect(body.reliability.client_rate_limit).toBe("per_isolate_sliding_window");
+    expect(body.reliability.client_rate_limit_limits.default_per_minute).toBe(90);
+    expect(body.reliability.client_rate_limit_limits.bulk_per_minute).toBe(20);
     expect(body.reliability.upstream_retry_after).toBe("passed_through");
     expect(body.reliability.hosted_mcp).toContain("stdio");
+    expect(body.companies_house.key_configured).toBe(true);
+    expect(body.companies_house).toHaveProperty("last_upstream_error");
     expect(body.measurement).toEqual({
       wa_beacon_configured: false,
       google_ads_configured: false,

@@ -61,7 +61,9 @@ export const OPENAPI_SPEC = {
       "**One scoring function.** Every endpoint that returns a score, risk, recommendation, decision or verdict uses the same assessment. A company that is not active on the register (liquidation, administration, dissolved...) is never rated Low or Proceed: its `score` is `null` (not assessed) and its verdict says why.\n\n" +
       "**Missing data is never a pass.** Checks are `passed: true | false | null`; `null` means the data could not be retrieved. Upstream failures return an error status (429/502/504), never empty data.\n\n" +
       "**What this is not.** Register and filing-compliance signals only. Not a credit score, not a solvency assessment, not financial advice. Filed accounts figures, director networks, CCJs and sanctions are not covered.\n\n" +
-      "Data from Companies House under the Open Government Licence v3.0. Not affiliated with Companies House. All endpoints are currently free; no payment protocol is implemented.",
+      "Data from Companies House under the Open Government Licence v3.0. Not affiliated with Companies House. All endpoints are currently free; no payment protocol is implemented.\n\n" +
+      "## Client rate limits (abuse protection)\n\n" +
+      "Per Cloudflare Worker isolate (not a global quota; not billing): **90 requests/minute** for most API JSON routes; **20 requests/minute** for bulk/compare/watchlist class routes. Responses include `X-UKCI-Client-RateLimit: enforced`, `X-RateLimit-Limit`, `X-RateLimit-Remaining`, `X-RateLimit-Reset`. Over limit → HTTP 429 `client_rate_limited` with `Retry-After`. Static pages, `/status`, `/metrics`, and `/tools/*` are not client-throttled (`not_applied`). Upstream Companies House 429s pass `Retry-After` through as `upstream_rate_limited`.",
     license: {
       name: "Data from Companies House, used under the Open Government Licence v3.0",
       url: "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
@@ -211,7 +213,7 @@ export const OPENAPI_SPEC = {
         operationId: "getCompanyChanges",
         summary: "Material changes since a date",
         description:
-          "Ranked digest of material register and filing changes since `since` (ISO date). Defaults to the last 90 days if omitted. Max lookback 730 days. Includes insolvency steps, Gazette/strike-off activity, director and address changes, name/control changes, new charges, and overdue filing signals from the profile. Monitoring agents can poll this endpoint; there are no webhooks.",
+          "Ranked digest of material register and filing changes since `since` (ISO date). Defaults to the last 90 days if omitted. Max lookback 730 days. Includes insolvency/administration/receivership steps, Gazette/strike-off activity, director and address changes, name/control changes, new charges, and overdue filing signals from the profile. Each change includes `why_material`. Responses carry `digest_etag` / `ETag` — send `If-None-Match` on re-poll for HTTP 304 when unchanged. Coverage reports `filings_window_truncated` when the newest ~100 filings page may omit older events. No webhooks.",
         parameters: [
           numberParam,
           {
@@ -612,10 +614,12 @@ export const OPENAPI_SPEC = {
                 title: { type: "string" },
                 detail: { type: "string" },
                 observed_on: { type: ["string", "null"], format: "date" },
+                why_material: { type: "string" },
                 evidence: { type: "array", items: { type: "object" } },
               },
             },
           },
+          digest_etag: { type: "string", description: "Weak ETag for efficient polling (also returned as ETag header)." },
           summary: {
             type: "object",
             properties: {

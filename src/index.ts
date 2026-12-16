@@ -5,8 +5,8 @@
 import { CompaniesHouse } from "./lib/companies-house";
 import { CORS_HEADERS, errorJson, json, withStandardHeaders } from "./lib/http";
 import { HttpError } from "./lib/load";
-import { metricsSnapshot, recordLatency, recordRoute, recordUpstreamBudget } from "./lib/metrics";
-import { checkClientRateLimit, withRateLimitHeaders } from "./lib/rate-limit";
+import { getLastUpstreamError, metricsSnapshot, recordLatency, recordRoute, recordUpstreamBudget } from "./lib/metrics";
+import { checkClientRateLimit, RATE_LIMIT_DOCS, withRateLimitHeaders } from "./lib/rate-limit";
 import { normaliseCompanyNumber } from "./lib/numbers";
 import {
   absoluteSitemap,
@@ -214,11 +214,24 @@ function statusPayload(env?: Env) {
     },
     reliability: {
       client_rate_limit: "per_isolate_sliding_window",
+      client_rate_limit_limits: {
+        window_seconds: RATE_LIMIT_DOCS.window_seconds,
+        default_per_minute: RATE_LIMIT_DOCS.default_per_minute,
+        bulk_per_minute: RATE_LIMIT_DOCS.bulk_per_minute,
+        scope: RATE_LIMIT_DOCS.scope,
+        error_code: RATE_LIMIT_DOCS.error_code,
+      },
       client_rate_limit_note:
-        "Abuse protection only (not billing quotas). Limits are per Cloudflare isolate — not global. Upstream CH 429 passes Retry-After through.",
+        "Abuse protection only (not billing quotas). Limits are per Cloudflare isolate — not global. Upstream CH 429 passes Retry-After through. Honour Retry-After / X-RateLimit-* headers.",
       upstream_retry_after: "passed_through",
       monitoring: "poll_/v1/company/changes_no_webhooks",
+      monitoring_alerts: "github_actions_production_probes_workflow",
       hosted_mcp: "stdio_scaffold_plus_glama_listing_only",
+    },
+    companies_house: {
+      key_configured: Boolean(env?.CH_API_KEY && env.CH_API_KEY.length > 0),
+      last_upstream_error: getLastUpstreamError(),
+      note: "last_upstream_error is per-isolate memory only (no company numbers). Scheduled GitHub Actions probes alert on tip failures.",
     },
     measurement: {
       wa_beacon_configured: env ? waTokenConfigured(env.CF_WEB_ANALYTICS_TOKEN) : false,
@@ -404,7 +417,7 @@ async function route(request: Request, env: Env, ctx?: ExecutionContext): Promis
         res = company.invalidNumber(raw);
       } else {
         const handler = companyPathMatch ? company.companyPage : COMPANY_ROUTES[pathname];
-        res = await handler({ url, ch, now, number });
+        res = await handler({ url, ch, now, number, request });
       }
     }
   } finally {
