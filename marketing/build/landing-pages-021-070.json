@@ -1,0 +1,5186 @@
+{
+  "version": 1,
+  "count": 50,
+  "pages": [
+    {
+      "chips": [
+        "No API key",
+        "Free during beta",
+        "JSON + OpenAPI 3.1",
+        "Companies House data, OGL v3.0"
+      ],
+      "gets": [
+        "verdict.concern and verdict.action your workflow can branch on",
+        "Evidence-linked flags from Companies House fields and filings",
+        "Explicit coverage of what was and was not checked",
+        "Public Companies House source links"
+      ],
+      "does_not": [
+        "A credit score, credit limit, or solvency opinion",
+        "Parsed accounts figures (turnover, net assets) \u2014 not live yet",
+        "Director or ownership networks across other companies \u2014 not live yet",
+        "CCJs, sanctions, or adverse media",
+        "Financial, legal, or regulated advice",
+        "Any affiliation with Companies House"
+      ],
+      "coverage_claims": [
+        "Register status and insolvency process signals",
+        "Strike-off proposals and Gazette strike-off notices (from filings)",
+        "Overdue accounts and confirmation statements",
+        "Recent director churn, registered office moves, name changes, charges"
+      ],
+      "demo_samples": [
+        {
+          "label": "Tesco PLC",
+          "number": "00445790"
+        },
+        {
+          "label": "Global Airlines (liquidation)",
+          "number": "13508008"
+        },
+        {
+          "label": "Dissolved company",
+          "number": "06481087"
+        },
+        {
+          "label": "Google UK Ltd",
+          "number": "03977902"
+        }
+      ],
+      "cta_endpoint": "/v1/company/risk",
+      "status": "ready",
+      "priority": "P1",
+      "modules": [
+        "demo",
+        "gets",
+        "verdict_table",
+        "curl",
+        "tool",
+        "faq"
+      ],
+      "related_paths": [
+        "/",
+        "/uk-company-risk-api",
+        "/llms.txt",
+        "/openapi.json"
+      ],
+      "id": "LP-021",
+      "path": "/administration-check",
+      "page_type": "status_signal",
+      "primary_keyword": "uk company administration check",
+      "secondary_keywords": [
+        "administration vs liquidation uk company"
+      ],
+      "seo_title": "UK Company Administration Check | UK Company Intelligence",
+      "meta_description": "Company administration is a severe register signal. This page explains the verdict your agent gets and lets you run a live counterparty check.",
+      "h1": "Check if a UK company is in administration",
+      "hero_sub": "Company administration is a severe register signal. This page explains the verdict your agent gets and lets you run a live counterparty check.",
+      "flag_codes": [
+        "in_insolvency_process",
+        "insolvency_cases"
+      ],
+      "sections": [
+        {
+          "heading": "Flags this page emphasises",
+          "bullets": [
+            "in_insolvency_process",
+            "insolvency_cases"
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "q": "What does the check if a uk company is in administration return?",
+          "a": "A counterparty verdict with concern, action, evidence-linked flags, coverage, and Companies House source links."
+        },
+        {
+          "q": "Is this a credit check?",
+          "a": "No. Register and filing-compliance signals only. Not a credit score or solvency opinion."
+        },
+        {
+          "q": "Do I need an API key?",
+          "a": "Not during beta. Endpoints are free and unauthenticated today."
+        }
+      ],
+      "notes_for_eng": "Highlight listed flag_codes in the flags explainer module; do not invent extra flags."
+    },
+    {
+      "chips": [
+        "No API key",
+        "Free during beta",
+        "JSON + OpenAPI 3.1",
+        "Companies House data, OGL v3.0"
+      ],
+      "gets": [
+        "verdict.concern and verdict.action your workflow can branch on",
+        "Evidence-linked flags from Companies House fields and filings",
+        "Explicit coverage of what was and was not checked",
+        "Public Companies House source links"
+      ],
+      "does_not": [
+        "A credit score, credit limit, or solvency opinion",
+        "Parsed accounts figures (turnover, net assets) \u2014 not live yet",
+        "Director or ownership networks across other companies \u2014 not live yet",
+        "CCJs, sanctions, or adverse media",
+        "Financial, legal, or regulated advice",
+        "Any affiliation with Companies House"
+      ],
+      "coverage_claims": [
+        "Register status and insolvency process signals",
+        "Strike-off proposals and Gazette strike-off notices (from filings)",
+        "Overdue accounts and confirmation statements",
+        "Recent director churn, registered office moves, name changes, charges"
+      ],
+      "demo_samples": [
+        {
+          "label": "Tesco PLC",
+          "number": "00445790"
+        },
+        {
+          "label": "Global Airlines (liquidation)",
+          "number": "13508008"
+        },
+        {
+          "label": "Dissolved company",
+          "number": "06481087"
+        },
+        {
+          "label": "Google UK Ltd",
+          "number": "03977902"
+        }
+      ],
+      "cta_endpoint": "/v1/company/risk",
+      "status": "ready",
+      "priority": "P1",
+      "modules": [
+        "demo",
+        "gets",
+        "verdict_table",
+        "curl",
+        "tool",
+        "faq"
+      ],
+      "related_paths": [
+        "/",
+        "/uk-company-risk-api",
+        "/llms.txt",
+        "/openapi.json"
+      ],
+      "id": "LP-022",
+      "path": "/dissolved-company-check",
+      "page_type": "status_signal",
+      "primary_keyword": "dissolved company check uk",
+      "secondary_keywords": [
+        "is company active companies house"
+      ],
+      "seo_title": "Dissolved UK Company Check | UK Company Intelligence",
+      "meta_description": "Dissolved companies are not trading. Get a not_trading / escalate verdict with evidence from the register.",
+      "h1": "Check whether a UK company is dissolved",
+      "hero_sub": "Dissolved companies are not trading. Get a not_trading / escalate verdict with evidence from the register.",
+      "flag_codes": [
+        "register_closed"
+      ],
+      "sections": [
+        {
+          "heading": "Flags this page emphasises",
+          "bullets": [
+            "register_closed"
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "q": "What does the check whether a uk company is dissolved return?",
+          "a": "A counterparty verdict with concern, action, evidence-linked flags, coverage, and Companies House source links."
+        },
+        {
+          "q": "Is this a credit check?",
+          "a": "No. Register and filing-compliance signals only. Not a credit score or solvency opinion."
+        },
+        {
+          "q": "Do I need an API key?",
+          "a": "Not during beta. Endpoints are free and unauthenticated today."
+        }
+      ],
+      "notes_for_eng": "Highlight listed flag_codes in the flags explainer module; do not invent extra flags."
+    },
+    {
+      "chips": [
+        "No API key",
+        "Free during beta",
+        "JSON + OpenAPI 3.1",
+        "Companies House data, OGL v3.0"
+      ],
+      "gets": [
+        "verdict.concern and verdict.action your workflow can branch on",
+        "Evidence-linked flags from Companies House fields and filings",
+        "Explicit coverage of what was and was not checked",
+        "Public Companies House source links"
+      ],
+      "does_not": [
+        "A credit score, credit limit, or solvency opinion",
+        "Parsed accounts figures (turnover, net assets) \u2014 not live yet",
+        "Director or ownership networks across other companies \u2014 not live yet",
+        "CCJs, sanctions, or adverse media",
+        "Financial, legal, or regulated advice",
+        "Any affiliation with Companies House"
+      ],
+      "coverage_claims": [
+        "Register status and insolvency process signals",
+        "Strike-off proposals and Gazette strike-off notices (from filings)",
+        "Overdue accounts and confirmation statements",
+        "Recent director churn, registered office moves, name changes, charges"
+      ],
+      "demo_samples": [
+        {
+          "label": "Tesco PLC",
+          "number": "00445790"
+        },
+        {
+          "label": "Global Airlines (liquidation)",
+          "number": "13508008"
+        },
+        {
+          "label": "Dissolved company",
+          "number": "06481087"
+        },
+        {
+          "label": "Google UK Ltd",
+          "number": "03977902"
+        }
+      ],
+      "cta_endpoint": "/v1/company/risk",
+      "status": "ready",
+      "priority": "P1",
+      "modules": [
+        "demo",
+        "gets",
+        "verdict_table",
+        "curl",
+        "tool",
+        "faq"
+      ],
+      "related_paths": [
+        "/",
+        "/uk-company-risk-api",
+        "/llms.txt",
+        "/openapi.json"
+      ],
+      "id": "LP-023",
+      "path": "/receivership-check",
+      "page_type": "status_signal",
+      "primary_keyword": "uk company receivership check",
+      "secondary_keywords": [
+        "uk company insolvency check"
+      ],
+      "seo_title": "UK Company Receivership Check | UK Company Intelligence",
+      "meta_description": "Run a live risk verdict that escalates when insolvency process signals appear on the Companies House register.",
+      "h1": "Detect receivership signals before you commit",
+      "hero_sub": "Run a live risk verdict that escalates when insolvency process signals appear on the Companies House register.",
+      "flag_codes": [
+        "in_insolvency_process",
+        "insolvency_cases"
+      ],
+      "sections": [
+        {
+          "heading": "Flags this page emphasises",
+          "bullets": [
+            "in_insolvency_process",
+            "insolvency_cases"
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "q": "What does the detect receivership signals before you commit return?",
+          "a": "A counterparty verdict with concern, action, evidence-linked flags, coverage, and Companies House source links."
+        },
+        {
+          "q": "Is this a credit check?",
+          "a": "No. Register and filing-compliance signals only. Not a credit score or solvency opinion."
+        },
+        {
+          "q": "Do I need an API key?",
+          "a": "Not during beta. Endpoints are free and unauthenticated today."
+        }
+      ],
+      "notes_for_eng": "Highlight listed flag_codes in the flags explainer module; do not invent extra flags."
+    },
+    {
+      "chips": [
+        "No API key",
+        "Free during beta",
+        "JSON + OpenAPI 3.1",
+        "Companies House data, OGL v3.0"
+      ],
+      "gets": [
+        "verdict.concern and verdict.action your workflow can branch on",
+        "Evidence-linked flags from Companies House fields and filings",
+        "Explicit coverage of what was and was not checked",
+        "Public Companies House source links"
+      ],
+      "does_not": [
+        "A credit score, credit limit, or solvency opinion",
+        "Parsed accounts figures (turnover, net assets) \u2014 not live yet",
+        "Director or ownership networks across other companies \u2014 not live yet",
+        "CCJs, sanctions, or adverse media",
+        "Financial, legal, or regulated advice",
+        "Any affiliation with Companies House"
+      ],
+      "coverage_claims": [
+        "Register status and insolvency process signals",
+        "Strike-off proposals and Gazette strike-off notices (from filings)",
+        "Overdue accounts and confirmation statements",
+        "Recent director churn, registered office moves, name changes, charges"
+      ],
+      "demo_samples": [
+        {
+          "label": "Tesco PLC",
+          "number": "00445790"
+        },
+        {
+          "label": "Global Airlines (liquidation)",
+          "number": "13508008"
+        },
+        {
+          "label": "Dissolved company",
+          "number": "06481087"
+        },
+        {
+          "label": "Google UK Ltd",
+          "number": "03977902"
+        }
+      ],
+      "cta_endpoint": "/v1/company/risk",
+      "status": "ready",
+      "priority": "P1",
+      "modules": [
+        "demo",
+        "gets",
+        "verdict_table",
+        "curl",
+        "tool",
+        "faq"
+      ],
+      "related_paths": [
+        "/",
+        "/uk-company-risk-api",
+        "/llms.txt",
+        "/openapi.json"
+      ],
+      "id": "LP-024",
+      "path": "/company-voluntary-arrangement-check",
+      "page_type": "status_signal",
+      "primary_keyword": "company voluntary arrangement check",
+      "secondary_keywords": [
+        "cva company check uk"
+      ],
+      "seo_title": "Company Voluntary Arrangement (CVA) Check | UK Company Intelligence",
+      "meta_description": "Use the risk API to escalate when insolvency proceedings appear \u2014 with evidence links back to Companies House.",
+      "h1": "Screen UK companies for CVA / insolvency process signals",
+      "hero_sub": "Use the risk API to escalate when insolvency proceedings appear \u2014 with evidence links back to Companies House.",
+      "flag_codes": [
+        "in_insolvency_process",
+        "insolvency_cases"
+      ],
+      "sections": [
+        {
+          "heading": "Flags this page emphasises",
+          "bullets": [
+            "in_insolvency_process",
+            "insolvency_cases"
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "q": "What does the screen uk companies for cva / insolvency process signals return?",
+          "a": "A counterparty verdict with concern, action, evidence-linked flags, coverage, and Companies House source links."
+        },
+        {
+          "q": "Is this a credit check?",
+          "a": "No. Register and filing-compliance signals only. Not a credit score or solvency opinion."
+        },
+        {
+          "q": "Do I need an API key?",
+          "a": "Not during beta. Endpoints are free and unauthenticated today."
+        }
+      ],
+      "notes_for_eng": "Highlight listed flag_codes in the flags explainer module; do not invent extra flags."
+    },
+    {
+      "chips": [
+        "No API key",
+        "Free during beta",
+        "JSON + OpenAPI 3.1",
+        "Companies House data, OGL v3.0"
+      ],
+      "gets": [
+        "verdict.concern and verdict.action your workflow can branch on",
+        "Evidence-linked flags from Companies House fields and filings",
+        "Explicit coverage of what was and was not checked",
+        "Public Companies House source links"
+      ],
+      "does_not": [
+        "A credit score, credit limit, or solvency opinion",
+        "Parsed accounts figures (turnover, net assets) \u2014 not live yet",
+        "Director or ownership networks across other companies \u2014 not live yet",
+        "CCJs, sanctions, or adverse media",
+        "Financial, legal, or regulated advice",
+        "Any affiliation with Companies House"
+      ],
+      "coverage_claims": [
+        "Register status and insolvency process signals",
+        "Strike-off proposals and Gazette strike-off notices (from filings)",
+        "Overdue accounts and confirmation statements",
+        "Recent director churn, registered office moves, name changes, charges"
+      ],
+      "demo_samples": [
+        {
+          "label": "Tesco PLC",
+          "number": "00445790"
+        },
+        {
+          "label": "Global Airlines (liquidation)",
+          "number": "13508008"
+        },
+        {
+          "label": "Dissolved company",
+          "number": "06481087"
+        },
+        {
+          "label": "Google UK Ltd",
+          "number": "03977902"
+        }
+      ],
+      "cta_endpoint": "/v1/company/risk",
+      "status": "ready",
+      "priority": "P1",
+      "modules": [
+        "demo",
+        "gets",
+        "verdict_table",
+        "curl",
+        "tool",
+        "faq"
+      ],
+      "related_paths": [
+        "/",
+        "/uk-company-risk-api",
+        "/llms.txt",
+        "/openapi.json"
+      ],
+      "id": "LP-025",
+      "path": "/accounts-overdue-check",
+      "page_type": "status_signal",
+      "primary_keyword": "uk company accounts overdue check",
+      "secondary_keywords": [
+        "check uk company accounts overdue"
+      ],
+      "seo_title": "UK Company Accounts Overdue Check | UK Company Intelligence",
+      "meta_description": "Overdue accounts are a high finding in the UKCI verdict. Demo a company and inspect the evidence-linked flag.",
+      "h1": "Flag overdue accounts filings in one API call",
+      "hero_sub": "Overdue accounts are a high finding in the UKCI verdict. Demo a company and inspect the evidence-linked flag.",
+      "flag_codes": [
+        "accounts_overdue"
+      ],
+      "sections": [
+        {
+          "heading": "Flags this page emphasises",
+          "bullets": [
+            "accounts_overdue"
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "q": "What does the flag overdue accounts filings in one api call return?",
+          "a": "A counterparty verdict with concern, action, evidence-linked flags, coverage, and Companies House source links."
+        },
+        {
+          "q": "Is this a credit check?",
+          "a": "No. Register and filing-compliance signals only. Not a credit score or solvency opinion."
+        },
+        {
+          "q": "Do I need an API key?",
+          "a": "Not during beta. Endpoints are free and unauthenticated today."
+        }
+      ],
+      "notes_for_eng": "Highlight listed flag_codes in the flags explainer module; do not invent extra flags."
+    },
+    {
+      "chips": [
+        "No API key",
+        "Free during beta",
+        "JSON + OpenAPI 3.1",
+        "Companies House data, OGL v3.0"
+      ],
+      "gets": [
+        "verdict.concern and verdict.action your workflow can branch on",
+        "Evidence-linked flags from Companies House fields and filings",
+        "Explicit coverage of what was and was not checked",
+        "Public Companies House source links"
+      ],
+      "does_not": [
+        "A credit score, credit limit, or solvency opinion",
+        "Parsed accounts figures (turnover, net assets) \u2014 not live yet",
+        "Director or ownership networks across other companies \u2014 not live yet",
+        "CCJs, sanctions, or adverse media",
+        "Financial, legal, or regulated advice",
+        "Any affiliation with Companies House"
+      ],
+      "coverage_claims": [
+        "Register status and insolvency process signals",
+        "Strike-off proposals and Gazette strike-off notices (from filings)",
+        "Overdue accounts and confirmation statements",
+        "Recent director churn, registered office moves, name changes, charges"
+      ],
+      "demo_samples": [
+        {
+          "label": "Tesco PLC",
+          "number": "00445790"
+        },
+        {
+          "label": "Global Airlines (liquidation)",
+          "number": "13508008"
+        },
+        {
+          "label": "Dissolved company",
+          "number": "06481087"
+        },
+        {
+          "label": "Google UK Ltd",
+          "number": "03977902"
+        }
+      ],
+      "cta_endpoint": "/v1/company/risk",
+      "status": "ready",
+      "priority": "P1",
+      "modules": [
+        "demo",
+        "gets",
+        "verdict_table",
+        "curl",
+        "tool",
+        "faq"
+      ],
+      "related_paths": [
+        "/",
+        "/uk-company-risk-api",
+        "/llms.txt",
+        "/openapi.json"
+      ],
+      "id": "LP-026",
+      "path": "/confirmation-statement-overdue",
+      "page_type": "status_signal",
+      "primary_keyword": "confirmation statement overdue check",
+      "secondary_keywords": [
+        "confirmation statement overdue meaning"
+      ],
+      "seo_title": "Confirmation Statement Overdue Check | UK Company Intelligence",
+      "meta_description": "Confirmation statement overdue maps to elevated concern. Call the risk API and see the exact register field.",
+      "h1": "Detect overdue confirmation statements on UK companies",
+      "hero_sub": "Confirmation statement overdue maps to elevated concern. Call the risk API and see the exact register field.",
+      "flag_codes": [
+        "confirmation_statement_overdue"
+      ],
+      "sections": [
+        {
+          "heading": "Flags this page emphasises",
+          "bullets": [
+            "confirmation_statement_overdue"
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "q": "What does the detect overdue confirmation statements on uk companies return?",
+          "a": "A counterparty verdict with concern, action, evidence-linked flags, coverage, and Companies House source links."
+        },
+        {
+          "q": "Is this a credit check?",
+          "a": "No. Register and filing-compliance signals only. Not a credit score or solvency opinion."
+        },
+        {
+          "q": "Do I need an API key?",
+          "a": "Not during beta. Endpoints are free and unauthenticated today."
+        }
+      ],
+      "notes_for_eng": "Highlight listed flag_codes in the flags explainer module; do not invent extra flags."
+    },
+    {
+      "chips": [
+        "No API key",
+        "Free during beta",
+        "JSON + OpenAPI 3.1",
+        "Companies House data, OGL v3.0"
+      ],
+      "gets": [
+        "verdict.concern and verdict.action your workflow can branch on",
+        "Evidence-linked flags from Companies House fields and filings",
+        "Explicit coverage of what was and was not checked",
+        "Public Companies House source links"
+      ],
+      "does_not": [
+        "A credit score, credit limit, or solvency opinion",
+        "Parsed accounts figures (turnover, net assets) \u2014 not live yet",
+        "Director or ownership networks across other companies \u2014 not live yet",
+        "CCJs, sanctions, or adverse media",
+        "Financial, legal, or regulated advice",
+        "Any affiliation with Companies House"
+      ],
+      "coverage_claims": [
+        "Register status and insolvency process signals",
+        "Strike-off proposals and Gazette strike-off notices (from filings)",
+        "Overdue accounts and confirmation statements",
+        "Recent director churn, registered office moves, name changes, charges"
+      ],
+      "demo_samples": [
+        {
+          "label": "Tesco PLC",
+          "number": "00445790"
+        },
+        {
+          "label": "Global Airlines (liquidation)",
+          "number": "13508008"
+        },
+        {
+          "label": "Dissolved company",
+          "number": "06481087"
+        },
+        {
+          "label": "Google UK Ltd",
+          "number": "03977902"
+        }
+      ],
+      "cta_endpoint": "/v1/company/risk",
+      "status": "ready",
+      "priority": "P1",
+      "modules": [
+        "demo",
+        "gets",
+        "verdict_table",
+        "curl",
+        "tool",
+        "faq"
+      ],
+      "related_paths": [
+        "/",
+        "/uk-company-risk-api",
+        "/llms.txt",
+        "/openapi.json"
+      ],
+      "id": "LP-027",
+      "path": "/director-churn-check",
+      "page_type": "status_signal",
+      "primary_keyword": "uk company director churn check",
+      "secondary_keywords": [
+        "uk company directors churn risk"
+      ],
+      "seo_title": "UK Company Director Churn Check | UK Company Intelligence",
+      "meta_description": "Director churn from filing history is a medium flag with evidence. Run the live demo to see how it appears in the verdict.",
+      "h1": "Spot recent director turnover signals from filings",
+      "hero_sub": "Director churn from filing history is a medium flag with evidence. Run the live demo to see how it appears in the verdict.",
+      "flag_codes": [
+        "director_churn",
+        "high_director_turnover"
+      ],
+      "sections": [
+        {
+          "heading": "Flags this page emphasises",
+          "bullets": [
+            "director_churn",
+            "high_director_turnover"
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "q": "What does the spot recent director turnover signals from filings return?",
+          "a": "A counterparty verdict with concern, action, evidence-linked flags, coverage, and Companies House source links."
+        },
+        {
+          "q": "Is this a credit check?",
+          "a": "No. Register and filing-compliance signals only. Not a credit score or solvency opinion."
+        },
+        {
+          "q": "Do I need an API key?",
+          "a": "Not during beta. Endpoints are free and unauthenticated today."
+        }
+      ],
+      "notes_for_eng": "Highlight listed flag_codes in the flags explainer module; do not invent extra flags."
+    },
+    {
+      "chips": [
+        "No API key",
+        "Free during beta",
+        "JSON + OpenAPI 3.1",
+        "Companies House data, OGL v3.0"
+      ],
+      "gets": [
+        "verdict.concern and verdict.action your workflow can branch on",
+        "Evidence-linked flags from Companies House fields and filings",
+        "Explicit coverage of what was and was not checked",
+        "Public Companies House source links"
+      ],
+      "does_not": [
+        "A credit score, credit limit, or solvency opinion",
+        "Parsed accounts figures (turnover, net assets) \u2014 not live yet",
+        "Director or ownership networks across other companies \u2014 not live yet",
+        "CCJs, sanctions, or adverse media",
+        "Financial, legal, or regulated advice",
+        "Any affiliation with Companies House"
+      ],
+      "coverage_claims": [
+        "Register status and insolvency process signals",
+        "Strike-off proposals and Gazette strike-off notices (from filings)",
+        "Overdue accounts and confirmation statements",
+        "Recent director churn, registered office moves, name changes, charges"
+      ],
+      "demo_samples": [
+        {
+          "label": "Tesco PLC",
+          "number": "00445790"
+        },
+        {
+          "label": "Global Airlines (liquidation)",
+          "number": "13508008"
+        },
+        {
+          "label": "Dissolved company",
+          "number": "06481087"
+        },
+        {
+          "label": "Google UK Ltd",
+          "number": "03977902"
+        }
+      ],
+      "cta_endpoint": "/v1/company/risk",
+      "status": "ready",
+      "priority": "P1",
+      "modules": [
+        "demo",
+        "gets",
+        "verdict_table",
+        "curl",
+        "tool",
+        "faq"
+      ],
+      "related_paths": [
+        "/",
+        "/uk-company-risk-api",
+        "/llms.txt",
+        "/openapi.json"
+      ],
+      "id": "LP-028",
+      "path": "/registered-office-churn",
+      "page_type": "status_signal",
+      "primary_keyword": "registered office churn check",
+      "secondary_keywords": [
+        "registered office churn meaning"
+      ],
+      "seo_title": "Registered Office Churn Check | UK Company Intelligence",
+      "meta_description": "Multiple registered office changes in a year are a medium signal. The API links each finding to filing evidence.",
+      "h1": "Detect repeated registered office changes",
+      "hero_sub": "Multiple registered office changes in a year are a medium signal. The API links each finding to filing evidence.",
+      "flag_codes": [
+        "registered_office_churn"
+      ],
+      "sections": [
+        {
+          "heading": "Flags this page emphasises",
+          "bullets": [
+            "registered_office_churn"
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "q": "What does the detect repeated registered office changes return?",
+          "a": "A counterparty verdict with concern, action, evidence-linked flags, coverage, and Companies House source links."
+        },
+        {
+          "q": "Is this a credit check?",
+          "a": "No. Register and filing-compliance signals only. Not a credit score or solvency opinion."
+        },
+        {
+          "q": "Do I need an API key?",
+          "a": "Not during beta. Endpoints are free and unauthenticated today."
+        }
+      ],
+      "notes_for_eng": "Highlight listed flag_codes in the flags explainer module; do not invent extra flags."
+    },
+    {
+      "chips": [
+        "No API key",
+        "Free during beta",
+        "JSON + OpenAPI 3.1",
+        "Companies House data, OGL v3.0"
+      ],
+      "gets": [
+        "verdict.concern and verdict.action your workflow can branch on",
+        "Evidence-linked flags from Companies House fields and filings",
+        "Explicit coverage of what was and was not checked",
+        "Public Companies House source links"
+      ],
+      "does_not": [
+        "A credit score, credit limit, or solvency opinion",
+        "Parsed accounts figures (turnover, net assets) \u2014 not live yet",
+        "Director or ownership networks across other companies \u2014 not live yet",
+        "CCJs, sanctions, or adverse media",
+        "Financial, legal, or regulated advice",
+        "Any affiliation with Companies House"
+      ],
+      "coverage_claims": [
+        "Register status and insolvency process signals",
+        "Strike-off proposals and Gazette strike-off notices (from filings)",
+        "Overdue accounts and confirmation statements",
+        "Recent director churn, registered office moves, name changes, charges"
+      ],
+      "demo_samples": [
+        {
+          "label": "Tesco PLC",
+          "number": "00445790"
+        },
+        {
+          "label": "Global Airlines (liquidation)",
+          "number": "13508008"
+        },
+        {
+          "label": "Dissolved company",
+          "number": "06481087"
+        },
+        {
+          "label": "Google UK Ltd",
+          "number": "03977902"
+        }
+      ],
+      "cta_endpoint": "/v1/company/risk",
+      "status": "ready",
+      "priority": "P1",
+      "modules": [
+        "demo",
+        "gets",
+        "verdict_table",
+        "curl",
+        "tool",
+        "faq"
+      ],
+      "related_paths": [
+        "/",
+        "/uk-company-risk-api",
+        "/llms.txt",
+        "/openapi.json"
+      ],
+      "id": "LP-029",
+      "path": "/company-name-change-risk",
+      "page_type": "status_signal",
+      "primary_keyword": "uk company name change risk",
+      "secondary_keywords": [
+        "uk company name change risk signal"
+      ],
+      "seo_title": "UK Company Name Change Risk Check | UK Company Intelligence",
+      "meta_description": "A recent name change is a medium flag. Use it as a review signal in onboarding and supplier workflows.",
+      "h1": "Check for recent company name changes",
+      "hero_sub": "A recent name change is a medium flag. Use it as a review signal in onboarding and supplier workflows.",
+      "flag_codes": [
+        "recent_name_change"
+      ],
+      "sections": [
+        {
+          "heading": "Flags this page emphasises",
+          "bullets": [
+            "recent_name_change"
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "q": "What does the check for recent company name changes return?",
+          "a": "A counterparty verdict with concern, action, evidence-linked flags, coverage, and Companies House source links."
+        },
+        {
+          "q": "Is this a credit check?",
+          "a": "No. Register and filing-compliance signals only. Not a credit score or solvency opinion."
+        },
+        {
+          "q": "Do I need an API key?",
+          "a": "Not during beta. Endpoints are free and unauthenticated today."
+        }
+      ],
+      "notes_for_eng": "Highlight listed flag_codes in the flags explainer module; do not invent extra flags."
+    },
+    {
+      "chips": [
+        "No API key",
+        "Free during beta",
+        "JSON + OpenAPI 3.1",
+        "Companies House data, OGL v3.0"
+      ],
+      "gets": [
+        "verdict.concern and verdict.action your workflow can branch on",
+        "Evidence-linked flags from Companies House fields and filings",
+        "Explicit coverage of what was and was not checked",
+        "Public Companies House source links"
+      ],
+      "does_not": [
+        "A credit score, credit limit, or solvency opinion",
+        "Parsed accounts figures (turnover, net assets) \u2014 not live yet",
+        "Director or ownership networks across other companies \u2014 not live yet",
+        "CCJs, sanctions, or adverse media",
+        "Financial, legal, or regulated advice",
+        "Any affiliation with Companies House"
+      ],
+      "coverage_claims": [
+        "Register status and insolvency process signals",
+        "Strike-off proposals and Gazette strike-off notices (from filings)",
+        "Overdue accounts and confirmation statements",
+        "Recent director churn, registered office moves, name changes, charges"
+      ],
+      "demo_samples": [
+        {
+          "label": "Tesco PLC",
+          "number": "00445790"
+        },
+        {
+          "label": "Global Airlines (liquidation)",
+          "number": "13508008"
+        },
+        {
+          "label": "Dissolved company",
+          "number": "06481087"
+        },
+        {
+          "label": "Google UK Ltd",
+          "number": "03977902"
+        }
+      ],
+      "cta_endpoint": "/v1/company/risk",
+      "status": "ready",
+      "priority": "P1",
+      "modules": [
+        "demo",
+        "gets",
+        "verdict_table",
+        "curl",
+        "tool",
+        "faq"
+      ],
+      "related_paths": [
+        "/",
+        "/uk-company-risk-api",
+        "/llms.txt",
+        "/openapi.json"
+      ],
+      "id": "LP-030",
+      "path": "/outstanding-charges-check",
+      "page_type": "status_signal",
+      "primary_keyword": "companies house outstanding charges check",
+      "secondary_keywords": [
+        "outstanding charges companies house meaning"
+      ],
+      "seo_title": "Outstanding Charges Check (UK) | UK Company Intelligence",
+      "meta_description": "Outstanding charges are informational on their own. The API surfaces them with evidence without overstating risk.",
+      "h1": "See how outstanding charges appear in a risk verdict",
+      "hero_sub": "Outstanding charges are informational on their own. The API surfaces them with evidence without overstating risk.",
+      "flag_codes": [
+        "outstanding_charges",
+        "new_charge_recent"
+      ],
+      "sections": [
+        {
+          "heading": "Flags this page emphasises",
+          "bullets": [
+            "outstanding_charges",
+            "new_charge_recent"
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "q": "What does the see how outstanding charges appear in a risk verdict return?",
+          "a": "A counterparty verdict with concern, action, evidence-linked flags, coverage, and Companies House source links."
+        },
+        {
+          "q": "Is this a credit check?",
+          "a": "No. Register and filing-compliance signals only. Not a credit score or solvency opinion."
+        },
+        {
+          "q": "Do I need an API key?",
+          "a": "Not during beta. Endpoints are free and unauthenticated today."
+        }
+      ],
+      "notes_for_eng": "Highlight listed flag_codes in the flags explainer module; do not invent extra flags."
+    },
+    {
+      "chips": [
+        "No API key",
+        "Free during beta",
+        "JSON + OpenAPI 3.1",
+        "Companies House data, OGL v3.0"
+      ],
+      "gets": [
+        "verdict.concern and verdict.action your workflow can branch on",
+        "Evidence-linked flags from Companies House fields and filings",
+        "Explicit coverage of what was and was not checked",
+        "Public Companies House source links"
+      ],
+      "does_not": [
+        "A credit score, credit limit, or solvency opinion",
+        "Parsed accounts figures (turnover, net assets) \u2014 not live yet",
+        "Director or ownership networks across other companies \u2014 not live yet",
+        "CCJs, sanctions, or adverse media",
+        "Financial, legal, or regulated advice",
+        "Any affiliation with Companies House"
+      ],
+      "coverage_claims": [
+        "Register status and insolvency process signals",
+        "Strike-off proposals and Gazette strike-off notices (from filings)",
+        "Overdue accounts and confirmation statements",
+        "Recent director churn, registered office moves, name changes, charges"
+      ],
+      "demo_samples": [
+        {
+          "label": "Tesco PLC",
+          "number": "00445790"
+        },
+        {
+          "label": "Global Airlines (liquidation)",
+          "number": "13508008"
+        },
+        {
+          "label": "Dissolved company",
+          "number": "06481087"
+        },
+        {
+          "label": "Google UK Ltd",
+          "number": "03977902"
+        }
+      ],
+      "cta_endpoint": "/v1/company/risk",
+      "status": "ready",
+      "priority": "P1",
+      "modules": [
+        "demo",
+        "gets",
+        "verdict_table",
+        "curl",
+        "tool",
+        "faq"
+      ],
+      "related_paths": [
+        "/",
+        "/uk-company-risk-api",
+        "/llms.txt",
+        "/openapi.json"
+      ],
+      "id": "LP-031",
+      "path": "/gazette-notice-check",
+      "page_type": "status_signal",
+      "primary_keyword": "gazette notice company check",
+      "secondary_keywords": [
+        "gazette notice company strike off api"
+      ],
+      "seo_title": "Gazette Notice Company Check | UK Company Intelligence",
+      "meta_description": "Compulsory and voluntary Gazette notice slugs are mapped into critical/high flags with filing evidence.",
+      "h1": "Catch Gazette strike-off notices from filing history",
+      "hero_sub": "Compulsory and voluntary Gazette notice slugs are mapped into critical/high flags with filing evidence.",
+      "flag_codes": [
+        "compulsory_strike_off_notice",
+        "voluntary_strike_off_application"
+      ],
+      "sections": [
+        {
+          "heading": "Flags this page emphasises",
+          "bullets": [
+            "compulsory_strike_off_notice",
+            "voluntary_strike_off_application"
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "q": "What does the catch gazette strike-off notices from filing history return?",
+          "a": "A counterparty verdict with concern, action, evidence-linked flags, coverage, and Companies House source links."
+        },
+        {
+          "q": "Is this a credit check?",
+          "a": "No. Register and filing-compliance signals only. Not a credit score or solvency opinion."
+        },
+        {
+          "q": "Do I need an API key?",
+          "a": "Not during beta. Endpoints are free and unauthenticated today."
+        }
+      ],
+      "notes_for_eng": "Highlight listed flag_codes in the flags explainer module; do not invent extra flags."
+    },
+    {
+      "chips": [
+        "No API key",
+        "Free during beta",
+        "JSON + OpenAPI 3.1",
+        "Companies House data, OGL v3.0"
+      ],
+      "gets": [
+        "verdict.concern and verdict.action your workflow can branch on",
+        "Evidence-linked flags from Companies House fields and filings",
+        "Explicit coverage of what was and was not checked",
+        "Public Companies House source links"
+      ],
+      "does_not": [
+        "A credit score, credit limit, or solvency opinion",
+        "Parsed accounts figures (turnover, net assets) \u2014 not live yet",
+        "Director or ownership networks across other companies \u2014 not live yet",
+        "CCJs, sanctions, or adverse media",
+        "Financial, legal, or regulated advice",
+        "Any affiliation with Companies House"
+      ],
+      "coverage_claims": [
+        "Register status and insolvency process signals",
+        "Strike-off proposals and Gazette strike-off notices (from filings)",
+        "Overdue accounts and confirmation statements",
+        "Recent director churn, registered office moves, name changes, charges"
+      ],
+      "demo_samples": [
+        {
+          "label": "Tesco PLC",
+          "number": "00445790"
+        },
+        {
+          "label": "Global Airlines (liquidation)",
+          "number": "13508008"
+        },
+        {
+          "label": "Dissolved company",
+          "number": "06481087"
+        },
+        {
+          "label": "Google UK Ltd",
+          "number": "03977902"
+        }
+      ],
+      "cta_endpoint": "/v1/company/risk",
+      "status": "ready",
+      "priority": "P1",
+      "modules": [
+        "demo",
+        "gets",
+        "verdict_table",
+        "curl",
+        "tool",
+        "faq"
+      ],
+      "related_paths": [
+        "/",
+        "/uk-company-risk-api",
+        "/llms.txt",
+        "/openapi.json"
+      ],
+      "id": "LP-032",
+      "path": "/compulsory-strike-off",
+      "page_type": "status_signal",
+      "primary_keyword": "compulsory strike off check uk",
+      "secondary_keywords": [
+        "compulsory strike off gazette notice"
+      ],
+      "seo_title": "Compulsory Strike Off Check | UK Company Intelligence",
+      "meta_description": "Proposal to strike off and compulsory Gazette notices force escalate. Verify with a live company number.",
+      "h1": "Detect compulsory strike-off proposals and notices",
+      "hero_sub": "Proposal to strike off and compulsory Gazette notices force escalate. Verify with a live company number.",
+      "flag_codes": [
+        "proposal_to_strike_off",
+        "compulsory_strike_off_notice"
+      ],
+      "sections": [
+        {
+          "heading": "Flags this page emphasises",
+          "bullets": [
+            "proposal_to_strike_off",
+            "compulsory_strike_off_notice"
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "q": "What does the detect compulsory strike-off proposals and notices return?",
+          "a": "A counterparty verdict with concern, action, evidence-linked flags, coverage, and Companies House source links."
+        },
+        {
+          "q": "Is this a credit check?",
+          "a": "No. Register and filing-compliance signals only. Not a credit score or solvency opinion."
+        },
+        {
+          "q": "Do I need an API key?",
+          "a": "Not during beta. Endpoints are free and unauthenticated today."
+        }
+      ],
+      "notes_for_eng": "Highlight listed flag_codes in the flags explainer module; do not invent extra flags."
+    },
+    {
+      "chips": [
+        "No API key",
+        "Free during beta",
+        "JSON + OpenAPI 3.1",
+        "Companies House data, OGL v3.0"
+      ],
+      "gets": [
+        "verdict.concern and verdict.action your workflow can branch on",
+        "Evidence-linked flags from Companies House fields and filings",
+        "Explicit coverage of what was and was not checked",
+        "Public Companies House source links"
+      ],
+      "does_not": [
+        "A credit score, credit limit, or solvency opinion",
+        "Parsed accounts figures (turnover, net assets) \u2014 not live yet",
+        "Director or ownership networks across other companies \u2014 not live yet",
+        "CCJs, sanctions, or adverse media",
+        "Financial, legal, or regulated advice",
+        "Any affiliation with Companies House"
+      ],
+      "coverage_claims": [
+        "Register status and insolvency process signals",
+        "Strike-off proposals and Gazette strike-off notices (from filings)",
+        "Overdue accounts and confirmation statements",
+        "Recent director churn, registered office moves, name changes, charges"
+      ],
+      "demo_samples": [
+        {
+          "label": "Tesco PLC",
+          "number": "00445790"
+        },
+        {
+          "label": "Global Airlines (liquidation)",
+          "number": "13508008"
+        },
+        {
+          "label": "Dissolved company",
+          "number": "06481087"
+        },
+        {
+          "label": "Google UK Ltd",
+          "number": "03977902"
+        }
+      ],
+      "cta_endpoint": "/v1/company/risk",
+      "status": "ready",
+      "priority": "P1",
+      "modules": [
+        "demo",
+        "gets",
+        "verdict_table",
+        "curl",
+        "tool",
+        "faq"
+      ],
+      "related_paths": [
+        "/",
+        "/uk-company-risk-api",
+        "/llms.txt",
+        "/openapi.json"
+      ],
+      "id": "LP-033",
+      "path": "/voluntary-strike-off",
+      "page_type": "status_signal",
+      "primary_keyword": "voluntary strike off check uk",
+      "secondary_keywords": [
+        "voluntary strike off companies house"
+      ],
+      "seo_title": "Voluntary Strike Off Check | UK Company Intelligence",
+      "meta_description": "Voluntary strike-off applications are high findings. Agents should escalate before paying or onboarding.",
+      "h1": "Screen for voluntary strike-off applications",
+      "hero_sub": "Voluntary strike-off applications are high findings. Agents should escalate before paying or onboarding.",
+      "flag_codes": [
+        "voluntary_strike_off_application"
+      ],
+      "sections": [
+        {
+          "heading": "Flags this page emphasises",
+          "bullets": [
+            "voluntary_strike_off_application"
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "q": "What does the screen for voluntary strike-off applications return?",
+          "a": "A counterparty verdict with concern, action, evidence-linked flags, coverage, and Companies House source links."
+        },
+        {
+          "q": "Is this a credit check?",
+          "a": "No. Register and filing-compliance signals only. Not a credit score or solvency opinion."
+        },
+        {
+          "q": "Do I need an API key?",
+          "a": "Not during beta. Endpoints are free and unauthenticated today."
+        }
+      ],
+      "notes_for_eng": "Highlight listed flag_codes in the flags explainer module; do not invent extra flags."
+    },
+    {
+      "chips": [
+        "No API key",
+        "Free during beta",
+        "JSON + OpenAPI 3.1",
+        "Companies House data, OGL v3.0"
+      ],
+      "gets": [
+        "verdict.concern and verdict.action your workflow can branch on",
+        "Evidence-linked flags from Companies House fields and filings",
+        "Explicit coverage of what was and was not checked",
+        "Public Companies House source links"
+      ],
+      "does_not": [
+        "A credit score, credit limit, or solvency opinion",
+        "Parsed accounts figures (turnover, net assets) \u2014 not live yet",
+        "Director or ownership networks across other companies \u2014 not live yet",
+        "CCJs, sanctions, or adverse media",
+        "Financial, legal, or regulated advice",
+        "Any affiliation with Companies House"
+      ],
+      "coverage_claims": [
+        "Register status and insolvency process signals",
+        "Strike-off proposals and Gazette strike-off notices (from filings)",
+        "Overdue accounts and confirmation statements",
+        "Recent director churn, registered office moves, name changes, charges"
+      ],
+      "demo_samples": [
+        {
+          "label": "Tesco PLC",
+          "number": "00445790"
+        },
+        {
+          "label": "Global Airlines (liquidation)",
+          "number": "13508008"
+        },
+        {
+          "label": "Dissolved company",
+          "number": "06481087"
+        },
+        {
+          "label": "Google UK Ltd",
+          "number": "03977902"
+        }
+      ],
+      "cta_endpoint": "/v1/company/risk",
+      "status": "ready",
+      "priority": "P1",
+      "modules": [
+        "demo",
+        "gets",
+        "verdict_table",
+        "curl",
+        "tool",
+        "faq"
+      ],
+      "related_paths": [
+        "/",
+        "/uk-company-risk-api",
+        "/llms.txt",
+        "/openapi.json"
+      ],
+      "id": "LP-034",
+      "path": "/newly-incorporated-company-risk",
+      "page_type": "status_signal",
+      "primary_keyword": "newly incorporated company risk uk",
+      "secondary_keywords": [
+        "newly incorporated company due diligence"
+      ],
+      "seo_title": "Newly Incorporated Company Risk Check | UK Company Intelligence",
+      "meta_description": "New incorporations get a medium newly_incorporated flag. Useful for KYB review thresholds.",
+      "h1": "Flag companies under 12 months old",
+      "hero_sub": "New incorporations get a medium newly_incorporated flag. Useful for KYB review thresholds.",
+      "flag_codes": [
+        "newly_incorporated"
+      ],
+      "sections": [
+        {
+          "heading": "Flags this page emphasises",
+          "bullets": [
+            "newly_incorporated"
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "q": "What does the flag companies under 12 months old return?",
+          "a": "A counterparty verdict with concern, action, evidence-linked flags, coverage, and Companies House source links."
+        },
+        {
+          "q": "Is this a credit check?",
+          "a": "No. Register and filing-compliance signals only. Not a credit score or solvency opinion."
+        },
+        {
+          "q": "Do I need an API key?",
+          "a": "Not during beta. Endpoints are free and unauthenticated today."
+        }
+      ],
+      "notes_for_eng": "Highlight listed flag_codes in the flags explainer module; do not invent extra flags."
+    },
+    {
+      "chips": [
+        "No API key",
+        "Free during beta",
+        "JSON + OpenAPI 3.1",
+        "Companies House data, OGL v3.0"
+      ],
+      "gets": [
+        "verdict.concern and verdict.action your workflow can branch on",
+        "Evidence-linked flags from Companies House fields and filings",
+        "Explicit coverage of what was and was not checked",
+        "Public Companies House source links"
+      ],
+      "does_not": [
+        "A credit score, credit limit, or solvency opinion",
+        "Parsed accounts figures (turnover, net assets) \u2014 not live yet",
+        "Director or ownership networks across other companies \u2014 not live yet",
+        "CCJs, sanctions, or adverse media",
+        "Financial, legal, or regulated advice",
+        "Any affiliation with Companies House"
+      ],
+      "coverage_claims": [
+        "Register status and insolvency process signals",
+        "Strike-off proposals and Gazette strike-off notices (from filings)",
+        "Overdue accounts and confirmation statements",
+        "Recent director churn, registered office moves, name changes, charges"
+      ],
+      "demo_samples": [
+        {
+          "label": "Tesco PLC",
+          "number": "00445790"
+        },
+        {
+          "label": "Global Airlines (liquidation)",
+          "number": "13508008"
+        },
+        {
+          "label": "Dissolved company",
+          "number": "06481087"
+        },
+        {
+          "label": "Google UK Ltd",
+          "number": "03977902"
+        }
+      ],
+      "cta_endpoint": "/v1/company/risk",
+      "status": "ready",
+      "priority": "P1",
+      "modules": [
+        "demo",
+        "gets",
+        "verdict_table",
+        "curl",
+        "tool",
+        "faq"
+      ],
+      "related_paths": [
+        "/",
+        "/uk-company-risk-api",
+        "/llms.txt",
+        "/openapi.json"
+      ],
+      "id": "LP-035",
+      "path": "/insolvency-history-check",
+      "page_type": "status_signal",
+      "primary_keyword": "uk company insolvency history check",
+      "secondary_keywords": [
+        "companies house insolvency api"
+      ],
+      "seo_title": "UK Company Insolvency History Check | UK Company Intelligence",
+      "meta_description": "Insolvency cases and historic liquidation flags are returned with evidence and an honest coverage block.",
+      "h1": "Check insolvency cases and history signals",
+      "hero_sub": "Insolvency cases and historic liquidation flags are returned with evidence and an honest coverage block.",
+      "flag_codes": [
+        "insolvency_cases",
+        "historic_liquidation",
+        "recent_insolvency_filings"
+      ],
+      "sections": [
+        {
+          "heading": "Flags this page emphasises",
+          "bullets": [
+            "insolvency_cases",
+            "historic_liquidation",
+            "recent_insolvency_filings"
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "q": "What does the check insolvency cases and history signals return?",
+          "a": "A counterparty verdict with concern, action, evidence-linked flags, coverage, and Companies House source links."
+        },
+        {
+          "q": "Is this a credit check?",
+          "a": "No. Register and filing-compliance signals only. Not a credit score or solvency opinion."
+        },
+        {
+          "q": "Do I need an API key?",
+          "a": "Not during beta. Endpoints are free and unauthenticated today."
+        }
+      ],
+      "notes_for_eng": "Highlight listed flag_codes in the flags explainer module; do not invent extra flags."
+    },
+    {
+      "chips": [
+        "No API key",
+        "Free during beta",
+        "JSON + OpenAPI 3.1",
+        "Companies House data, OGL v3.0"
+      ],
+      "gets": [
+        "verdict.concern and verdict.action your workflow can branch on",
+        "Evidence-linked flags from Companies House fields and filings",
+        "Explicit coverage of what was and was not checked",
+        "Public Companies House source links"
+      ],
+      "does_not": [
+        "A credit score, credit limit, or solvency opinion",
+        "Parsed accounts figures (turnover, net assets) \u2014 not live yet",
+        "Director or ownership networks across other companies \u2014 not live yet",
+        "CCJs, sanctions, or adverse media",
+        "Financial, legal, or regulated advice",
+        "Any affiliation with Companies House"
+      ],
+      "coverage_claims": [
+        "Register status and insolvency process signals",
+        "Strike-off proposals and Gazette strike-off notices (from filings)",
+        "Overdue accounts and confirmation statements",
+        "Recent director churn, registered office moves, name changes, charges"
+      ],
+      "demo_samples": [
+        {
+          "label": "Tesco PLC",
+          "number": "00445790"
+        },
+        {
+          "label": "Global Airlines (liquidation)",
+          "number": "13508008"
+        },
+        {
+          "label": "Dissolved company",
+          "number": "06481087"
+        },
+        {
+          "label": "Google UK Ltd",
+          "number": "03977902"
+        }
+      ],
+      "cta_endpoint": "/v1/company/risk",
+      "status": "ready",
+      "priority": "P1",
+      "modules": [
+        "demo",
+        "gets",
+        "verdict_table",
+        "curl",
+        "tool",
+        "faq"
+      ],
+      "related_paths": [
+        "/",
+        "/uk-company-risk-api",
+        "/llms.txt",
+        "/openapi.json"
+      ],
+      "id": "LP-036",
+      "path": "/fintech-kyb",
+      "page_type": "use_case",
+      "primary_keyword": "uk fintech kyb api",
+      "secondary_keywords": [
+        "fintech kyb uk companies house"
+      ],
+      "seo_title": "Fintech KYB API for UK Companies | UK Company Intelligence",
+      "meta_description": "Onboard UK counterparties with a decision-ready risk verdict before account open.",
+      "h1": "Fintech KYB for UK Companies",
+      "hero_sub": "Onboard UK counterparties with a decision-ready risk verdict before account open.",
+      "sections": [
+        {
+          "heading": "Suggested workflow",
+          "bullets": [
+            "Resolve company number via /search if you only have a name",
+            "Call /v1/company/risk",
+            "Branch on verdict.action: standard_checks | review | escalate",
+            "Store flags[].code and sources for your audit trail"
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "q": "Can this replace Creditsafe?",
+          "a": "No. This is register/filing intelligence, not a credit score. Use it as an automated gate before deeper credit checks."
+        },
+        {
+          "q": "What should my agent do on escalate?",
+          "a": "Stop the happy path. Require human review or a secondary data source before onboarding, paying, or lending."
+        },
+        {
+          "q": "Is there bulk screening?",
+          "a": "Yes \u2014 /bulk and /compare accept up to 20 company numbers per request."
+        }
+      ]
+    },
+    {
+      "chips": [
+        "No API key",
+        "Free during beta",
+        "JSON + OpenAPI 3.1",
+        "Companies House data, OGL v3.0"
+      ],
+      "gets": [
+        "verdict.concern and verdict.action your workflow can branch on",
+        "Evidence-linked flags from Companies House fields and filings",
+        "Explicit coverage of what was and was not checked",
+        "Public Companies House source links"
+      ],
+      "does_not": [
+        "A credit score, credit limit, or solvency opinion",
+        "Parsed accounts figures (turnover, net assets) \u2014 not live yet",
+        "Director or ownership networks across other companies \u2014 not live yet",
+        "CCJs, sanctions, or adverse media",
+        "Financial, legal, or regulated advice",
+        "Any affiliation with Companies House"
+      ],
+      "coverage_claims": [
+        "Register status and insolvency process signals",
+        "Strike-off proposals and Gazette strike-off notices (from filings)",
+        "Overdue accounts and confirmation statements",
+        "Recent director churn, registered office moves, name changes, charges"
+      ],
+      "demo_samples": [
+        {
+          "label": "Tesco PLC",
+          "number": "00445790"
+        },
+        {
+          "label": "Global Airlines (liquidation)",
+          "number": "13508008"
+        },
+        {
+          "label": "Dissolved company",
+          "number": "06481087"
+        },
+        {
+          "label": "Google UK Ltd",
+          "number": "03977902"
+        }
+      ],
+      "cta_endpoint": "/v1/company/risk",
+      "status": "ready",
+      "priority": "P1",
+      "modules": [
+        "demo",
+        "gets",
+        "verdict_table",
+        "curl",
+        "tool",
+        "faq"
+      ],
+      "related_paths": [
+        "/",
+        "/uk-company-risk-api",
+        "/llms.txt",
+        "/openapi.json"
+      ],
+      "id": "LP-037",
+      "path": "/procurement-screening",
+      "page_type": "use_case",
+      "primary_keyword": "uk procurement company screening",
+      "secondary_keywords": [
+        "uk supplier onboarding automation"
+      ],
+      "seo_title": "Procurement Company Screening API | UK Company Intelligence",
+      "meta_description": "Screen suppliers before award. Escalate dissolved, liquidating, or strike-off entities automatically.",
+      "h1": "Procurement screening for UK suppliers",
+      "hero_sub": "Screen suppliers before award. Escalate dissolved, liquidating, or strike-off entities automatically.",
+      "sections": [
+        {
+          "heading": "Suggested workflow",
+          "bullets": [
+            "Resolve company number via /search if you only have a name",
+            "Call /v1/company/risk",
+            "Branch on verdict.action: standard_checks | review | escalate",
+            "Store flags[].code and sources for your audit trail"
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "q": "Can this replace Creditsafe?",
+          "a": "No. This is register/filing intelligence, not a credit score. Use it as an automated gate before deeper credit checks."
+        },
+        {
+          "q": "What should my agent do on escalate?",
+          "a": "Stop the happy path. Require human review or a secondary data source before onboarding, paying, or lending."
+        },
+        {
+          "q": "Is there bulk screening?",
+          "a": "Yes \u2014 /bulk and /compare accept up to 20 company numbers per request."
+        }
+      ]
+    },
+    {
+      "chips": [
+        "No API key",
+        "Free during beta",
+        "JSON + OpenAPI 3.1",
+        "Companies House data, OGL v3.0"
+      ],
+      "gets": [
+        "verdict.concern and verdict.action your workflow can branch on",
+        "Evidence-linked flags from Companies House fields and filings",
+        "Explicit coverage of what was and was not checked",
+        "Public Companies House source links"
+      ],
+      "does_not": [
+        "A credit score, credit limit, or solvency opinion",
+        "Parsed accounts figures (turnover, net assets) \u2014 not live yet",
+        "Director or ownership networks across other companies \u2014 not live yet",
+        "CCJs, sanctions, or adverse media",
+        "Financial, legal, or regulated advice",
+        "Any affiliation with Companies House"
+      ],
+      "coverage_claims": [
+        "Register status and insolvency process signals",
+        "Strike-off proposals and Gazette strike-off notices (from filings)",
+        "Overdue accounts and confirmation statements",
+        "Recent director churn, registered office moves, name changes, charges"
+      ],
+      "demo_samples": [
+        {
+          "label": "Tesco PLC",
+          "number": "00445790"
+        },
+        {
+          "label": "Global Airlines (liquidation)",
+          "number": "13508008"
+        },
+        {
+          "label": "Dissolved company",
+          "number": "06481087"
+        },
+        {
+          "label": "Google UK Ltd",
+          "number": "03977902"
+        }
+      ],
+      "cta_endpoint": "/v1/company/risk",
+      "status": "ready",
+      "priority": "P1",
+      "modules": [
+        "demo",
+        "gets",
+        "verdict_table",
+        "curl",
+        "tool",
+        "faq"
+      ],
+      "related_paths": [
+        "/",
+        "/uk-company-risk-api",
+        "/llms.txt",
+        "/openapi.json"
+      ],
+      "id": "LP-038",
+      "path": "/accounts-payable-risk",
+      "page_type": "use_case",
+      "primary_keyword": "accounts payable company risk uk",
+      "secondary_keywords": [
+        "invoice risk check uk company"
+      ],
+      "seo_title": "Accounts Payable Counterparty Risk | UK Company Intelligence",
+      "meta_description": "Block invoices to liquidating or dissolved companies with one agent tool call.",
+      "h1": "Accounts payable risk checks for UK companies",
+      "hero_sub": "Block invoices to liquidating or dissolved companies with one agent tool call.",
+      "sections": [
+        {
+          "heading": "Suggested workflow",
+          "bullets": [
+            "Resolve company number via /search if you only have a name",
+            "Call /v1/company/risk",
+            "Branch on verdict.action: standard_checks | review | escalate",
+            "Store flags[].code and sources for your audit trail"
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "q": "Can this replace Creditsafe?",
+          "a": "No. This is register/filing intelligence, not a credit score. Use it as an automated gate before deeper credit checks."
+        },
+        {
+          "q": "What should my agent do on escalate?",
+          "a": "Stop the happy path. Require human review or a secondary data source before onboarding, paying, or lending."
+        },
+        {
+          "q": "Is there bulk screening?",
+          "a": "Yes \u2014 /bulk and /compare accept up to 20 company numbers per request."
+        }
+      ]
+    },
+    {
+      "chips": [
+        "No API key",
+        "Free during beta",
+        "JSON + OpenAPI 3.1",
+        "Companies House data, OGL v3.0"
+      ],
+      "gets": [
+        "verdict.concern and verdict.action your workflow can branch on",
+        "Evidence-linked flags from Companies House fields and filings",
+        "Explicit coverage of what was and was not checked",
+        "Public Companies House source links"
+      ],
+      "does_not": [
+        "A credit score, credit limit, or solvency opinion",
+        "Parsed accounts figures (turnover, net assets) \u2014 not live yet",
+        "Director or ownership networks across other companies \u2014 not live yet",
+        "CCJs, sanctions, or adverse media",
+        "Financial, legal, or regulated advice",
+        "Any affiliation with Companies House"
+      ],
+      "coverage_claims": [
+        "Register status and insolvency process signals",
+        "Strike-off proposals and Gazette strike-off notices (from filings)",
+        "Overdue accounts and confirmation statements",
+        "Recent director churn, registered office moves, name changes, charges"
+      ],
+      "demo_samples": [
+        {
+          "label": "Tesco PLC",
+          "number": "00445790"
+        },
+        {
+          "label": "Global Airlines (liquidation)",
+          "number": "13508008"
+        },
+        {
+          "label": "Dissolved company",
+          "number": "06481087"
+        },
+        {
+          "label": "Google UK Ltd",
+          "number": "03977902"
+        }
+      ],
+      "cta_endpoint": "/v1/company/risk",
+      "status": "ready",
+      "priority": "P1",
+      "modules": [
+        "demo",
+        "gets",
+        "verdict_table",
+        "curl",
+        "tool",
+        "faq"
+      ],
+      "related_paths": [
+        "/",
+        "/uk-company-risk-api",
+        "/llms.txt",
+        "/openapi.json"
+      ],
+      "id": "LP-039",
+      "path": "/lending-counterparty-check",
+      "page_type": "use_case",
+      "primary_keyword": "uk lending counterparty check api",
+      "secondary_keywords": [
+        "onboarding counterparty check uk"
+      ],
+      "seo_title": "Lending Counterparty Check API | UK Company Intelligence",
+      "meta_description": "Use filing-compliance and insolvency signals as an input to credit workflows \u2014 without claiming a CRA score.",
+      "h1": "Lending counterparty checks (UK register signals)",
+      "hero_sub": "Use filing-compliance and insolvency signals as an input to credit workflows \u2014 without claiming a CRA score.",
+      "sections": [
+        {
+          "heading": "Suggested workflow",
+          "bullets": [
+            "Resolve company number via /search if you only have a name",
+            "Call /v1/company/risk",
+            "Branch on verdict.action: standard_checks | review | escalate",
+            "Store flags[].code and sources for your audit trail"
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "q": "Can this replace Creditsafe?",
+          "a": "No. This is register/filing intelligence, not a credit score. Use it as an automated gate before deeper credit checks."
+        },
+        {
+          "q": "What should my agent do on escalate?",
+          "a": "Stop the happy path. Require human review or a secondary data source before onboarding, paying, or lending."
+        },
+        {
+          "q": "Is there bulk screening?",
+          "a": "Yes \u2014 /bulk and /compare accept up to 20 company numbers per request."
+        }
+      ]
+    },
+    {
+      "chips": [
+        "No API key",
+        "Free during beta",
+        "JSON + OpenAPI 3.1",
+        "Companies House data, OGL v3.0"
+      ],
+      "gets": [
+        "verdict.concern and verdict.action your workflow can branch on",
+        "Evidence-linked flags from Companies House fields and filings",
+        "Explicit coverage of what was and was not checked",
+        "Public Companies House source links"
+      ],
+      "does_not": [
+        "A credit score, credit limit, or solvency opinion",
+        "Parsed accounts figures (turnover, net assets) \u2014 not live yet",
+        "Director or ownership networks across other companies \u2014 not live yet",
+        "CCJs, sanctions, or adverse media",
+        "Financial, legal, or regulated advice",
+        "Any affiliation with Companies House"
+      ],
+      "coverage_claims": [
+        "Register status and insolvency process signals",
+        "Strike-off proposals and Gazette strike-off notices (from filings)",
+        "Overdue accounts and confirmation statements",
+        "Recent director churn, registered office moves, name changes, charges"
+      ],
+      "demo_samples": [
+        {
+          "label": "Tesco PLC",
+          "number": "00445790"
+        },
+        {
+          "label": "Global Airlines (liquidation)",
+          "number": "13508008"
+        },
+        {
+          "label": "Dissolved company",
+          "number": "06481087"
+        },
+        {
+          "label": "Google UK Ltd",
+          "number": "03977902"
+        }
+      ],
+      "cta_endpoint": "/v1/company/risk",
+      "status": "ready",
+      "priority": "P1",
+      "modules": [
+        "demo",
+        "gets",
+        "verdict_table",
+        "curl",
+        "tool",
+        "faq"
+      ],
+      "related_paths": [
+        "/",
+        "/uk-company-risk-api",
+        "/llms.txt",
+        "/openapi.json"
+      ],
+      "id": "LP-040",
+      "path": "/insurance-entity-check",
+      "page_type": "use_case",
+      "primary_keyword": "insurance company entity check uk",
+      "secondary_keywords": [
+        "insurance underwriting company data uk"
+      ],
+      "seo_title": "Insurance Entity Check (UK Companies) | UK Company Intelligence",
+      "meta_description": "Verify register status and filing red flags before binding cover on a UK limited company.",
+      "h1": "Insurance entity checks on UK companies",
+      "hero_sub": "Verify register status and filing red flags before binding cover on a UK limited company.",
+      "sections": [
+        {
+          "heading": "Suggested workflow",
+          "bullets": [
+            "Resolve company number via /search if you only have a name",
+            "Call /v1/company/risk",
+            "Branch on verdict.action: standard_checks | review | escalate",
+            "Store flags[].code and sources for your audit trail"
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "q": "Can this replace Creditsafe?",
+          "a": "No. This is register/filing intelligence, not a credit score. Use it as an automated gate before deeper credit checks."
+        },
+        {
+          "q": "What should my agent do on escalate?",
+          "a": "Stop the happy path. Require human review or a secondary data source before onboarding, paying, or lending."
+        },
+        {
+          "q": "Is there bulk screening?",
+          "a": "Yes \u2014 /bulk and /compare accept up to 20 company numbers per request."
+        }
+      ]
+    },
+    {
+      "chips": [
+        "No API key",
+        "Free during beta",
+        "JSON + OpenAPI 3.1",
+        "Companies House data, OGL v3.0"
+      ],
+      "gets": [
+        "verdict.concern and verdict.action your workflow can branch on",
+        "Evidence-linked flags from Companies House fields and filings",
+        "Explicit coverage of what was and was not checked",
+        "Public Companies House source links"
+      ],
+      "does_not": [
+        "A credit score, credit limit, or solvency opinion",
+        "Parsed accounts figures (turnover, net assets) \u2014 not live yet",
+        "Director or ownership networks across other companies \u2014 not live yet",
+        "CCJs, sanctions, or adverse media",
+        "Financial, legal, or regulated advice",
+        "Any affiliation with Companies House"
+      ],
+      "coverage_claims": [
+        "Register status and insolvency process signals",
+        "Strike-off proposals and Gazette strike-off notices (from filings)",
+        "Overdue accounts and confirmation statements",
+        "Recent director churn, registered office moves, name changes, charges"
+      ],
+      "demo_samples": [
+        {
+          "label": "Tesco PLC",
+          "number": "00445790"
+        },
+        {
+          "label": "Global Airlines (liquidation)",
+          "number": "13508008"
+        },
+        {
+          "label": "Dissolved company",
+          "number": "06481087"
+        },
+        {
+          "label": "Google UK Ltd",
+          "number": "03977902"
+        }
+      ],
+      "cta_endpoint": "/v1/company/risk",
+      "status": "ready",
+      "priority": "P1",
+      "modules": [
+        "demo",
+        "gets",
+        "verdict_table",
+        "curl",
+        "tool",
+        "faq"
+      ],
+      "related_paths": [
+        "/",
+        "/uk-company-risk-api",
+        "/llms.txt",
+        "/openapi.json"
+      ],
+      "id": "LP-041",
+      "path": "/freelance-client-check",
+      "page_type": "use_case",
+      "primary_keyword": "check uk client company before invoice",
+      "secondary_keywords": [
+        "accountant client company risk check"
+      ],
+      "seo_title": "Check a UK Client Company Before You Invoice | UK Company Intelligence",
+      "meta_description": "Freelancers and agencies can verify a client is active and not in insolvency before sending net-30 terms.",
+      "h1": "Check a UK client company before you invoice",
+      "hero_sub": "Freelancers and agencies can verify a client is active and not in insolvency before sending net-30 terms.",
+      "sections": [
+        {
+          "heading": "Suggested workflow",
+          "bullets": [
+            "Resolve company number via /search if you only have a name",
+            "Call /v1/company/risk",
+            "Branch on verdict.action: standard_checks | review | escalate",
+            "Store flags[].code and sources for your audit trail"
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "q": "Can this replace Creditsafe?",
+          "a": "No. This is register/filing intelligence, not a credit score. Use it as an automated gate before deeper credit checks."
+        },
+        {
+          "q": "What should my agent do on escalate?",
+          "a": "Stop the happy path. Require human review or a secondary data source before onboarding, paying, or lending."
+        },
+        {
+          "q": "Is there bulk screening?",
+          "a": "Yes \u2014 /bulk and /compare accept up to 20 company numbers per request."
+        }
+      ]
+    },
+    {
+      "chips": [
+        "No API key",
+        "Free during beta",
+        "JSON + OpenAPI 3.1",
+        "Companies House data, OGL v3.0"
+      ],
+      "gets": [
+        "verdict.concern and verdict.action your workflow can branch on",
+        "Evidence-linked flags from Companies House fields and filings",
+        "Explicit coverage of what was and was not checked",
+        "Public Companies House source links"
+      ],
+      "does_not": [
+        "A credit score, credit limit, or solvency opinion",
+        "Parsed accounts figures (turnover, net assets) \u2014 not live yet",
+        "Director or ownership networks across other companies \u2014 not live yet",
+        "CCJs, sanctions, or adverse media",
+        "Financial, legal, or regulated advice",
+        "Any affiliation with Companies House"
+      ],
+      "coverage_claims": [
+        "Register status and insolvency process signals",
+        "Strike-off proposals and Gazette strike-off notices (from filings)",
+        "Overdue accounts and confirmation statements",
+        "Recent director churn, registered office moves, name changes, charges"
+      ],
+      "demo_samples": [
+        {
+          "label": "Tesco PLC",
+          "number": "00445790"
+        },
+        {
+          "label": "Global Airlines (liquidation)",
+          "number": "13508008"
+        },
+        {
+          "label": "Dissolved company",
+          "number": "06481087"
+        },
+        {
+          "label": "Google UK Ltd",
+          "number": "03977902"
+        }
+      ],
+      "cta_endpoint": "/v1/company/risk",
+      "status": "ready",
+      "priority": "P1",
+      "modules": [
+        "demo",
+        "gets",
+        "verdict_table",
+        "curl",
+        "tool",
+        "faq"
+      ],
+      "related_paths": [
+        "/",
+        "/uk-company-risk-api",
+        "/llms.txt",
+        "/openapi.json"
+      ],
+      "id": "LP-042",
+      "path": "/b2b-onboarding-api",
+      "page_type": "use_case",
+      "primary_keyword": "b2b onboarding company verification uk",
+      "secondary_keywords": [
+        "uk company screening api"
+      ],
+      "seo_title": "B2B Onboarding Company Verification API | UK Company Intelligence",
+      "meta_description": "Add a counterparty verdict step to CRM or onboarding agents.",
+      "h1": "B2B onboarding verification for UK companies",
+      "hero_sub": "Add a counterparty verdict step to CRM or onboarding agents.",
+      "sections": [
+        {
+          "heading": "Suggested workflow",
+          "bullets": [
+            "Resolve company number via /search if you only have a name",
+            "Call /v1/company/risk",
+            "Branch on verdict.action: standard_checks | review | escalate",
+            "Store flags[].code and sources for your audit trail"
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "q": "Can this replace Creditsafe?",
+          "a": "No. This is register/filing intelligence, not a credit score. Use it as an automated gate before deeper credit checks."
+        },
+        {
+          "q": "What should my agent do on escalate?",
+          "a": "Stop the happy path. Require human review or a secondary data source before onboarding, paying, or lending."
+        },
+        {
+          "q": "Is there bulk screening?",
+          "a": "Yes \u2014 /bulk and /compare accept up to 20 company numbers per request."
+        }
+      ]
+    },
+    {
+      "chips": [
+        "No API key",
+        "Free during beta",
+        "JSON + OpenAPI 3.1",
+        "Companies House data, OGL v3.0"
+      ],
+      "gets": [
+        "verdict.concern and verdict.action your workflow can branch on",
+        "Evidence-linked flags from Companies House fields and filings",
+        "Explicit coverage of what was and was not checked",
+        "Public Companies House source links"
+      ],
+      "does_not": [
+        "A credit score, credit limit, or solvency opinion",
+        "Parsed accounts figures (turnover, net assets) \u2014 not live yet",
+        "Director or ownership networks across other companies \u2014 not live yet",
+        "CCJs, sanctions, or adverse media",
+        "Financial, legal, or regulated advice",
+        "Any affiliation with Companies House"
+      ],
+      "coverage_claims": [
+        "Register status and insolvency process signals",
+        "Strike-off proposals and Gazette strike-off notices (from filings)",
+        "Overdue accounts and confirmation statements",
+        "Recent director churn, registered office moves, name changes, charges"
+      ],
+      "demo_samples": [
+        {
+          "label": "Tesco PLC",
+          "number": "00445790"
+        },
+        {
+          "label": "Global Airlines (liquidation)",
+          "number": "13508008"
+        },
+        {
+          "label": "Dissolved company",
+          "number": "06481087"
+        },
+        {
+          "label": "Google UK Ltd",
+          "number": "03977902"
+        }
+      ],
+      "cta_endpoint": "/v1/company/risk",
+      "status": "ready",
+      "priority": "P1",
+      "modules": [
+        "demo",
+        "gets",
+        "verdict_table",
+        "curl",
+        "tool",
+        "faq"
+      ],
+      "related_paths": [
+        "/",
+        "/uk-company-risk-api",
+        "/llms.txt",
+        "/openapi.json"
+      ],
+      "id": "LP-043",
+      "path": "/saas-customer-verification",
+      "page_type": "use_case",
+      "primary_keyword": "saas customer company verification uk",
+      "secondary_keywords": [
+        "marketplace seller verification uk"
+      ],
+      "seo_title": "SaaS Customer Company Verification | UK Company Intelligence",
+      "meta_description": "Call the risk API during signup to escalate high-risk register statuses.",
+      "h1": "Verify UK company customers in your SaaS",
+      "hero_sub": "Call the risk API during signup to escalate high-risk register statuses.",
+      "sections": [
+        {
+          "heading": "Suggested workflow",
+          "bullets": [
+            "Resolve company number via /search if you only have a name",
+            "Call /v1/company/risk",
+            "Branch on verdict.action: standard_checks | review | escalate",
+            "Store flags[].code and sources for your audit trail"
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "q": "Can this replace Creditsafe?",
+          "a": "No. This is register/filing intelligence, not a credit score. Use it as an automated gate before deeper credit checks."
+        },
+        {
+          "q": "What should my agent do on escalate?",
+          "a": "Stop the happy path. Require human review or a secondary data source before onboarding, paying, or lending."
+        },
+        {
+          "q": "Is there bulk screening?",
+          "a": "Yes \u2014 /bulk and /compare accept up to 20 company numbers per request."
+        }
+      ]
+    },
+    {
+      "chips": [
+        "No API key",
+        "Free during beta",
+        "JSON + OpenAPI 3.1",
+        "Companies House data, OGL v3.0"
+      ],
+      "gets": [
+        "verdict.concern and verdict.action your workflow can branch on",
+        "Evidence-linked flags from Companies House fields and filings",
+        "Explicit coverage of what was and was not checked",
+        "Public Companies House source links"
+      ],
+      "does_not": [
+        "A credit score, credit limit, or solvency opinion",
+        "Parsed accounts figures (turnover, net assets) \u2014 not live yet",
+        "Director or ownership networks across other companies \u2014 not live yet",
+        "CCJs, sanctions, or adverse media",
+        "Financial, legal, or regulated advice",
+        "Any affiliation with Companies House"
+      ],
+      "coverage_claims": [
+        "Register status and insolvency process signals",
+        "Strike-off proposals and Gazette strike-off notices (from filings)",
+        "Overdue accounts and confirmation statements",
+        "Recent director churn, registered office moves, name changes, charges"
+      ],
+      "demo_samples": [
+        {
+          "label": "Tesco PLC",
+          "number": "00445790"
+        },
+        {
+          "label": "Global Airlines (liquidation)",
+          "number": "13508008"
+        },
+        {
+          "label": "Dissolved company",
+          "number": "06481087"
+        },
+        {
+          "label": "Google UK Ltd",
+          "number": "03977902"
+        }
+      ],
+      "cta_endpoint": "/v1/company/risk",
+      "status": "ready",
+      "priority": "P1",
+      "modules": [
+        "demo",
+        "gets",
+        "verdict_table",
+        "curl",
+        "tool",
+        "faq"
+      ],
+      "related_paths": [
+        "/",
+        "/uk-company-risk-api",
+        "/llms.txt",
+        "/openapi.json"
+      ],
+      "id": "LP-044",
+      "path": "/commercial-tenant-company-check",
+      "page_type": "use_case",
+      "primary_keyword": "commercial tenant company check uk",
+      "secondary_keywords": [
+        "uk company due diligence api"
+      ],
+      "seo_title": "Commercial Tenant Company Check | UK Company Intelligence",
+      "meta_description": "Landlords and agents can screen tenant companies for insolvency and strike-off signals.",
+      "h1": "Check a UK tenant company on the register",
+      "hero_sub": "Landlords and agents can screen tenant companies for insolvency and strike-off signals.",
+      "sections": [
+        {
+          "heading": "Suggested workflow",
+          "bullets": [
+            "Resolve company number via /search if you only have a name",
+            "Call /v1/company/risk",
+            "Branch on verdict.action: standard_checks | review | escalate",
+            "Store flags[].code and sources for your audit trail"
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "q": "Can this replace Creditsafe?",
+          "a": "No. This is register/filing intelligence, not a credit score. Use it as an automated gate before deeper credit checks."
+        },
+        {
+          "q": "What should my agent do on escalate?",
+          "a": "Stop the happy path. Require human review or a secondary data source before onboarding, paying, or lending."
+        },
+        {
+          "q": "Is there bulk screening?",
+          "a": "Yes \u2014 /bulk and /compare accept up to 20 company numbers per request."
+        }
+      ]
+    },
+    {
+      "chips": [
+        "No API key",
+        "Free during beta",
+        "JSON + OpenAPI 3.1",
+        "Companies House data, OGL v3.0"
+      ],
+      "gets": [
+        "verdict.concern and verdict.action your workflow can branch on",
+        "Evidence-linked flags from Companies House fields and filings",
+        "Explicit coverage of what was and was not checked",
+        "Public Companies House source links"
+      ],
+      "does_not": [
+        "A credit score, credit limit, or solvency opinion",
+        "Parsed accounts figures (turnover, net assets) \u2014 not live yet",
+        "Director or ownership networks across other companies \u2014 not live yet",
+        "CCJs, sanctions, or adverse media",
+        "Financial, legal, or regulated advice",
+        "Any affiliation with Companies House"
+      ],
+      "coverage_claims": [
+        "Register status and insolvency process signals",
+        "Strike-off proposals and Gazette strike-off notices (from filings)",
+        "Overdue accounts and confirmation statements",
+        "Recent director churn, registered office moves, name changes, charges"
+      ],
+      "demo_samples": [
+        {
+          "label": "Tesco PLC",
+          "number": "00445790"
+        },
+        {
+          "label": "Global Airlines (liquidation)",
+          "number": "13508008"
+        },
+        {
+          "label": "Dissolved company",
+          "number": "06481087"
+        },
+        {
+          "label": "Google UK Ltd",
+          "number": "03977902"
+        }
+      ],
+      "cta_endpoint": "/v1/company/risk",
+      "status": "ready",
+      "priority": "P1",
+      "modules": [
+        "demo",
+        "gets",
+        "verdict_table",
+        "curl",
+        "tool",
+        "faq"
+      ],
+      "related_paths": [
+        "/",
+        "/uk-company-risk-api",
+        "/llms.txt",
+        "/openapi.json"
+      ],
+      "id": "LP-045",
+      "path": "/nonprofit-supplier-check",
+      "page_type": "use_case",
+      "primary_keyword": "charity supplier company check uk",
+      "secondary_keywords": [
+        "supplier due diligence api uk"
+      ],
+      "seo_title": "Charity & Nonprofit Supplier Company Check | UK Company Intelligence",
+      "meta_description": "Procurement for charities needs the same escalate/review signals \u2014 without a credit bureau contract.",
+      "h1": "Screen suppliers to UK nonprofits",
+      "hero_sub": "Procurement for charities needs the same escalate/review signals \u2014 without a credit bureau contract.",
+      "sections": [
+        {
+          "heading": "Suggested workflow",
+          "bullets": [
+            "Resolve company number via /search if you only have a name",
+            "Call /v1/company/risk",
+            "Branch on verdict.action: standard_checks | review | escalate",
+            "Store flags[].code and sources for your audit trail"
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "q": "Can this replace Creditsafe?",
+          "a": "No. This is register/filing intelligence, not a credit score. Use it as an automated gate before deeper credit checks."
+        },
+        {
+          "q": "What should my agent do on escalate?",
+          "a": "Stop the happy path. Require human review or a secondary data source before onboarding, paying, or lending."
+        },
+        {
+          "q": "Is there bulk screening?",
+          "a": "Yes \u2014 /bulk and /compare accept up to 20 company numbers per request."
+        }
+      ]
+    },
+    {
+      "chips": [
+        "No API key",
+        "Free during beta",
+        "JSON + OpenAPI 3.1",
+        "Companies House data, OGL v3.0"
+      ],
+      "gets": [
+        "verdict.concern and verdict.action your workflow can branch on",
+        "Evidence-linked flags from Companies House fields and filings",
+        "Explicit coverage of what was and was not checked",
+        "Public Companies House source links"
+      ],
+      "does_not": [
+        "A credit score, credit limit, or solvency opinion",
+        "Parsed accounts figures (turnover, net assets) \u2014 not live yet",
+        "Director or ownership networks across other companies \u2014 not live yet",
+        "CCJs, sanctions, or adverse media",
+        "Financial, legal, or regulated advice",
+        "Any affiliation with Companies House"
+      ],
+      "coverage_claims": [
+        "Register status and insolvency process signals",
+        "Strike-off proposals and Gazette strike-off notices (from filings)",
+        "Overdue accounts and confirmation statements",
+        "Recent director churn, registered office moves, name changes, charges"
+      ],
+      "demo_samples": [
+        {
+          "label": "Tesco PLC",
+          "number": "00445790"
+        },
+        {
+          "label": "Global Airlines (liquidation)",
+          "number": "13508008"
+        },
+        {
+          "label": "Dissolved company",
+          "number": "06481087"
+        },
+        {
+          "label": "Google UK Ltd",
+          "number": "03977902"
+        }
+      ],
+      "cta_endpoint": "/v1/company/risk",
+      "status": "ready",
+      "priority": "P1",
+      "modules": [
+        "demo",
+        "comparison_table",
+        "gets",
+        "curl",
+        "tool",
+        "faq"
+      ],
+      "related_paths": [
+        "/",
+        "/uk-company-risk-api",
+        "/llms.txt",
+        "/openapi.json"
+      ],
+      "id": "LP-046",
+      "path": "/vs/companywatch",
+      "page_type": "comparison",
+      "primary_keyword": "company watch alternative",
+      "secondary_keywords": [
+        "company watch api"
+      ],
+      "seo_title": "UKCI vs Company Watch | UK Company Intelligence",
+      "meta_description": "Compare Company Watch with UK Company Intelligence for UK company checks. Honest scope: register and filing signals for AI agents.",
+      "h1": "Company Watch alternative for agent workflows",
+      "hero_sub": "Choose Company Watch for H-Score predictive credit platform. Choose UKCI when you need an agent-ready concern/action verdict with evidence-linked flags.",
+      "comparison_competitor": "Company Watch",
+      "comparison_rows": [
+        [
+          "Primary job",
+          "Counterparty verdict for agents",
+          "H-Score predictive credit platform"
+        ],
+        [
+          "Predictive focus",
+          "No \u2014 filing/register verdict instead",
+          "Predictive credit scores"
+        ],
+        [
+          "Packaging",
+          "Self-serve API for agents",
+          "Enterprise packaging"
+        ],
+        [
+          "Credit score",
+          "No",
+          "Often yes / core"
+        ],
+        [
+          "Honest coverage block",
+          "Yes",
+          "Rare"
+        ]
+      ],
+      "sections": [
+        {
+          "heading": "When to pick UKCI",
+          "bullets": [
+            "You need escalate/review actions in an automated workflow",
+            "You want evidence links back to Companies House",
+            "You do not want to pretend a filing check is a credit score"
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "q": "Is UKCI a full Company Watch replacement?",
+          "a": "No. Company Watch may offer credit, contacts, or broader datasets. UKCI is a UK register/filing verdict layer for agents."
+        },
+        {
+          "q": "What is free today?",
+          "a": "All UKCI endpoints are free during beta. No payment protocol is implemented yet."
+        },
+        {
+          "q": "Where do I start?",
+          "a": "Call GET /v1/company/risk?number=... or use the demo on this page."
+        }
+      ]
+    },
+    {
+      "chips": [
+        "No API key",
+        "Free during beta",
+        "JSON + OpenAPI 3.1",
+        "Companies House data, OGL v3.0"
+      ],
+      "gets": [
+        "verdict.concern and verdict.action your workflow can branch on",
+        "Evidence-linked flags from Companies House fields and filings",
+        "Explicit coverage of what was and was not checked",
+        "Public Companies House source links"
+      ],
+      "does_not": [
+        "A credit score, credit limit, or solvency opinion",
+        "Parsed accounts figures (turnover, net assets) \u2014 not live yet",
+        "Director or ownership networks across other companies \u2014 not live yet",
+        "CCJs, sanctions, or adverse media",
+        "Financial, legal, or regulated advice",
+        "Any affiliation with Companies House"
+      ],
+      "coverage_claims": [
+        "Register status and insolvency process signals",
+        "Strike-off proposals and Gazette strike-off notices (from filings)",
+        "Overdue accounts and confirmation statements",
+        "Recent director churn, registered office moves, name changes, charges"
+      ],
+      "demo_samples": [
+        {
+          "label": "Tesco PLC",
+          "number": "00445790"
+        },
+        {
+          "label": "Global Airlines (liquidation)",
+          "number": "13508008"
+        },
+        {
+          "label": "Dissolved company",
+          "number": "06481087"
+        },
+        {
+          "label": "Google UK Ltd",
+          "number": "03977902"
+        }
+      ],
+      "cta_endpoint": "/v1/company/risk",
+      "status": "ready",
+      "priority": "P1",
+      "modules": [
+        "demo",
+        "comparison_table",
+        "gets",
+        "curl",
+        "tool",
+        "faq"
+      ],
+      "related_paths": [
+        "/",
+        "/uk-company-risk-api",
+        "/llms.txt",
+        "/openapi.json"
+      ],
+      "id": "LP-047",
+      "path": "/vs/companypulse",
+      "page_type": "comparison",
+      "primary_keyword": "companypulse alternative",
+      "secondary_keywords": [
+        "companypulse api"
+      ],
+      "seo_title": "UKCI vs CompanyPulse | UK Company Intelligence",
+      "meta_description": "Compare CompanyPulse with UK Company Intelligence for UK company checks. Honest scope: register and filing signals for AI agents.",
+      "h1": "CompanyPulse alternative focused on verdicts",
+      "hero_sub": "Choose CompanyPulse for Low-cost UK company API. Choose UKCI when you need an agent-ready concern/action verdict with evidence-linked flags.",
+      "comparison_competitor": "CompanyPulse",
+      "comparison_rows": [
+        [
+          "Primary job",
+          "Counterparty verdict for agents",
+          "Low-cost UK company API"
+        ],
+        [
+          "Broad focus",
+          "Decision verdict with evidence",
+          "Broad company profiles"
+        ],
+        [
+          "Packaging",
+          "Explicit coverage of gaps",
+          "AI analysis upsell"
+        ],
+        [
+          "Credit score",
+          "No",
+          "Often yes / core"
+        ],
+        [
+          "Honest coverage block",
+          "Yes",
+          "Rare"
+        ]
+      ],
+      "sections": [
+        {
+          "heading": "When to pick UKCI",
+          "bullets": [
+            "You need escalate/review actions in an automated workflow",
+            "You want evidence links back to Companies House",
+            "You do not want to pretend a filing check is a credit score"
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "q": "Is UKCI a full CompanyPulse replacement?",
+          "a": "No. CompanyPulse may offer credit, contacts, or broader datasets. UKCI is a UK register/filing verdict layer for agents."
+        },
+        {
+          "q": "What is free today?",
+          "a": "All UKCI endpoints are free during beta. No payment protocol is implemented yet."
+        },
+        {
+          "q": "Where do I start?",
+          "a": "Call GET /v1/company/risk?number=... or use the demo on this page."
+        }
+      ]
+    },
+    {
+      "chips": [
+        "No API key",
+        "Free during beta",
+        "JSON + OpenAPI 3.1",
+        "Companies House data, OGL v3.0"
+      ],
+      "gets": [
+        "verdict.concern and verdict.action your workflow can branch on",
+        "Evidence-linked flags from Companies House fields and filings",
+        "Explicit coverage of what was and was not checked",
+        "Public Companies House source links"
+      ],
+      "does_not": [
+        "A credit score, credit limit, or solvency opinion",
+        "Parsed accounts figures (turnover, net assets) \u2014 not live yet",
+        "Director or ownership networks across other companies \u2014 not live yet",
+        "CCJs, sanctions, or adverse media",
+        "Financial, legal, or regulated advice",
+        "Any affiliation with Companies House"
+      ],
+      "coverage_claims": [
+        "Register status and insolvency process signals",
+        "Strike-off proposals and Gazette strike-off notices (from filings)",
+        "Overdue accounts and confirmation statements",
+        "Recent director churn, registered office moves, name changes, charges"
+      ],
+      "demo_samples": [
+        {
+          "label": "Tesco PLC",
+          "number": "00445790"
+        },
+        {
+          "label": "Global Airlines (liquidation)",
+          "number": "13508008"
+        },
+        {
+          "label": "Dissolved company",
+          "number": "06481087"
+        },
+        {
+          "label": "Google UK Ltd",
+          "number": "03977902"
+        }
+      ],
+      "cta_endpoint": "/v1/company/risk",
+      "status": "ready",
+      "priority": "P1",
+      "modules": [
+        "demo",
+        "comparison_table",
+        "gets",
+        "curl",
+        "tool",
+        "faq"
+      ],
+      "related_paths": [
+        "/",
+        "/uk-company-risk-api",
+        "/llms.txt",
+        "/openapi.json"
+      ],
+      "id": "LP-048",
+      "path": "/vs/companytrack",
+      "page_type": "comparison",
+      "primary_keyword": "companytrack alternative",
+      "secondary_keywords": [
+        "companytrack api"
+      ],
+      "seo_title": "UKCI vs CompanyTrack | UK Company Intelligence",
+      "meta_description": "Compare CompanyTrack with UK Company Intelligence for UK company checks. Honest scope: register and filing signals for AI agents.",
+      "h1": "CompanyTrack alternative for counterparty verdicts",
+      "hero_sub": "Choose CompanyTrack for Premium API + MCP with financials. Choose UKCI when you need an agent-ready concern/action verdict with evidence-linked flags.",
+      "comparison_competitor": "CompanyTrack",
+      "comparison_rows": [
+        [
+          "Primary job",
+          "Counterparty verdict for agents",
+          "Premium API + MCP with financials"
+        ],
+        [
+          "Parsed focus",
+          "Roadmap \u2014 not claimed live",
+          "Parsed accounts & ownership"
+        ],
+        [
+          "Packaging",
+          "Free during beta",
+          "From \u00a3149/mo"
+        ],
+        [
+          "Credit score",
+          "No",
+          "Often yes / core"
+        ],
+        [
+          "Honest coverage block",
+          "Yes",
+          "Rare"
+        ]
+      ],
+      "sections": [
+        {
+          "heading": "When to pick UKCI",
+          "bullets": [
+            "You need escalate/review actions in an automated workflow",
+            "You want evidence links back to Companies House",
+            "You do not want to pretend a filing check is a credit score"
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "q": "Is UKCI a full CompanyTrack replacement?",
+          "a": "No. CompanyTrack may offer credit, contacts, or broader datasets. UKCI is a UK register/filing verdict layer for agents."
+        },
+        {
+          "q": "What is free today?",
+          "a": "All UKCI endpoints are free during beta. No payment protocol is implemented yet."
+        },
+        {
+          "q": "Where do I start?",
+          "a": "Call GET /v1/company/risk?number=... or use the demo on this page."
+        }
+      ]
+    },
+    {
+      "chips": [
+        "No API key",
+        "Free during beta",
+        "JSON + OpenAPI 3.1",
+        "Companies House data, OGL v3.0"
+      ],
+      "gets": [
+        "verdict.concern and verdict.action your workflow can branch on",
+        "Evidence-linked flags from Companies House fields and filings",
+        "Explicit coverage of what was and was not checked",
+        "Public Companies House source links"
+      ],
+      "does_not": [
+        "A credit score, credit limit, or solvency opinion",
+        "Parsed accounts figures (turnover, net assets) \u2014 not live yet",
+        "Director or ownership networks across other companies \u2014 not live yet",
+        "CCJs, sanctions, or adverse media",
+        "Financial, legal, or regulated advice",
+        "Any affiliation with Companies House"
+      ],
+      "coverage_claims": [
+        "Register status and insolvency process signals",
+        "Strike-off proposals and Gazette strike-off notices (from filings)",
+        "Overdue accounts and confirmation statements",
+        "Recent director churn, registered office moves, name changes, charges"
+      ],
+      "demo_samples": [
+        {
+          "label": "Tesco PLC",
+          "number": "00445790"
+        },
+        {
+          "label": "Global Airlines (liquidation)",
+          "number": "13508008"
+        },
+        {
+          "label": "Dissolved company",
+          "number": "06481087"
+        },
+        {
+          "label": "Google UK Ltd",
+          "number": "03977902"
+        }
+      ],
+      "cta_endpoint": "/v1/company/risk",
+      "status": "ready",
+      "priority": "P1",
+      "modules": [
+        "demo",
+        "comparison_table",
+        "gets",
+        "curl",
+        "tool",
+        "faq"
+      ],
+      "related_paths": [
+        "/",
+        "/uk-company-risk-api",
+        "/llms.txt",
+        "/openapi.json"
+      ],
+      "id": "LP-049",
+      "path": "/vs/company-check",
+      "page_type": "comparison",
+      "primary_keyword": "company check alternative free",
+      "secondary_keywords": [
+        "company check api"
+      ],
+      "seo_title": "UKCI vs Company Check | UK Company Intelligence",
+      "meta_description": "Compare Company Check with UK Company Intelligence for UK company checks. Honest scope: register and filing signals for AI agents.",
+      "h1": "Company Check alternative with an API-first verdict",
+      "hero_sub": "Choose Company Check for Consumer company lookup. Choose UKCI when you need an agent-ready concern/action verdict with evidence-linked flags.",
+      "comparison_competitor": "Company Check",
+      "comparison_rows": [
+        [
+          "Primary job",
+          "Counterparty verdict for agents",
+          "Consumer company lookup"
+        ],
+        [
+          "Human focus",
+          "Agent-native JSON verdict",
+          "Human browse UX"
+        ],
+        [
+          "Packaging",
+          "OpenAPI + llms.txt",
+          "Limited API story"
+        ],
+        [
+          "Credit score",
+          "No",
+          "Often yes / core"
+        ],
+        [
+          "Honest coverage block",
+          "Yes",
+          "Rare"
+        ]
+      ],
+      "sections": [
+        {
+          "heading": "When to pick UKCI",
+          "bullets": [
+            "You need escalate/review actions in an automated workflow",
+            "You want evidence links back to Companies House",
+            "You do not want to pretend a filing check is a credit score"
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "q": "Is UKCI a full Company Check replacement?",
+          "a": "No. Company Check may offer credit, contacts, or broader datasets. UKCI is a UK register/filing verdict layer for agents."
+        },
+        {
+          "q": "What is free today?",
+          "a": "All UKCI endpoints are free during beta. No payment protocol is implemented yet."
+        },
+        {
+          "q": "Where do I start?",
+          "a": "Call GET /v1/company/risk?number=... or use the demo on this page."
+        }
+      ]
+    },
+    {
+      "chips": [
+        "No API key",
+        "Free during beta",
+        "JSON + OpenAPI 3.1",
+        "Companies House data, OGL v3.0"
+      ],
+      "gets": [
+        "verdict.concern and verdict.action your workflow can branch on",
+        "Evidence-linked flags from Companies House fields and filings",
+        "Explicit coverage of what was and was not checked",
+        "Public Companies House source links"
+      ],
+      "does_not": [
+        "A credit score, credit limit, or solvency opinion",
+        "Parsed accounts figures (turnover, net assets) \u2014 not live yet",
+        "Director or ownership networks across other companies \u2014 not live yet",
+        "CCJs, sanctions, or adverse media",
+        "Financial, legal, or regulated advice",
+        "Any affiliation with Companies House"
+      ],
+      "coverage_claims": [
+        "Register status and insolvency process signals",
+        "Strike-off proposals and Gazette strike-off notices (from filings)",
+        "Overdue accounts and confirmation statements",
+        "Recent director churn, registered office moves, name changes, charges"
+      ],
+      "demo_samples": [
+        {
+          "label": "Tesco PLC",
+          "number": "00445790"
+        },
+        {
+          "label": "Global Airlines (liquidation)",
+          "number": "13508008"
+        },
+        {
+          "label": "Dissolved company",
+          "number": "06481087"
+        },
+        {
+          "label": "Google UK Ltd",
+          "number": "03977902"
+        }
+      ],
+      "cta_endpoint": "/v1/company/risk",
+      "status": "ready",
+      "priority": "P1",
+      "modules": [
+        "demo",
+        "comparison_table",
+        "gets",
+        "curl",
+        "tool",
+        "faq"
+      ],
+      "related_paths": [
+        "/",
+        "/uk-company-risk-api",
+        "/llms.txt",
+        "/openapi.json"
+      ],
+      "id": "LP-050",
+      "path": "/vs/opencorporates",
+      "page_type": "comparison",
+      "primary_keyword": "opencorporates uk alternative",
+      "secondary_keywords": [
+        "opencorporates api"
+      ],
+      "seo_title": "UKCI vs OpenCorporates (UK) | UK Company Intelligence",
+      "meta_description": "Compare OpenCorporates with UK Company Intelligence for UK company checks. Honest scope: register and filing signals for AI agents.",
+      "h1": "OpenCorporates alternative for UK counterparty risk",
+      "hero_sub": "Choose OpenCorporates for Multi-jurisdiction company data. Choose UKCI when you need an agent-ready concern/action verdict with evidence-linked flags.",
+      "comparison_competitor": "OpenCorporates",
+      "comparison_rows": [
+        [
+          "Primary job",
+          "Counterparty verdict for agents",
+          "Multi-jurisdiction company data"
+        ],
+        [
+          "140+ focus",
+          "UK register intelligence only",
+          "140+ jurisdictions"
+        ],
+        [
+          "Packaging",
+          "Free beta UK risk verdict",
+          "Expensive commercial API"
+        ],
+        [
+          "Credit score",
+          "No",
+          "Often yes / core"
+        ],
+        [
+          "Honest coverage block",
+          "Yes",
+          "Rare"
+        ]
+      ],
+      "sections": [
+        {
+          "heading": "When to pick UKCI",
+          "bullets": [
+            "You need escalate/review actions in an automated workflow",
+            "You want evidence links back to Companies House",
+            "You do not want to pretend a filing check is a credit score"
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "q": "Is UKCI a full OpenCorporates replacement?",
+          "a": "No. OpenCorporates may offer credit, contacts, or broader datasets. UKCI is a UK register/filing verdict layer for agents."
+        },
+        {
+          "q": "What is free today?",
+          "a": "All UKCI endpoints are free during beta. No payment protocol is implemented yet."
+        },
+        {
+          "q": "Where do I start?",
+          "a": "Call GET /v1/company/risk?number=... or use the demo on this page."
+        }
+      ]
+    },
+    {
+      "chips": [
+        "No API key",
+        "Free during beta",
+        "JSON + OpenAPI 3.1",
+        "Companies House data, OGL v3.0"
+      ],
+      "gets": [
+        "verdict.concern and verdict.action your workflow can branch on",
+        "Evidence-linked flags from Companies House fields and filings",
+        "Explicit coverage of what was and was not checked",
+        "Public Companies House source links"
+      ],
+      "does_not": [
+        "A credit score, credit limit, or solvency opinion",
+        "Parsed accounts figures (turnover, net assets) \u2014 not live yet",
+        "Director or ownership networks across other companies \u2014 not live yet",
+        "CCJs, sanctions, or adverse media",
+        "Financial, legal, or regulated advice",
+        "Any affiliation with Companies House"
+      ],
+      "coverage_claims": [
+        "Register status and insolvency process signals",
+        "Strike-off proposals and Gazette strike-off notices (from filings)",
+        "Overdue accounts and confirmation statements",
+        "Recent director churn, registered office moves, name changes, charges"
+      ],
+      "demo_samples": [
+        {
+          "label": "Tesco PLC",
+          "number": "00445790"
+        },
+        {
+          "label": "Global Airlines (liquidation)",
+          "number": "13508008"
+        },
+        {
+          "label": "Dissolved company",
+          "number": "06481087"
+        },
+        {
+          "label": "Google UK Ltd",
+          "number": "03977902"
+        }
+      ],
+      "cta_endpoint": "/v1/company/risk",
+      "status": "ready",
+      "priority": "P1",
+      "modules": [
+        "demo",
+        "comparison_table",
+        "gets",
+        "curl",
+        "tool",
+        "faq"
+      ],
+      "related_paths": [
+        "/",
+        "/uk-company-risk-api",
+        "/llms.txt",
+        "/openapi.json"
+      ],
+      "id": "LP-051",
+      "path": "/vs/duedil",
+      "page_type": "comparison",
+      "primary_keyword": "duedil alternative uk",
+      "secondary_keywords": [
+        "duedil/creditsafe api"
+      ],
+      "seo_title": "UKCI vs DueDil / Creditsafe lineage | UK Company Intelligence",
+      "meta_description": "Compare DueDil/Creditsafe with UK Company Intelligence for UK company checks. Honest scope: register and filing signals for AI agents.",
+      "h1": "DueDil-style alternative for automated UK checks",
+      "hero_sub": "Choose DueDil/Creditsafe for Enterprise company intelligence. Choose UKCI when you need an agent-ready concern/action verdict with evidence-linked flags.",
+      "comparison_competitor": "DueDil/Creditsafe",
+      "comparison_rows": [
+        [
+          "Primary job",
+          "Counterparty verdict for agents",
+          "Enterprise company intelligence"
+        ],
+        [
+          "Deep focus",
+          "Not a CRA \u2014 verdict layer only",
+          "Deep credit & contacts"
+        ],
+        [
+          "Packaging",
+          "Self-serve agent API",
+          "Sales-led contracts"
+        ],
+        [
+          "Credit score",
+          "No",
+          "Often yes / core"
+        ],
+        [
+          "Honest coverage block",
+          "Yes",
+          "Rare"
+        ]
+      ],
+      "sections": [
+        {
+          "heading": "When to pick UKCI",
+          "bullets": [
+            "You need escalate/review actions in an automated workflow",
+            "You want evidence links back to Companies House",
+            "You do not want to pretend a filing check is a credit score"
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "q": "Is UKCI a full DueDil/Creditsafe replacement?",
+          "a": "No. DueDil/Creditsafe may offer credit, contacts, or broader datasets. UKCI is a UK register/filing verdict layer for agents."
+        },
+        {
+          "q": "What is free today?",
+          "a": "All UKCI endpoints are free during beta. No payment protocol is implemented yet."
+        },
+        {
+          "q": "Where do I start?",
+          "a": "Call GET /v1/company/risk?number=... or use the demo on this page."
+        }
+      ]
+    },
+    {
+      "chips": [
+        "No API key",
+        "Free during beta",
+        "JSON + OpenAPI 3.1",
+        "Companies House data, OGL v3.0"
+      ],
+      "gets": [
+        "verdict.concern and verdict.action your workflow can branch on",
+        "Evidence-linked flags from Companies House fields and filings",
+        "Explicit coverage of what was and was not checked",
+        "Public Companies House source links"
+      ],
+      "does_not": [
+        "A credit score, credit limit, or solvency opinion",
+        "Parsed accounts figures (turnover, net assets) \u2014 not live yet",
+        "Director or ownership networks across other companies \u2014 not live yet",
+        "CCJs, sanctions, or adverse media",
+        "Financial, legal, or regulated advice",
+        "Any affiliation with Companies House"
+      ],
+      "coverage_claims": [
+        "Register status and insolvency process signals",
+        "Strike-off proposals and Gazette strike-off notices (from filings)",
+        "Overdue accounts and confirmation statements",
+        "Recent director churn, registered office moves, name changes, charges"
+      ],
+      "demo_samples": [
+        {
+          "label": "Tesco PLC",
+          "number": "00445790"
+        },
+        {
+          "label": "Global Airlines (liquidation)",
+          "number": "13508008"
+        },
+        {
+          "label": "Dissolved company",
+          "number": "06481087"
+        },
+        {
+          "label": "Google UK Ltd",
+          "number": "03977902"
+        }
+      ],
+      "cta_endpoint": "/v1/company/risk",
+      "status": "ready",
+      "priority": "P1",
+      "modules": [
+        "demo",
+        "comparison_table",
+        "gets",
+        "curl",
+        "tool",
+        "faq"
+      ],
+      "related_paths": [
+        "/",
+        "/uk-company-risk-api",
+        "/llms.txt",
+        "/openapi.json"
+      ],
+      "id": "LP-052",
+      "path": "/companies-house-api-vs-ukci",
+      "page_type": "comparison",
+      "primary_keyword": "companies house api vs enrichment",
+      "secondary_keywords": [
+        "companies house api api"
+      ],
+      "seo_title": "Companies House API vs UK Company Intelligence | UK Company Intelligence",
+      "meta_description": "Compare Companies House API with UK Company Intelligence for UK company checks. Honest scope: register and filing signals for AI agents.",
+      "h1": "Companies House API vs UKCI",
+      "hero_sub": "Choose Companies House API for Official free register API. Choose UKCI when you need an agent-ready concern/action verdict with evidence-linked flags.",
+      "comparison_competitor": "Companies House API",
+      "comparison_rows": [
+        [
+          "Primary job",
+          "Counterparty verdict for agents",
+          "Official free register API"
+        ],
+        [
+          "Raw focus",
+          "Decision verdict + flags",
+          "Raw register resources"
+        ],
+        [
+          "Packaging",
+          "One assessment everywhere",
+          "DIY scoring"
+        ],
+        [
+          "Credit score",
+          "No",
+          "Often yes / core"
+        ],
+        [
+          "Honest coverage block",
+          "Yes",
+          "Rare"
+        ]
+      ],
+      "sections": [
+        {
+          "heading": "When to pick UKCI",
+          "bullets": [
+            "You need escalate/review actions in an automated workflow",
+            "You want evidence links back to Companies House",
+            "You do not want to pretend a filing check is a credit score"
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "q": "Is UKCI a full Companies House API replacement?",
+          "a": "No. Companies House API may offer credit, contacts, or broader datasets. UKCI is a UK register/filing verdict layer for agents."
+        },
+        {
+          "q": "What is free today?",
+          "a": "All UKCI endpoints are free during beta. No payment protocol is implemented yet."
+        },
+        {
+          "q": "Where do I start?",
+          "a": "Call GET /v1/company/risk?number=... or use the demo on this page."
+        }
+      ]
+    },
+    {
+      "chips": [
+        "No API key",
+        "Free during beta",
+        "JSON + OpenAPI 3.1",
+        "Companies House data, OGL v3.0"
+      ],
+      "gets": [
+        "verdict.concern and verdict.action your workflow can branch on",
+        "Evidence-linked flags from Companies House fields and filings",
+        "Explicit coverage of what was and was not checked",
+        "Public Companies House source links"
+      ],
+      "does_not": [
+        "A credit score, credit limit, or solvency opinion",
+        "Parsed accounts figures (turnover, net assets) \u2014 not live yet",
+        "Director or ownership networks across other companies \u2014 not live yet",
+        "CCJs, sanctions, or adverse media",
+        "Financial, legal, or regulated advice",
+        "Any affiliation with Companies House"
+      ],
+      "coverage_claims": [
+        "Register status and insolvency process signals",
+        "Strike-off proposals and Gazette strike-off notices (from filings)",
+        "Overdue accounts and confirmation statements",
+        "Recent director churn, registered office moves, name changes, charges"
+      ],
+      "demo_samples": [
+        {
+          "label": "Tesco PLC",
+          "number": "00445790"
+        },
+        {
+          "label": "Global Airlines (liquidation)",
+          "number": "13508008"
+        },
+        {
+          "label": "Dissolved company",
+          "number": "06481087"
+        },
+        {
+          "label": "Google UK Ltd",
+          "number": "03977902"
+        }
+      ],
+      "cta_endpoint": "/v1/company/risk",
+      "status": "ready",
+      "priority": "P1",
+      "modules": [
+        "demo",
+        "code",
+        "curl",
+        "tool",
+        "faq",
+        "gets"
+      ],
+      "related_paths": [
+        "/",
+        "/uk-company-risk-api",
+        "/llms.txt",
+        "/openapi.json"
+      ],
+      "id": "LP-053",
+      "path": "/n8n-uk-company-risk",
+      "page_type": "integration",
+      "primary_keyword": "n8n companies house risk",
+      "secondary_keywords": [
+        "n8n companies house"
+      ],
+      "seo_title": "n8n UK Company Risk Integration | UK Company Intelligence",
+      "meta_description": "HTTP Request node \u2192 GET /v1/company/risk. Branch on verdict.action.",
+      "h1": "Use UK Company Risk in n8n",
+      "hero_sub": "HTTP Request node \u2192 GET /v1/company/risk. Branch on verdict.action.",
+      "code_snippet": "// n8n HTTP Request\nGET https://company-api.ukcompanyintel.workers.dev/v1/company/risk?number={{$json.company_number}}",
+      "sections": [
+        {
+          "heading": "Integration steps",
+          "bullets": [
+            "Read /llms.txt and /openapi.json",
+            "Call /v1/company/risk with an 8-character company number",
+            "Branch on verdict.action",
+            "Log flags[].evidence for audits"
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "q": "Is there an official SDK?",
+          "a": "Not required. Use HTTP + OpenAPI. Language examples are on this page."
+        },
+        {
+          "q": "Are webhooks available?",
+          "a": "Not yet. Prefer polling /v1/company/risk (and later /v1/company/changes when shipped)."
+        },
+        {
+          "q": "Rate limits?",
+          "a": "Upstream Companies House quotas apply. Batch endpoints cap at 20 numbers."
+        }
+      ]
+    },
+    {
+      "chips": [
+        "No API key",
+        "Free during beta",
+        "JSON + OpenAPI 3.1",
+        "Companies House data, OGL v3.0"
+      ],
+      "gets": [
+        "verdict.concern and verdict.action your workflow can branch on",
+        "Evidence-linked flags from Companies House fields and filings",
+        "Explicit coverage of what was and was not checked",
+        "Public Companies House source links"
+      ],
+      "does_not": [
+        "A credit score, credit limit, or solvency opinion",
+        "Parsed accounts figures (turnover, net assets) \u2014 not live yet",
+        "Director or ownership networks across other companies \u2014 not live yet",
+        "CCJs, sanctions, or adverse media",
+        "Financial, legal, or regulated advice",
+        "Any affiliation with Companies House"
+      ],
+      "coverage_claims": [
+        "Register status and insolvency process signals",
+        "Strike-off proposals and Gazette strike-off notices (from filings)",
+        "Overdue accounts and confirmation statements",
+        "Recent director churn, registered office moves, name changes, charges"
+      ],
+      "demo_samples": [
+        {
+          "label": "Tesco PLC",
+          "number": "00445790"
+        },
+        {
+          "label": "Global Airlines (liquidation)",
+          "number": "13508008"
+        },
+        {
+          "label": "Dissolved company",
+          "number": "06481087"
+        },
+        {
+          "label": "Google UK Ltd",
+          "number": "03977902"
+        }
+      ],
+      "cta_endpoint": "/v1/company/risk",
+      "status": "ready",
+      "priority": "P1",
+      "modules": [
+        "demo",
+        "code",
+        "curl",
+        "tool",
+        "faq",
+        "gets"
+      ],
+      "related_paths": [
+        "/",
+        "/uk-company-risk-api",
+        "/llms.txt",
+        "/openapi.json"
+      ],
+      "id": "LP-054",
+      "path": "/make-uk-company-risk",
+      "page_type": "integration",
+      "primary_keyword": "make.com uk company risk",
+      "secondary_keywords": [
+        "integromat companies house"
+      ],
+      "seo_title": "Make.com UK Company Risk Integration | UK Company Intelligence",
+      "meta_description": "Call the risk API from an HTTP module and route on concern.",
+      "h1": "Use UK Company Risk in Make",
+      "hero_sub": "Call the risk API from an HTTP module and route on concern.",
+      "code_snippet": "GET https://company-api.ukcompanyintel.workers.dev/v1/company/risk?number=00445790",
+      "sections": [
+        {
+          "heading": "Integration steps",
+          "bullets": [
+            "Read /llms.txt and /openapi.json",
+            "Call /v1/company/risk with an 8-character company number",
+            "Branch on verdict.action",
+            "Log flags[].evidence for audits"
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "q": "Is there an official SDK?",
+          "a": "Not required. Use HTTP + OpenAPI. Language examples are on this page."
+        },
+        {
+          "q": "Are webhooks available?",
+          "a": "Not yet. Prefer polling /v1/company/risk (and later /v1/company/changes when shipped)."
+        },
+        {
+          "q": "Rate limits?",
+          "a": "Upstream Companies House quotas apply. Batch endpoints cap at 20 numbers."
+        }
+      ]
+    },
+    {
+      "chips": [
+        "No API key",
+        "Free during beta",
+        "JSON + OpenAPI 3.1",
+        "Companies House data, OGL v3.0"
+      ],
+      "gets": [
+        "verdict.concern and verdict.action your workflow can branch on",
+        "Evidence-linked flags from Companies House fields and filings",
+        "Explicit coverage of what was and was not checked",
+        "Public Companies House source links"
+      ],
+      "does_not": [
+        "A credit score, credit limit, or solvency opinion",
+        "Parsed accounts figures (turnover, net assets) \u2014 not live yet",
+        "Director or ownership networks across other companies \u2014 not live yet",
+        "CCJs, sanctions, or adverse media",
+        "Financial, legal, or regulated advice",
+        "Any affiliation with Companies House"
+      ],
+      "coverage_claims": [
+        "Register status and insolvency process signals",
+        "Strike-off proposals and Gazette strike-off notices (from filings)",
+        "Overdue accounts and confirmation statements",
+        "Recent director churn, registered office moves, name changes, charges"
+      ],
+      "demo_samples": [
+        {
+          "label": "Tesco PLC",
+          "number": "00445790"
+        },
+        {
+          "label": "Global Airlines (liquidation)",
+          "number": "13508008"
+        },
+        {
+          "label": "Dissolved company",
+          "number": "06481087"
+        },
+        {
+          "label": "Google UK Ltd",
+          "number": "03977902"
+        }
+      ],
+      "cta_endpoint": "/v1/company/risk",
+      "status": "ready",
+      "priority": "P1",
+      "modules": [
+        "demo",
+        "code",
+        "curl",
+        "tool",
+        "faq",
+        "gets"
+      ],
+      "related_paths": [
+        "/",
+        "/uk-company-risk-api",
+        "/llms.txt",
+        "/openapi.json"
+      ],
+      "id": "LP-055",
+      "path": "/python-uk-company-risk-api",
+      "page_type": "integration",
+      "primary_keyword": "python uk company risk api",
+      "secondary_keywords": [
+        "python companies house api"
+      ],
+      "seo_title": "Python UK Company Risk API Example | UK Company Intelligence",
+      "meta_description": "Copy-paste requests example for agents and backends.",
+      "h1": "Call the UK Company Risk API from Python",
+      "hero_sub": "Copy-paste requests example for agents and backends.",
+      "code_snippet": "import requests\nr = requests.get(\n  \"https://company-api.ukcompanyintel.workers.dev/v1/company/risk\",\n  params={\"number\": \"00445790\"},\n  timeout=30,\n)\nr.raise_for_status()\nprint(r.json()[\"verdict\"])",
+      "sections": [
+        {
+          "heading": "Integration steps",
+          "bullets": [
+            "Read /llms.txt and /openapi.json",
+            "Call /v1/company/risk with an 8-character company number",
+            "Branch on verdict.action",
+            "Log flags[].evidence for audits"
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "q": "Is there an official SDK?",
+          "a": "Not required. Use HTTP + OpenAPI. Language examples are on this page."
+        },
+        {
+          "q": "Are webhooks available?",
+          "a": "Not yet. Prefer polling /v1/company/risk (and later /v1/company/changes when shipped)."
+        },
+        {
+          "q": "Rate limits?",
+          "a": "Upstream Companies House quotas apply. Batch endpoints cap at 20 numbers."
+        }
+      ]
+    },
+    {
+      "chips": [
+        "No API key",
+        "Free during beta",
+        "JSON + OpenAPI 3.1",
+        "Companies House data, OGL v3.0"
+      ],
+      "gets": [
+        "verdict.concern and verdict.action your workflow can branch on",
+        "Evidence-linked flags from Companies House fields and filings",
+        "Explicit coverage of what was and was not checked",
+        "Public Companies House source links"
+      ],
+      "does_not": [
+        "A credit score, credit limit, or solvency opinion",
+        "Parsed accounts figures (turnover, net assets) \u2014 not live yet",
+        "Director or ownership networks across other companies \u2014 not live yet",
+        "CCJs, sanctions, or adverse media",
+        "Financial, legal, or regulated advice",
+        "Any affiliation with Companies House"
+      ],
+      "coverage_claims": [
+        "Register status and insolvency process signals",
+        "Strike-off proposals and Gazette strike-off notices (from filings)",
+        "Overdue accounts and confirmation statements",
+        "Recent director churn, registered office moves, name changes, charges"
+      ],
+      "demo_samples": [
+        {
+          "label": "Tesco PLC",
+          "number": "00445790"
+        },
+        {
+          "label": "Global Airlines (liquidation)",
+          "number": "13508008"
+        },
+        {
+          "label": "Dissolved company",
+          "number": "06481087"
+        },
+        {
+          "label": "Google UK Ltd",
+          "number": "03977902"
+        }
+      ],
+      "cta_endpoint": "/v1/company/risk",
+      "status": "ready",
+      "priority": "P1",
+      "modules": [
+        "demo",
+        "code",
+        "curl",
+        "tool",
+        "faq",
+        "gets"
+      ],
+      "related_paths": [
+        "/",
+        "/uk-company-risk-api",
+        "/llms.txt",
+        "/openapi.json"
+      ],
+      "id": "LP-056",
+      "path": "/javascript-uk-company-risk-api",
+      "page_type": "integration",
+      "primary_keyword": "javascript uk company risk api",
+      "secondary_keywords": [
+        "node companies house api"
+      ],
+      "seo_title": "JavaScript UK Company Risk API Example | UK Company Intelligence",
+      "meta_description": "Fetch example for Node and edge workers.",
+      "h1": "Call the UK Company Risk API from JavaScript",
+      "hero_sub": "Fetch example for Node and edge workers.",
+      "code_snippet": "const res = await fetch(\n  \"https://company-api.ukcompanyintel.workers.dev/v1/company/risk?number=00445790\"\n);\nconst data = await res.json();\nconsole.log(data.verdict);",
+      "sections": [
+        {
+          "heading": "Integration steps",
+          "bullets": [
+            "Read /llms.txt and /openapi.json",
+            "Call /v1/company/risk with an 8-character company number",
+            "Branch on verdict.action",
+            "Log flags[].evidence for audits"
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "q": "Is there an official SDK?",
+          "a": "Not required. Use HTTP + OpenAPI. Language examples are on this page."
+        },
+        {
+          "q": "Are webhooks available?",
+          "a": "Not yet. Prefer polling /v1/company/risk (and later /v1/company/changes when shipped)."
+        },
+        {
+          "q": "Rate limits?",
+          "a": "Upstream Companies House quotas apply. Batch endpoints cap at 20 numbers."
+        }
+      ]
+    },
+    {
+      "chips": [
+        "No API key",
+        "Free during beta",
+        "JSON + OpenAPI 3.1",
+        "Companies House data, OGL v3.0"
+      ],
+      "gets": [
+        "verdict.concern and verdict.action your workflow can branch on",
+        "Evidence-linked flags from Companies House fields and filings",
+        "Explicit coverage of what was and was not checked",
+        "Public Companies House source links"
+      ],
+      "does_not": [
+        "A credit score, credit limit, or solvency opinion",
+        "Parsed accounts figures (turnover, net assets) \u2014 not live yet",
+        "Director or ownership networks across other companies \u2014 not live yet",
+        "CCJs, sanctions, or adverse media",
+        "Financial, legal, or regulated advice",
+        "Any affiliation with Companies House"
+      ],
+      "coverage_claims": [
+        "Register status and insolvency process signals",
+        "Strike-off proposals and Gazette strike-off notices (from filings)",
+        "Overdue accounts and confirmation statements",
+        "Recent director churn, registered office moves, name changes, charges"
+      ],
+      "demo_samples": [
+        {
+          "label": "Tesco PLC",
+          "number": "00445790"
+        },
+        {
+          "label": "Global Airlines (liquidation)",
+          "number": "13508008"
+        },
+        {
+          "label": "Dissolved company",
+          "number": "06481087"
+        },
+        {
+          "label": "Google UK Ltd",
+          "number": "03977902"
+        }
+      ],
+      "cta_endpoint": "/v1/company/risk",
+      "status": "ready",
+      "priority": "P1",
+      "modules": [
+        "demo",
+        "code",
+        "curl",
+        "tool",
+        "faq",
+        "gets"
+      ],
+      "related_paths": [
+        "/",
+        "/uk-company-risk-api",
+        "/llms.txt",
+        "/openapi.json"
+      ],
+      "id": "LP-057",
+      "path": "/postman-uk-company-risk",
+      "page_type": "integration",
+      "primary_keyword": "postman uk company risk api",
+      "secondary_keywords": [
+        "uk company openapi"
+      ],
+      "seo_title": "Postman Collection: UK Company Risk API | UK Company Intelligence",
+      "meta_description": "Import OpenAPI 3.1 and call /v1/company/risk with sample numbers.",
+      "h1": "Postman collection for UK Company Risk",
+      "hero_sub": "Import OpenAPI 3.1 and call /v1/company/risk with sample numbers.",
+      "code_snippet": "# Import https://company-api.ukcompanyintel.workers.dev/openapi.json into Postman",
+      "sections": [
+        {
+          "heading": "Integration steps",
+          "bullets": [
+            "Read /llms.txt and /openapi.json",
+            "Call /v1/company/risk with an 8-character company number",
+            "Branch on verdict.action",
+            "Log flags[].evidence for audits"
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "q": "Is there an official SDK?",
+          "a": "Not required. Use HTTP + OpenAPI. Language examples are on this page."
+        },
+        {
+          "q": "Are webhooks available?",
+          "a": "Not yet. Prefer polling /v1/company/risk (and later /v1/company/changes when shipped)."
+        },
+        {
+          "q": "Rate limits?",
+          "a": "Upstream Companies House quotas apply. Batch endpoints cap at 20 numbers."
+        }
+      ]
+    },
+    {
+      "chips": [
+        "No API key",
+        "Free during beta",
+        "JSON + OpenAPI 3.1",
+        "Companies House data, OGL v3.0"
+      ],
+      "gets": [
+        "verdict.concern and verdict.action your workflow can branch on",
+        "Evidence-linked flags from Companies House fields and filings",
+        "Explicit coverage of what was and was not checked",
+        "Public Companies House source links"
+      ],
+      "does_not": [
+        "A credit score, credit limit, or solvency opinion",
+        "Parsed accounts figures (turnover, net assets) \u2014 not live yet",
+        "Director or ownership networks across other companies \u2014 not live yet",
+        "CCJs, sanctions, or adverse media",
+        "Financial, legal, or regulated advice",
+        "Any affiliation with Companies House"
+      ],
+      "coverage_claims": [
+        "Register status and insolvency process signals",
+        "Strike-off proposals and Gazette strike-off notices (from filings)",
+        "Overdue accounts and confirmation statements",
+        "Recent director churn, registered office moves, name changes, charges"
+      ],
+      "demo_samples": [
+        {
+          "label": "Tesco PLC",
+          "number": "00445790"
+        },
+        {
+          "label": "Global Airlines (liquidation)",
+          "number": "13508008"
+        },
+        {
+          "label": "Dissolved company",
+          "number": "06481087"
+        },
+        {
+          "label": "Google UK Ltd",
+          "number": "03977902"
+        }
+      ],
+      "cta_endpoint": "/v1/company/risk",
+      "status": "ready",
+      "priority": "P1",
+      "modules": [
+        "demo",
+        "code",
+        "curl",
+        "tool",
+        "faq",
+        "gets"
+      ],
+      "related_paths": [
+        "/",
+        "/uk-company-risk-api",
+        "/llms.txt",
+        "/openapi.json"
+      ],
+      "id": "LP-058",
+      "path": "/polling-company-changes",
+      "page_type": "integration",
+      "primary_keyword": "poll companies house changes api",
+      "secondary_keywords": [
+        "uk company monitoring without webhooks"
+      ],
+      "seo_title": "Poll UK Company Changes (No Webhooks) | UK Company Intelligence",
+      "meta_description": "Until /v1/company/changes ships, poll /v1/company/risk and diff flags.",
+      "h1": "Poll for UK company changes without webhooks",
+      "hero_sub": "Until /v1/company/changes ships, poll /v1/company/risk and diff flags.",
+      "code_snippet": "# Pseudo: store last flags[]; poll risk; alert on new codes",
+      "sections": [
+        {
+          "heading": "Integration steps",
+          "bullets": [
+            "Read /llms.txt and /openapi.json",
+            "Call /v1/company/risk with an 8-character company number",
+            "Branch on verdict.action",
+            "Log flags[].evidence for audits"
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "q": "Is there an official SDK?",
+          "a": "Not required. Use HTTP + OpenAPI. Language examples are on this page."
+        },
+        {
+          "q": "Are webhooks available?",
+          "a": "Not yet. Prefer polling /v1/company/risk (and later /v1/company/changes when shipped)."
+        },
+        {
+          "q": "Rate limits?",
+          "a": "Upstream Companies House quotas apply. Batch endpoints cap at 20 numbers."
+        }
+      ]
+    },
+    {
+      "chips": [
+        "No API key",
+        "Free during beta",
+        "JSON + OpenAPI 3.1",
+        "Companies House data, OGL v3.0"
+      ],
+      "gets": [
+        "verdict.concern and verdict.action your workflow can branch on",
+        "Evidence-linked flags from Companies House fields and filings",
+        "Explicit coverage of what was and was not checked",
+        "Public Companies House source links"
+      ],
+      "does_not": [
+        "A credit score, credit limit, or solvency opinion",
+        "Parsed accounts figures (turnover, net assets) \u2014 not live yet",
+        "Director or ownership networks across other companies \u2014 not live yet",
+        "CCJs, sanctions, or adverse media",
+        "Financial, legal, or regulated advice",
+        "Any affiliation with Companies House"
+      ],
+      "coverage_claims": [
+        "Register status and insolvency process signals",
+        "Strike-off proposals and Gazette strike-off notices (from filings)",
+        "Overdue accounts and confirmation statements",
+        "Recent director churn, registered office moves, name changes, charges"
+      ],
+      "demo_samples": [
+        {
+          "label": "Tesco PLC",
+          "number": "00445790"
+        },
+        {
+          "label": "Global Airlines (liquidation)",
+          "number": "13508008"
+        },
+        {
+          "label": "Dissolved company",
+          "number": "06481087"
+        },
+        {
+          "label": "Google UK Ltd",
+          "number": "03977902"
+        }
+      ],
+      "cta_endpoint": "/v1/company/risk",
+      "status": "ready",
+      "priority": "P1",
+      "modules": [
+        "demo",
+        "code",
+        "curl",
+        "tool",
+        "faq",
+        "gets"
+      ],
+      "related_paths": [
+        "/",
+        "/uk-company-risk-api",
+        "/llms.txt",
+        "/openapi.json"
+      ],
+      "id": "LP-059",
+      "path": "/langchain-uk-company-tool",
+      "page_type": "integration",
+      "primary_keyword": "langchain uk company tool",
+      "secondary_keywords": [
+        "langchain companies house"
+      ],
+      "seo_title": "LangChain Tool: UK Company Risk | UK Company Intelligence",
+      "meta_description": "Wrap GET /v1/company/risk as a tool for UK counterparty checks.",
+      "h1": "Add UK Company Risk as a LangChain tool",
+      "hero_sub": "Wrap GET /v1/company/risk as a tool for UK counterparty checks.",
+      "code_snippet": "# Tool name: uk_company_risk\n# GET /v1/company/risk?number={number}",
+      "sections": [
+        {
+          "heading": "Integration steps",
+          "bullets": [
+            "Read /llms.txt and /openapi.json",
+            "Call /v1/company/risk with an 8-character company number",
+            "Branch on verdict.action",
+            "Log flags[].evidence for audits"
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "q": "Is there an official SDK?",
+          "a": "Not required. Use HTTP + OpenAPI. Language examples are on this page."
+        },
+        {
+          "q": "Are webhooks available?",
+          "a": "Not yet. Prefer polling /v1/company/risk (and later /v1/company/changes when shipped)."
+        },
+        {
+          "q": "Rate limits?",
+          "a": "Upstream Companies House quotas apply. Batch endpoints cap at 20 numbers."
+        }
+      ]
+    },
+    {
+      "chips": [
+        "No API key",
+        "Free during beta",
+        "JSON + OpenAPI 3.1",
+        "Companies House data, OGL v3.0"
+      ],
+      "gets": [
+        "verdict.concern and verdict.action your workflow can branch on",
+        "Evidence-linked flags from Companies House fields and filings",
+        "Explicit coverage of what was and was not checked",
+        "Public Companies House source links"
+      ],
+      "does_not": [
+        "A credit score, credit limit, or solvency opinion",
+        "Parsed accounts figures (turnover, net assets) \u2014 not live yet",
+        "Director or ownership networks across other companies \u2014 not live yet",
+        "CCJs, sanctions, or adverse media",
+        "Financial, legal, or regulated advice",
+        "Any affiliation with Companies House"
+      ],
+      "coverage_claims": [
+        "Register status and insolvency process signals",
+        "Strike-off proposals and Gazette strike-off notices (from filings)",
+        "Overdue accounts and confirmation statements",
+        "Recent director churn, registered office moves, name changes, charges"
+      ],
+      "demo_samples": [
+        {
+          "label": "Tesco PLC",
+          "number": "00445790"
+        },
+        {
+          "label": "Global Airlines (liquidation)",
+          "number": "13508008"
+        },
+        {
+          "label": "Dissolved company",
+          "number": "06481087"
+        },
+        {
+          "label": "Google UK Ltd",
+          "number": "03977902"
+        }
+      ],
+      "cta_endpoint": "/v1/company/risk",
+      "status": "ready",
+      "priority": "P1",
+      "modules": [
+        "demo",
+        "code",
+        "curl",
+        "tool",
+        "faq",
+        "gets"
+      ],
+      "related_paths": [
+        "/",
+        "/uk-company-risk-api",
+        "/llms.txt",
+        "/openapi.json"
+      ],
+      "id": "LP-060",
+      "path": "/crewai-uk-company-check",
+      "page_type": "integration",
+      "primary_keyword": "crewai uk company check",
+      "secondary_keywords": [
+        "crewai companies house"
+      ],
+      "seo_title": "CrewAI UK Company Check Tool | UK Company Intelligence",
+      "meta_description": "Give your crew a structured escalate/review action from Companies House data.",
+      "h1": "UK company checks inside CrewAI agents",
+      "hero_sub": "Give your crew a structured escalate/review action from Companies House data.",
+      "code_snippet": "# Use the uk_company_risk tool definition from /llms.txt",
+      "sections": [
+        {
+          "heading": "Integration steps",
+          "bullets": [
+            "Read /llms.txt and /openapi.json",
+            "Call /v1/company/risk with an 8-character company number",
+            "Branch on verdict.action",
+            "Log flags[].evidence for audits"
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "q": "Is there an official SDK?",
+          "a": "Not required. Use HTTP + OpenAPI. Language examples are on this page."
+        },
+        {
+          "q": "Are webhooks available?",
+          "a": "Not yet. Prefer polling /v1/company/risk (and later /v1/company/changes when shipped)."
+        },
+        {
+          "q": "Rate limits?",
+          "a": "Upstream Companies House quotas apply. Batch endpoints cap at 20 numbers."
+        }
+      ]
+    },
+    {
+      "chips": [
+        "No API key",
+        "Free during beta",
+        "JSON + OpenAPI 3.1",
+        "Companies House data, OGL v3.0"
+      ],
+      "gets": [
+        "verdict.concern and verdict.action your workflow can branch on",
+        "Evidence-linked flags from Companies House fields and filings",
+        "Explicit coverage of what was and was not checked",
+        "Public Companies House source links"
+      ],
+      "does_not": [
+        "A credit score, credit limit, or solvency opinion",
+        "Parsed accounts figures (turnover, net assets) \u2014 not live yet",
+        "Director or ownership networks across other companies \u2014 not live yet",
+        "CCJs, sanctions, or adverse media",
+        "Financial, legal, or regulated advice",
+        "Any affiliation with Companies House"
+      ],
+      "coverage_claims": [
+        "Register status and insolvency process signals",
+        "Strike-off proposals and Gazette strike-off notices (from filings)",
+        "Overdue accounts and confirmation statements",
+        "Recent director churn, registered office moves, name changes, charges"
+      ],
+      "demo_samples": [
+        {
+          "label": "Tesco PLC",
+          "number": "00445790"
+        },
+        {
+          "label": "Global Airlines (liquidation)",
+          "number": "13508008"
+        },
+        {
+          "label": "Dissolved company",
+          "number": "06481087"
+        },
+        {
+          "label": "Google UK Ltd",
+          "number": "03977902"
+        }
+      ],
+      "cta_endpoint": "/v1/company/risk",
+      "status": "ready",
+      "priority": "P2",
+      "modules": [
+        "demo",
+        "gets",
+        "verdict_table",
+        "curl",
+        "tool",
+        "faq"
+      ],
+      "related_paths": [
+        "/",
+        "/uk-company-risk-api",
+        "/llms.txt",
+        "/openapi.json"
+      ],
+      "id": "LP-061",
+      "path": "/london-company-risk-api",
+      "page_type": "geo",
+      "primary_keyword": "london company risk api",
+      "secondary_keywords": [
+        "london companies house api"
+      ],
+      "seo_title": "London Company Risk API | UK Company Intelligence",
+      "meta_description": "Screen companies you trade with in London using the national Companies House register.",
+      "h1": "UK company risk checks for London counterparties",
+      "hero_sub": "Screen companies you trade with in London using the national Companies House register.",
+      "sections": [
+        {
+          "heading": "Honest geographic scope",
+          "bullets": [
+            "Data source is the national Companies House register",
+            "Use /search to resolve a local trading name to a company number",
+            "We do not claim a separate local database or local credit file"
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "q": "Is this a local company database?",
+          "a": "No. It uses the national Companies House register. Geography is a go-to-market angle, not a separate dataset."
+        },
+        {
+          "q": "Can I search by city?",
+          "a": "Search is by name via /search today. Filter locally after resolving numbers."
+        },
+        {
+          "q": "Does it include sole traders?",
+          "a": "No. Companies House limited companies and other registered entities only."
+        }
+      ],
+      "notes_for_eng": "Do not invent city filters. Keep geo claims honest."
+    },
+    {
+      "chips": [
+        "No API key",
+        "Free during beta",
+        "JSON + OpenAPI 3.1",
+        "Companies House data, OGL v3.0"
+      ],
+      "gets": [
+        "verdict.concern and verdict.action your workflow can branch on",
+        "Evidence-linked flags from Companies House fields and filings",
+        "Explicit coverage of what was and was not checked",
+        "Public Companies House source links"
+      ],
+      "does_not": [
+        "A credit score, credit limit, or solvency opinion",
+        "Parsed accounts figures (turnover, net assets) \u2014 not live yet",
+        "Director or ownership networks across other companies \u2014 not live yet",
+        "CCJs, sanctions, or adverse media",
+        "Financial, legal, or regulated advice",
+        "Any affiliation with Companies House"
+      ],
+      "coverage_claims": [
+        "Register status and insolvency process signals",
+        "Strike-off proposals and Gazette strike-off notices (from filings)",
+        "Overdue accounts and confirmation statements",
+        "Recent director churn, registered office moves, name changes, charges"
+      ],
+      "demo_samples": [
+        {
+          "label": "Tesco PLC",
+          "number": "00445790"
+        },
+        {
+          "label": "Global Airlines (liquidation)",
+          "number": "13508008"
+        },
+        {
+          "label": "Dissolved company",
+          "number": "06481087"
+        },
+        {
+          "label": "Google UK Ltd",
+          "number": "03977902"
+        }
+      ],
+      "cta_endpoint": "/v1/company/risk",
+      "status": "ready",
+      "priority": "P2",
+      "modules": [
+        "demo",
+        "gets",
+        "verdict_table",
+        "curl",
+        "tool",
+        "faq"
+      ],
+      "related_paths": [
+        "/",
+        "/uk-company-risk-api",
+        "/llms.txt",
+        "/openapi.json"
+      ],
+      "id": "LP-062",
+      "path": "/manchester-company-check",
+      "page_type": "geo",
+      "primary_keyword": "manchester company check api",
+      "secondary_keywords": [
+        "manchester companies house"
+      ],
+      "seo_title": "Manchester Company Check API | UK Company Intelligence",
+      "meta_description": "Resolve a name, then run the risk verdict \u2014 same national register, local sales motion.",
+      "h1": "Check Manchester UK companies before you commit",
+      "hero_sub": "Resolve a name, then run the risk verdict \u2014 same national register, local sales motion.",
+      "sections": [
+        {
+          "heading": "Honest geographic scope",
+          "bullets": [
+            "Data source is the national Companies House register",
+            "Use /search to resolve a local trading name to a company number",
+            "We do not claim a separate local database or local credit file"
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "q": "Is this a local company database?",
+          "a": "No. It uses the national Companies House register. Geography is a go-to-market angle, not a separate dataset."
+        },
+        {
+          "q": "Can I search by city?",
+          "a": "Search is by name via /search today. Filter locally after resolving numbers."
+        },
+        {
+          "q": "Does it include sole traders?",
+          "a": "No. Companies House limited companies and other registered entities only."
+        }
+      ],
+      "notes_for_eng": "Do not invent city filters. Keep geo claims honest."
+    },
+    {
+      "chips": [
+        "No API key",
+        "Free during beta",
+        "JSON + OpenAPI 3.1",
+        "Companies House data, OGL v3.0"
+      ],
+      "gets": [
+        "verdict.concern and verdict.action your workflow can branch on",
+        "Evidence-linked flags from Companies House fields and filings",
+        "Explicit coverage of what was and was not checked",
+        "Public Companies House source links"
+      ],
+      "does_not": [
+        "A credit score, credit limit, or solvency opinion",
+        "Parsed accounts figures (turnover, net assets) \u2014 not live yet",
+        "Director or ownership networks across other companies \u2014 not live yet",
+        "CCJs, sanctions, or adverse media",
+        "Financial, legal, or regulated advice",
+        "Any affiliation with Companies House"
+      ],
+      "coverage_claims": [
+        "Register status and insolvency process signals",
+        "Strike-off proposals and Gazette strike-off notices (from filings)",
+        "Overdue accounts and confirmation statements",
+        "Recent director churn, registered office moves, name changes, charges"
+      ],
+      "demo_samples": [
+        {
+          "label": "Tesco PLC",
+          "number": "00445790"
+        },
+        {
+          "label": "Global Airlines (liquidation)",
+          "number": "13508008"
+        },
+        {
+          "label": "Dissolved company",
+          "number": "06481087"
+        },
+        {
+          "label": "Google UK Ltd",
+          "number": "03977902"
+        }
+      ],
+      "cta_endpoint": "/v1/company/risk",
+      "status": "ready",
+      "priority": "P2",
+      "modules": [
+        "demo",
+        "gets",
+        "verdict_table",
+        "curl",
+        "tool",
+        "faq"
+      ],
+      "related_paths": [
+        "/",
+        "/uk-company-risk-api",
+        "/llms.txt",
+        "/openapi.json"
+      ],
+      "id": "LP-063",
+      "path": "/birmingham-company-check",
+      "page_type": "geo",
+      "primary_keyword": "birmingham company check api",
+      "secondary_keywords": [
+        "birmingham company due diligence"
+      ],
+      "seo_title": "Birmingham Company Check API | UK Company Intelligence",
+      "meta_description": "Use the risk API in Midlands supplier and customer workflows.",
+      "h1": "Birmingham UK company risk checks",
+      "hero_sub": "Use the risk API in Midlands supplier and customer workflows.",
+      "sections": [
+        {
+          "heading": "Honest geographic scope",
+          "bullets": [
+            "Data source is the national Companies House register",
+            "Use /search to resolve a local trading name to a company number",
+            "We do not claim a separate local database or local credit file"
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "q": "Is this a local company database?",
+          "a": "No. It uses the national Companies House register. Geography is a go-to-market angle, not a separate dataset."
+        },
+        {
+          "q": "Can I search by city?",
+          "a": "Search is by name via /search today. Filter locally after resolving numbers."
+        },
+        {
+          "q": "Does it include sole traders?",
+          "a": "No. Companies House limited companies and other registered entities only."
+        }
+      ],
+      "notes_for_eng": "Do not invent city filters. Keep geo claims honest."
+    },
+    {
+      "chips": [
+        "No API key",
+        "Free during beta",
+        "JSON + OpenAPI 3.1",
+        "Companies House data, OGL v3.0"
+      ],
+      "gets": [
+        "verdict.concern and verdict.action your workflow can branch on",
+        "Evidence-linked flags from Companies House fields and filings",
+        "Explicit coverage of what was and was not checked",
+        "Public Companies House source links"
+      ],
+      "does_not": [
+        "A credit score, credit limit, or solvency opinion",
+        "Parsed accounts figures (turnover, net assets) \u2014 not live yet",
+        "Director or ownership networks across other companies \u2014 not live yet",
+        "CCJs, sanctions, or adverse media",
+        "Financial, legal, or regulated advice",
+        "Any affiliation with Companies House"
+      ],
+      "coverage_claims": [
+        "Register status and insolvency process signals",
+        "Strike-off proposals and Gazette strike-off notices (from filings)",
+        "Overdue accounts and confirmation statements",
+        "Recent director churn, registered office moves, name changes, charges"
+      ],
+      "demo_samples": [
+        {
+          "label": "Tesco PLC",
+          "number": "00445790"
+        },
+        {
+          "label": "Global Airlines (liquidation)",
+          "number": "13508008"
+        },
+        {
+          "label": "Dissolved company",
+          "number": "06481087"
+        },
+        {
+          "label": "Google UK Ltd",
+          "number": "03977902"
+        }
+      ],
+      "cta_endpoint": "/v1/company/risk",
+      "status": "ready",
+      "priority": "P2",
+      "modules": [
+        "demo",
+        "gets",
+        "verdict_table",
+        "curl",
+        "tool",
+        "faq"
+      ],
+      "related_paths": [
+        "/",
+        "/uk-company-risk-api",
+        "/llms.txt",
+        "/openapi.json"
+      ],
+      "id": "LP-064",
+      "path": "/scotland-company-risk-api",
+      "page_type": "geo",
+      "primary_keyword": "scotland company risk api",
+      "secondary_keywords": [
+        "scottish company check api"
+      ],
+      "seo_title": "Scotland Company Risk API | UK Company Intelligence",
+      "meta_description": "Companies House covers Scotland. Get concern/action verdicts for Scottish counterparties.",
+      "h1": "Risk verdicts for Scottish registered companies",
+      "hero_sub": "Companies House covers Scotland. Get concern/action verdicts for Scottish counterparties.",
+      "sections": [
+        {
+          "heading": "Honest geographic scope",
+          "bullets": [
+            "Data source is the national Companies House register",
+            "Use /search to resolve a local trading name to a company number",
+            "We do not claim a separate local database or local credit file"
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "q": "Is this a local company database?",
+          "a": "No. It uses the national Companies House register. Geography is a go-to-market angle, not a separate dataset."
+        },
+        {
+          "q": "Can I search by city?",
+          "a": "Search is by name via /search today. Filter locally after resolving numbers."
+        },
+        {
+          "q": "Does it include sole traders?",
+          "a": "No. Companies House limited companies and other registered entities only."
+        }
+      ],
+      "notes_for_eng": "Do not invent city filters. Keep geo claims honest."
+    },
+    {
+      "chips": [
+        "No API key",
+        "Free during beta",
+        "JSON + OpenAPI 3.1",
+        "Companies House data, OGL v3.0"
+      ],
+      "gets": [
+        "verdict.concern and verdict.action your workflow can branch on",
+        "Evidence-linked flags from Companies House fields and filings",
+        "Explicit coverage of what was and was not checked",
+        "Public Companies House source links"
+      ],
+      "does_not": [
+        "A credit score, credit limit, or solvency opinion",
+        "Parsed accounts figures (turnover, net assets) \u2014 not live yet",
+        "Director or ownership networks across other companies \u2014 not live yet",
+        "CCJs, sanctions, or adverse media",
+        "Financial, legal, or regulated advice",
+        "Any affiliation with Companies House"
+      ],
+      "coverage_claims": [
+        "Register status and insolvency process signals",
+        "Strike-off proposals and Gazette strike-off notices (from filings)",
+        "Overdue accounts and confirmation statements",
+        "Recent director churn, registered office moves, name changes, charges"
+      ],
+      "demo_samples": [
+        {
+          "label": "Tesco PLC",
+          "number": "00445790"
+        },
+        {
+          "label": "Global Airlines (liquidation)",
+          "number": "13508008"
+        },
+        {
+          "label": "Dissolved company",
+          "number": "06481087"
+        },
+        {
+          "label": "Google UK Ltd",
+          "number": "03977902"
+        }
+      ],
+      "cta_endpoint": "/v1/company/risk",
+      "status": "ready",
+      "priority": "P2",
+      "modules": [
+        "demo",
+        "gets",
+        "verdict_table",
+        "curl",
+        "tool",
+        "faq"
+      ],
+      "related_paths": [
+        "/",
+        "/uk-company-risk-api",
+        "/llms.txt",
+        "/openapi.json"
+      ],
+      "id": "LP-065",
+      "path": "/wales-company-check",
+      "page_type": "geo",
+      "primary_keyword": "wales company check api",
+      "secondary_keywords": [
+        "welsh company due diligence"
+      ],
+      "seo_title": "Wales Company Check API | UK Company Intelligence",
+      "meta_description": "Run the same evidence-linked verdict for companies registered in Wales.",
+      "h1": "Check Welsh registered UK companies",
+      "hero_sub": "Run the same evidence-linked verdict for companies registered in Wales.",
+      "sections": [
+        {
+          "heading": "Honest geographic scope",
+          "bullets": [
+            "Data source is the national Companies House register",
+            "Use /search to resolve a local trading name to a company number",
+            "We do not claim a separate local database or local credit file"
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "q": "Is this a local company database?",
+          "a": "No. It uses the national Companies House register. Geography is a go-to-market angle, not a separate dataset."
+        },
+        {
+          "q": "Can I search by city?",
+          "a": "Search is by name via /search today. Filter locally after resolving numbers."
+        },
+        {
+          "q": "Does it include sole traders?",
+          "a": "No. Companies House limited companies and other registered entities only."
+        }
+      ],
+      "notes_for_eng": "Do not invent city filters. Keep geo claims honest."
+    },
+    {
+      "chips": [
+        "No API key",
+        "Free during beta",
+        "JSON + OpenAPI 3.1",
+        "Companies House data, OGL v3.0"
+      ],
+      "gets": [
+        "verdict.concern and verdict.action your workflow can branch on",
+        "Evidence-linked flags from Companies House fields and filings",
+        "Explicit coverage of what was and was not checked",
+        "Public Companies House source links"
+      ],
+      "does_not": [
+        "A credit score, credit limit, or solvency opinion",
+        "Parsed accounts figures (turnover, net assets) \u2014 not live yet",
+        "Director or ownership networks across other companies \u2014 not live yet",
+        "CCJs, sanctions, or adverse media",
+        "Financial, legal, or regulated advice",
+        "Any affiliation with Companies House"
+      ],
+      "coverage_claims": [
+        "Register status and insolvency process signals",
+        "Strike-off proposals and Gazette strike-off notices (from filings)",
+        "Overdue accounts and confirmation statements",
+        "Recent director churn, registered office moves, name changes, charges"
+      ],
+      "demo_samples": [
+        {
+          "label": "Tesco PLC",
+          "number": "00445790"
+        },
+        {
+          "label": "Global Airlines (liquidation)",
+          "number": "13508008"
+        },
+        {
+          "label": "Dissolved company",
+          "number": "06481087"
+        },
+        {
+          "label": "Google UK Ltd",
+          "number": "03977902"
+        }
+      ],
+      "cta_endpoint": "/v1/company/risk",
+      "status": "ready",
+      "priority": "P2",
+      "modules": [
+        "demo",
+        "gets",
+        "verdict_table",
+        "curl",
+        "tool",
+        "faq"
+      ],
+      "related_paths": [
+        "/",
+        "/uk-company-risk-api",
+        "/llms.txt",
+        "/openapi.json"
+      ],
+      "id": "LP-066",
+      "path": "/construction-company-due-diligence",
+      "page_type": "industry",
+      "primary_keyword": "construction company due diligence uk",
+      "secondary_keywords": [
+        "construction supplier screening uk"
+      ],
+      "seo_title": "Construction Company Due Diligence (UK) | UK Company Intelligence",
+      "meta_description": "Screen contractors and suppliers for insolvency and strike-off signals before site start.",
+      "h1": "Due diligence for UK construction counterparties",
+      "hero_sub": "Screen contractors and suppliers for insolvency and strike-off signals before site start.",
+      "sections": [
+        {
+          "heading": "Sector workflow",
+          "bullets": [
+            "Collect company number at onboarding",
+            "Call /v1/company/risk",
+            "Auto-reject or escalate on severe/not_trading",
+            "Keep evidence URLs in the vendor file"
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "q": "Does this include sector licences?",
+          "a": "No. It does not check CQC, FCA, or other sector licences. Register/filing signals only."
+        },
+        {
+          "q": "Can I screen a list?",
+          "a": "Use /bulk with up to 20 numbers per request."
+        },
+        {
+          "q": "Is this certified due diligence?",
+          "a": "No. It is an automated register intelligence input, not regulated advice."
+        }
+      ]
+    },
+    {
+      "chips": [
+        "No API key",
+        "Free during beta",
+        "JSON + OpenAPI 3.1",
+        "Companies House data, OGL v3.0"
+      ],
+      "gets": [
+        "verdict.concern and verdict.action your workflow can branch on",
+        "Evidence-linked flags from Companies House fields and filings",
+        "Explicit coverage of what was and was not checked",
+        "Public Companies House source links"
+      ],
+      "does_not": [
+        "A credit score, credit limit, or solvency opinion",
+        "Parsed accounts figures (turnover, net assets) \u2014 not live yet",
+        "Director or ownership networks across other companies \u2014 not live yet",
+        "CCJs, sanctions, or adverse media",
+        "Financial, legal, or regulated advice",
+        "Any affiliation with Companies House"
+      ],
+      "coverage_claims": [
+        "Register status and insolvency process signals",
+        "Strike-off proposals and Gazette strike-off notices (from filings)",
+        "Overdue accounts and confirmation statements",
+        "Recent director churn, registered office moves, name changes, charges"
+      ],
+      "demo_samples": [
+        {
+          "label": "Tesco PLC",
+          "number": "00445790"
+        },
+        {
+          "label": "Global Airlines (liquidation)",
+          "number": "13508008"
+        },
+        {
+          "label": "Dissolved company",
+          "number": "06481087"
+        },
+        {
+          "label": "Google UK Ltd",
+          "number": "03977902"
+        }
+      ],
+      "cta_endpoint": "/v1/company/risk",
+      "status": "ready",
+      "priority": "P2",
+      "modules": [
+        "demo",
+        "gets",
+        "verdict_table",
+        "curl",
+        "tool",
+        "faq"
+      ],
+      "related_paths": [
+        "/",
+        "/uk-company-risk-api",
+        "/llms.txt",
+        "/openapi.json"
+      ],
+      "id": "LP-067",
+      "path": "/recruitment-agency-company-check",
+      "page_type": "industry",
+      "primary_keyword": "recruitment agency company check uk",
+      "secondary_keywords": [
+        "staffing company due diligence uk"
+      ],
+      "seo_title": "Recruitment Agency Company Check | UK Company Intelligence",
+      "meta_description": "Verify agency entities before placing contractors or paying introduction fees.",
+      "h1": "Check UK recruitment agency companies",
+      "hero_sub": "Verify agency entities before placing contractors or paying introduction fees.",
+      "sections": [
+        {
+          "heading": "Sector workflow",
+          "bullets": [
+            "Collect company number at onboarding",
+            "Call /v1/company/risk",
+            "Auto-reject or escalate on severe/not_trading",
+            "Keep evidence URLs in the vendor file"
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "q": "Does this include sector licences?",
+          "a": "No. It does not check CQC, FCA, or other sector licences. Register/filing signals only."
+        },
+        {
+          "q": "Can I screen a list?",
+          "a": "Use /bulk with up to 20 numbers per request."
+        },
+        {
+          "q": "Is this certified due diligence?",
+          "a": "No. It is an automated register intelligence input, not regulated advice."
+        }
+      ]
+    },
+    {
+      "chips": [
+        "No API key",
+        "Free during beta",
+        "JSON + OpenAPI 3.1",
+        "Companies House data, OGL v3.0"
+      ],
+      "gets": [
+        "verdict.concern and verdict.action your workflow can branch on",
+        "Evidence-linked flags from Companies House fields and filings",
+        "Explicit coverage of what was and was not checked",
+        "Public Companies House source links"
+      ],
+      "does_not": [
+        "A credit score, credit limit, or solvency opinion",
+        "Parsed accounts figures (turnover, net assets) \u2014 not live yet",
+        "Director or ownership networks across other companies \u2014 not live yet",
+        "CCJs, sanctions, or adverse media",
+        "Financial, legal, or regulated advice",
+        "Any affiliation with Companies House"
+      ],
+      "coverage_claims": [
+        "Register status and insolvency process signals",
+        "Strike-off proposals and Gazette strike-off notices (from filings)",
+        "Overdue accounts and confirmation statements",
+        "Recent director churn, registered office moves, name changes, charges"
+      ],
+      "demo_samples": [
+        {
+          "label": "Tesco PLC",
+          "number": "00445790"
+        },
+        {
+          "label": "Global Airlines (liquidation)",
+          "number": "13508008"
+        },
+        {
+          "label": "Dissolved company",
+          "number": "06481087"
+        },
+        {
+          "label": "Google UK Ltd",
+          "number": "03977902"
+        }
+      ],
+      "cta_endpoint": "/v1/company/risk",
+      "status": "ready",
+      "priority": "P2",
+      "modules": [
+        "demo",
+        "gets",
+        "verdict_table",
+        "curl",
+        "tool",
+        "faq"
+      ],
+      "related_paths": [
+        "/",
+        "/uk-company-risk-api",
+        "/llms.txt",
+        "/openapi.json"
+      ],
+      "id": "LP-068",
+      "path": "/logistics-supplier-screening",
+      "page_type": "industry",
+      "primary_keyword": "logistics supplier screening uk",
+      "secondary_keywords": [
+        "haulage company check uk"
+      ],
+      "seo_title": "Logistics Supplier Screening (UK) | UK Company Intelligence",
+      "meta_description": "Escalate carriers or brokers that are dissolving or in insolvency processes.",
+      "h1": "Screen UK logistics suppliers",
+      "hero_sub": "Escalate carriers or brokers that are dissolving or in insolvency processes.",
+      "sections": [
+        {
+          "heading": "Sector workflow",
+          "bullets": [
+            "Collect company number at onboarding",
+            "Call /v1/company/risk",
+            "Auto-reject or escalate on severe/not_trading",
+            "Keep evidence URLs in the vendor file"
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "q": "Does this include sector licences?",
+          "a": "No. It does not check CQC, FCA, or other sector licences. Register/filing signals only."
+        },
+        {
+          "q": "Can I screen a list?",
+          "a": "Use /bulk with up to 20 numbers per request."
+        },
+        {
+          "q": "Is this certified due diligence?",
+          "a": "No. It is an automated register intelligence input, not regulated advice."
+        }
+      ]
+    },
+    {
+      "chips": [
+        "No API key",
+        "Free during beta",
+        "JSON + OpenAPI 3.1",
+        "Companies House data, OGL v3.0"
+      ],
+      "gets": [
+        "verdict.concern and verdict.action your workflow can branch on",
+        "Evidence-linked flags from Companies House fields and filings",
+        "Explicit coverage of what was and was not checked",
+        "Public Companies House source links"
+      ],
+      "does_not": [
+        "A credit score, credit limit, or solvency opinion",
+        "Parsed accounts figures (turnover, net assets) \u2014 not live yet",
+        "Director or ownership networks across other companies \u2014 not live yet",
+        "CCJs, sanctions, or adverse media",
+        "Financial, legal, or regulated advice",
+        "Any affiliation with Companies House"
+      ],
+      "coverage_claims": [
+        "Register status and insolvency process signals",
+        "Strike-off proposals and Gazette strike-off notices (from filings)",
+        "Overdue accounts and confirmation statements",
+        "Recent director churn, registered office moves, name changes, charges"
+      ],
+      "demo_samples": [
+        {
+          "label": "Tesco PLC",
+          "number": "00445790"
+        },
+        {
+          "label": "Global Airlines (liquidation)",
+          "number": "13508008"
+        },
+        {
+          "label": "Dissolved company",
+          "number": "06481087"
+        },
+        {
+          "label": "Google UK Ltd",
+          "number": "03977902"
+        }
+      ],
+      "cta_endpoint": "/v1/company/risk",
+      "status": "ready",
+      "priority": "P2",
+      "modules": [
+        "demo",
+        "gets",
+        "verdict_table",
+        "curl",
+        "tool",
+        "faq"
+      ],
+      "related_paths": [
+        "/",
+        "/uk-company-risk-api",
+        "/llms.txt",
+        "/openapi.json"
+      ],
+      "id": "LP-069",
+      "path": "/healthcare-provider-company-check",
+      "page_type": "industry",
+      "primary_keyword": "healthcare provider company check uk",
+      "secondary_keywords": [
+        "care home company due diligence"
+      ],
+      "seo_title": "Healthcare Provider Company Check | UK Company Intelligence",
+      "meta_description": "Use register/filing signals as a first gate in provider onboarding workflows.",
+      "h1": "Check UK healthcare provider companies",
+      "hero_sub": "Use register/filing signals as a first gate in provider onboarding workflows.",
+      "sections": [
+        {
+          "heading": "Sector workflow",
+          "bullets": [
+            "Collect company number at onboarding",
+            "Call /v1/company/risk",
+            "Auto-reject or escalate on severe/not_trading",
+            "Keep evidence URLs in the vendor file"
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "q": "Does this include sector licences?",
+          "a": "No. It does not check CQC, FCA, or other sector licences. Register/filing signals only."
+        },
+        {
+          "q": "Can I screen a list?",
+          "a": "Use /bulk with up to 20 numbers per request."
+        },
+        {
+          "q": "Is this certified due diligence?",
+          "a": "No. It is an automated register intelligence input, not regulated advice."
+        }
+      ]
+    },
+    {
+      "chips": [
+        "No API key",
+        "Free during beta",
+        "JSON + OpenAPI 3.1",
+        "Companies House data, OGL v3.0"
+      ],
+      "gets": [
+        "verdict.concern and verdict.action your workflow can branch on",
+        "Evidence-linked flags from Companies House fields and filings",
+        "Explicit coverage of what was and was not checked",
+        "Public Companies House source links"
+      ],
+      "does_not": [
+        "A credit score, credit limit, or solvency opinion",
+        "Parsed accounts figures (turnover, net assets) \u2014 not live yet",
+        "Director or ownership networks across other companies \u2014 not live yet",
+        "CCJs, sanctions, or adverse media",
+        "Financial, legal, or regulated advice",
+        "Any affiliation with Companies House"
+      ],
+      "coverage_claims": [
+        "Register status and insolvency process signals",
+        "Strike-off proposals and Gazette strike-off notices (from filings)",
+        "Overdue accounts and confirmation statements",
+        "Recent director churn, registered office moves, name changes, charges"
+      ],
+      "demo_samples": [
+        {
+          "label": "Tesco PLC",
+          "number": "00445790"
+        },
+        {
+          "label": "Global Airlines (liquidation)",
+          "number": "13508008"
+        },
+        {
+          "label": "Dissolved company",
+          "number": "06481087"
+        },
+        {
+          "label": "Google UK Ltd",
+          "number": "03977902"
+        }
+      ],
+      "cta_endpoint": "/v1/company/risk",
+      "status": "ready",
+      "priority": "P2",
+      "modules": [
+        "demo",
+        "gets",
+        "verdict_table",
+        "curl",
+        "tool",
+        "faq"
+      ],
+      "related_paths": [
+        "/",
+        "/uk-company-risk-api",
+        "/llms.txt",
+        "/openapi.json"
+      ],
+      "id": "LP-070",
+      "path": "/it-contractor-company-check",
+      "page_type": "industry",
+      "primary_keyword": "it contractor limited company check",
+      "secondary_keywords": [
+        "umbrella company check uk"
+      ],
+      "seo_title": "IT Contractor Limited Company Check | UK Company Intelligence",
+      "meta_description": "Before paying a Ltd contractor, confirm the company is active and not in liquidation.",
+      "h1": "Check UK IT contractor limited companies",
+      "hero_sub": "Before paying a Ltd contractor, confirm the company is active and not in liquidation.",
+      "sections": [
+        {
+          "heading": "Sector workflow",
+          "bullets": [
+            "Collect company number at onboarding",
+            "Call /v1/company/risk",
+            "Auto-reject or escalate on severe/not_trading",
+            "Keep evidence URLs in the vendor file"
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "q": "Does this include sector licences?",
+          "a": "No. It does not check CQC, FCA, or other sector licences. Register/filing signals only."
+        },
+        {
+          "q": "Can I screen a list?",
+          "a": "Use /bulk with up to 20 numbers per request."
+        },
+        {
+          "q": "Is this certified due diligence?",
+          "a": "No. It is an automated register intelligence input, not regulated advice."
+        }
+      ]
+    }
+  ]
+}

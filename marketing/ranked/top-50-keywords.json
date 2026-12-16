@@ -1,0 +1,358 @@
+{
+  "version": 1,
+  "ranking_method": "Directional estimated UK search interest (relative score 1-100). Not Ahrefs/GSC exact volume. Re-rank when Search Console has 28+ days of data.",
+  "updated": "2026-12-03",
+  "timezone": "Europe/London",
+  "keywords": [
+    {
+      "rank": 1,
+      "keyword": "companies house",
+      "traffic_score": 100,
+      "intent": "Informational",
+      "target_path": "Navigational/info \u2014 capture via guides + brand; hard to rank #1"
+    },
+    {
+      "rank": 2,
+      "keyword": "company check",
+      "traffic_score": 92,
+      "intent": "Commercial",
+      "target_path": "LP consumer-intent bridge"
+    },
+    {
+      "rank": 3,
+      "keyword": "companies house search",
+      "traffic_score": 88,
+      "intent": "Informational",
+      "target_path": "Hub + /search demo"
+    },
+    {
+      "rank": 4,
+      "keyword": "check company number",
+      "traffic_score": 85,
+      "intent": "Transactional",
+      "target_path": "Demo-led LP"
+    },
+    {
+      "rank": 5,
+      "keyword": "endole",
+      "traffic_score": 80,
+      "intent": "Navigational",
+      "target_path": "/vs/endole"
+    },
+    {
+      "rank": 6,
+      "keyword": "creditsafe",
+      "traffic_score": 78,
+      "intent": "Navigational",
+      "target_path": "/vs/creditsafe"
+    },
+    {
+      "rank": 7,
+      "keyword": "companies house api",
+      "traffic_score": 75,
+      "intent": "Commercial",
+      "target_path": "/companies-house-api-alternative"
+    },
+    {
+      "rank": 8,
+      "keyword": "is a company still trading",
+      "traffic_score": 72,
+      "intent": "Informational",
+      "target_path": "/dissolved-company-check + guide"
+    },
+    {
+      "rank": 9,
+      "keyword": "company in liquidation",
+      "traffic_score": 70,
+      "intent": "Informational",
+      "target_path": "/liquidation-check"
+    },
+    {
+      "rank": 10,
+      "keyword": "strike off companies house",
+      "traffic_score": 68,
+      "intent": "Informational",
+      "target_path": "/strike-off-check"
+    },
+    {
+      "rank": 11,
+      "keyword": "companies house api alternative",
+      "traffic_score": 65,
+      "intent": "Commercial",
+      "target_path": "/companies-house-api-alternative"
+    },
+    {
+      "rank": 12,
+      "keyword": "how to check a limited company",
+      "traffic_score": 64,
+      "intent": "Informational",
+      "target_path": "/how-to-vet-uk-company"
+    },
+    {
+      "rank": 13,
+      "keyword": "due diligence checklist uk company",
+      "traffic_score": 62,
+      "intent": "Informational",
+      "target_path": "/how-to-vet-uk-company"
+    },
+    {
+      "rank": 14,
+      "keyword": "uk company risk api",
+      "traffic_score": 60,
+      "intent": "Transactional",
+      "target_path": "/uk-company-risk-api"
+    },
+    {
+      "rank": 15,
+      "keyword": "confirmation statement overdue",
+      "traffic_score": 58,
+      "intent": "Informational",
+      "target_path": "/confirmation-statement-overdue"
+    },
+    {
+      "rank": 16,
+      "keyword": "accounts overdue companies house",
+      "traffic_score": 56,
+      "intent": "Informational",
+      "target_path": "/accounts-overdue-check"
+    },
+    {
+      "rank": 17,
+      "keyword": "company watch",
+      "traffic_score": 55,
+      "intent": "Navigational",
+      "target_path": "/vs/companywatch"
+    },
+    {
+      "rank": 18,
+      "keyword": "kyb api",
+      "traffic_score": 54,
+      "intent": "Transactional",
+      "target_path": "/kyb-api"
+    },
+    {
+      "rank": 19,
+      "keyword": "know your business uk",
+      "traffic_score": 52,
+      "intent": "Commercial",
+      "target_path": "/kyb-api"
+    },
+    {
+      "rank": 20,
+      "keyword": "supplier due diligence uk",
+      "traffic_score": 50,
+      "intent": "Commercial",
+      "target_path": "/supplier-due-diligence"
+    },
+    {
+      "rank": 21,
+      "keyword": "ai agent companies house",
+      "traffic_score": 48,
+      "intent": "Commercial",
+      "target_path": "/ai-agents"
+    },
+    {
+      "rank": 22,
+      "keyword": "mcp companies house",
+      "traffic_score": 46,
+      "intent": "Commercial",
+      "target_path": "/claude-mcp"
+    },
+    {
+      "rank": 23,
+      "keyword": "uk counterparty risk",
+      "traffic_score": 45,
+      "intent": "Commercial",
+      "target_path": "/uk-company-risk-api"
+    },
+    {
+      "rank": 24,
+      "keyword": "gazette notice strike off",
+      "traffic_score": 44,
+      "intent": "Informational",
+      "target_path": "/gazette-notice-check"
+    },
+    {
+      "rank": 25,
+      "keyword": "compulsory strike off",
+      "traffic_score": 43,
+      "intent": "Informational",
+      "target_path": "/compulsory-strike-off"
+    },
+    {
+      "rank": 26,
+      "keyword": "company check alternative",
+      "traffic_score": 42,
+      "intent": "Commercial",
+      "target_path": "/vs/company-check"
+    },
+    {
+      "rank": 27,
+      "keyword": "opencorporates",
+      "traffic_score": 41,
+      "intent": "Navigational",
+      "target_path": "/vs/opencorporates"
+    },
+    {
+      "rank": 28,
+      "keyword": "best uk company data api",
+      "traffic_score": 40,
+      "intent": "Commercial",
+      "target_path": "/best-uk-company-data-apis"
+    },
+    {
+      "rank": 29,
+      "keyword": "invoice risk check company",
+      "traffic_score": 39,
+      "intent": "Commercial",
+      "target_path": "/invoice-risk"
+    },
+    {
+      "rank": 30,
+      "keyword": "bulk company screening uk",
+      "traffic_score": 38,
+      "intent": "Transactional",
+      "target_path": "/bulk-screening"
+    },
+    {
+      "rank": 31,
+      "keyword": "companies house rate limit",
+      "traffic_score": 37,
+      "intent": "Informational",
+      "target_path": "/guides/companies-house-rate-limits"
+    },
+    {
+      "rank": 32,
+      "keyword": "director churn meaning",
+      "traffic_score": 36,
+      "intent": "Informational",
+      "target_path": "/director-churn-check"
+    },
+    {
+      "rank": 33,
+      "keyword": "outstanding charges companies house",
+      "traffic_score": 35,
+      "intent": "Informational",
+      "target_path": "/guides/outstanding-charges"
+    },
+    {
+      "rank": 34,
+      "keyword": "administration vs liquidation",
+      "traffic_score": 34,
+      "intent": "Informational",
+      "target_path": "/guides/administration-vs-liquidation"
+    },
+    {
+      "rank": 35,
+      "keyword": "phoenix company uk",
+      "traffic_score": 33,
+      "intent": "Informational",
+      "target_path": "/guides/phoenix-companies"
+    },
+    {
+      "rank": 36,
+      "keyword": "free uk company api",
+      "traffic_score": 32,
+      "intent": "Transactional",
+      "target_path": "/free-beta-company-risk-api"
+    },
+    {
+      "rank": 37,
+      "keyword": "openai tool companies house",
+      "traffic_score": 31,
+      "intent": "Commercial",
+      "target_path": "/openai-tool"
+    },
+    {
+      "rank": 38,
+      "keyword": "langchain companies house",
+      "traffic_score": 30,
+      "intent": "Commercial",
+      "target_path": "/langchain-uk-company-tool"
+    },
+    {
+      "rank": 39,
+      "keyword": "n8n companies house",
+      "traffic_score": 29,
+      "intent": "Commercial",
+      "target_path": "/n8n-uk-company-risk"
+    },
+    {
+      "rank": 40,
+      "keyword": "python companies house api",
+      "traffic_score": 28,
+      "intent": "Commercial",
+      "target_path": "/python-uk-company-risk-api"
+    },
+    {
+      "rank": 41,
+      "keyword": "companystack",
+      "traffic_score": 27,
+      "intent": "Navigational",
+      "target_path": "/vs/companystack"
+    },
+    {
+      "rank": 42,
+      "keyword": "filing compliance score uk",
+      "traffic_score": 26,
+      "intent": "Commercial",
+      "target_path": "/filing-compliance-score"
+    },
+    {
+      "rank": 43,
+      "keyword": "marketplace seller verification uk",
+      "traffic_score": 25,
+      "intent": "Commercial",
+      "target_path": "/marketplace-seller-verification"
+    },
+    {
+      "rank": 44,
+      "keyword": "red flags uk limited company",
+      "traffic_score": 24,
+      "intent": "Informational",
+      "target_path": "/red-flags"
+    },
+    {
+      "rank": 45,
+      "keyword": "evidence linked risk flags",
+      "traffic_score": 22,
+      "intent": "Commercial",
+      "target_path": "/evidence-linked-flags"
+    },
+    {
+      "rank": 46,
+      "keyword": "uk company data api pricing",
+      "traffic_score": 21,
+      "intent": "Commercial",
+      "target_path": "/pricing \u2014 blocked"
+    },
+    {
+      "rank": 47,
+      "keyword": "london company check",
+      "traffic_score": 20,
+      "intent": "Commercial",
+      "target_path": "/london-company-risk-api"
+    },
+    {
+      "rank": 48,
+      "keyword": "construction company due diligence uk",
+      "traffic_score": 18,
+      "intent": "Commercial",
+      "target_path": "/construction-company-due-diligence"
+    },
+    {
+      "rank": 49,
+      "keyword": "it contractor limited company check",
+      "traffic_score": 16,
+      "intent": "Commercial",
+      "target_path": "/it-contractor-company-check"
+    },
+    {
+      "rank": 50,
+      "keyword": "x402 company api",
+      "traffic_score": 12,
+      "intent": "Commercial",
+      "target_path": "/guides/x402 \u2014 low volume, strategic"
+    }
+  ]
+}

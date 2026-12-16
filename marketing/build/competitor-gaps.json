@@ -1,0 +1,654 @@
+{
+  "version": 1,
+  "count": 8,
+  "pages": [
+    {
+      "id": "CG-001",
+      "path": "/coverage-honesty",
+      "page_type": "product",
+      "status": "ready",
+      "priority": "P0",
+      "primary_keyword": "honest company api coverage",
+      "secondary_keywords": [],
+      "seo_title": "Honest API Coverage: What Was Not Checked | UK Company Intelligence",
+      "meta_description": "Most UK company APIs hide gaps. UKCI returns coverage.not_checked explicitly.",
+      "h1": "Honest coverage: what was not checked",
+      "hero_sub": "Most UK company APIs hide gaps. UKCI returns coverage.not_checked explicitly.",
+      "chips": [
+        "Differentiator",
+        "Free during beta",
+        "OGL v3.0"
+      ],
+      "gets": [
+        "Publish coverage object on every verdict",
+        "Never treat null checks as passes",
+        "List roadmap items as not covered"
+      ],
+      "does_not": [
+        "A credit score or solvency opinion",
+        "Any affiliation with Companies House",
+        "Financial or regulated advice",
+        "Credit bureau replacement"
+      ],
+      "coverage_claims": [
+        "Register/filing signals only"
+      ],
+      "sections": [
+        {
+          "heading": "Why this matters",
+          "bullets": [
+            "Publish coverage object on every verdict",
+            "Never treat null checks as passes",
+            "List roadmap items as not covered"
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "q": "Is this marketing fluff?",
+          "a": "No \u2014 these behaviours are enforced in assess() and documented in OpenAPI."
+        },
+        {
+          "q": "Can I try it?",
+          "a": "Yes \u2014 use the demo on this page or GET /v1/company/risk."
+        },
+        {
+          "q": "What is still missing?",
+          "a": "Accounts figures, networks, ownership look-through, and payments are roadmap."
+        }
+      ],
+      "demo_samples": [
+        {
+          "label": "Tesco PLC",
+          "number": "00445790"
+        },
+        {
+          "label": "Global Airlines (liquidation)",
+          "number": "13508008"
+        }
+      ],
+      "related_paths": [
+        "/",
+        "/uk-company-risk-api",
+        "/guides/agent-safety-scoring"
+      ],
+      "modules": [
+        "demo",
+        "gets",
+        "verdict_table",
+        "curl",
+        "tool",
+        "faq"
+      ],
+      "cta_endpoint": "/v1/company/risk",
+      "notes_for_eng": "Competitor gap page \u2014 keep claims strictly true to live product."
+    },
+    {
+      "id": "CG-002",
+      "path": "/evidence-linked-flags",
+      "page_type": "product",
+      "status": "ready",
+      "priority": "P0",
+      "primary_keyword": "evidence linked company risk flags",
+      "secondary_keywords": [],
+      "seo_title": "Evidence-Linked Company Risk Flags | UK Company Intelligence",
+      "meta_description": "Every flag cites a Companies House field or filing \u2014 rare in competitor marketing.",
+      "h1": "Evidence-linked company risk flags",
+      "hero_sub": "Every flag cites a Companies House field or filing \u2014 rare in competitor marketing.",
+      "chips": [
+        "Differentiator",
+        "Free during beta",
+        "OGL v3.0"
+      ],
+      "gets": [
+        "flags[].evidence[] required",
+        "Include source URLs",
+        "Show observed_on when known"
+      ],
+      "does_not": [
+        "A credit score or solvency opinion",
+        "Any affiliation with Companies House",
+        "Financial or regulated advice",
+        "Credit bureau replacement"
+      ],
+      "coverage_claims": [
+        "Register/filing signals only"
+      ],
+      "sections": [
+        {
+          "heading": "Why this matters",
+          "bullets": [
+            "flags[].evidence[] required",
+            "Include source URLs",
+            "Show observed_on when known"
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "q": "Is this marketing fluff?",
+          "a": "No \u2014 these behaviours are enforced in assess() and documented in OpenAPI."
+        },
+        {
+          "q": "Can I try it?",
+          "a": "Yes \u2014 use the demo on this page or GET /v1/company/risk."
+        },
+        {
+          "q": "What is still missing?",
+          "a": "Accounts figures, networks, ownership look-through, and payments are roadmap."
+        }
+      ],
+      "demo_samples": [
+        {
+          "label": "Tesco PLC",
+          "number": "00445790"
+        },
+        {
+          "label": "Global Airlines (liquidation)",
+          "number": "13508008"
+        }
+      ],
+      "related_paths": [
+        "/",
+        "/uk-company-risk-api",
+        "/guides/agent-safety-scoring"
+      ],
+      "modules": [
+        "demo",
+        "gets",
+        "verdict_table",
+        "curl",
+        "tool",
+        "faq"
+      ],
+      "cta_endpoint": "/v1/company/risk",
+      "notes_for_eng": "Competitor gap page \u2014 keep claims strictly true to live product."
+    },
+    {
+      "id": "CG-003",
+      "path": "/agent-native-company-api",
+      "page_type": "product",
+      "status": "ready",
+      "priority": "P0",
+      "primary_keyword": "agent native uk company api",
+      "secondary_keywords": [],
+      "seo_title": "Agent-Native UK Company API | UK Company Intelligence",
+      "meta_description": "Built for tool calling: action enums, llms.txt, OpenAPI 3.1, no sales call.",
+      "h1": "Agent-native UK company API",
+      "hero_sub": "Built for tool calling: action enums, llms.txt, OpenAPI 3.1, no sales call.",
+      "chips": [
+        "Differentiator",
+        "Free during beta",
+        "OGL v3.0"
+      ],
+      "gets": [
+        "Tool definition published",
+        "llms.txt first-class",
+        "Deterministic action vocabulary"
+      ],
+      "does_not": [
+        "A credit score or solvency opinion",
+        "Any affiliation with Companies House",
+        "Financial or regulated advice",
+        "Credit bureau replacement"
+      ],
+      "coverage_claims": [
+        "Register/filing signals only"
+      ],
+      "sections": [
+        {
+          "heading": "Why this matters",
+          "bullets": [
+            "Tool definition published",
+            "llms.txt first-class",
+            "Deterministic action vocabulary"
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "q": "Is this marketing fluff?",
+          "a": "No \u2014 these behaviours are enforced in assess() and documented in OpenAPI."
+        },
+        {
+          "q": "Can I try it?",
+          "a": "Yes \u2014 use the demo on this page or GET /v1/company/risk."
+        },
+        {
+          "q": "What is still missing?",
+          "a": "Accounts figures, networks, ownership look-through, and payments are roadmap."
+        }
+      ],
+      "demo_samples": [
+        {
+          "label": "Tesco PLC",
+          "number": "00445790"
+        },
+        {
+          "label": "Global Airlines (liquidation)",
+          "number": "13508008"
+        }
+      ],
+      "related_paths": [
+        "/",
+        "/uk-company-risk-api",
+        "/guides/agent-safety-scoring"
+      ],
+      "modules": [
+        "demo",
+        "gets",
+        "verdict_table",
+        "curl",
+        "tool",
+        "faq"
+      ],
+      "cta_endpoint": "/v1/company/risk",
+      "notes_for_eng": "Competitor gap page \u2014 keep claims strictly true to live product."
+    },
+    {
+      "id": "CG-004",
+      "path": "/no-false-proceed",
+      "page_type": "product",
+      "status": "ready",
+      "priority": "P0",
+      "primary_keyword": "company liquidation false proceed bug class",
+      "secondary_keywords": [],
+      "seo_title": "Never Return Proceed on a Liquidating Company | UK Company Intelligence",
+      "meta_description": "Competitor and legacy proxy APIs fail this. UKCI\u2019s single assess() path exists to prevent it.",
+      "h1": "Never return Proceed on a liquidating company",
+      "hero_sub": "Competitor and legacy proxy APIs fail this. UKCI\u2019s single assess() path exists to prevent it.",
+      "chips": [
+        "Differentiator",
+        "Free during beta",
+        "OGL v3.0"
+      ],
+      "gets": [
+        "Non-active => not assessed",
+        "Critical flags force High/escalate",
+        "Same rubric on /compare and /bulk"
+      ],
+      "does_not": [
+        "A credit score or solvency opinion",
+        "Any affiliation with Companies House",
+        "Financial or regulated advice",
+        "Credit bureau replacement"
+      ],
+      "coverage_claims": [
+        "Register/filing signals only"
+      ],
+      "sections": [
+        {
+          "heading": "Why this matters",
+          "bullets": [
+            "Non-active => not assessed",
+            "Critical flags force High/escalate",
+            "Same rubric on /compare and /bulk"
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "q": "Is this marketing fluff?",
+          "a": "No \u2014 these behaviours are enforced in assess() and documented in OpenAPI."
+        },
+        {
+          "q": "Can I try it?",
+          "a": "Yes \u2014 use the demo on this page or GET /v1/company/risk."
+        },
+        {
+          "q": "What is still missing?",
+          "a": "Accounts figures, networks, ownership look-through, and payments are roadmap."
+        }
+      ],
+      "demo_samples": [
+        {
+          "label": "Tesco PLC",
+          "number": "00445790"
+        },
+        {
+          "label": "Global Airlines (liquidation)",
+          "number": "13508008"
+        }
+      ],
+      "related_paths": [
+        "/",
+        "/uk-company-risk-api",
+        "/guides/agent-safety-scoring"
+      ],
+      "modules": [
+        "demo",
+        "gets",
+        "verdict_table",
+        "curl",
+        "tool",
+        "faq"
+      ],
+      "cta_endpoint": "/v1/company/risk",
+      "notes_for_eng": "Competitor gap page \u2014 keep claims strictly true to live product."
+    },
+    {
+      "id": "CG-005",
+      "path": "/free-beta-company-risk-api",
+      "page_type": "product",
+      "status": "ready",
+      "priority": "P0",
+      "primary_keyword": "free uk company risk api beta",
+      "secondary_keywords": [],
+      "seo_title": "Free UK Company Risk API (Beta) | UK Company Intelligence",
+      "meta_description": "Self-serve, no key, no demo call with sales \u2014 a gap vs enterprise CRAs.",
+      "h1": "Free UK company risk API during beta",
+      "hero_sub": "Self-serve, no key, no demo call with sales \u2014 a gap vs enterprise CRAs.",
+      "chips": [
+        "Differentiator",
+        "Free during beta",
+        "OGL v3.0"
+      ],
+      "gets": [
+        "No API key in beta",
+        "OpenAPI published",
+        "Honest payment status"
+      ],
+      "does_not": [
+        "A credit score or solvency opinion",
+        "Any affiliation with Companies House",
+        "Financial or regulated advice",
+        "Credit bureau replacement"
+      ],
+      "coverage_claims": [
+        "Register/filing signals only"
+      ],
+      "sections": [
+        {
+          "heading": "Why this matters",
+          "bullets": [
+            "No API key in beta",
+            "OpenAPI published",
+            "Honest payment status"
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "q": "Is this marketing fluff?",
+          "a": "No \u2014 these behaviours are enforced in assess() and documented in OpenAPI."
+        },
+        {
+          "q": "Can I try it?",
+          "a": "Yes \u2014 use the demo on this page or GET /v1/company/risk."
+        },
+        {
+          "q": "What is still missing?",
+          "a": "Accounts figures, networks, ownership look-through, and payments are roadmap."
+        }
+      ],
+      "demo_samples": [
+        {
+          "label": "Tesco PLC",
+          "number": "00445790"
+        },
+        {
+          "label": "Global Airlines (liquidation)",
+          "number": "13508008"
+        }
+      ],
+      "related_paths": [
+        "/",
+        "/uk-company-risk-api",
+        "/guides/agent-safety-scoring"
+      ],
+      "modules": [
+        "demo",
+        "gets",
+        "verdict_table",
+        "curl",
+        "tool",
+        "faq"
+      ],
+      "cta_endpoint": "/v1/company/risk",
+      "notes_for_eng": "Competitor gap page \u2014 keep claims strictly true to live product."
+    },
+    {
+      "id": "CG-006",
+      "path": "/counterparty-action-api",
+      "page_type": "product",
+      "status": "ready",
+      "priority": "P0",
+      "primary_keyword": "counterparty action api escalate review",
+      "secondary_keywords": [],
+      "seo_title": "Counterparty Action API: escalate | review | standard_checks | UK Company Intelligence",
+      "meta_description": "Competitors return scores; agents need actions.",
+      "h1": "Counterparty action API",
+      "hero_sub": "Competitors return scores; agents need actions.",
+      "chips": [
+        "Differentiator",
+        "Free during beta",
+        "OGL v3.0"
+      ],
+      "gets": [
+        "verdict.action enum",
+        "Map to workflow gates",
+        "Document in FAQ + JSON-LD"
+      ],
+      "does_not": [
+        "A credit score or solvency opinion",
+        "Any affiliation with Companies House",
+        "Financial or regulated advice",
+        "Credit bureau replacement"
+      ],
+      "coverage_claims": [
+        "Register/filing signals only"
+      ],
+      "sections": [
+        {
+          "heading": "Why this matters",
+          "bullets": [
+            "verdict.action enum",
+            "Map to workflow gates",
+            "Document in FAQ + JSON-LD"
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "q": "Is this marketing fluff?",
+          "a": "No \u2014 these behaviours are enforced in assess() and documented in OpenAPI."
+        },
+        {
+          "q": "Can I try it?",
+          "a": "Yes \u2014 use the demo on this page or GET /v1/company/risk."
+        },
+        {
+          "q": "What is still missing?",
+          "a": "Accounts figures, networks, ownership look-through, and payments are roadmap."
+        }
+      ],
+      "demo_samples": [
+        {
+          "label": "Tesco PLC",
+          "number": "00445790"
+        },
+        {
+          "label": "Global Airlines (liquidation)",
+          "number": "13508008"
+        }
+      ],
+      "related_paths": [
+        "/",
+        "/uk-company-risk-api",
+        "/guides/agent-safety-scoring"
+      ],
+      "modules": [
+        "demo",
+        "gets",
+        "verdict_table",
+        "curl",
+        "tool",
+        "faq"
+      ],
+      "cta_endpoint": "/v1/company/risk",
+      "notes_for_eng": "Competitor gap page \u2014 keep claims strictly true to live product."
+    },
+    {
+      "id": "CG-007",
+      "path": "/companies-house-proxy-trap",
+      "page_type": "product",
+      "status": "ready",
+      "priority": "P0",
+      "primary_keyword": "why companies house proxies fail agents",
+      "secondary_keywords": [],
+      "seo_title": "Why Companies House Proxies Fail Agents | UK Company Intelligence",
+      "meta_description": "Raw register dumps are not decisions. Gap page vs wrapper competitors.",
+      "h1": "Why Companies House proxies fail agents",
+      "hero_sub": "Raw register dumps are not decisions. Gap page vs wrapper competitors.",
+      "chips": [
+        "Differentiator",
+        "Free during beta",
+        "OGL v3.0"
+      ],
+      "gets": [
+        "DIY scoring drifts",
+        "Disagreement across endpoints",
+        "Quota blowups"
+      ],
+      "does_not": [
+        "A credit score or solvency opinion",
+        "Any affiliation with Companies House",
+        "Financial or regulated advice",
+        "Credit bureau replacement"
+      ],
+      "coverage_claims": [
+        "Register/filing signals only"
+      ],
+      "sections": [
+        {
+          "heading": "Why this matters",
+          "bullets": [
+            "DIY scoring drifts",
+            "Disagreement across endpoints",
+            "Quota blowups"
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "q": "Is this marketing fluff?",
+          "a": "No \u2014 these behaviours are enforced in assess() and documented in OpenAPI."
+        },
+        {
+          "q": "Can I try it?",
+          "a": "Yes \u2014 use the demo on this page or GET /v1/company/risk."
+        },
+        {
+          "q": "What is still missing?",
+          "a": "Accounts figures, networks, ownership look-through, and payments are roadmap."
+        }
+      ],
+      "demo_samples": [
+        {
+          "label": "Tesco PLC",
+          "number": "00445790"
+        },
+        {
+          "label": "Global Airlines (liquidation)",
+          "number": "13508008"
+        }
+      ],
+      "related_paths": [
+        "/",
+        "/uk-company-risk-api",
+        "/guides/agent-safety-scoring"
+      ],
+      "modules": [
+        "demo",
+        "gets",
+        "verdict_table",
+        "curl",
+        "tool",
+        "faq"
+      ],
+      "cta_endpoint": "/v1/company/risk",
+      "notes_for_eng": "Competitor gap page \u2014 keep claims strictly true to live product."
+    },
+    {
+      "id": "CG-008",
+      "path": "/rubric",
+      "page_type": "product",
+      "status": "ready",
+      "priority": "P0",
+      "primary_keyword": "uk company risk rubric",
+      "secondary_keywords": [],
+      "seo_title": "UK Company Risk Rubric (Public) | UK Company Intelligence",
+      "meta_description": "Public rubric pages are a competitor gap and a link magnet.",
+      "h1": "UK company risk rubric",
+      "hero_sub": "Public rubric pages are a competitor gap and a link magnet.",
+      "chips": [
+        "Differentiator",
+        "Free during beta",
+        "OGL v3.0"
+      ],
+      "gets": [
+        "Concern table",
+        "Flag severity list",
+        "What forces escalate"
+      ],
+      "does_not": [
+        "A credit score or solvency opinion",
+        "Any affiliation with Companies House",
+        "Financial or regulated advice",
+        "Credit bureau replacement"
+      ],
+      "coverage_claims": [
+        "Register/filing signals only"
+      ],
+      "sections": [
+        {
+          "heading": "Why this matters",
+          "bullets": [
+            "Concern table",
+            "Flag severity list",
+            "What forces escalate"
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "q": "Is this marketing fluff?",
+          "a": "No \u2014 these behaviours are enforced in assess() and documented in OpenAPI."
+        },
+        {
+          "q": "Can I try it?",
+          "a": "Yes \u2014 use the demo on this page or GET /v1/company/risk."
+        },
+        {
+          "q": "What is still missing?",
+          "a": "Accounts figures, networks, ownership look-through, and payments are roadmap."
+        }
+      ],
+      "demo_samples": [
+        {
+          "label": "Tesco PLC",
+          "number": "00445790"
+        },
+        {
+          "label": "Global Airlines (liquidation)",
+          "number": "13508008"
+        }
+      ],
+      "related_paths": [
+        "/",
+        "/uk-company-risk-api",
+        "/guides/agent-safety-scoring"
+      ],
+      "modules": [
+        "demo",
+        "gets",
+        "verdict_table",
+        "curl",
+        "tool",
+        "faq"
+      ],
+      "cta_endpoint": "/v1/company/risk",
+      "notes_for_eng": "Competitor gap page \u2014 keep claims strictly true to live product."
+    }
+  ]
+}

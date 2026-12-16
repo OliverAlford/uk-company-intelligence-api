@@ -1,0 +1,1229 @@
+{
+  "version": 1,
+  "count": 15,
+  "pages": [
+    {
+      "id": "CO-001",
+      "path": "/guides/how-agents-should-read-verdicts",
+      "page_type": "guide",
+      "status": "ready",
+      "priority": "P1",
+      "primary_keyword": "how ai agents should read company risk verdicts",
+      "secondary_keywords": [
+        "ai agent company check uk"
+      ],
+      "seo_title": "How AI Agents Should Read a UK Company Risk Verdict | UK Company Intelligence",
+      "meta_description": "Map concern and action fields to safe tool policies.",
+      "h1": "How agents should read a UK company risk verdict",
+      "hero_sub": "Map concern and action fields to safe tool policies.",
+      "chips": [
+        "Guide",
+        "Free during beta",
+        "OGL v3.0"
+      ],
+      "gets": [
+        "Practical checklist tied to live API fields",
+        "Links to /v1/company/risk demo",
+        "Honest statement of what is not covered"
+      ],
+      "does_not": [
+        "A credit score or solvency opinion",
+        "Any affiliation with Companies House",
+        "Financial or regulated advice"
+      ],
+      "coverage_claims": [
+        "Register status",
+        "Insolvency / strike-off filing signals",
+        "Overdue filings and material change flags"
+      ],
+      "sections": [
+        {
+          "heading": "Branching rules",
+          "bullets": [
+            "standard_checks \u2192 continue",
+            "review \u2192 ask human or gather more data",
+            "escalate \u2192 stop happy path"
+          ]
+        },
+        {
+          "heading": "Never treat missing data as pass",
+          "bullets": [
+            "coverage.not_checked must be inspected",
+            "null score means not assessed"
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "q": "Does this guide replace legal advice?",
+          "a": "No. It explains register signals only."
+        },
+        {
+          "q": "Can I automate these checks?",
+          "a": "Yes \u2014 call GET /v1/company/risk and branch on verdict.action."
+        },
+        {
+          "q": "Where is the API docs?",
+          "a": "See /openapi.json and /llms.txt."
+        }
+      ],
+      "demo_samples": [
+        {
+          "label": "Tesco PLC",
+          "number": "00445790"
+        },
+        {
+          "label": "Global Airlines (liquidation)",
+          "number": "13508008"
+        }
+      ],
+      "related_paths": [
+        "/",
+        "/uk-company-risk-api",
+        "/red-flags",
+        "/how-to-vet-uk-company"
+      ],
+      "modules": [
+        "demo",
+        "gets",
+        "curl",
+        "faq"
+      ],
+      "cta_endpoint": "/v1/company/risk"
+    },
+    {
+      "id": "CO-002",
+      "path": "/guides/administration-vs-liquidation",
+      "page_type": "guide",
+      "status": "ready",
+      "priority": "P1",
+      "primary_keyword": "administration vs liquidation uk company",
+      "secondary_keywords": [],
+      "seo_title": "Administration vs Liquidation (UK Companies) | UK Company Intelligence",
+      "meta_description": "Plain-English differences and which UKCI flags fire.",
+      "h1": "Administration vs liquidation for UK companies",
+      "hero_sub": "Plain-English differences and which UKCI flags fire.",
+      "chips": [
+        "Guide",
+        "Free during beta",
+        "OGL v3.0"
+      ],
+      "gets": [
+        "Practical checklist tied to live API fields",
+        "Links to /v1/company/risk demo",
+        "Honest statement of what is not covered"
+      ],
+      "does_not": [
+        "A credit score or solvency opinion",
+        "Any affiliation with Companies House",
+        "Financial or regulated advice"
+      ],
+      "coverage_claims": [
+        "Register status",
+        "Insolvency / strike-off filing signals",
+        "Overdue filings and material change flags"
+      ],
+      "sections": [
+        {
+          "heading": "What agents should do",
+          "bullets": [
+            "Both map to severe/escalate when in process",
+            "Always show the register status to users"
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "q": "Does this guide replace legal advice?",
+          "a": "No. It explains register signals only."
+        },
+        {
+          "q": "Can I automate these checks?",
+          "a": "Yes \u2014 call GET /v1/company/risk and branch on verdict.action."
+        },
+        {
+          "q": "Where is the API docs?",
+          "a": "See /openapi.json and /llms.txt."
+        }
+      ],
+      "demo_samples": [
+        {
+          "label": "Tesco PLC",
+          "number": "00445790"
+        },
+        {
+          "label": "Global Airlines (liquidation)",
+          "number": "13508008"
+        }
+      ],
+      "related_paths": [
+        "/",
+        "/uk-company-risk-api",
+        "/red-flags",
+        "/how-to-vet-uk-company"
+      ],
+      "modules": [
+        "demo",
+        "gets",
+        "curl",
+        "faq"
+      ],
+      "cta_endpoint": "/v1/company/risk"
+    },
+    {
+      "id": "CO-003",
+      "path": "/guides/companies-house-rate-limits",
+      "page_type": "guide",
+      "status": "ready",
+      "priority": "P1",
+      "primary_keyword": "companies house api rate limits explained",
+      "secondary_keywords": [
+        "companies house rate limit workaround"
+      ],
+      "seo_title": "Companies House API Rate Limits Explained | UK Company Intelligence",
+      "meta_description": "Why enrichment APIs exist and how UKCI budgets upstream calls.",
+      "h1": "Companies House API rate limits explained",
+      "hero_sub": "Why enrichment APIs exist and how UKCI budgets upstream calls.",
+      "chips": [
+        "Guide",
+        "Free during beta",
+        "OGL v3.0"
+      ],
+      "gets": [
+        "Practical checklist tied to live API fields",
+        "Links to /v1/company/risk demo",
+        "Honest statement of what is not covered"
+      ],
+      "does_not": [
+        "A credit score or solvency opinion",
+        "Any affiliation with Companies House",
+        "Financial or regulated advice"
+      ],
+      "coverage_claims": [
+        "Register status",
+        "Insolvency / strike-off filing signals",
+        "Overdue filings and material change flags"
+      ],
+      "sections": [
+        {
+          "heading": "Practical tips",
+          "bullets": [
+            "Cache responses",
+            "Use /v1/company/risk (2\u20134 upstream calls)",
+            "Batch max 20"
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "q": "Does this guide replace legal advice?",
+          "a": "No. It explains register signals only."
+        },
+        {
+          "q": "Can I automate these checks?",
+          "a": "Yes \u2014 call GET /v1/company/risk and branch on verdict.action."
+        },
+        {
+          "q": "Where is the API docs?",
+          "a": "See /openapi.json and /llms.txt."
+        }
+      ],
+      "demo_samples": [
+        {
+          "label": "Tesco PLC",
+          "number": "00445790"
+        },
+        {
+          "label": "Global Airlines (liquidation)",
+          "number": "13508008"
+        }
+      ],
+      "related_paths": [
+        "/",
+        "/uk-company-risk-api",
+        "/red-flags",
+        "/how-to-vet-uk-company"
+      ],
+      "modules": [
+        "demo",
+        "gets",
+        "curl",
+        "faq"
+      ],
+      "cta_endpoint": "/v1/company/risk"
+    },
+    {
+      "id": "CO-004",
+      "path": "/guides/phoenix-companies",
+      "page_type": "guide",
+      "status": "ready",
+      "priority": "P1",
+      "primary_keyword": "phoenix company detection uk",
+      "secondary_keywords": [],
+      "seo_title": "Phoenix Company Patterns (UK) | UK Company Intelligence",
+      "meta_description": "What can be inferred from register/filing signals today vs network roadmap.",
+      "h1": "Phoenix company patterns in the UK",
+      "hero_sub": "What can be inferred from register/filing signals today vs network roadmap.",
+      "chips": [
+        "Guide",
+        "Free during beta",
+        "OGL v3.0"
+      ],
+      "gets": [
+        "Practical checklist tied to live API fields",
+        "Links to /v1/company/risk demo",
+        "Honest statement of what is not covered"
+      ],
+      "does_not": [
+        "A credit score or solvency opinion",
+        "Any affiliation with Companies House",
+        "Financial or regulated advice"
+      ],
+      "coverage_claims": [
+        "Register status",
+        "Insolvency / strike-off filing signals",
+        "Overdue filings and material change flags"
+      ],
+      "sections": [
+        {
+          "heading": "Live today",
+          "bullets": [
+            "Strike-off + new company heuristics need human review",
+            "Director network endpoint is roadmap"
+          ]
+        },
+        {
+          "heading": "Do not overclaim",
+          "bullets": [
+            "UKCI does not currently score phoenix probability"
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "q": "Does this guide replace legal advice?",
+          "a": "No. It explains register signals only."
+        },
+        {
+          "q": "Can I automate these checks?",
+          "a": "Yes \u2014 call GET /v1/company/risk and branch on verdict.action."
+        },
+        {
+          "q": "Where is the API docs?",
+          "a": "See /openapi.json and /llms.txt."
+        }
+      ],
+      "demo_samples": [
+        {
+          "label": "Tesco PLC",
+          "number": "00445790"
+        },
+        {
+          "label": "Global Airlines (liquidation)",
+          "number": "13508008"
+        }
+      ],
+      "related_paths": [
+        "/",
+        "/uk-company-risk-api",
+        "/red-flags",
+        "/how-to-vet-uk-company"
+      ],
+      "modules": [
+        "demo",
+        "gets",
+        "curl",
+        "faq"
+      ],
+      "cta_endpoint": "/v1/company/risk"
+    },
+    {
+      "id": "CO-005",
+      "path": "/guides/serial-directors",
+      "page_type": "guide",
+      "status": "ready",
+      "priority": "P1",
+      "primary_keyword": "serial director risk uk",
+      "secondary_keywords": [],
+      "seo_title": "Serial Director Risk Signals (UK) | UK Company Intelligence",
+      "meta_description": "How director churn flags work today; networks later.",
+      "h1": "Serial director risk signals",
+      "hero_sub": "How director churn flags work today; networks later.",
+      "chips": [
+        "Guide",
+        "Free during beta",
+        "OGL v3.0"
+      ],
+      "gets": [
+        "Practical checklist tied to live API fields",
+        "Links to /v1/company/risk demo",
+        "Honest statement of what is not covered"
+      ],
+      "does_not": [
+        "A credit score or solvency opinion",
+        "Any affiliation with Companies House",
+        "Financial or regulated advice"
+      ],
+      "coverage_claims": [
+        "Register status",
+        "Insolvency / strike-off filing signals",
+        "Overdue filings and material change flags"
+      ],
+      "sections": [
+        {
+          "heading": "Live flags",
+          "bullets": [
+            "director_churn",
+            "high_director_turnover on routes that fetch officers"
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "q": "Does this guide replace legal advice?",
+          "a": "No. It explains register signals only."
+        },
+        {
+          "q": "Can I automate these checks?",
+          "a": "Yes \u2014 call GET /v1/company/risk and branch on verdict.action."
+        },
+        {
+          "q": "Where is the API docs?",
+          "a": "See /openapi.json and /llms.txt."
+        }
+      ],
+      "demo_samples": [
+        {
+          "label": "Tesco PLC",
+          "number": "00445790"
+        },
+        {
+          "label": "Global Airlines (liquidation)",
+          "number": "13508008"
+        }
+      ],
+      "related_paths": [
+        "/",
+        "/uk-company-risk-api",
+        "/red-flags",
+        "/how-to-vet-uk-company"
+      ],
+      "modules": [
+        "demo",
+        "gets",
+        "curl",
+        "faq"
+      ],
+      "cta_endpoint": "/v1/company/risk"
+    },
+    {
+      "id": "CO-006",
+      "path": "/guides/outstanding-charges",
+      "page_type": "guide",
+      "status": "ready",
+      "priority": "P1",
+      "primary_keyword": "outstanding charges companies house meaning",
+      "secondary_keywords": [],
+      "seo_title": "Outstanding Charges on Companies House | UK Company Intelligence",
+      "meta_description": "Charges are often normal secured lending \u2014 UKCI marks them info, not adverse alone.",
+      "h1": "What outstanding charges mean",
+      "hero_sub": "Charges are often normal secured lending \u2014 UKCI marks them info, not adverse alone.",
+      "chips": [
+        "Guide",
+        "Free during beta",
+        "OGL v3.0"
+      ],
+      "gets": [
+        "Practical checklist tied to live API fields",
+        "Links to /v1/company/risk demo",
+        "Honest statement of what is not covered"
+      ],
+      "does_not": [
+        "A credit score or solvency opinion",
+        "Any affiliation with Companies House",
+        "Financial or regulated advice"
+      ],
+      "coverage_claims": [
+        "Register status",
+        "Insolvency / strike-off filing signals",
+        "Overdue filings and material change flags"
+      ],
+      "sections": [
+        {
+          "heading": "How UKCI treats charges",
+          "bullets": [
+            "outstanding_charges = info",
+            "new_charge_recent = info",
+            "Never auto-escalate on charges alone"
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "q": "Does this guide replace legal advice?",
+          "a": "No. It explains register signals only."
+        },
+        {
+          "q": "Can I automate these checks?",
+          "a": "Yes \u2014 call GET /v1/company/risk and branch on verdict.action."
+        },
+        {
+          "q": "Where is the API docs?",
+          "a": "See /openapi.json and /llms.txt."
+        }
+      ],
+      "demo_samples": [
+        {
+          "label": "Tesco PLC",
+          "number": "00445790"
+        },
+        {
+          "label": "Global Airlines (liquidation)",
+          "number": "13508008"
+        }
+      ],
+      "related_paths": [
+        "/",
+        "/uk-company-risk-api",
+        "/red-flags",
+        "/how-to-vet-uk-company"
+      ],
+      "modules": [
+        "demo",
+        "gets",
+        "curl",
+        "faq"
+      ],
+      "cta_endpoint": "/v1/company/risk"
+    },
+    {
+      "id": "CO-007",
+      "path": "/guides/monitoring-without-webhooks",
+      "page_type": "guide",
+      "status": "ready",
+      "priority": "P1",
+      "primary_keyword": "uk company monitoring without webhooks",
+      "secondary_keywords": [
+        "material changes since date companies house"
+      ],
+      "seo_title": "Monitor UK Companies Without Webhooks | UK Company Intelligence",
+      "meta_description": "Poll /v1/company/risk and diff flags until changes endpoint ships.",
+      "h1": "Monitor UK companies without webhooks",
+      "hero_sub": "Poll /v1/company/risk and diff flags until changes endpoint ships.",
+      "chips": [
+        "Guide",
+        "Free during beta",
+        "OGL v3.0"
+      ],
+      "gets": [
+        "Practical checklist tied to live API fields",
+        "Links to /v1/company/risk demo",
+        "Honest statement of what is not covered"
+      ],
+      "does_not": [
+        "A credit score or solvency opinion",
+        "Any affiliation with Companies House",
+        "Financial or regulated advice"
+      ],
+      "coverage_claims": [
+        "Register status",
+        "Insolvency / strike-off filing signals",
+        "Overdue filings and material change flags"
+      ],
+      "sections": [
+        {
+          "heading": "Pattern",
+          "bullets": [
+            "Store flags[].code + observed_on",
+            "Poll daily",
+            "Alert on new critical/high codes"
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "q": "Does this guide replace legal advice?",
+          "a": "No. It explains register signals only."
+        },
+        {
+          "q": "Can I automate these checks?",
+          "a": "Yes \u2014 call GET /v1/company/risk and branch on verdict.action."
+        },
+        {
+          "q": "Where is the API docs?",
+          "a": "See /openapi.json and /llms.txt."
+        }
+      ],
+      "demo_samples": [
+        {
+          "label": "Tesco PLC",
+          "number": "00445790"
+        },
+        {
+          "label": "Global Airlines (liquidation)",
+          "number": "13508008"
+        }
+      ],
+      "related_paths": [
+        "/",
+        "/uk-company-risk-api",
+        "/red-flags",
+        "/how-to-vet-uk-company"
+      ],
+      "modules": [
+        "demo",
+        "gets",
+        "curl",
+        "faq"
+      ],
+      "cta_endpoint": "/v1/company/risk"
+    },
+    {
+      "id": "CO-008",
+      "path": "/guides/integrate-companies-house",
+      "page_type": "guide",
+      "status": "ready",
+      "priority": "P1",
+      "primary_keyword": "integrate companies house into saas",
+      "secondary_keywords": [],
+      "seo_title": "Integrate Companies House Into Your SaaS | UK Company Intelligence",
+      "meta_description": "Build a verdict step instead of raw register proxies.",
+      "h1": "Integrate Companies House into your SaaS",
+      "hero_sub": "Build a verdict step instead of raw register proxies.",
+      "chips": [
+        "Guide",
+        "Free during beta",
+        "OGL v3.0"
+      ],
+      "gets": [
+        "Practical checklist tied to live API fields",
+        "Links to /v1/company/risk demo",
+        "Honest statement of what is not covered"
+      ],
+      "does_not": [
+        "A credit score or solvency opinion",
+        "Any affiliation with Companies House",
+        "Financial or regulated advice"
+      ],
+      "coverage_claims": [
+        "Register status",
+        "Insolvency / strike-off filing signals",
+        "Overdue filings and material change flags"
+      ],
+      "sections": [
+        {
+          "heading": "Recommended path",
+          "bullets": [
+            "Use UKCI /v1/company/risk",
+            "Keep CH links for evidence",
+            "Log coverage gaps"
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "q": "Does this guide replace legal advice?",
+          "a": "No. It explains register signals only."
+        },
+        {
+          "q": "Can I automate these checks?",
+          "a": "Yes \u2014 call GET /v1/company/risk and branch on verdict.action."
+        },
+        {
+          "q": "Where is the API docs?",
+          "a": "See /openapi.json and /llms.txt."
+        }
+      ],
+      "demo_samples": [
+        {
+          "label": "Tesco PLC",
+          "number": "00445790"
+        },
+        {
+          "label": "Global Airlines (liquidation)",
+          "number": "13508008"
+        }
+      ],
+      "related_paths": [
+        "/",
+        "/uk-company-risk-api",
+        "/red-flags",
+        "/how-to-vet-uk-company"
+      ],
+      "modules": [
+        "demo",
+        "gets",
+        "curl",
+        "faq"
+      ],
+      "cta_endpoint": "/v1/company/risk"
+    },
+    {
+      "id": "CO-009",
+      "path": "/guides/accounts-figures",
+      "page_type": "guide",
+      "status": "ready",
+      "priority": "P1",
+      "primary_keyword": "parse companies house accounts api",
+      "secondary_keywords": [
+        "ixbrl accounts figures api uk",
+        "uk company financial distress indicators"
+      ],
+      "seo_title": "Parsing Companies House Accounts Figures | UK Company Intelligence",
+      "meta_description": "Why accounts figures are hard \u2014 and what UKCI will / will not claim until financials ship.",
+      "h1": "Parsing Companies House accounts figures",
+      "hero_sub": "Why accounts figures are hard \u2014 and what UKCI will / will not claim until financials ship.",
+      "chips": [
+        "Guide",
+        "Free during beta",
+        "OGL v3.0"
+      ],
+      "gets": [
+        "Practical checklist tied to live API fields",
+        "Links to /v1/company/risk demo",
+        "Honest statement of what is not covered"
+      ],
+      "does_not": [
+        "A credit score or solvency opinion",
+        "Any affiliation with Companies House",
+        "Financial or regulated advice"
+      ],
+      "coverage_claims": [
+        "Register status",
+        "Insolvency / strike-off filing signals",
+        "Overdue filings and material change flags"
+      ],
+      "sections": [
+        {
+          "heading": "Status",
+          "bullets": [
+            "Not live on UKCI",
+            "Do not market as available",
+            "Use this page to capture demand honestly"
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "q": "Does this guide replace legal advice?",
+          "a": "No. It explains register signals only."
+        },
+        {
+          "q": "Can I automate these checks?",
+          "a": "Yes \u2014 call GET /v1/company/risk and branch on verdict.action."
+        },
+        {
+          "q": "Where is the API docs?",
+          "a": "See /openapi.json and /llms.txt."
+        }
+      ],
+      "demo_samples": [
+        {
+          "label": "Tesco PLC",
+          "number": "00445790"
+        },
+        {
+          "label": "Global Airlines (liquidation)",
+          "number": "13508008"
+        }
+      ],
+      "related_paths": [
+        "/",
+        "/uk-company-risk-api",
+        "/red-flags",
+        "/how-to-vet-uk-company"
+      ],
+      "modules": [
+        "demo",
+        "gets",
+        "curl",
+        "faq"
+      ],
+      "cta_endpoint": "/v1/company/risk"
+    },
+    {
+      "id": "CO-010",
+      "path": "/guides/psc-control-chains",
+      "page_type": "guide",
+      "status": "ready",
+      "priority": "P1",
+      "primary_keyword": "psc look through uk api",
+      "secondary_keywords": [
+        "uk company ownership chain api"
+      ],
+      "seo_title": "PSC Look-Through for UK Companies | UK Company Intelligence",
+      "meta_description": "What PSC data exists on free CH vs ownership roadmap.",
+      "h1": "PSC look-through for UK companies",
+      "hero_sub": "What PSC data exists on free CH vs ownership roadmap.",
+      "chips": [
+        "Guide",
+        "Free during beta",
+        "OGL v3.0"
+      ],
+      "gets": [
+        "Practical checklist tied to live API fields",
+        "Links to /v1/company/risk demo",
+        "Honest statement of what is not covered"
+      ],
+      "does_not": [
+        "A credit score or solvency opinion",
+        "Any affiliation with Companies House",
+        "Financial or regulated advice"
+      ],
+      "coverage_claims": [
+        "Register status",
+        "Insolvency / strike-off filing signals",
+        "Overdue filings and material change flags"
+      ],
+      "sections": [
+        {
+          "heading": "Live adjacent endpoints",
+          "bullets": [
+            "/psc returns persons with significant control",
+            "Cross-company look-through is roadmap"
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "q": "Does this guide replace legal advice?",
+          "a": "No. It explains register signals only."
+        },
+        {
+          "q": "Can I automate these checks?",
+          "a": "Yes \u2014 call GET /v1/company/risk and branch on verdict.action."
+        },
+        {
+          "q": "Where is the API docs?",
+          "a": "See /openapi.json and /llms.txt."
+        }
+      ],
+      "demo_samples": [
+        {
+          "label": "Tesco PLC",
+          "number": "00445790"
+        },
+        {
+          "label": "Global Airlines (liquidation)",
+          "number": "13508008"
+        }
+      ],
+      "related_paths": [
+        "/",
+        "/uk-company-risk-api",
+        "/red-flags",
+        "/how-to-vet-uk-company"
+      ],
+      "modules": [
+        "demo",
+        "gets",
+        "curl",
+        "faq"
+      ],
+      "cta_endpoint": "/v1/company/risk"
+    },
+    {
+      "id": "CO-011",
+      "path": "/guides/x402",
+      "page_type": "guide",
+      "status": "ready",
+      "priority": "P2",
+      "primary_keyword": "x402 company data api",
+      "secondary_keywords": [
+        "agentic payments company data"
+      ],
+      "seo_title": "x402 Payments for Company Data APIs | UK Company Intelligence",
+      "meta_description": "How agent micropayments could work once CEO sets price/wallet/facilitator.",
+      "h1": "x402 payments for company data APIs",
+      "hero_sub": "How agent micropayments could work once CEO sets price/wallet/facilitator.",
+      "chips": [
+        "Guide",
+        "Free during beta",
+        "OGL v3.0"
+      ],
+      "gets": [
+        "Practical checklist tied to live API fields",
+        "Links to /v1/company/risk demo",
+        "Honest statement of what is not covered"
+      ],
+      "does_not": [
+        "A credit score or solvency opinion",
+        "Any affiliation with Companies House",
+        "Financial or regulated advice"
+      ],
+      "coverage_claims": [
+        "Register status",
+        "Insolvency / strike-off filing signals",
+        "Overdue filings and material change flags"
+      ],
+      "sections": [
+        {
+          "heading": "Current status",
+          "bullets": [
+            "Not implemented",
+            "/.well-known/x402 returns honest 404",
+            "Do not send payment headers"
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "q": "Does this guide replace legal advice?",
+          "a": "No. It explains register signals only."
+        },
+        {
+          "q": "Can I automate these checks?",
+          "a": "Yes \u2014 call GET /v1/company/risk and branch on verdict.action."
+        },
+        {
+          "q": "Where is the API docs?",
+          "a": "See /openapi.json and /llms.txt."
+        }
+      ],
+      "demo_samples": [
+        {
+          "label": "Tesco PLC",
+          "number": "00445790"
+        },
+        {
+          "label": "Global Airlines (liquidation)",
+          "number": "13508008"
+        }
+      ],
+      "related_paths": [
+        "/",
+        "/uk-company-risk-api",
+        "/red-flags",
+        "/how-to-vet-uk-company"
+      ],
+      "modules": [
+        "demo",
+        "gets",
+        "curl",
+        "faq"
+      ],
+      "cta_endpoint": "/v1/company/risk"
+    },
+    {
+      "id": "CO-012",
+      "path": "/guides/director-disqualification",
+      "page_type": "guide",
+      "status": "ready",
+      "priority": "P2",
+      "primary_keyword": "director disqualification check uk",
+      "secondary_keywords": [],
+      "seo_title": "Director Disqualification Checks (UK) | UK Company Intelligence",
+      "meta_description": "Honest gap page: not covered live; link to official sources.",
+      "h1": "Director disqualification checks",
+      "hero_sub": "Honest gap page: not covered live; link to official sources.",
+      "chips": [
+        "Guide",
+        "Free during beta",
+        "OGL v3.0"
+      ],
+      "gets": [
+        "Practical checklist tied to live API fields",
+        "Links to /v1/company/risk demo",
+        "Honest statement of what is not covered"
+      ],
+      "does_not": [
+        "A credit score or solvency opinion",
+        "Any affiliation with Companies House",
+        "Financial or regulated advice"
+      ],
+      "coverage_claims": [
+        "Register status",
+        "Insolvency / strike-off filing signals",
+        "Overdue filings and material change flags"
+      ],
+      "sections": [
+        {
+          "heading": "Not covered by UKCI today",
+          "bullets": [
+            "No disqualification dataset in /v1/company/risk",
+            "Use official GOV.UK register for that check"
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "q": "Does this guide replace legal advice?",
+          "a": "No. It explains register signals only."
+        },
+        {
+          "q": "Can I automate these checks?",
+          "a": "Yes \u2014 call GET /v1/company/risk and branch on verdict.action."
+        },
+        {
+          "q": "Where is the API docs?",
+          "a": "See /openapi.json and /llms.txt."
+        }
+      ],
+      "demo_samples": [
+        {
+          "label": "Tesco PLC",
+          "number": "00445790"
+        },
+        {
+          "label": "Global Airlines (liquidation)",
+          "number": "13508008"
+        }
+      ],
+      "related_paths": [
+        "/",
+        "/uk-company-risk-api",
+        "/red-flags",
+        "/how-to-vet-uk-company"
+      ],
+      "modules": [
+        "demo",
+        "gets",
+        "curl",
+        "faq"
+      ],
+      "cta_endpoint": "/v1/company/risk"
+    },
+    {
+      "id": "CO-013",
+      "path": "/guides/build-kyb-workflow",
+      "page_type": "guide",
+      "status": "ready",
+      "priority": "P1",
+      "primary_keyword": "build kyb workflow uk companies house",
+      "secondary_keywords": [],
+      "seo_title": "Build a UK KYB Workflow on Companies House | UK Company Intelligence",
+      "meta_description": "Step-by-step architecture using search + risk + audit storage.",
+      "h1": "Build a UK KYB workflow",
+      "hero_sub": "Step-by-step architecture using search + risk + audit storage.",
+      "chips": [
+        "Guide",
+        "Free during beta",
+        "OGL v3.0"
+      ],
+      "gets": [
+        "Practical checklist tied to live API fields",
+        "Links to /v1/company/risk demo",
+        "Honest statement of what is not covered"
+      ],
+      "does_not": [
+        "A credit score or solvency opinion",
+        "Any affiliation with Companies House",
+        "Financial or regulated advice"
+      ],
+      "coverage_claims": [
+        "Register status",
+        "Insolvency / strike-off filing signals",
+        "Overdue filings and material change flags"
+      ],
+      "sections": [
+        {
+          "heading": "Steps",
+          "bullets": [
+            "Collect legal name",
+            "/search \u2192 number",
+            "/v1/company/risk",
+            "Persist verdict + sources"
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "q": "Does this guide replace legal advice?",
+          "a": "No. It explains register signals only."
+        },
+        {
+          "q": "Can I automate these checks?",
+          "a": "Yes \u2014 call GET /v1/company/risk and branch on verdict.action."
+        },
+        {
+          "q": "Where is the API docs?",
+          "a": "See /openapi.json and /llms.txt."
+        }
+      ],
+      "demo_samples": [
+        {
+          "label": "Tesco PLC",
+          "number": "00445790"
+        },
+        {
+          "label": "Global Airlines (liquidation)",
+          "number": "13508008"
+        }
+      ],
+      "related_paths": [
+        "/",
+        "/uk-company-risk-api",
+        "/red-flags",
+        "/how-to-vet-uk-company"
+      ],
+      "modules": [
+        "demo",
+        "gets",
+        "curl",
+        "faq"
+      ],
+      "cta_endpoint": "/v1/company/risk"
+    },
+    {
+      "id": "CO-014",
+      "path": "/guides/agent-safety-scoring",
+      "page_type": "guide",
+      "status": "ready",
+      "priority": "P1",
+      "primary_keyword": "why one scoring function matters for agents",
+      "secondary_keywords": [
+        "honest company risk api"
+      ],
+      "seo_title": "Why One Scoring Function Matters for Agents | UK Company Intelligence",
+      "meta_description": "Engineering narrative: liquidation must never read as Proceed.",
+      "h1": "Why one scoring function matters for agents",
+      "hero_sub": "Engineering narrative: liquidation must never read as Proceed.",
+      "chips": [
+        "Guide",
+        "Free during beta",
+        "OGL v3.0"
+      ],
+      "gets": [
+        "Practical checklist tied to live API fields",
+        "Links to /v1/company/risk demo",
+        "Honest statement of what is not covered"
+      ],
+      "does_not": [
+        "A credit score or solvency opinion",
+        "Any affiliation with Companies House",
+        "Financial or regulated advice"
+      ],
+      "coverage_claims": [
+        "Register status",
+        "Insolvency / strike-off filing signals",
+        "Overdue filings and material change flags"
+      ],
+      "sections": [
+        {
+          "heading": "Product rule",
+          "bullets": [
+            "Non-active companies are never Low/Proceed",
+            "score is null when not assessed"
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "q": "Does this guide replace legal advice?",
+          "a": "No. It explains register signals only."
+        },
+        {
+          "q": "Can I automate these checks?",
+          "a": "Yes \u2014 call GET /v1/company/risk and branch on verdict.action."
+        },
+        {
+          "q": "Where is the API docs?",
+          "a": "See /openapi.json and /llms.txt."
+        }
+      ],
+      "demo_samples": [
+        {
+          "label": "Tesco PLC",
+          "number": "00445790"
+        },
+        {
+          "label": "Global Airlines (liquidation)",
+          "number": "13508008"
+        }
+      ],
+      "related_paths": [
+        "/",
+        "/uk-company-risk-api",
+        "/red-flags",
+        "/how-to-vet-uk-company"
+      ],
+      "modules": [
+        "demo",
+        "gets",
+        "curl",
+        "faq"
+      ],
+      "cta_endpoint": "/v1/company/risk"
+    },
+    {
+      "id": "CO-015",
+      "path": "/guides/openapi-for-agents",
+      "page_type": "guide",
+      "status": "ready",
+      "priority": "P1",
+      "primary_keyword": "openapi for ai agents uk company data",
+      "secondary_keywords": [],
+      "seo_title": "OpenAPI for AI Agents (UK Company Data) | UK Company Intelligence",
+      "meta_description": "How to load /openapi.json and /llms.txt into agent toolchains.",
+      "h1": "OpenAPI for AI agents",
+      "hero_sub": "How to load /openapi.json and /llms.txt into agent toolchains.",
+      "chips": [
+        "Guide",
+        "Free during beta",
+        "OGL v3.0"
+      ],
+      "gets": [
+        "Practical checklist tied to live API fields",
+        "Links to /v1/company/risk demo",
+        "Honest statement of what is not covered"
+      ],
+      "does_not": [
+        "A credit score or solvency opinion",
+        "Any affiliation with Companies House",
+        "Financial or regulated advice"
+      ],
+      "coverage_claims": [
+        "Register status",
+        "Insolvency / strike-off filing signals",
+        "Overdue filings and material change flags"
+      ],
+      "sections": [
+        {
+          "heading": "Artifacts",
+          "bullets": [
+            "/openapi.json",
+            "/llms.txt",
+            "uk_company_risk tool schema"
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "q": "Does this guide replace legal advice?",
+          "a": "No. It explains register signals only."
+        },
+        {
+          "q": "Can I automate these checks?",
+          "a": "Yes \u2014 call GET /v1/company/risk and branch on verdict.action."
+        },
+        {
+          "q": "Where is the API docs?",
+          "a": "See /openapi.json and /llms.txt."
+        }
+      ],
+      "demo_samples": [
+        {
+          "label": "Tesco PLC",
+          "number": "00445790"
+        },
+        {
+          "label": "Global Airlines (liquidation)",
+          "number": "13508008"
+        }
+      ],
+      "related_paths": [
+        "/",
+        "/uk-company-risk-api",
+        "/red-flags",
+        "/how-to-vet-uk-company"
+      ],
+      "modules": [
+        "demo",
+        "gets",
+        "curl",
+        "faq"
+      ],
+      "cta_endpoint": "/v1/company/risk"
+    }
+  ]
+}
