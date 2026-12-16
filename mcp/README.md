@@ -1,87 +1,117 @@
-# UKCI MCP server (scaffold)
+# uk-company-risk-mcp
 
-**Backlog:** T045 · Auto · Engineering  
-**Scope:** Tools `uk_company_search`, `uk_company_risk`, and `uk_company_changes` only. No payment tools.
+MCP server for **UK company counterparty risk**. Ask your AI agent "should we onboard this company?" and get a verdict from Companies House register data: concern level, recommended action, evidence-linked flags and what was not checked.
 
-## What it does
+- **No API key, no account, no signup.** Free during beta.
+- **Four tools:** name search, risk verdict, material changes, bulk screening (max 10).
+- **Not a credit score.** Register and filing signals only. Not affiliated with Companies House.
 
-A zero-dependency stdio MCP server that proxies to the live (or local) UK Company Intelligence HTTP API:
+## Install in under 60 seconds
 
-| Tool | Upstream |
-|---|---|
-| `uk_company_search` | `GET /search?q=…` (name → numbers) |
-| `uk_company_risk` | `GET /v1/company/risk?number=…` |
-| `uk_company_changes` | `GET /v1/company/changes?number=…&since=…` |
+Requires Node.js 18+. Nothing to clone, nothing to configure.
 
-Agent flow: **name → search → pick number → risk** (then optionally poll changes).
-
-## Run
+### Claude Code
 
 ```bash
-# Default base URL is the live API host
-node mcp/server.mjs
-
-# Explicit live API
-UKCI_BASE_URL=https://api.ukcompanyintelligence.com node mcp/server.mjs
-
-# Preview / Workers.dev fallback
-UKCI_BASE_URL=https://company-api.ukcompanyintel.workers.dev node mcp/server.mjs
-
-# Against local demo
-UKCI_BASE_URL=http://127.0.0.1:8787 node mcp/server.mjs
+claude mcp add uk-company-risk -- npx -y uk-company-risk-mcp
 ```
 
-## Cursor / Claude Desktop config sketch
+### Claude Desktop, Cursor, Windsurf, Cline
+
+Add this to your MCP config (`claude_desktop_config.json`, `~/.cursor/mcp.json`, and so on):
 
 ```json
 {
   "mcpServers": {
-    "uk-company-intelligence": {
-      "command": "node",
-      "args": ["/absolute/path/to/uk-company-intelligence-api/mcp/server.mjs"],
-      "env": {
-        "UKCI_BASE_URL": "https://api.ukcompanyintelligence.com"
-      }
+    "uk-company-risk": {
+      "command": "npx",
+      "args": ["-y", "uk-company-risk-mcp"]
     }
   }
 }
 ```
 
-## Glama
+### VS Code
 
-Browse tools / quality score and try the server in [MCP Inspector](https://glama.ai/mcp/inspector) via the Glama listing:
+Add to `.vscode/mcp.json`:
 
-- https://glama.ai/mcp/servers/OliverAlford/uk-company-intelligence-api  
-- [![OliverAlford/uk-company-intelligence-api MCP server](https://glama.ai/mcp/servers/OliverAlford/uk-company-intelligence-api/badges/score.svg)](https://glama.ai/mcp/servers/OliverAlford/uk-company-intelligence-api)
+```json
+{
+  "servers": {
+    "uk-company-risk": {
+      "type": "stdio",
+      "command": "npx",
+      "args": ["-y", "uk-company-risk-mcp"]
+    }
+  }
+}
+```
 
-## License
+Restart the client, then try: **"Check UK company 13508008 before we sign a contract."**
 
-Same as the repository root: [MIT](../LICENSE). Companies House data remains under OGL v3.0.
+## Tools
 
-## Hosted MCP (investigation)
+| Tool | What it does | Input |
+|---|---|---|
+| `uk_company_search` | Resolve a company name to Companies House numbers | `q` |
+| `uk_company_risk` | Counterparty verdict: concern, action, flags, coverage, snapshot | `number`; optional `prior_concern`, `include_changes`, `since` |
+| `uk_company_changes` | Material register and filing changes since a date, with category, severity and follow-up | `number`; optional `since` |
+| `uk_company_risk_bulk` | Full-evidence verdicts for a shortlist (max 10 companies) | `numbers[]` |
 
-- This repo ships a **stdio** server only (`node mcp/server.mjs`).
-- [Glama](https://glama.ai/mcp/servers/OliverAlford/uk-company-intelligence-api) lists/inspects the server; it is **not** a Cloudflare-hosted MCP runtime operated by UKCI.
-- A true hosted MCP (always-on URL, OAuth, multi-tenant) would need a separate Workers/Agents deployment and is deferred until agent demand justifies the OpEx. See `engineering/HOSTED_MCP_FEASIBILITY.md`.
+Typical agent flow: **search → risk → (later) changes**. All tools are read-only.
 
-## Webhooks (investigation)
+### Example
 
-- Prefer `uk_company_changes` / `GET /v1/company/changes` polling. No webhook delivery in beta (lower OpEx, clearer Retry-After behaviour).
+```text
+> uk_company_risk { "number": "13508008" }
 
-## Rate limits
+company:  GLOBAL AIRLINES LTD (13508008), status: liquidation
+verdict:  concern "severe", action "escalate"
+flags:    "Company is in liquidation", "1 insolvency case(s) on record" (each with filing evidence)
+coverage: what was checked, and what is not covered (accounts figures, CCJs, sanctions, adverse media)
+```
 
-Upstream API enforces per-isolate abuse limits (not billing quotas):
+A company in liquidation is never reported as low concern.
 
-| Class | Limit |
-|---|---|
-| Most JSON API routes (risk, search, changes, …) | **90 / minute** |
-| Bulk / compare / watchlist class | **20 / minute** |
+### Re-check a company later
 
-On `429` with `code: client_rate_limited` or `upstream_rate_limited`, honour `Retry-After`. See `/status.reliability.client_rate_limit_limits`.
+Pass the concern you saw last time and get what moved and why, without any stored state:
 
-## Honesty
+```text
+uk_company_risk { "number": "13508008", "prior_concern": "low", "include_changes": true }
+```
 
-- Does not claim payments, x402, or affiliation with Companies House.
-- Search + risk + changes + v1 bulk (max **10**, `.xlsx` upload supported) are live on `api.ukcompanyintelligence.com`.
-- Brand website for humans: `https://ukcompanyintelligence.com`. Prefer API host in MCP/agent configs.
-- Directory listing publish remains Owner-gated.
+## Configuration
+
+| Variable | Default | Purpose |
+|---|---|---|
+| `UKCI_BASE_URL` | `https://api.ukcompanyintelligence.com` | Point at another deployment or a local dev server |
+
+The server identifies itself with `User-Agent: uk-company-risk-mcp/<version>` and `X-UKCI-Client: mcp/<version>`. No company numbers or personal data are sent anywhere other than the public API.
+
+## Limits and reliability
+
+- Abuse limits per Cloudflare isolate: about 90 requests per minute, 20 per minute for bulk. On `429` the tool result includes the error; honour `Retry-After`.
+- Bulk is capped at 10 unique numbers per call.
+- Companies House outages return a clear `upstream_unavailable` error rather than a guess. Live status: <https://api.ukcompanyintelligence.com/status>.
+- No webhooks. Poll `uk_company_changes` for monitoring.
+
+## Also available as
+
+- HTTP API with OpenAPI 3.1: <https://api.ukcompanyintelligence.com/openapi.json>
+- Agent guide: <https://api.ukcompanyintelligence.com/llms.txt>
+- Hosted listing with tool inspector: [Glama](https://glama.ai/mcp/servers/OliverAlford/uk-company-intelligence-api)
+- Source and issues: <https://github.com/OliverAlford/uk-company-intelligence-api>
+
+A hosted remote (URL-based) MCP endpoint is not offered yet. See `engineering/HOSTED_MCP_FEASIBILITY.md` in the repository.
+
+## Run from source
+
+```bash
+git clone https://github.com/OliverAlford/uk-company-intelligence-api
+node uk-company-intelligence-api/mcp/server.mjs
+```
+
+## Licence and data
+
+Code: [MIT](./LICENSE). Companies House register data is public sector information under the [Open Government Licence v3.0](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/). Not financial advice.

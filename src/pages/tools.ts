@@ -460,7 +460,10 @@ print(risk["verdict"])</pre>
   </section>
   <section class="card">
     <h2 style="margin:0 0 10px;font-size:18px">MCP tools</h2>
-    <p class="muted">stdio server in repo <code>mcp/server.mjs</code>: <code>uk_company_search</code>, <code>uk_company_risk</code>, <code>uk_company_changes</code>.</p>
+    <p class="muted">Install: <code>npx -y uk-company-risk-mcp</code> (Node 18+, no API key). Tools: <code>uk_company_search</code>, <code>uk_company_risk</code>, <code>uk_company_changes</code>, <code>uk_company_risk_bulk</code>.</p>
+    <pre>claude mcp add uk-company-risk -- npx -y uk-company-risk-mcp
+
+{ "mcpServers": { "uk-company-risk": { "command": "npx", "args": ["-y", "uk-company-risk-mcp"] } } }</pre>
     <pre>{
   "name": "uk_company_search",
   "description": "Resolve a UK company name to Companies House numbers.",

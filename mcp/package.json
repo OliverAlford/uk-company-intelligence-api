@@ -1,0 +1,43 @@
+{
+  "name": "uk-company-risk-mcp",
+  "version": "1.0.0",
+  "mcpName": "io.github.OliverAlford/uk-company-risk",
+  "description": "MCP server for UK company counterparty risk: search, risk verdict, changes and bulk screening from Companies House register data. No API key.",
+  "keywords": [
+    "mcp",
+    "mcp-server",
+    "model-context-protocol",
+    "companies-house",
+    "uk-companies",
+    "kyb",
+    "counterparty-risk",
+    "due-diligence",
+    "ai-agents"
+  ],
+  "homepage": "https://ukcompanyintelligence.com/use-cases/agent-tools",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/OliverAlford/uk-company-intelligence-api.git",
+    "directory": "mcp"
+  },
+  "bugs": {
+    "url": "https://github.com/OliverAlford/uk-company-intelligence-api/issues"
+  },
+  "license": "MIT",
+  "type": "module",
+  "bin": {
+    "uk-company-risk-mcp": "server.mjs",
+    "ukci-mcp": "server.mjs"
+  },
+  "files": [
+    "server.mjs",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.OliverAlford/uk-company-risk",
+  "title": "UK Company Intelligence",
+  "description": "UK company risk verdicts, search, changes and bulk screening from Companies House data. No key.",
+  "repository": {
+    "url": "https://github.com/OliverAlford/uk-company-intelligence-api",
+    "source": "github",
+    "subfolder": "mcp"
+  },
+  "websiteUrl": "https://ukcompanyintelligence.com/use-cases/agent-tools",
+  "version": "1.0.0",
+  "packages": [
+    {
+      "registryType": "npm",
+      "identifier": "uk-company-risk-mcp",
+      "version": "1.0.0",
+      "runtimeHint": "npx",
+      "transport": {
+        "type": "stdio"
+      },
+      "environmentVariables": [
+        {
+          "name": "UKCI_BASE_URL",
+          "description": "Optional API base URL. Defaults to https://api.ukcompanyintelligence.com.",
+          "isRequired": false,
+          "format": "string",
+          "default": "https://api.ukcompanyintelligence.com"
+        }
+      ]
+    }
+  ]
+}
