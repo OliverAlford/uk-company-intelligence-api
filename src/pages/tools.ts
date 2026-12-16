@@ -1,5 +1,6 @@
 // Product tool UIs (noindex) — usable surfaces, not SEO docs.
 // Wired from the homepage Features strip; excluded from sitemap.
+import { DIST_CSS, DIST_FN } from "./dist";
 
 function shell(opts: {
   title: string;
@@ -33,7 +34,7 @@ textarea{min-height:120px;resize:vertical}
 .row{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px;align-items:center}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:720px){.grid2{grid-template-columns:1fr}}
 .drop{border:2px dashed var(--line);border-radius:12px;padding:18px;text-align:center;background:#fbfdff}
-button,.btn{appearance:none;border:0;background:var(--brand);color:#fff;font-weight:600;padding:11px 16px;border-radius:10px;cursor:pointer;text-decoration:none;display:inline-block}
+button,.btn{appearance:none;border:0;background:var(--brand);color:#fff;font:inherit;font-weight:600;padding:11px 16px;border-radius:10px;cursor:pointer;text-decoration:none;display:inline-block}
 button.secondary,.btn.secondary{background:#fff;color:var(--brand2);border:1px solid var(--line)}
 button:disabled{opacity:.55;cursor:not-allowed}
 .note{font-size:14px;color:var(--muted);margin-top:10px}
@@ -60,6 +61,7 @@ nav.tools a{margin:0 18px 0 0;padding:0;min-height:44px;display:inline-flex;alig
 button,.btn{min-height:44px;padding:12px 16px}.row>button,.row>.btn{flex:1 1 auto;text-align:center}
 .note,.muted{font-size:14px}th,td{font-size:14px}
 }
+${DIST_CSS}
 </style>
 </head>
 <body>
@@ -197,10 +199,11 @@ export const COMPARE_TOOL_HTML = shell({
     <div class="row"><button type="button" id="run">Compare</button><a class="btn secondary" href="/tools/bulk-screen">Prefer full-evidence bulk</a></div>
     <p class="note">For evidence-linked flags + CSV/XLSX, use Bulk screening (max 10).</p>
   </section>
-  <section class="card" id="results" style="display:none"><div style="overflow-x:auto"><table><thead><tr><th>Company</th><th>Concern</th><th>Recommended action</th><th>Flags</th></tr></thead><tbody id="tbody"></tbody></table></div></section>`,
+  <section class="card" id="results" style="display:none"><div class="dist" id="dist" hidden></div><div style="overflow-x:auto"><table><thead><tr><th>Company</th><th>Concern</th><th>Recommended action</th><th>Flags</th></tr></thead><tbody id="tbody"></tbody></table></div></section>`,
 });
 
 export const COMPARE_TOOL_JS = `(() => {
+  ${DIST_FN}
   const err=document.getElementById("error"), run=document.getElementById("run"), results=document.getElementById("results"), tbody=document.getElementById("tbody");
   function showError(m){err.textContent=m;err.style.display="block"}
   run.addEventListener("click", async () => {
@@ -211,12 +214,15 @@ export const COMPARE_TOOL_JS = `(() => {
       const body = await res.json();
       if (!res.ok) { showError(body.error||("Failed ("+res.status+")")); return; }
       tbody.replaceChildren();
+      const counts={};
       (body.companies||[]).forEach(function(c){
         const tr=document.createElement("tr");
+        const ck=c.concern||"not_assessed"; counts[ck]=(counts[ck]||0)+1; tr.setAttribute("data-concern",ck);
         const cells=[c.company_name+" ("+c.company_number+")", String(c.concern||"").replace(/_/g," "), String(c.action||"").replace(/_/g," "), (c.flags||[]).slice(0,6).join(", ")];
         cells.forEach(function(t){const td=document.createElement("td"); td.textContent=t||"—"; tr.appendChild(td)});
         tbody.appendChild(tr);
       });
+      renderDist(document.getElementById("dist"),counts,tbody);
       results.style.display="block";
     } catch(e){ showError("Network error — try again."); }
     finally { run.disabled=false; }
@@ -241,10 +247,11 @@ export const WATCHLIST_TOOL_HTML = shell({
     <p class="note">CSV includes concern, flags, and a suggested action. Rows link to Changes for “what moved”.</p>
   </section>
   <p id="insights" class="note" style="display:none"></p>
-  <section class="card" id="results" style="display:none"><div style="overflow-x:auto"><table><thead><tr><th>Company</th><th>Concern</th><th>Recommended action</th><th>Flags</th><th>Monitor</th></tr></thead><tbody id="tbody"></tbody></table></div></section>`,
+  <section class="card" id="results" style="display:none"><div class="dist" id="dist" hidden></div><div style="overflow-x:auto"><table><thead><tr><th>Company</th><th>Concern</th><th>Recommended action</th><th>Flags</th><th>Monitor</th></tr></thead><tbody id="tbody"></tbody></table></div></section>`,
 });
 
 export const WATCHLIST_TOOL_JS = `(() => {
+  ${DIST_FN}
   const err=document.getElementById("error"), run=document.getElementById("run"), results=document.getElementById("results"), tbody=document.getElementById("tbody"), csv=document.getElementById("csv"), insights=document.getElementById("insights");
   function showError(m){err.textContent=m;err.style.display="block"}
   function suggested(c){
@@ -261,8 +268,10 @@ export const WATCHLIST_TOOL_JS = `(() => {
       const body = await res.json();
       if (!res.ok) { showError(body.error||("Failed ("+res.status+")")); return; }
       tbody.replaceChildren();
+      const counts={};
       (body.companies||[]).forEach(function(c){
         const tr=document.createElement("tr");
+        const ck=c.concern||"not_assessed"; counts[ck]=(counts[ck]||0)+1; tr.setAttribute("data-concern",ck);
         const flags=(c.flags||[]).slice(0,6).join(", ");
         const act=suggested(c);
         const mon=document.createElement("a");
@@ -278,6 +287,7 @@ export const WATCHLIST_TOOL_JS = `(() => {
         const tdMon=document.createElement("td"); tdMon.appendChild(mon); tr.appendChild(tdMon);
         tbody.appendChild(tr);
       });
+      renderDist(document.getElementById("dist"),counts,tbody);
       if ((body.portfolio_insights||[]).length) {
         insights.style.display="block";
         insights.textContent = (body.assessment_note ? body.assessment_note + " · " : "") + body.portfolio_insights.join(" · ");

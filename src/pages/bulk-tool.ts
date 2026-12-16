@@ -1,3 +1,4 @@
+import { DIST_CSS, DIST_FN } from "./dist";
 // Product tool UI for bulk counterparty risk screening.
 // Not an SEO lander — excluded from sitemap; no index targeting.
 
@@ -26,7 +27,7 @@ label{display:block;font-weight:600;margin:0 0 8px}textarea{width:100%;font:inhe
 .drop strong{display:block;color:var(--brand2);margin-bottom:4px}.drop span{font-size:13px;color:var(--muted)}
 .drop input{display:none}
 .row{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px;align-items:center}
-button,.btn{appearance:none;border:0;background:var(--brand);color:#fff;font-weight:600;padding:11px 16px;border-radius:10px;cursor:pointer;text-decoration:none;display:inline-block}
+button,.btn{appearance:none;border:0;background:var(--brand);color:#fff;font:inherit;font-weight:600;padding:11px 16px;border-radius:10px;cursor:pointer;text-decoration:none;display:inline-block}
 button.secondary,.btn.secondary{background:#fff;color:var(--brand2);border:1px solid var(--line)}
 button:disabled{opacity:.55;cursor:not-allowed}
 .note{font-size:14px;color:var(--muted);margin-top:10px}
@@ -38,6 +39,8 @@ th{font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--mute
 #error{display:none;background:#fef2f2;color:var(--crit);border:1px solid #fecaca;border-radius:10px;padding:12px;margin-bottom:14px}
 #results{display:none}.muted{color:var(--muted);font-size:13px}
 footer{padding:24px 0 40px;color:var(--muted);font-size:13px;border-top:1px solid var(--line)}
+${DIST_CSS}
+@media(max-width:700px){header .wrap{height:auto;padding-top:10px;flex-direction:column;align-items:flex-start;gap:0}.logo{display:inline-block;line-height:44px;white-space:nowrap}nav[aria-label=Tools]{display:flex;width:100%;overflow-x:auto;white-space:nowrap}nav[aria-label=Tools] a{margin:0 18px 0 0;min-height:44px;display:inline-flex;align-items:center}button,.btn{min-height:44px}.wrap{padding:0 16px}}
 </style>
 </head>
 <body>
@@ -85,6 +88,7 @@ footer{padding:24px 0 40px;color:var(--muted);font-size:13px;border-top:1px soli
 
   <section class="card" id="results">
     <h2 style="margin:0 0 12px;font-size:18px">Results <span id="summary" class="muted"></span></h2>
+    <div class="dist" id="dist" hidden></div>
     <div style="overflow-x:auto">
       <table>
         <thead><tr><th>Company</th><th>Concern</th><th>Action</th><th>Flags</th><th>Evidence</th></tr></thead>
@@ -102,6 +106,7 @@ footer{padding:24px 0 40px;color:var(--muted);font-size:13px;border-top:1px soli
 </html>`;
 
 export const BULK_TOOL_JS = `(() => {
+  ${DIST_FN}
   const paste = document.getElementById("paste");
   const fileCsv = document.getElementById("file-csv");
   const fileXlsx = document.getElementById("file-xlsx");
@@ -259,8 +264,12 @@ export const BULK_TOOL_JS = `(() => {
         return;
       }
       tbody.replaceChildren();
+      const counts = {};
       for (const row of body.results || []) {
         const tr = document.createElement("tr");
+        const ck = row.verdict?.concern || "unresolved";
+        counts[ck] = (counts[ck] || 0) + 1;
+        tr.setAttribute("data-concern", ck);
         const c1 = document.createElement("td");
         const title = document.createElement("div");
         title.textContent = row.company?.company_name || row.input || "";
@@ -289,6 +298,7 @@ export const BULK_TOOL_JS = `(() => {
         tr.append(c1, c2, c3, c4, c5);
         tbody.append(tr);
       }
+      renderDist(document.getElementById("dist"), counts, tbody);
       summary.textContent =
         "(" +
         (body.summary?.screened || 0) +
